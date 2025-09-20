@@ -1,0 +1,16 @@
+# PIP Install Packages
+1. toml
+
+# Writing Style
+1. Variables
+    - Constants -> UPPER_SNAKE_CASE
+    - Rest      -> snake_case
+
+2. Functions
+    - PascalCase
+
+3. Classes
+    - PascalCase
+
+4. File Names
+    - snake_case
