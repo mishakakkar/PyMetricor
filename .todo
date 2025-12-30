@@ -1,16 +1,44 @@
-# PIP Install Packages
+### PIP Install Packages ###
 1. toml
+2. astroid
 
-# Writing Style
+### Writing Style ###
 1. Variables
     - Constants -> UPPER_SNAKE_CASE
     - Rest      -> snake_case
 
-2. Functions
+2. Functions / Classes
     - PascalCase
 
-3. Classes
-    - PascalCase
+3. Enum values
+    - UPPER_SNAKE_CASE
 
 4. File Names
     - snake_case
+
+### Stages ###
+
+1. Stage -1 (ProcessFile)
+
+- Handle file opening and file closing
+- Handle errors gracefully
+
+2. Stage 0 (S0TokenScan)
+
+- LINE_LENGTH_DISTRIBUTION
+    - Average excess per line (Mean Squared Error)
+    - Penalizes 'extreme' outliers (e.g: 140 chars) significantly more than minor overflows
+- INDENTATION_STABILITY
+    - Number of indentation levels used
+    - Mixed indentation detection (tabs vs spaces)
+    - Inconsistent indent width (e.g. 2 vs 4 spaces)
+- COMMENT_DOC_DENSITY
+    - Relative Squared Error against ideal comment ratio
+    - Tolerance for acceptable deviation
+    - Heavy penalty for 'Ghost code' (0% comments) or 'Comment noise' (say > 30%)
+- BLANK_LINE_RHYTHM
+    - Quadratic penalty for excessive vertical gaps (e.g: > 2 blank lines)
+    - Adaptive mode detection
+    - Variance penalty for inconsistent rhythm (noise around the mode)
+- STRING_FORMATTING_CONSISTENCY
+    - f-string usage count via Shannon Entropy

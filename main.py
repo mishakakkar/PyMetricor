@@ -1,14 +1,18 @@
+# My stuff
+from core   import Analyser, S0TokenScan
+
 # Python stuff
+from typing import List
 import sys
 
-# My stuff
-from core import Pipeline, P0TokenScan
+def Main(files: List[str]):
+    analyser = Analyser([S0TokenScan()])
+    ctx      = analyser.Run(files)
 
-def Main(files):
-    pipeline = Pipeline([P0TokenScan])
-    ctx      = pipeline.Run(files)
-    
-    print(ctx.Summary())
+    if ctx.aborted_analysis:
+        print("[PyMetricor]: Analysis aborted, no score was computed")
+    else:
+        print(f"[PyMetricor]: Computed Score: {ctx.ComputeFinalScore([0.8, 0.2, 0.0])}")
 
 if __name__ == "__main__":
     files = sys.argv[1:]

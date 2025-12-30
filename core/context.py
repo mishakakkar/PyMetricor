@@ -1,22 +1,332 @@
-class ProjectContext:
-    """
-    Shared state across all passes.
-    Acts like a singleton during one analysis run.
-    """
-    def __init__(self, source_files):
-        self.source_files = source_files  # list[str]
-        self.tokens       = {}            # {file: token_info}
-        self.asts         = {}            # {file: ast_node}
-        self.symbols      = {}            # {file: symbol_table}
-        self.cfgs         = {}            # {file: cfg_graph}
-        self.dataflow     = {}            # {file: dataflow_info}
-        self.metrics      = {}            # {file: metrics}
-        self.dependencies = {}            # cross-file info
-        self.scores       = {}            # final scoring results
+# My stuff
+from .error       import ErrorContext, ErrorKind
+from .enums       import Section, ReadabilityMetric, EfficiencyMetric, MaintainabilityMetric
+from utils.logger import logger
+from utils.math   import FLOAT_EPSILON
 
-    def Summary(self):
-        return {
-            "files": len(self.source_files),
-            "metrics": {f: m for f, m in self.metrics.items()},
-            "scores": self.scores,
-        }
+# Python stuff
+from dataclasses  import dataclass
+from typing       import List, TextIO, Optional, Iterator
+from contextlib   import contextmanager
+from math         import log1p, isclose
+
+# vvv Per-metric signal Context vvv
+@dataclass(frozen = True)
+class SignalContext:
+    score: float   # [0.0, 100.0]
+    weight: float  # [0.0, 1.0]
+
+# vvv Per-file Context vvv
+class FileContext:
+    __slots__ = (
+        "file_handle",
+        "file_path",
+        "_section_scores",
+        "_readability",
+        "_efficiency",
+        "_maintainability",
+        "_loc",
+        "_token_count",
+        "_ast_nodes",
+        "_errors",
+    )
+
+    def __init__(self, file_path: str = "") -> None:
+        # Open file handle for per-stage processing
+        self.file_handle: Optional[TextIO] = None
+        self.file_path: str                = file_path
+
+        # Parent section scores: 'Readability', 'Efficiency' and 'Maintainability'
+        self._section_scores: List[float] = [0.0] * Section.COUNT
+
+        # Per metric scores
+        # Each metric is made up of multiple signals collected across stages
+        self._readability: List[List[SignalContext]]     = [[] for _ in range(ReadabilityMetric.COUNT)]
+        self._efficiency: List[List[SignalContext]]      = [[] for _ in range(EfficiencyMetric.COUNT)]
+        self._maintainability: List[List[SignalContext]] = [[] for _ in range(MaintainabilityMetric.COUNT)]
+
+        # Code mass components
+        self._loc: int         = 0
+        self._token_count: int = 0
+        self._ast_nodes: int   = 0
+
+        # Errors if any
+        self._errors: List[ErrorContext] = []
+
+    # vvv Internal Functions vvv
+    #   Validators
+    def _ValidateScore(self, score: float) -> None:
+        if not (0.0 <= score <= 100.0):
+            logger.Fatal(
+                f"[FileContext]: '_ValidateScore' expects 'score' be in range [0.0, 100.0], got: {score}"
+            )
+
+    def _ValidateSignal(self, signal: SignalContext) -> None:
+        if not (0.0 <= signal.score <= 100.0):
+            logger.Fatal(
+                f"[FileContext]: '_ValidateSignal' expects 'signal.score' be in range [0.0, 100.0],"
+                f" got: {signal.score}"
+            )
+
+        if not (0.0 < signal.weight <= 1.0):
+            logger.Fatal(
+                f"[SignalContext]: '_ValidateSignal' expects 'signal.weight' be in range (0.0, 1.0],"
+                f" got {signal.weight}"
+            )
+
+    def _ValidateMass(self, value: int) -> None:
+        if value < 0:
+            logger.Fatal(
+                f"[FileContext]: '_ValidateMass' expects 'value' to be a non-negative value, got: {value}"
+            )
+
+    #   Computation
+    def _ComputeMetricScore(self, signals: List[SignalContext]) -> float:
+        if not signals:
+            return 0.0
+
+        total_weight: float = 0.0
+        weighted_sum: float = 0.0
+
+        for s in signals:
+            total_weight += s.weight
+            weighted_sum += s.score * s.weight
+
+        if isclose(total_weight, 0.0, abs_tol = FLOAT_EPSILON):
+            return 0.0
+
+        return max(0.0, min(100.0, weighted_sum / total_weight))
+
+    # vvv Helper Functions vvv
+    #   Setters
+    def SetSectionScore(self, section: Section, score: float) -> None:
+        self._ValidateScore(score)
+        self._section_scores[section] = score
+
+    def AddReadabilitySignal(self, metric: ReadabilityMetric, signal: SignalContext) -> None:
+        self._ValidateSignal(signal)
+        self._readability[metric].append(signal)
+
+    def AddEfficiencySignal(self, metric: EfficiencyMetric, signal: SignalContext) -> None:
+        self._ValidateSignal(signal)
+        self._efficiency[metric].append(signal)
+
+    def AddMaintainabilitySignal(self, metric: MaintainabilityMetric, signal: SignalContext) -> None:
+        self._ValidateSignal(signal)
+        self._maintainability[metric].append(signal)
+
+    def SetLOC(self, loc: int) -> None:
+        self._ValidateMass(loc)
+        self._loc = loc
+
+    def SetTokenCount(self, count: int) -> None:
+        self._ValidateMass(count)
+        self._token_count = count
+
+    def SetASTNodeCount(self, count: int) -> None:
+        self._ValidateMass(count)
+        self._ast_nodes = count
+
+    #   Getters
+    def GetSectionScore(self, section: Section) -> float:
+        return self._section_scores[section]
+
+    def GetReadabilityScore(self, metric: ReadabilityMetric) -> List[SignalContext]:
+        return self._readability[metric]
+
+    def GetEfficiencyScore(self, metric: EfficiencyMetric) -> List[SignalContext]:
+        return self._efficiency[metric]
+
+    def GetMaintainabilityScore(self, metric: MaintainabilityMetric) -> List[SignalContext]:
+        return self._maintainability[metric]
+
+    #   Errors
+    def HasError(self) -> bool:
+        return bool(self._errors)
+
+    def AddError(self, ctx: ErrorContext) -> None:
+        self._errors.append(ctx)
+
+    #   File handling
+    def IsFileOpen(self) -> bool:
+        return self.file_handle is not None and not self.file_handle.closed
+
+    def OpenFile(self, path: str) -> bool:
+        if self.IsFileOpen():
+            return True
+
+        # Errors are not logged for this
+        try:
+            self.file_handle = open(path, "r", encoding="utf-8", errors="replace")
+            return True
+        except OSError:
+            return False
+
+    def CloseFile(self) -> None:
+        # Could use 'IsFileOpen' but pylance complains as 'file_handle' is Optional[TextIO]
+        if self.file_handle is not None:
+            self.file_handle.close()
+            self.file_handle = None
+
+    #   Computation
+    def ComputeSectionScores(
+        self, r_weights: List[float], e_weights: List[float], m_weights: List[float]
+    ) -> None:
+        '''
+        NOTE: No error checking for weights is done here.
+              Assuming the input fed to this will always be correct as this is an internal function.
+        '''
+        
+        # DEBUG
+        for enum, metric in zip(ReadabilityMetric, self._readability):
+            print(enum.name, ' : ', metric)
+
+        # READABILITY
+        self._section_scores[Section.READABILITY] = sum(
+            self._ComputeMetricScore(metric_signals) * metric_weight
+            for metric_signals, metric_weight
+                in zip(self._readability, r_weights)
+        )
+
+        # EFFICIENCY
+        self._section_scores[Section.EFFICIENCY] = sum(
+            self._ComputeMetricScore(metric_signals) * metric_weight
+            for metric_signals, metric_weight
+                in zip(self._efficiency, e_weights)
+        )
+
+        # MAINTAINABILITY
+        self._section_scores[Section.MAINTAINABILITY] = sum(
+            self._ComputeMetricScore(metric_signals) * metric_weight
+            for metric_signals, metric_weight
+                in zip(self._maintainability, m_weights)
+        )
+
+    def ComputeCompositeMass(
+        self,
+        w_loc: float = 0.2,
+        w_tokens: float = 0.4,
+        w_ast: float = 0.4,
+    ) -> float:
+        '''
+        The composite mass currently accounts only for LOC, token count, and AST node count.
+        While this captures file size, it does not reflect structural or algorithmic complexity.
+        In future iterations, higher complexity files should contribute more mass than
+        simpler files of similar size.
+        '''
+        # Sanity checks
+        ws = w_loc + w_tokens + w_ast
+        if not isclose(ws, 1.0, rel_tol = FLOAT_EPSILON, abs_tol = FLOAT_EPSILON):
+            logger.Fatal(
+                "[FileContext]: 'ComputeCompositeMass' expects weights to sum to near 1.0 "
+                f"(got {ws:.12f})"
+            )
+
+        # Damp values so instead of growing linearly, they grow logarithmically
+        damped_loc = log1p(self._loc)
+        damped_tc  = log1p(self._token_count)
+        damped_an  = log1p(self._ast_nodes)
+
+        mass = (
+            w_loc * damped_loc + w_tokens * damped_tc + w_ast * damped_an
+        )
+        return mass
+
+# vvv Entire Project Context vvv
+class ProjectContext:
+    __slots__ = (
+        "_source_files",
+        "_file_outputs",
+        "_final_score",
+        "aborted_analysis",
+        "files_have_errors",
+    )
+
+    def __init__(self, source_files: List[str], aborted_analysis: bool = False) -> None:
+        # Input files, per-file analysis results, and final aggregated score
+        self._source_files: List[str]         = source_files
+        self._file_outputs: List[FileContext] = []
+        self._final_score: float              = 0.0
+
+        # Error handling
+        self.aborted_analysis: bool  = aborted_analysis
+        self.files_have_errors: bool = False
+
+    # vvv Helper Functions vvv
+    def ComputeFinalScore(self, section_weights: List[float]) -> float:
+        # Sanity checks
+        if len(section_weights) != Section.COUNT:
+            logger.Fatal(
+                "[ProjectContext]: 'ComputeFinalScore' received invalid 'section_weights' length: "
+                f"expected={Section.COUNT}, got={len(section_weights)}"
+            )
+
+        weight_sum = sum(section_weights)
+        if not isclose(weight_sum, 1.0, rel_tol = FLOAT_EPSILON, abs_tol = FLOAT_EPSILON):
+            logger.Fatal(
+                "[ProjectContext]: 'ComputeFinalScore' received invalid 'section_weights': "
+                f"sum={weight_sum}, expected near 1.0"
+            )
+
+        # No file has been computed, return
+        if not self._file_outputs:
+            self._final_score = 0.0
+            return 0.0
+
+        section_totals: List[float] = [0.0] * Section.COUNT
+        total_mass: float = 0.0
+
+        # Compute total for each section including all files
+        for file_ctx in self._file_outputs:
+            mass: float = file_ctx.ComputeCompositeMass()
+            if mass <= 0.0:
+                continue  # Zero mass files contribute nothing
+
+            total_mass += mass
+
+            file_ctx.ComputeSectionScores(
+                [0.22, 0.15, 0.13, 0.10, 0.16, 0.06, 0.10, 0.08],
+                [0.18, 0.15, 0.11, 0.13, 0.17, 0.10, 0.06, 0.05, 0.05],
+                [0.20, 0.15, 0.10, 0.08, 0.06, 0.10, 0.10, 0.06, 0.15]
+            )
+
+            for i in range(Section.COUNT):
+                section_totals[i] += file_ctx.GetSectionScore(Section(i)) * mass
+
+        if isclose(total_mass, 0.0, abs_tol = FLOAT_EPSILON):
+            self._final_score = 0.0
+            return 0.0
+
+        # Compute averages
+        section_averages = [
+            total / total_mass for total in section_totals
+        ]
+
+        # Compute final score
+        self._final_score = sum(
+            avg * w for avg, w in zip(section_averages, section_weights)
+        )
+
+        return self._final_score
+
+    @contextmanager
+    def ProcessFile(self, file: str) -> Iterator[Optional[FileContext]]:
+        file_ctx: FileContext = FileContext(file)
+        self._file_outputs.append(file_ctx)
+
+        # Could not open file, yield 'None' so caller can skip it
+        # Also add error to file context
+        if not file_ctx.OpenFile(file):
+            file_ctx.AddError(ErrorContext(
+                kind    = ErrorKind.INTERNAL,
+                message = "Failed to open file",
+                file    = file,
+                stage   = "P-1FileOpen"
+            ))
+            yield None
+            return
+
+        try:
+            yield file_ctx
+        finally:
+            file_ctx.CloseFile()

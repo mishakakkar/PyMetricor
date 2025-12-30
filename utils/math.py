@@ -1,41 +1,25 @@
 # Python stuff
-import math
-from   collections import Counter
-from   typing      import List
+from collections import Counter
+from math        import log
+from typing      import Any
 
-'''
-Constants
-'''
-EPS = 1e-12
+# vvv Constants vvv
+FLOAT_EPSILON: float = 1e-8
 
-'''
-Functions
-'''
-def Quantile(sorted_list: List[float], q: float) -> float:
-    if not sorted_list:
+# vvv Main Functions vvv
+def ShannonEntropyFromCounts(counter: Counter[Any]) -> float:
+    if not counter:
         return 0.0
-    
-    n = len(sorted_list)
-    pos = (n - 1) * q
-    lo = int(math.floor(pos))
-    hi = int(math.ceil(pos))
-    
-    if lo == hi:
-        return sorted_list[lo]
-    
-    w = pos - lo
-    return sorted_list[lo] * (1 - w) + sorted_list[hi] * w
 
-def ShannonEntropyFromCounts(counter: Counter) -> float:
-    total = sum(counter.values())
+    total: int = sum(counter.values())
     
     if total == 0:
         return 0.0
     
-    ent = 0.0
+    ent: float = 0.0
     for v in counter.values():
-        p = v / total
+        p: float = v / total
         if p > 0:
-            ent -= p * math.log(p)
+            ent -= p * log(p)
     
     return ent

@@ -1,5 +1,6 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
+.pytest_cache/
 *.py[codz]
 *$py.class
 
@@ -15,3 +16,6 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+
+# VSCode config
+.vscode/

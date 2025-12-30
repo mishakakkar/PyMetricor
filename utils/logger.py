@@ -1,37 +1,47 @@
+# Python stuff
 import logging
 import sys
+from typing import Tuple, Any, cast
 
-class AutoExitLogger(logging.Logger):
-    def Critical(self, msg, *args, **kwargs):
+class CustomLogger(logging.Logger):
+    def Critical(self, msg: str, *args: Tuple[Any], **kwargs: Any) -> None:
         super().critical(msg, *args, **kwargs)
         sys.exit(1)
 
-    def Fatal(self, msg, *args, **kwargs):
-        self.Critical(msg, *args, **kwargs)  # Alias
+    def Fatal(self, msg: str, *args: Tuple[Any], **kwargs: Any) -> None:
+        self.Critical(msg, *args, **kwargs)
 
-    def Error(self, msg, *args, **kwargs):
+    def Error(self, msg: str, *args: Tuple[Any], **kwargs: Any) -> None:
         super().error(msg, *args, **kwargs)
 
-    def Warning(self, msg, *args, **kwargs):
+    def Warn(self, msg: str, *args: Tuple[Any], **kwargs: Any) -> None:
         super().warning(msg, *args, **kwargs)
 
-    def Info(self, msg, *args, **kwargs):
+    def Info(self, msg: str, *args: Tuple[Any], **kwargs: Any) -> None:
         super().info(msg, *args, **kwargs)
 
-    def Debug(self, msg, *args, **kwargs):
+    def Debug(self, msg: str, *args: Tuple[Any], **kwargs: Any) -> None:
         super().debug(msg, *args, **kwargs)
 
 # Setup function
-def InitLogger(name = "PyMetricor") -> AutoExitLogger:
-    logging.setLoggerClass(AutoExitLogger)
 
-    logger = logging.getLogger(name)
-    logger.setLevel(logging.DEBUG)
+def InitLogger(name: str = "PyMetricor_Logger") -> CustomLogger:
+    logging.setLoggerClass(CustomLogger)
 
-    console = logging.StreamHandler(sys.stderr)
-    console.setFormatter(logging.Formatter("[%(levelname)s] %(asctime)s - %(message)s", "%Y-%m-%d %H:%M:%S"))
+    logger = cast(CustomLogger, logging.getLogger(name))
+    logger.setLevel(logging.INFO)
+
+    if not logger.handlers:
+        console = logging.StreamHandler(sys.stderr)
+        console.setFormatter(
+            logging.Formatter(
+                "[%(levelname)s] %(asctime)s - %(message)s",
+                "%d-%m-%Y %H:%M:%S",
+            )
+        )
+        logger.addHandler(console)
 
     return logger
 
 # Usage
-logger = InitLogger()
+logger: CustomLogger = InitLogger()

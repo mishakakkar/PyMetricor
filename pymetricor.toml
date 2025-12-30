@@ -1,4 +1,0 @@
-[Naming]
-allow_nonstandard = true
-class_style       = "PascalCase"
-function_style    = "snake_case"

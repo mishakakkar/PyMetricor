@@ -1,65 +1,87 @@
+# My stuff
+from utils.logger import logger
+
 # Python stuff
 import toml
 import threading
+from typing import Any, Dict, Optional, Type, TypeVar
 
-# My stuff
-from utils import logger
+# Generic type for the Singleton instance
+T = TypeVar("T", bound="Config")
 
 class Config:
-    _instance = None
-    _lock     = threading.Lock()
+    '''
+    Thread safe Singleton configuration manager.
+    Loads 'pymetricor.toml' and merges with internal defaults.
+    '''
+    _instance: Optional["Config"] = None
+    _lock: threading.Lock         = threading.Lock()
 
-    def __new__(cls, path = "pymetricor.toml"):
+    def __new__(cls: Type[T], path: str = "pymetricor.toml") -> T:
         if cls._instance is None:
             with cls._lock:
                 if cls._instance is None:
-                    cls._instance = super().__new__(cls)
+                    cls._instance = super().__new__(cls) # type: ignore
+                    # Initialize only once
                     cls._instance._InitConfig(path)
-        return cls._instance
 
+        return cls._instance # type: ignore
+
+    # vvv Internal Functions vvv
     def _InitConfig(self, path: str) -> None:
-        self.userPath = path
-
-        self.config = {
+        self._user_path: str = path
+        
+        # vvv Internal Defaults vvv
+        self._data: Dict[str, Any] = {
             "Lexing": {
-                "tab_size": 4,
-                "allow_tabs": False
+                "preferred_line_length": 120,
+                "max_blank_lines": 2,
+                "ideal_comment_ratio": 0.10,
+                "comment_ratio_tolerance": 0.035,
             },
             "Weights": {
-                "readability": 0.3,
-                "efficiency": 0.4,
-                "security": 0.3
+                "readability": 0.40,
+                "efficiency": 0.30,
+                "maintainability": 0.30
+            },
+            "Thresholds": {
+                "max_acceptable_indent_level": 4,
+                "max_file_errors": 10
             }
         }
 
         self._Load()
 
-    def _Load(self):
-        userCfg = self._LoadToml(self.userPath)
-        self._DeepMergeInto(self.config, userCfg)
+    def _Load(self) -> None:
+        user_cfg: Dict[str, Any] = self._LoadToml(self._user_path)
+        if user_cfg:
+            self._DeepMergeInto(self._data, user_cfg)
 
-    def _LoadToml(self, path: str):
+    def _LoadToml(self, path: str) -> Dict[str, Any]:
         try:
             return toml.load(path)
         except FileNotFoundError:
-            logger.Warning("[Config]: 'pymetricor.toml' was not found, using default configuration")
+            logger.Info(f"[Config]: '{path}' not found, using default configuration")
             return {}
         except toml.TomlDecodeError as e:
-            logger.Fatal(f"[Config]: Invalid TOML file '{path}': {e}")
+            logger.Fatal(f"[Config]: Failed to parse TOML '{path}': {e}")
+            return {} # Unreachable due to Fatal
 
-    def _DeepMergeInto(self, target, override) -> None:
+    def _DeepMergeInto(self, target: Dict[str, Any], override: Dict[str, Any]) -> None:
         for key, value in override.items():
             if key in target and isinstance(target[key], dict) and isinstance(value, dict):
-                self._DeepMergeInto(target[key], value)
+                self._DeepMergeInto(target[key], value) # type: ignore
             else:
                 target[key] = value
 
-    def Get(self, section: str, key = None, default = None):
-        section_data = self.config.get(section, {})
+    # vvv Main Functions vvv
+    def Get(self, section: str, key: Optional[str] = None, default: Any = None) -> Any:
+        '''Retrieve a section or a specific key within a section.'''
+        section_data: Dict[str, Any] = self._data.get(section, {})
         if key is None:
             return section_data
         return section_data.get(key, default)
 
-    def AsDict(self):
-        # Caller can mutate, use only if safe
-        return self.config
+    def AsDict(self) -> Dict[str, Any]:
+        '''Returns a copy of the configuration data.'''
+        return self._data.copy()
