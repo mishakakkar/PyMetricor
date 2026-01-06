@@ -1,12 +1,14 @@
 # My stuff
 from core.interface import BasePipelineStage
 from core.context   import FileContext, SignalContext
+from core.error     import ErrorContext, ErrorKind
 from core.enums     import ReadabilityMetric
 from utils.math     import ShannonEntropyFromCounts
 
 # Python stuff
+from io             import StringIO
 from collections    import Counter
-from typing         import List, Optional, Set, TextIO, Tuple, override
+from typing         import List, Set, Tuple, override
 from math           import exp, tanh
 import tokenize
 import statistics
@@ -38,7 +40,6 @@ class S0TokenScan(BasePipelineStage):
     __slots__ = (
         "_preferred_line_length",
         "_ideal_comment_ratio",
-        "_max_acceptable_indent_level",
         "_ignore_token_types",
         "_max_blank_lines",
 
@@ -51,17 +52,17 @@ class S0TokenScan(BasePipelineStage):
     def __init__(self) -> None:
         super().__init__()
 
-        # vvv Defaults vvv
-        self._preferred_line_length: int       = 120
-        self._ideal_comment_ratio: float       = 0.10
-        self._comment_ratio_tolerance: float   = 0.035
-        self._max_acceptable_indent_level: int = 4
-        self._max_blank_lines: int             = 2
+        # vvv Thresholds vvv
+        self._preferred_line_length: int     = 120
+        self._ideal_comment_ratio: float     = 0.10
+        self._comment_ratio_tolerance: float = 0.035
+        self._max_blank_lines: int           = 2
+        self._blank_lines_tolerance: int     = 5     # Counted in LOC
 
         # vvv Sensitivity Coefficients (Higher the harsher) vvv
         self._k_line_length: float        = 0.01
-        self._k_comment_density: float    = 4.5
         self._k_indent_stability: float   = 1.0
+        self._k_comment_density: float    = 4.5
         self._k_blank_rhythm: float       = 0.15
         self._k_string_consistency: float = 3.0
 
@@ -73,8 +74,8 @@ class S0TokenScan(BasePipelineStage):
         }
 
     # vvv Internal Functions vvv
-    def _ScanLines(self, fh: TextIO) \
-        -> Tuple[int, int, int, List[int], List[int], Counter[str], List[int], int]:
+    def _ScanLines(self, source: str) \
+        -> Tuple[int, int, int, List[int], List[int], Counter[str], List[int]]:
         '''
         First pass: Raw line processing. Basic metrics extracted.
         '''
@@ -88,15 +89,11 @@ class S0TokenScan(BasePipelineStage):
         cur_blank_run: int      = 0
 
         prev_indent: int                  = 0
-        max_indent_depth: int             = 0
         indent_char_counter: Counter[str] = Counter()
         indent_delta_list: List[int]      = []
 
-        # Reset the file cursor
-        fh.seek(0)
-
         # Process file line by line
-        for line in fh:
+        for line in source.splitlines():
             loc += 1
 
             raw: str = line.rstrip("\n")
@@ -129,8 +126,6 @@ class S0TokenScan(BasePipelineStage):
             # Count individual indentation characters (tabs vs spaces)
             if indent:
                 indent_char_counter.update(raw[:indent])
-                if indent > max_indent_depth:
-                    max_indent_depth = indent
 
             # Delta tracking for consistency
             if indent != prev_indent:
@@ -149,19 +144,18 @@ class S0TokenScan(BasePipelineStage):
             blank_runs,
             indent_char_counter,
             indent_delta_list,
-            max_indent_depth,
         )
 
-    def _CalculateIndentConsistency(self, deltas: List[int]) -> Tuple[float, float]:
+    def _CalculateIndentConsistency(self, deltas: List[int]) -> float:
         '''
         Calculates indentation consistency score and detects the base step.
-        Returns: (Penalty [0.0 - 1.0], Detected Step Size [float])
+        Returns penalty [0.0 - 1.0]
         '''
         valid_moves: List[int] = [c for c in deltas if c != 0]
 
-        # Default assumption if no indentation exists
+        # Default assumption if no valid moves exists
         if not valid_moves:
-            return 0.0, 4.0
+            return 0.0
 
         increments: List[int] = [c for c in valid_moves if c > 0]
         step: float = 0
@@ -190,7 +184,7 @@ class S0TokenScan(BasePipelineStage):
                 squared_errors.append(error * error)
 
         if not squared_errors:
-            return 0.0, step
+            return 0.0
 
         # Mean Squared Error
         mse: float = sum(squared_errors) / len(squared_errors)
@@ -200,14 +194,13 @@ class S0TokenScan(BasePipelineStage):
         #   Large errors (mse > 1.0) -> Score > 0.96
         score: float = tanh(mse * 2.0)
         
-        return round(score, 3), step
+        return round(score, 3)
 
     # vvv Main Function vvv
     @override
     def Run(self, ctx: FileContext) -> bool:
-        fh: Optional[TextIO] = ctx.file_handle
-        if fh is None:
-            return False
+        # All file checks are done before invoking stages
+        source: str = ctx.file_data # type: ignore
 
         # vvv Line Scans vvv
         (
@@ -217,36 +210,29 @@ class S0TokenScan(BasePipelineStage):
             line_lengths,
             blank_runs,
             indent_char_counter,
-            indent_delta_list,
-            max_indent_depth,
-        ) = self._ScanLines(fh)
+            indent_delta_list
+        ) = self._ScanLines(source)
 
         # vvv Token Scans vvv
-        token_count: int         = 0
-        fmt_counts: Counter[str] = Counter()
+        token_count: int = 0
 
-        # Reset the file cursor
-        fh.seek(0)
+        # Tokenize requires a 'readline' like interface, 'StringIO' provides this
+        stream: StringIO = StringIO(source)
+        try:
+            for t in tokenize.generate_tokens(stream.readline):
+                if t.type in self._ignore_token_types:
+                    continue
+                token_count += 1
 
-        for t in tokenize.generate_tokens(fh.readline):
-            if t.type in self._ignore_token_types:
-                continue
-
-            token_count += 1
-
-            # For Python 3.10+
-            if t.type == tokenize.STRING:
-                s = t.string
-                if (
-                    s.startswith(('f', 'F')) or 
-                    s.startswith(('fr', 'Fr', 'fR', 'FR', 'rf', 'rF', 'Rf', 'RF'))
-                ):
-                    fmt_counts["f"] += 1
-            
-            # For Python 3.12+
-            elif hasattr(tokenize, "FSTRING_START"):
-                 if t.type == tokenize.FSTRING_START:
-                    fmt_counts["f"] += 1
+        # Add errors to file context for upstream reporting
+        except tokenize.TokenError as e:
+            ctx.AddError(ErrorContext(
+                kind    = ErrorKind.FILE,
+                message = f"{str(e)}",
+                file    = ctx.file_path,
+                stage   = "S0TokenScan"
+            ))
+            return False
 
         ctx.SetLOC(loc)
         ctx.SetTokenCount(token_count)
@@ -273,20 +259,10 @@ class S0TokenScan(BasePipelineStage):
         is_score: float = 0.0
         if indent_char_counter:
             char_entropy: float = ShannonEntropyFromCounts(indent_char_counter)
-            step_penalty, step_size = self._CalculateIndentConsistency(indent_delta_list)
-
-            # Calculate actual levels deep (e.g: 20 spaces / 4 step = 5 levels)
-            current_level_depth: float = max_indent_depth / step_size
-            
-            depth_penalty: float = 0.0
-            
-            # Linear penalty for every level exceeding the max
-            if current_level_depth > self._max_acceptable_indent_level:
-                excess_depth: float = current_level_depth - self._max_acceptable_indent_level
-                depth_penalty = excess_depth / self._max_acceptable_indent_level
+            step_penalty: float = self._CalculateIndentConsistency(indent_delta_list)
 
             # Apply sensitivity to the combined stability score
-            is_score = (char_entropy + step_penalty + depth_penalty) * self._k_indent_stability
+            is_score = (char_entropy + step_penalty) * self._k_indent_stability
 
         ctx.AddReadabilitySignal(
             ReadabilityMetric.INDENTATION_STABILITY,
@@ -320,7 +296,8 @@ class S0TokenScan(BasePipelineStage):
         )
 
         #   BLANK_LINE_RHYTHM
-        blr_score: float = 100.0
+        # Naive check to allow 0 blank spaces for very simple code
+        blr_score: float = 100.0 if loc > self._blank_lines_tolerance else 0.0
         if blank_runs:
             excess_penalty: float = 0.0
             sane_gaps: List[int]  = []
@@ -352,16 +329,6 @@ class S0TokenScan(BasePipelineStage):
         ctx.AddReadabilitySignal(
             ReadabilityMetric.BLANK_LINE_RHYTHM,
             SignalContext(max(0.0, 100.0 * exp(-blr_score)), 1.0)
-        )
-
-        #   STRING_FORMATTING_CONSISTENCY
-        sfc_score: float = 0.0
-        if fmt_counts:
-            sfc_score = ShannonEntropyFromCounts(fmt_counts) * self._k_string_consistency
-
-        ctx.AddReadabilitySignal(
-            ReadabilityMetric.STRING_FORMATTING_CONSISTENCY,
-            SignalContext(max(0.0, 100.0 * exp(-sfc_score)), 1.0)
         )
 
         return True

@@ -21,6 +21,7 @@ class FileContext:
     __slots__ = (
         "file_handle",
         "file_path",
+        "file_data",
         "_section_scores",
         "_readability",
         "_efficiency",
@@ -33,8 +34,9 @@ class FileContext:
 
     def __init__(self, file_path: str = "") -> None:
         # Open file handle for per-stage processing
-        self.file_handle: Optional[TextIO] = None
         self.file_path: str                = file_path
+        self.file_handle: Optional[TextIO] = None
+        self.file_data: Optional[str]      = None
 
         # Parent section scores: 'Readability', 'Efficiency' and 'Maintainability'
         self._section_scores: List[float] = [0.0] * Section.COUNT
@@ -141,11 +143,14 @@ class FileContext:
         return self._maintainability[metric]
 
     #   Errors
-    def HasError(self) -> bool:
+    def HasErrors(self) -> bool:
         return bool(self._errors)
 
     def AddError(self, ctx: ErrorContext) -> None:
         self._errors.append(ctx)
+
+    def GetErrors(self) -> List[ErrorContext]:
+        return self._errors
 
     #   File handling
     def IsFileOpen(self) -> bool:
@@ -252,7 +257,7 @@ class ProjectContext:
         self.aborted_analysis: bool  = aborted_analysis
         self.files_have_errors: bool = False
 
-    # vvv Helper Functions vvv
+    # vvv Main Functions vvv
     def ComputeFinalScore(self, section_weights: List[float]) -> float:
         # Sanity checks
         if len(section_weights) != Section.COUNT:
@@ -309,6 +314,26 @@ class ProjectContext:
 
         return self._final_score
 
+    def PrettyPrintErrors(self):
+        for file_ctx in self._file_outputs:
+            if not file_ctx.HasErrors():
+                continue
+
+            errors: List[ErrorContext] = file_ctx.GetErrors()
+            error_count: int = len(errors)
+
+            logger.Info(
+                "[ErrorPrinter]: Printing errors per file (if any)\n"
+                f"    {error_count} {"errors" if error_count > 1 else "error"} for file '{file_ctx.file_path}'"
+                " listed below: "
+            )
+            for error_ctx in errors:
+                print(
+                    f"       - [STAGE]: {error_ctx.stage}\n"
+                    f"       - [KIND]: {error_ctx.kind.name}\n"
+                    f"       - [ERROR]: {error_ctx.message}\n"
+                )
+
     @contextmanager
     def ProcessFile(self, file: str) -> Iterator[Optional[FileContext]]:
         file_ctx: FileContext = FileContext(file)
@@ -319,14 +344,24 @@ class ProjectContext:
         if not file_ctx.OpenFile(file):
             file_ctx.AddError(ErrorContext(
                 kind    = ErrorKind.INTERNAL,
-                message = "Failed to open file",
+                message = "Failed to open file (File not found or access denied)",
                 file    = file,
-                stage   = "P-1FileOpen"
+                stage   = "S-1ProcessFile"
             ))
             yield None
             return
 
+        # Try to load the data into memory before yielding
         try:
+            file_ctx.file_data = file_ctx.file_handle.read() # type: ignore
             yield file_ctx
+        except (OSError, UnicodeDecodeError) as e:
+            file_ctx.AddError(ErrorContext(
+                kind    = ErrorKind.INTERNAL,
+                message = f"File read error: {str(e)}",
+                file    = file,
+                stage   = "S-1ProcessFile"
+            ))
+            yield None
         finally:
             file_ctx.CloseFile()

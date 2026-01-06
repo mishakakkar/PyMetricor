@@ -5,7 +5,7 @@ from utils.logger import logger
 
 # Python stuff
 from os           import path as os_path, walk as os_walk
-from typing       import List
+from typing       import List, Tuple
 
 class Analyser:
     __slots__ = (
@@ -53,13 +53,13 @@ class Analyser:
             return True
 
     # vvv Main Function vvv
-    def Run(self, source_paths: List[str]) -> ProjectContext:
+    def Run(self, source_paths: List[str]) -> Tuple[ProjectContext, bool]:
         source_files: List[str] = self._CollectPyFiles(source_paths)
         if not source_files:
             logger.Info("[Pipeline]: No Python files found to process")
-            return ProjectContext([], True)
+            return (ProjectContext([], True), False)
 
-        ctx: ProjectContext   = ProjectContext(source_files)
+        ctx: ProjectContext = ProjectContext(source_files)
         file_error_count: int = 0
 
         # Loop through all the files and apply the analysis pipeline
@@ -72,4 +72,4 @@ class Analyser:
                 ctx.aborted_analysis = True
                 break
 
-        return ctx
+        return (ctx, file_error_count > 0)

@@ -15,7 +15,7 @@ class ReadabilityMetric(IntEnum):
     COMMENT_DENSITY               = auto()
     NESTING_DEPTH                 = auto()
     BLANK_LINE_RHYTHM             = auto()
-    MAGIC_NUMBERS                 = auto()
+    ANNOTATION_CONSISTENCY        = auto()
     STRING_FORMATTING_CONSISTENCY = auto()
     COUNT = auto()
 

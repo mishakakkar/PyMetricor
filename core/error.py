@@ -12,7 +12,6 @@ class ErrorContext:
         "message",
         "file",
         "stage",
-        "line",
     )
 
     def __init__(
@@ -22,10 +21,8 @@ class ErrorContext:
         message: str,
         file: Optional[str] = None,
         stage: Optional[str] = None,
-        line: Optional[int] = None,
     ) -> None:
-        self.kind: ErrorKind       = kind
-        self.message: str          = message
-        self.file: Optional[str]   = file
-        self.stage: Optional[str]  = stage
-        self.line: Optional[int]   = line
+        self.kind: ErrorKind      = kind
+        self.message: str         = message
+        self.file: Optional[str]  = file
+        self.stage: Optional[str] = stage
