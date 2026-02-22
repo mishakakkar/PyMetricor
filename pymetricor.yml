@@ -1,0 +1,121 @@
+# -----------------------------------------
+#  All Weight-Related Settings
+# -----------------------------------------
+weights:
+  # -----------------------------------------
+  # Overall section weights
+  # These determine how much each parent metric contributes to the final score
+  # -----------------------------------------
+  sections:
+    readability: 0.25
+    efficiency: 0.25
+    maintainability: 0.25
+    security: 0.25
+
+  # -----------------------------------------
+  # Per-file mass calculation
+  # Determines how much file size and structure affects the total file score
+  # -----------------------------------------
+  file_composite:
+    loc: 0.2        # Lines of code
+    tokens: 0.4     # Token count
+    ast_nodes: 0.4  # Number of AST nodes
+
+  # -----------------------------------------
+  # Internal weights for individual metrics
+  # How much each signal contributes to its parent section
+  # -----------------------------------------
+  readability:
+    line_length_distribution: 0.12
+    indentation_stability: 0.12
+    identifier_style: 0.10
+    comment_density: 0.15
+    nesting_depth: 0.10
+    blank_line_rhythm: 0.10
+    annotation_consistency: 0.15
+    string_formatting_consistency: 0.16
+
+  efficiency:
+    cyclomatic_complexity: 0.4
+    redundant_code: 0.3
+    dead_code: 0.2
+    temporary_object_count: 0.05
+    allocation_density: 0.05
+
+  maintainability:
+    coupling: 0.15
+    cohesion: 0.15
+    construction_chain_depth: 0.10
+    api_surface_size: 0.10
+    parameter_bloat: 0.15
+    exception_hygiene: 0.10
+    resource_management: 0.10
+    mutable_defaults: 0.15
+
+  security:
+    broken_cryptography: 0.5
+    arbitrary_code_execution: 0.5
+
+# -----------------------------------------
+# Internal Metric Tuning
+# NOTE: Higher 'sensitivity' values = stricter / harsher penalties
+# -----------------------------------------
+tuning:
+  # -----------------------------------------
+  # Readability Metrics Fine-Tuning
+  # -----------------------------------------
+  readability:
+    thresholds:
+      preferred_line_length: 120         # Maximum preferred characters per line
+      max_blank_lines: 2                 # Max consecutive blank lines
+      ideal_comment_ratio: 0.10          # Target ratio of comments to LOC
+      comment_ratio_tolerance: 0.035     # Allowed deviation from ideal comment ratio
+      max_feasible_nesting: 6            # Max nesting depth before penalties apply
+      min_function_size: 5               # Minimum lines for a function to be documented
+
+    sensitivity:
+      line_length: 0.01                   # Penalty scaling for long lines
+      indent_stability: 1.0               # Penalty for inconsistent indentation
+      comment_density: 4.5                # Penalty for docstring / comment deficiencies
+      blank_rhythm: 0.15                  # Penalty for irregular blank line spacing
+      nesting_depth: 1.2                  # Penalty for excessive nesting
+      identifier_style: 2.5               # Penalty for style violations (snake_case, PascalCase, etc.)
+      docstring_quality: 2.0              # Penalty for docstring completeness / formatting
+      annotation_consistency: 1.4         # Penalty for consistent type annotation usage
+      string_format_consistency: 1.8      # Penalty for consistent string formatting
+
+  # -----------------------------------------
+  # Efficiency Metrics Fine-Tuning
+  # -----------------------------------------
+efficiency:
+  thresholds:
+    avg_complexity_base: 10.0           # Base cyclomatic complexity where scoring starts to decay (ComplexityVisitor)
+    min_mass_for_duplication: 3         # Minimum number of lines a node must have to check for duplication (RedundantCodeVisitor)
+
+  sensitivity:
+    cyclomatic_complexity: 0.2          # Decay factor for cyclomatic complexity violations (ComplexityVisitor)
+    redundant_code: 0.4                 # Decay factor for redundant code violations (RedundantCodeVisitor)
+    dead_code: 0.1                      # Decay factor for dead code violations (DeadCodeVisitor)
+
+  flags:
+    dead_code:
+      flag_globals: false               # Whether to flag unused global identifiers (DeadCodeVisitor)
+      flag_class_public: false          # Whether to flag unused public class members (DeadCodeVisitor)
+
+  # -----------------------------------------
+  # Maintainability Metrics Fine-Tuning
+  # -----------------------------------------
+  maintainability:
+    thresholds:
+      max_parameter_bloat: 6   # Maximum feasible parameters per function/method
+
+    sensitivity:
+      parameter_bloat: 0.6    # Penalty scaling for exceeding max_parameter_bloat
+
+  # -----------------------------------------
+  # Security Metrics Fine-Tuning
+  # -----------------------------------------
+  security:
+    sensitivity:
+      broken_cryptography: 0.7       # Penalty scaling for using deprecated/unsafe crypto functions/methods
+      arbitrary_code_execution: 0.6  # Penalty scaling for using exec/eval functions

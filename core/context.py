@@ -1,6 +1,6 @@
 # My stuff
 from .error       import ErrorContext, ErrorKind
-from .enums       import Section, ReadabilityMetric, EfficiencyMetric, MaintainabilityMetric
+from .enums       import Section, ReadabilityMetric, EfficiencyMetric, MaintainabilityMetric, SecurityMetric
 from utils.logger import logger
 from utils.math   import FLOAT_EPSILON
 
@@ -26,6 +26,7 @@ class FileContext:
         "_readability",
         "_efficiency",
         "_maintainability",
+        "_security",
         "_loc",
         "_token_count",
         "_ast_nodes",
@@ -45,6 +46,7 @@ class FileContext:
         # Each metric is made up of multiple signals collected across stages
         self._readability: List[List[SignalContext]]     = [[] for _ in range(ReadabilityMetric.COUNT)]
         self._efficiency: List[List[SignalContext]]      = [[] for _ in range(EfficiencyMetric.COUNT)]
+        self._security: List[List[SignalContext]]        = [[] for _ in range(SecurityMetric.COUNT)]
         self._maintainability: List[List[SignalContext]] = [[] for _ in range(MaintainabilityMetric.COUNT)]
 
         # Code mass components
@@ -117,6 +119,10 @@ class FileContext:
         self._ValidateSignal(signal)
         self._maintainability[metric].append(signal)
 
+    def AddSecuritySignal(self, metric: SecurityMetric, signal: SignalContext) -> None:
+        self._ValidateSignal(signal)
+        self._security[metric].append(signal)
+
     def SetLOC(self, loc: int) -> None:
         self._ValidateMass(loc)
         self._loc = loc
@@ -141,6 +147,9 @@ class FileContext:
 
     def GetMaintainabilityScore(self, metric: MaintainabilityMetric) -> List[SignalContext]:
         return self._maintainability[metric]
+
+    def GetSecurityScore(self, metric: SecurityMetric) -> List[SignalContext]:
+        return self._security[metric]
 
     #   Errors
     def HasErrors(self) -> bool:
@@ -175,15 +184,19 @@ class FileContext:
 
     #   Computation
     def ComputeSectionScores(
-        self, r_weights: List[float], e_weights: List[float], m_weights: List[float]
+        self, r_weights: List[float], e_weights: List[float], s_weights: List[float], m_weights: List[float]
     ) -> None:
         '''
         NOTE: No error checking for weights is done here.
               Assuming the input fed to this will always be correct as this is an internal function.
         '''
-        
+
         # DEBUG
-        for enum, metric in zip(ReadabilityMetric, self._readability):
+        for enum, metric in zip(EfficiencyMetric, self._efficiency):
+            print(enum.name, ' : ', metric)
+        for enum, metric in zip(MaintainabilityMetric, self._maintainability):
+            print(enum.name, ' : ', metric)
+        for enum, metric in zip(SecurityMetric, self._security):
             print(enum.name, ' : ', metric)
 
         # READABILITY
@@ -198,6 +211,13 @@ class FileContext:
             self._ComputeMetricScore(metric_signals) * metric_weight
             for metric_signals, metric_weight
                 in zip(self._efficiency, e_weights)
+        )
+
+        # SECURITY
+        self._section_scores[Section.SECURITY] = sum(
+            self._ComputeMetricScore(metric_signals) * metric_weight
+            for metric_signals, metric_weight
+                in zip(self._security, s_weights)
         )
 
         # MAINTAINABILITY
@@ -291,7 +311,8 @@ class ProjectContext:
 
             file_ctx.ComputeSectionScores(
                 [0.22, 0.15, 0.13, 0.10, 0.16, 0.06, 0.10, 0.08],
-                [0.18, 0.15, 0.11, 0.13, 0.17, 0.10, 0.06, 0.05, 0.05],
+                [0.24, 0.20, 0.15, 0.18, 0.23],
+                [0.5, 0.5],
                 [0.20, 0.15, 0.10, 0.08, 0.06, 0.10, 0.10, 0.06, 0.15]
             )
 

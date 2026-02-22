@@ -1,0 +1,784 @@
+# My stuff
+from core.context       import FileContext, SignalContext
+from core.enums         import EfficiencyMetric
+from core.interface     import BaseVisitor
+
+# Python stuff
+from astroid            import nodes                           # type: ignore
+from astroid.util       import Uninferable                     # type: ignore
+from astroid.exceptions import InferenceError, InferenceResult # type: ignore
+from xxhash             import xxh64
+from math               import exp
+from collections        import Counter, defaultdict
+from typing             import Any, Dict, Generator, Optional, Set, Type, Tuple, List, Union, override
+
+# vvv Main Visitor vvv
+class ComplexityVisitor(BaseVisitor):
+    __slots__ = (
+        "_decisions",
+        "_function_count",
+        "_complexity_nodes",
+        "_k_complexity",
+    )
+
+    def __init__(self) -> None:
+        self._decisions: int      = 0
+        self._function_count: int = 0
+        self._k_complexity: float = 0.2
+
+        self._complexity_nodes: Set[Type[nodes.NodeNG]] = {
+            nodes.If,
+            nodes.For,
+            nodes.AsyncFor,
+            nodes.While,
+            nodes.ExceptHandler,
+            nodes.Assert,
+            nodes.MatchCase,           # Python 3.10+ Pattern Matching
+        }
+
+    # vvv Main Functions vvv
+    @override
+    def Visit(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
+        # Count decisions (Branches)
+        if type(node) in self._complexity_nodes:
+            self._decisions += 1
+
+        if isinstance(node, nodes.BoolOp):
+            self._decisions += (len(node.values) - 1)
+
+        if isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
+            self._function_count += 1
+
+    @override
+    def Leave(self, _: nodes.NodeNG, __: int) -> None: # type: ignore
+        pass
+
+    @override
+    def Finalize(self, ctx: FileContext) -> None:
+        # Prevent division by zero for files with no functions
+        effective_units: int = max(1, self._function_count)
+        
+        # Calculate Average Complexity
+        total_complexity: int = effective_units + self._decisions
+        avg_complexity: float = total_complexity / effective_units
+
+        # Heuristic:
+        # Avg < 10 : Good
+        # Avg > 10 : Starts to decay
+        excess: float = max(0.0, avg_complexity - 10.0)
+        final_score: float = 100.0 * exp(-excess * self._k_complexity)
+
+        ctx.AddEfficiencySignal(
+            EfficiencyMetric.CYCLOMATIC_COMPLEXITY,
+            SignalContext(final_score, 1.0)
+        )
+
+class RedundantCodeVisitor(BaseVisitor):
+    '''
+    Detects:
+    1. Identity Comprehensions ( [x for x in y] )
+    2. Redundant Full Slicing ( x[:] )
+    3. Same Type Casting ( list(list(x)) or list([]) )
+    4. Unnecessary Unpacking ( [*x] or {**x} )
+    5. Structural Code Duplication (Exact logic matches via xxHash)
+    '''
+
+    __slots__ = (
+        "_violations",
+        "_k_sensitivity",
+        "_cast_map",
+        "_seen_hashes",
+        "_config_min_mass",
+        "_config_check_types",
+    )
+
+    def __init__(self) -> None:
+        self._violations: int = 0
+        self._k_sensitivity: float = 0.4
+
+        # vvv Configuration vvv
+        self._cast_map: Dict[str, Optional[Type[nodes.NodeNG]]] = {
+            # Containers with AST literals
+            'list': nodes.List,
+            'dict': nodes.Dict,
+            'set': nodes.Set,
+            'tuple': nodes.Tuple,
+
+            # Primitives with AST Const literals
+            'int': nodes.Const,
+            'float': nodes.Const,
+            'str': nodes.Const,
+            'bool': nodes.Const,
+            'bytes': nodes.Const,
+            'complex': nodes.Const,
+
+            # Built-ins without literal syntax (Checked only for nested calls)
+            'frozenset': None,
+            'bytearray': None,
+            'memoryview': None,
+        }
+
+        # Minimum lines of code to consider for duplication checks
+        self._config_min_mass: int = 3
+        self._config_check_types: Set[Type[nodes.NodeNG]] = {
+            nodes.FunctionDef,
+            nodes.AsyncFunctionDef,
+            nodes.ClassDef,
+            nodes.If, nodes.For, nodes.While 
+        }
+
+        # Internal State: Hash -> List of (LineNo, ScopeName)
+        self._seen_hashes: defaultdict[str, List[Tuple[int, str]]] = defaultdict(list)
+
+    # vvv Main Functions vvv
+    @override
+    def Visit(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
+        self._CheckIdentityComprehension(node)
+        self._CheckRedundantFullSlicing(node)
+        self._CheckRedundantCasting(node)
+        self._CheckUnnecessaryUnpacking(node)
+        self._CheckCodeDuplication(node)
+
+    @override
+    def Leave(self, _: nodes.NodeNG, __: int) -> None: # type: ignore
+        pass
+
+    @override
+    def Finalize(self, ctx: FileContext) -> None:
+        # We only count extra copies as violations
+        duplication_penalty: int = 0
+        for _, occurrences in self._seen_hashes.items():
+            if len(occurrences) > 1:
+                print(occurrences)
+                duplication_penalty += (len(occurrences) - 1)
+
+        total_violations: int = self._violations + duplication_penalty
+
+        # Exponential decay scoring
+        final_score: float = 100.0 * exp(-total_violations * self._k_sensitivity)
+
+        ctx.AddEfficiencySignal(
+            EfficiencyMetric.REDUNDANT_CODE,
+            SignalContext(final_score, 1.0)
+        )
+
+    # vvv Internal Checks vvv
+    def _CheckIdentityComprehension(self, node: nodes.NodeNG) -> None:
+        """
+        Flags: [x for x in y], {x for x in y}, (x for x in y)
+        """
+        if not isinstance(node, (nodes.ListComp, nodes.SetComp, nodes.GeneratorExp)):
+            return
+
+        # Must have exactly one loop and no 'if' conditions
+        if len(node.generators) != 1 or node.generators[0].ifs:
+            return
+
+        generator: nodes.Comprehension = node.generators[0]
+        target: nodes.NodeNG = generator.target
+        elt: nodes.NodeNG = node.elt
+
+        # Check if the target is exactly the element being yielded (e.g., 'x' == 'x')
+        if isinstance(target, nodes.Name) and isinstance(elt, nodes.Name):
+            if target.name == elt.name:
+                self._violations += 1
+
+    def _CheckRedundantFullSlicing(self, node: nodes.NodeNG) -> None:
+        """
+        Flags: my_list[:]
+        """
+        if not isinstance(node, nodes.Subscript):
+            return
+
+        # Check if the subscript is a Slice node
+        if isinstance(node.slice, nodes.Slice):
+            # A full slice [:] has None for lower, upper, and step
+            if node.slice.lower is None and node.slice.upper is None and node.slice.step is None:
+                self._violations += 1
+
+    def _CheckRedundantCasting(self, node: nodes.NodeNG) -> None:
+        """
+        Dynamically flags redundant casts for all Python built-in types.
+        Detects: 
+        1. Nested identical casts: frozenset(frozenset(x)), int(int(x))
+        2. Literal / Variable to self casts: complex(1j), float(5.0), list([])
+        """
+        if not isinstance(node, nodes.Call):
+            return
+
+        func: nodes.NodeNG = node.func
+        if not isinstance(func, nodes.Name):
+            return
+        if func.name not in self._cast_map:
+            return
+
+        if len(node.args) != 1:
+            return
+
+        arg: nodes.NodeNG = node.args[0]
+        cast_type: str = func.name
+
+        # Nested Casting of the exact same type (Just an optimization so we don't have to infer)
+        # Flags: frozenset(frozenset(x)), int(int(x)), bytearray(bytearray(x)), ...
+        if isinstance(arg, nodes.Call) and isinstance(arg.func, nodes.Name):
+            if arg.func.name == cast_type:
+                self._violations += 1
+            return
+
+        # Literal to Self
+        expected_node_type: Optional[Type[nodes.NodeNG]] = self._cast_map.get(cast_type)
+
+        # If the type has no literal syntax (e.g., memoryview), we are done
+        if expected_node_type is None:
+            return
+
+        # Check if the argument is the expected literal AST node
+        if isinstance(arg, expected_node_type):
+            if expected_node_type is nodes.Const:
+                # Verify primitive type matches (e.g., ensures int(5.0) is allowed, but int(5) is flagged)
+                if type(arg.value).__name__ == cast_type: # type: ignore
+                    self._violations += 1
+            else:
+                # Containers (list, dict, set, tuple) are already confirmed by isinstance
+                self._violations += 1
+
+        # Try to infer it (Slow path)
+        else:
+            try:
+                inferred_gen: Generator[InferenceResult, None, None] = arg.infer()
+                first: InferenceResult = next(inferred_gen)
+
+                if first is Uninferable:
+                    return
+
+                # Check if inferred type matches the redundant cast
+                matched: bool = False
+                if expected_node_type is nodes.Const:
+                    if isinstance(first, nodes.Const) and type(first.value).__name__ == cast_type:
+                        matched = True
+                elif isinstance(first, expected_node_type):
+                    matched = True
+
+                if not matched:
+                    return
+
+                # Ensure no ambiguity (Union types)
+                try:
+                    next(inferred_gen)
+                    return 
+                except StopIteration:
+                    self._violations += 1
+
+            except (InferenceError, StopIteration):
+                pass
+
+    def _CheckUnnecessaryUnpacking(self, node: nodes.NodeNG) -> None:
+        """
+        Flags: [*iterable] or {**mapping}
+        """
+        # Check List/Set Unpacking: [*x]
+        if isinstance(node, (nodes.List, nodes.Set)):
+            if len(node.elts) == 1 and isinstance(node.elts[0], nodes.Starred):
+                self._violations += 1
+                return
+
+        # Check Dict Unpacking: {**x}
+        if isinstance(node, nodes.Dict):
+            # In astroid, a dict unpack {**x} uses a DictUnpack node as the key
+            if len(node.items) == 1:
+                key, _ = node.items[0]
+                if isinstance(key, nodes.DictUnpack):
+                    self._violations += 1
+
+    def _CheckCodeDuplication(self, node: nodes.NodeNG) -> None:
+        if type(node) not in self._config_check_types:
+            return
+
+        # Filter by mass
+        if (node.tolineno - node.fromlineno) < self._config_min_mass:
+            return
+
+        # Normalize Content
+        content_hash: Optional[str] = self._ComputeNodeHash(node)
+
+        if content_hash:
+            name: Union[Any, str] = getattr(node, 'name', 'expr')
+            self._seen_hashes[content_hash].append((node.lineno, name)) # type: ignore
+
+    def _ComputeNodeHash(self, node: nodes.NodeNG) -> Optional[str]:
+        try:
+            if not hasattr(node, 'body') or not node.body: # type: ignore
+                return None
+
+            doc_node: Union[Any, None] = getattr(node, 'doc_node', None)
+
+            # Build normalized content stream from body elements only
+            # This ignores function signatures/decorators, detecting renamed clones
+            content_buffer: List[str] = []
+
+            for child in node.body: # type: ignore
+                if child is doc_node:
+                    continue
+
+                content_buffer.append(child.as_string()) # type: ignore
+
+            if not content_buffer:
+                return None
+
+            # Use a separator to prevent token boundary collisions
+            normalized_code: str = "\x00".join(content_buffer)
+
+            return xxh64(normalized_code).hexdigest()
+
+        except Exception:
+            return None
+
+class DeadCodeVisitor(BaseVisitor):
+    '''
+    Detects Dead Code using a Symbol Table and Control Flow Analysis.
+    
+    1. Unreachable Code:
+    - Statements after return/raise/break/continue
+    - Statically False branches (if False, while 0)
+    - Shadowed Exception handlers
+    
+    2. Unused Symbols (Scope Dead-Ends):
+    - Unused Variables (local & global)
+    - Unused Arguments
+    - Unused Imports
+    - Unused Private Functions/Methods
+    
+    3. Pointless Expressions:
+    - Self-assignments (x = x)
+    - Standalone literals or arithmetic without side effects
+    '''
+
+    __slots__ = (
+        "_violations",
+        "_k_sensitivity",
+        "_terminal_nodes",
+        "_ignored_names",
+        "_scope_stack",
+        "_flag_globals",
+        "_class_stack",
+        "_method_first_param",
+    )
+
+    # Scope constants
+    SCOPE_GLOBAL: int   = 0
+    SCOPE_CLASS: int    = 1
+    SCOPE_FUNCTION: int = 2
+
+    # Counter constants
+    IMPORT_COUNTER: int = -1
+
+    def __init__(self) -> None:
+        self._violations: int         = 0
+        self._k_sensitivity: float    = 0.1
+        self._flag_globals: bool      = False
+        self._flag_class_public: bool = False
+
+        # Nodes that definitively end the execution of a block
+        self._terminal_nodes: Tuple[Type[nodes.NodeNG], ...] = (
+            nodes.Return, nodes.Raise, nodes.Break, nodes.Continue,
+        )
+
+        self._ignored_names: Set[str] = {
+            # Special Variable Names
+            '_', 'args', 'kwargs', 'self', 'cls', 
+            '__class__', '__dict__', '__doc__', '__module__', '__all__',
+
+            # Lifecycle & Object Construction
+            '__new__', '__init__', '__del__', '__slots__',
+
+            # String/Bytes Representation
+            '__repr__', '__str__', '__bytes__', '__format__',
+
+            # Comparison
+            '__lt__', '__le__', '__eq__', '__ne__', '__gt__', '__ge__', '__hash__', '__bool__',
+
+            # Attribute Access
+            '__getattr__', '__getattribute__', '__setattr__', '__delattr__', '__dir__',
+
+            # Descriptors
+            '__get__', '__set__', '__delete__', '__set_name__',
+
+            # Container Types
+            '__len__', '__getitem__', '__setitem__', '__delitem__', '__iter__', 
+            '__reversed__', '__contains__', '__missing__',
+
+            # Context Managers
+            '__enter__', '__exit__', '__aenter__', '__aexit__',
+
+            # Callable
+            '__call__',
+
+            # Arithmetic & Bitwise
+            '__add__', '__sub__', '__mul__', '__matmul__', '__truediv__', '__floordiv__', 
+            '__mod__', '__divmod__', '__pow__', '__lshift__', '__rshift__', '__and__', 
+            '__xor__', '__or__', '__radd__', '__rsub__', '__rmul__', '__rmatmul__', 
+            '__rtruediv__', '__rfloordiv__', '__rmod__', '__rdivmod__', '__rpow__', 
+            '__rlshift__', '__rrshift__', '__rand__', '__rxor__', '__ror__', 
+            '__iadd__', '__isub__', '__imul__', '__imatmul__', '__itruediv__', 
+            '__ifloordiv__', '__imod__', '__ipow__', '__ilshift__', '__irshift__', 
+            '__iand__', '__ixor__', '__ior__', '__neg__', '__pos__', '__abs__', '__invert__',
+            '__complex__', '__int__', '__float__', '__index__', '__round__', 
+            '__trunc__', '__floor__', '__ceil__',
+
+            # Awaitables
+            '__await__', '__aiter__', '__anext__',
+        }
+
+        # Symbol Table Stack
+        self._scope_stack: List[Counter[str]] = []
+        self._class_stack: List[bool] = []
+        self._method_first_param: List[Optional[str]] = []
+
+    # vvv Main Functions vvv
+    @override
+    def Visit(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
+        # Control flow checks
+        self._CheckUnreachableStatements(node)
+        self._CheckDeadBranches(node)
+        self._CheckShadowedExceptions(node)
+
+        # Pointless expressions
+        self._CheckPointlessExpressions(node)
+
+        # Scope / Symbol table logic
+        if isinstance(node, nodes.Module):
+            self._PushScope()
+
+        elif isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
+            # The function name itself is defined in the enclosing scope
+            self._RegisterDefinition(node.name)
+            self._PushScope()
+
+            first_param: Optional[str] = None
+            if self._class_stack and self._class_stack[-1]:
+                if node.args.args:
+                    first_param = node.args.args[0].name
+
+            self._method_first_param.append(first_param)
+
+            # Register arguments as definitions in the new local scope
+            for arg in node.args.args: # type: ignore
+                self._RegisterDefinition(arg.as_string())
+
+            if node.args.vararg:
+                self._RegisterDefinition(node.args.vararg)
+
+            if node.args.kwarg:
+                self._RegisterDefinition(node.args.kwarg)
+            
+        elif isinstance(node, nodes.ClassDef):
+            # Class name is defined in enclosing scope
+            self._RegisterDefinition(node.name)
+            self._PushScope()
+            self._class_stack.append(True)
+
+        elif isinstance(node, (nodes.Import, nodes.ImportFrom)):
+            # Ex: 'from os import abort, system'
+            #   'node.names' contains [(abort, None), (system, None)], register all of them
+            # But in the case we do:
+            #   from os import abort as myabort
+            # 'node.names' will have [(abort, myabort)], so if the 2nd item is not None, register it
+            for alias in node.names:
+                self._RegisterDefinition(alias[1] or alias[0], True)
+
+        elif isinstance(node, nodes.Expr):
+            if isinstance(node.value, nodes.Call):
+                call: nodes.NodeNG = node.value
+                if not isinstance(call.func, nodes.Attribute):
+                    return
+
+                base, full = self._ExtractAttrChain(call.func)
+                if base:
+                    self._RegisterUse(base)
+                    self._RegisterUse(full)  # type: ignore
+
+        elif isinstance(node, (nodes.AssignAttr, nodes.Attribute)):
+            base, full = self._ExtractAttrChain(node)
+            if not base:
+                return
+
+            instance_name: Optional[str] = self._method_first_param[-1] if self._method_first_param else None
+
+            # If inside class method and base == first param, strip alias
+            if instance_name and base == instance_name and self._class_stack and self._class_stack[-1]:
+                # full = "<alias>.<rest>" -> rest
+                rest: Optional[str] = full.split('.', 1)[1] if '.' in full else None # type: ignore
+                if not rest:
+                    return
+
+                class_scope: Optional[Counter[str]] = self._scope_stack[-2] if len(self._scope_stack) >= 2 else None
+                if class_scope is not None:
+                    if isinstance(node, nodes.AssignAttr):
+                        class_scope.setdefault(rest, 0)
+                    else:
+                        class_scope[rest] += 1
+            else:
+                self._RegisterUse(base)
+                if isinstance(node, nodes.AssignAttr):
+                    self._RegisterDefinition(full)  # type: ignore
+                else:
+                    self._RegisterUse(full)  # type: ignore
+
+        elif isinstance(node, nodes.AugAssign):
+            if isinstance(node.target, nodes.AssignName):
+                self._RegisterUse(node.target.name)
+
+            elif isinstance(node.target, nodes.AssignAttr):
+                base, full = self._ExtractAttrChain(node.target)
+                if base:
+                    self._RegisterUse(base)
+                    self._RegisterUse(full)  # type: ignore
+
+        elif isinstance(node, nodes.AssignName):
+            self._RegisterDefinition(node.name)
+
+        elif isinstance(node, nodes.Name):
+            self._RegisterUse(node.name)
+
+        elif isinstance(node, nodes.ExceptHandler) and node.name:
+            self._RegisterDefinition(node.name.name)
+
+    @override
+    def Leave(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
+        """
+        Called when exiting a node. Triggers scope analysis for the scope we just finished.
+        """
+        if isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
+            self._PopScope(scope_type=self.SCOPE_FUNCTION)
+            self._method_first_param.pop()
+
+        elif isinstance(node, nodes.ClassDef):
+            self._PopScope(scope_type=self.SCOPE_CLASS)
+            self._class_stack.pop()
+
+        elif isinstance(node, nodes.Module):
+            self._PopScope(scope_type=self.SCOPE_GLOBAL)
+
+    @override
+    def Finalize(self, ctx: FileContext) -> None:
+        while self._scope_stack:
+            # If we are here, something went wrong with traversal or we are forcing cleanup
+            # We assume global scope for safety
+            self._PopScope(scope_type=self.SCOPE_GLOBAL)
+
+        final_score: float = 100.0 * exp(-self._violations * self._k_sensitivity)
+        ctx.AddEfficiencySignal(
+            EfficiencyMetric.DEAD_CODE,
+            SignalContext(final_score, 1.0)
+        )
+
+    # vvv Internal Functions vvv
+    def _PushScope(self) -> None:
+        self._scope_stack.append(Counter())
+
+    def _PopScope(self, scope_type: int) -> None:
+        """
+        On scope exit, calculate violations.
+
+        Args:
+            scope_type: 'function', 'class', or 'module' determines strictness.
+        """
+        if not self._scope_stack:
+            return
+
+        scope: Counter[str] = self._scope_stack.pop()
+        
+        for name, count in scope.items():
+            # If used, it is not dead code
+            if count > 0:
+                continue
+            
+            # If explicitly ignored (e.g. self, __init__)
+            if name in self._ignored_names:
+                continue
+
+            # Inside a function, any unused thing (variable, import, etc) is dead
+            if scope_type == self.SCOPE_FUNCTION:
+                print(">>>>>>>>>>>>>> ", name)
+                self._violations += 1
+
+            elif scope_type == self.SCOPE_CLASS:
+                # Flag everything not used, be it public or private
+                if self._flag_class_public:
+                    print("<<<<<<<<<<>>>>>>>>>> ", name)
+                    self._violations += 1
+
+                # Methods or Attributes are usually for external use
+                # Only flag private identifiers, functions and so on (starting with underscore)
+                elif name.startswith('_'):
+                    print("?????????????? ", name)
+                    self._violations += 1
+
+            elif scope_type == self.SCOPE_GLOBAL:
+                # Imports will always be flagged regardless
+                if count == self.IMPORT_COUNTER:
+                    self._violations += 1
+                    continue
+
+                # If user wants to flag everything
+                if self._flag_globals:
+                    print("++++++++++++++++ ", name)
+                    self._violations += 1
+                else:
+                    # Only flag if it looks PRIVATE (starts with _)
+                    # "class User:" -> Public (Ignore)
+                    # "_INTERNAL_VAR = 1" -> Private (Flag if unused)
+                    if name.startswith('_'):
+                        print("------------------ ", name)
+                        self._violations += 1
+
+    def _RegisterDefinition(self, name: str, is_import: bool = False) -> None:
+        #
+        # NOTE: Import identifiers will start their counter from -1 to distinguish-
+        #       -from other identifiers. Using them bumps it up to 1 directly, skipping 0
+        #
+        if not self._scope_stack:
+            return
+
+        # Ignore names made only of underscores
+        if name and all(c == '_' for c in name):
+            return
+
+        # Initialize with 0 uses if not already present
+        if name not in self._scope_stack[-1]:
+            self._scope_stack[-1][name] = self.IMPORT_COUNTER if is_import else 0
+
+    def _RegisterUse(self, name: str) -> None:
+        """
+        Registers a symbol usage. 
+        Searches from current scope upwards (LEGB rule approx).
+        """
+        # Search scopes in reverse (nearest first)
+        for scope in reversed(self._scope_stack):
+            counter: Optional[int] = scope.get(name)
+            if not counter:
+                continue
+
+            # 'import' counters handled specifically for the first iteration (when its -1)
+            if counter == self.IMPORT_COUNTER:
+                scope[name] = 1
+            else:
+                scope[name] += 1
+
+            return
+
+        # If not found in any scope, it's most likely a builtin or global import-
+        # -that we haven't visited yet (or dynamic). We ignore it
+
+    def _ExtractAttrChain(self, node: nodes.NodeNG) -> Tuple[Optional[str], Optional[str]]:
+        parts: List[str] = []
+        cur: nodes.NodeNG = node
+
+        while isinstance(cur, (nodes.AssignAttr, nodes.Attribute)):
+            parts.append(cur.attrname)
+            cur = cur.expr
+
+        if isinstance(cur, nodes.Name):
+            parts.append(cur.name)
+        else:
+            return None, None   # Not a simple variable/attribute chain
+
+        parts.reverse()
+        base: str = parts[0]
+        full: str = ".".join(parts)
+
+        return base, full
+
+    def _CheckUnreachableStatements(self, node: nodes.NodeNG) -> None:
+        """
+        Flags code immediately following return/break/continue/raise.
+        """
+        # Only check nodes that have a body list
+        if not hasattr(node, 'body') or not isinstance(node.body, list): # type: ignore
+            return
+
+        body: List[nodes.NodeNG] = node.body # type: ignore
+        terminal_found: bool = False
+
+        for stmt in body:
+            if terminal_found:
+                self._violations += 1 # Every statement after is dead
+
+            elif isinstance(stmt, self._terminal_nodes):
+                terminal_found = True
+
+        # Check 'orelse' blocks (e.g., in loops or try blocks)
+        if hasattr(node, 'orelse') and isinstance(node.orelse, list): # type: ignore
+            terminal_found = False
+
+            for stmt in node.orelse: # type: ignore
+                if terminal_found:
+                    self._violations += 1
+
+                elif isinstance(stmt, self._terminal_nodes):
+                    terminal_found = True
+
+    def _CheckDeadBranches(self, node: nodes.NodeNG) -> None:
+        """Flags 'if False:', 'while 0:', 'if []:'"""
+        if not isinstance(node, (nodes.If, nodes.While)):
+            return
+
+        test: nodes.NodeNG = node.test
+
+        # Check for literal False, 0, None, "", etc.
+        if isinstance(test, nodes.Const) and not bool(test.value):
+            self._AddBlockViolations(node.body)
+
+        # Empty collections evaluate to False
+        elif isinstance(test, (nodes.List, nodes.Tuple, nodes.Dict, nodes.Set)):
+            if not test.elts and not getattr(test, 'items', None):
+                self._AddBlockViolations(node.body)
+
+    def _CheckShadowedExceptions(self, node: nodes.NodeNG) -> None:
+        """
+        Flags specific except blocks that appear after generic ones.
+        """
+        if not isinstance(node, nodes.Try):
+            return
+
+        catch_all_found: bool = False
+
+        for handler in node.handlers:
+            if catch_all_found:
+                # Dead Code: This handler can never be reached
+                self._violations += 1
+                continue
+
+            if handler.type is None: # bare 'except:'
+                catch_all_found = True
+
+            elif isinstance(handler.type, nodes.Name):
+                if handler.type.name in ('Exception', 'BaseException'):
+                    catch_all_found = True
+
+    def _CheckPointlessExpressions(self, node: nodes.NodeNG) -> None:
+        """
+        Flags self-assignments and floating literals.
+        """
+        # Self assignment: x = x
+        if isinstance(node, nodes.Assign) and len(node.targets) == 1:
+            target: nodes.NodeNG = node.targets[0]
+
+            if isinstance(target, nodes.AssignName) and isinstance(node.value, nodes.Name):
+                if target.name == node.value.name:
+                    self._violations += 1
+            return
+
+        if isinstance(node, nodes.Expr):
+            # Allow 'Yield' expressions (they have side effects)
+            if isinstance(node.value, (nodes.Yield, nodes.YieldFrom, nodes.Call, nodes.Await)):
+                return
+
+            # Flag pointless expressions of Constants, BinOps, Bools
+            if isinstance(node.value, (nodes.Const, nodes.List, nodes.Dict, nodes.Tuple, nodes.BinOp, nodes.BoolOp, nodes.UnaryOp)):
+                self._violations += 1
+
+    def _AddBlockViolations(self, body: List[nodes.NodeNG]) -> None:
+        if body:
+            lines: int = body[-1].tolineno - body[0].fromlineno + 1
+            self._violations += lines

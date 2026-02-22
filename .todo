@@ -1,6 +1,7 @@
 ### PIP Install Packages ###
 1. toml
 2. astroid
+3. xxhash
 
 ### Writing Style ###
 1. Variables

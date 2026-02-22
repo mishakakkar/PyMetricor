@@ -46,6 +46,10 @@ class Analyser:
             if file_ctx is None:
                 return False
 
+            # File is empty, no need to process it
+            if not file_ctx.file_data:
+                return True
+
             for stage in self._stages:
                 if(not stage.Run(file_ctx)):
                     return False

@@ -46,7 +46,6 @@ class S0TokenScan(BasePipelineStage):
         "_k_line_length",
         "_k_indent_stability",
         "_k_blank_rhythm",
-        "_k_string_consistency",
     )
 
     def __init__(self) -> None:
@@ -64,7 +63,6 @@ class S0TokenScan(BasePipelineStage):
         self._k_indent_stability: float   = 1.0
         self._k_comment_density: float    = 4.5
         self._k_blank_rhythm: float       = 0.15
-        self._k_string_consistency: float = 3.0
 
         # vvv Internals vvv
         self._ignore_token_types: Set[int] = {
@@ -92,6 +90,9 @@ class S0TokenScan(BasePipelineStage):
         indent_char_counter: Counter[str] = Counter()
         indent_delta_list: List[int]      = []
 
+        in_docstring: bool = False
+        doc_delimiter: str = ""
+
         # Process file line by line
         for line in source.splitlines():
             loc += 1
@@ -115,22 +116,40 @@ class S0TokenScan(BasePipelineStage):
                 hash_comments += 1
                 continue
 
+            # Docstring state check
+            inside_docstring_body: bool = in_docstring
+            for delim in ["'''", '"""']:
+                if delim in s:
+                    # Closing existing docstring
+                    if in_docstring and doc_delimiter == delim:
+                        if s.count(delim) % 2 != 0:
+                            in_docstring = False
+                            doc_delimiter = ""
+                    # Opening new docstring
+                    elif not in_docstring:
+                        if s.count(delim) % 2 != 0:
+                            in_docstring = True
+                            doc_delimiter = delim
+                            # Start line is structural, do not skip its indent
+                            inside_docstring_body = False
+
             # Physical line length
             raw_line_length: int = len(raw)
             line_lengths.append(raw_line_length)
 
-            # Indentation Analysis
-            # 'indent' is the physical width (len of leading whitespace)
-            indent: int = raw_line_length - len(s)
-            
-            # Count individual indentation characters (tabs vs spaces)
-            if indent:
-                indent_char_counter.update(raw[:indent])
+            # Indentation Analysis (Skipped if inside docstring body)
+            if not inside_docstring_body:
+                # 'indent' is the physical width (len of leading whitespace)
+                indent: int = raw_line_length - len(s)
+                
+                # Count individual indentation characters (tabs vs spaces)
+                if indent:
+                    indent_char_counter.update(raw[:indent])
 
-            # Delta tracking for consistency
-            if indent != prev_indent:
-                indent_delta_list.append(indent - prev_indent)
-                prev_indent = indent
+                # Delta tracking for consistency
+                if indent != prev_indent:
+                    indent_delta_list.append(indent - prev_indent)
+                    prev_indent = indent
 
         # Capture trailing blank run
         if cur_blank_run:
