@@ -33,7 +33,7 @@ class SecurityMetric(IntEnum):
 
 class MaintainabilityMetric(IntEnum):
     COUPLING                           = 0
-    CONSTRUCTION_CHAIN_DEPTH           = auto()
+    INHERITANCE_DEPTH                  = auto()
     METHOD_RECEIVER_NAMING_CONSISTENCY = auto()
     PARAMETER_BLOAT                    = auto()
     EXCEPTION_HYGIENE                  = auto()

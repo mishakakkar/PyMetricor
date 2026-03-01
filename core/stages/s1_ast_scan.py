@@ -3,7 +3,8 @@ from core.interface                import BasePipelineStage, BaseVisitor
 from core.context                  import FileContext, ErrorContext, ErrorKind
 from core.visitors.readability     import NestingVisitor, StyleVisitor, DocstringVisitor, ConsistencyVisitor
 from core.visitors.efficiency      import ComplexityVisitor, RedundantCodeVisitor, DeadCodeVisitor
-from core.visitors.maintainability import ParameterBloat, MethodReceiverNamingConsistency
+from core.visitors.maintainability import ParameterBloat, MethodReceiverNamingConsistency, \
+                                            FunctionLength, InheritanceDepth, ExceptionHygiene
 from core.visitors.security        import SecurityRiskVisitor
 
 # Python stuff
@@ -47,6 +48,9 @@ class S1ASTScan(BasePipelineStage):
             # Maintainability
             ParameterBloat(),
             MethodReceiverNamingConsistency(),
+            FunctionLength(),
+            InheritanceDepth(),
+            ExceptionHygiene(),
         ]
 
     # vvv Main Function vvv
