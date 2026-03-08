@@ -2,6 +2,7 @@
 from core.context   import FileContext, SignalContext
 from core.enums     import MaintainabilityMetric
 from core.interface import BaseVisitor
+from config         import Config, ConfigNamespace
 
 # Python stuff
 from astroid        import nodes # type: ignore
@@ -18,12 +19,15 @@ class ParameterBloat(BaseVisitor):
     )
 
     def __init__(self) -> None:
-        # vvv Thresholds vvv
-        self._max_feasible_param_count: int = 6
-        self._k_param_count_sensitivity: float = 0.6
-        self._excessive_param_count: List[int] = []
+        # Global Config
+        self._maintainability_tuning: ConfigNamespace = Config().metrics.tuning.maintainability
 
-        # Track class scopes to handle function params accordingly
+        # vvv Settings vvv
+        self._max_feasible_param_count: int = self._maintainability_tuning.thresholds.max_parameter_bloat
+        self._k_param_count_sensitivity: float = self._maintainability_tuning.sensitivity.parameter_bloat
+
+        # vvv Internals vvv
+        self._excessive_param_count: List[int] = []
         self._class_scopes: int = 0
 
     @override
@@ -85,9 +89,17 @@ class MethodReceiverNamingConsistency(BaseVisitor):
         "_class_scopes",
         "_total_methods",
         "_violations",
+        "_k_receiver_consistency",
     )
 
     def __init__(self) -> None:
+        # Global Config
+        self._maintainability_tuning: ConfigNamespace = Config().metrics.tuning.maintainability
+
+        # vvv Settings vvv
+        self._k_receiver_consistency: float = self._maintainability_tuning.sensitivity.method_receiver_naming
+
+        # vvv Internals vvv
         self._class_scopes: int = 0
         self._total_methods: int = 0
         self._violations: int = 0
@@ -150,10 +162,14 @@ class FunctionLength(BaseVisitor):
     )
 
     def __init__(self) -> None:
-        # vvv Thresholds vvv
-        self._max_feasible_length: int = 150
-        self._k_length_sensitivity: float = 0.6
+        # Global Config
+        self._maintainability_tuning: ConfigNamespace = Config().metrics.tuning.maintainability
 
+        # vvv Settings vvv
+        self._max_feasible_length: int = self._maintainability_tuning.thresholds.max_function_length
+        self._k_length_sensitivity: float = self._maintainability_tuning.sensitivity.function_length
+
+        # vvv Internals vvv
         # List of functions exceeding the limit (exceeding depth)
         self._excessive_lengths: List[int] = []
 
@@ -196,10 +212,14 @@ class InheritanceDepth(BaseVisitor):
     )
 
     def __init__(self) -> None:
-        # vvv Thresholds vvv
-        self._max_feasible_depth: int = 3
-        self._k_depth_sensitivity: float = 1.2
+        # Global Config
+        self._maintainability_tuning: ConfigNamespace = Config().metrics.tuning.maintainability
 
+        # vvv Settings vvv
+        self._max_feasible_depth: int = self._maintainability_tuning.thresholds.max_inheritance_depth
+        self._k_depth_sensitivity: float = self._maintainability_tuning.sensitivity.inheritance_depth
+
+        # vvv Internals vvv
         # List of classes exceeding depth limit (exceeding depth)
         self._excessive_depths: List[int] = []
 
@@ -250,10 +270,14 @@ class ExceptionHygiene(BaseVisitor):
     )
 
     def __init__(self) -> None:
-        # vvv Thresholds vvv
-        self._max_allowed_violations: int = 2
-        self._k_penalty: float = 0.5
+        # Global Config
+        self._maintainability_tuning: ConfigNamespace = Config().metrics.tuning.maintainability
 
+        # vvv Settings vvv
+        self._max_allowed_violations: int = self._maintainability_tuning.thresholds.max_exception_violations
+        self._k_penalty: float = self._maintainability_tuning.sensitivity.exception_violations
+
+        # vvv Internals vvv
         self._violations: int = 0
         self._broad_names: Set[str] = {"Exception", "BaseException"}
 
@@ -314,5 +338,134 @@ class ExceptionHygiene(BaseVisitor):
         
         ctx.AddMaintainabilitySignal(
             MaintainabilityMetric.EXCEPTION_HYGIENE,
+            SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
+        )
+
+class ClassComplexity(BaseVisitor):
+    """
+    Composite complexity score for each ClassDef, built from three dimensions:
+
+      1. Public method count  — methods whose names do not start with '_'.
+         Threshold: 10. Dunder methods (__x__) are excluded; they are
+         interface implementations, not complexity contributors.
+
+      2. Instance attribute count — unique 'self.x' assignments found in any
+         method body (detected via Attribute nodes where expr is 'self').
+         Threshold: 10.
+
+      3. Direct base class count — len(node.bases), ignoring 'object'.
+         Threshold: 3. (InheritanceDepth handles deep chains; this targets
+         wide multiple-inheritance fan-out.)
+
+    Each dimension contributes independently to the penalty using the same
+    normalised-sum + exp(-penalty) pattern. The three sub-penalties are
+    summed before applying sensitivity scaling so that a class that is
+    simultaneously wide, attribute-heavy, and multi-inherited is penalised
+    proportionally harder than one that violates only a single dimension.
+    """
+    __slots__ = (
+        "_max_feasible_methods",
+        "_max_feasible_attributes",
+        "_max_feasible_bases",
+        "_k_complexity_sensitivity",
+        # per-class accumulators
+        "_in_class_scope",
+        "_current_method_count",
+        "_current_attribute_names",
+        "_current_base_count",
+        # collected per-class penalties
+        "_class_penalties",
+    )
+
+    def __init__(self) -> None:
+        # Global Config
+        self._maintainability_tuning: ConfigNamespace = Config().metrics.tuning.maintainability
+
+        # vvv Settings vvv
+        self._max_feasible_methods: int       = self._maintainability_tuning.thresholds.max_class_methods
+        self._max_feasible_attributes: int    = self._maintainability_tuning.thresholds.max_class_attributes
+        self._max_feasible_bases: int         = self._maintainability_tuning.thresholds.max_class_bases
+        self._k_complexity_sensitivity: float = self._maintainability_tuning.sensitivity.class_complexity
+
+        # vvv Internals vvv
+        self._in_class_scope: int = 0
+        self._current_method_count: int = 0
+        self._current_attribute_names: Set[str] = set()
+        self._current_base_count: int = 0
+        self._class_penalties: List[float] = []
+
+    def _is_dunder(self, name: str) -> bool:
+        return name.startswith("__") and name.endswith("__")
+
+    @override
+    def Visit(self, node: nodes.NodeNG, _: int) -> None:  # type: ignore
+        if isinstance(node, nodes.ClassDef):
+            self._in_class_scope += 1
+            # Only initialise counters when entering the outermost class
+            if self._in_class_scope == 1:
+                self._current_method_count = 0
+                self._current_attribute_names = set()
+                # Count direct bases, excluding bare 'object'
+                self._current_base_count = sum(
+                    1 for base in node.bases
+                    if not (isinstance(base, nodes.Name) and base.name == "object")
+                )
+            return
+
+        if self._in_class_scope != 1:
+            # Only inspect the immediate body of the outermost class
+            return
+
+        # Count public, non-dunder methods defined directly on the class
+        if isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
+            if not node.name.startswith("_") or self._is_dunder(node.name):
+                if not self._is_dunder(node.name):
+                    self._current_method_count += 1
+            return
+
+        # Detect instance attribute assignments: self.x = ... or self.x: T = ...
+        # These appear as Attribute nodes where expr is a Name("self")
+        if isinstance(node, nodes.AssignAttr):
+            if isinstance(node.expr, nodes.Name) and node.expr.name == "self":
+                self._current_attribute_names.add(node.attrname)
+
+    @override
+    def Leave(self, node: nodes.NodeNG, _: int) -> None:  # type: ignore
+        if not isinstance(node, nodes.ClassDef):
+            return
+
+        self._in_class_scope -= 1
+
+        # Score only when leaving the outermost class
+        if self._in_class_scope == 0:
+            method_excess: float = max(
+                0, self._current_method_count - self._max_feasible_methods
+            ) / self._max_feasible_methods
+
+            attr_excess: float = max(
+                0, len(self._current_attribute_names) - self._max_feasible_attributes
+            ) / self._max_feasible_attributes
+
+            base_excess: float = max(
+                0, self._current_base_count - self._max_feasible_bases
+            ) / self._max_feasible_bases
+
+            class_penalty: float = (method_excess + attr_excess + base_excess)
+            if class_penalty > 0.0:
+                self._class_penalties.append(class_penalty)
+
+            # Reset for the next class
+            self._current_method_count = 0
+            self._current_attribute_names = set()
+            self._current_base_count = 0
+
+    @override
+    def Finalize(self, ctx: FileContext) -> None:
+        penalty: float = 0.0
+        if self._class_penalties:
+            penalty = sum(self._class_penalties) * self._k_complexity_sensitivity
+
+        ctx.AddMaintainabilitySignal(
+            MaintainabilityMetric.CLASS_COMPLEXITY,
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )

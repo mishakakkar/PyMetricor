@@ -1,5 +1,5 @@
 # config/__init__.py
 
-from .config import Config
+from .config import Config, ConfigNamespace
 
-__all__ = ["Config"]
+__all__ = ["Config", "ConfigNamespace"]

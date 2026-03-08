@@ -4,6 +4,7 @@ from core.enums     import ReadabilityMetric
 from core.interface import BaseVisitor
 from utils.pattern  import *
 from utils.math     import ShannonEntropyFromCounts
+from config         import Config, ConfigNamespace
 
 # Python stuff
 from astroid        import nodes # type: ignore
@@ -55,8 +56,14 @@ class NestingVisitor(BaseVisitor):
     )
 
     def __init__(self) -> None:
-        self._max_feasible_nesting: int    = 6
-        self._k_nesting_sensitivity: float = 1.2
+        # Global Config
+        self._readability_tuning: ConfigNamespace = Config().metrics.tuning.readability
+
+        # vvv Settings vvv
+        self._max_feasible_nesting: int    = self._readability_tuning.thresholds.max_feasible_nesting
+        self._k_nesting_sensitivity: float = self._readability_tuning.sensitivity.nesting_depth
+
+        # vvv Internals vvv
         self._excessive_depths: List[int]  = []
 
     @override
@@ -92,15 +99,21 @@ class StyleVisitor(BaseVisitor):
     )
 
     def __init__(self) -> None:
+        # Global Config
+        self._readability_tuning: ConfigNamespace = Config().metrics.tuning.readability
+
+        # vvv Settings vvv
         self._identifier_styling: Dict[Type[nodes.NodeNG] | str, Pattern[str]] = {
-            nodes.FunctionDef:      PASCAL_CASE,
-            nodes.AsyncFunctionDef: PASCAL_CASE,
-            nodes.ClassDef:         PASCAL_CASE,
-            "instance_attr":        SNAKE_CASE,
+            nodes.FunctionDef:      GetMatchingConfig(self._readability_tuning.identifier_style.function_def),
+            nodes.AsyncFunctionDef: GetMatchingConfig(self._readability_tuning.identifier_style.async_function_def),
+            nodes.ClassDef:         GetMatchingConfig(self._readability_tuning.identifier_style.class_def),
+            "variable":             GetMatchingConfig(self._readability_tuning.identifier_style.variable),
+            "instance_attr":        GetMatchingConfig(self._readability_tuning.identifier_style.instance_attr),
         }
-        self._k_style_sensitivity: float = 3.5
+        self._k_style_sensitivity: float = self._readability_tuning.sensitivity.identifier_style
+
+        # vvv Internals vvv
         self._seen_constants: Dict[nodes.NodeNG, Set[str]] = {}
-        
         self._total_score: float = 0.0
         self._checked_count: int = 0
 
@@ -138,6 +151,7 @@ class StyleVisitor(BaseVisitor):
         if isinstance(node, nodes.AssignName):
             name = node.name
             if name.isupper():
+                # Constants will always be fixed to screaming snake case
                 target_pattern = SCREAMING_SNAKE_CASE
                 effective_scope: nodes.NodeNG = _ResolveScope(node, name)
                 
@@ -149,7 +163,7 @@ class StyleVisitor(BaseVisitor):
                 
                 self._seen_constants[effective_scope].add(name)
             else:
-                target_pattern = SNAKE_CASE
+                target_pattern = self._identifier_styling["variable"]
 
         elif node_type in self._identifier_styling:
             target_pattern = self._identifier_styling[node_type] # type: ignore
@@ -177,6 +191,14 @@ class DocstringVisitor(BaseVisitor):
     )
 
     def __init__(self) -> None:
+        # Global Config
+        self._readability_tuning: ConfigNamespace = Config().metrics.tuning.readability
+
+        # vvv Settings vvv
+        self._min_func_size: int = self._readability_tuning.thresholds.min_function_size
+        self._k_doc_sensitivity: float = self._readability_tuning.sensitivity.docstring_quality
+
+        # vvv Internals vvv
         self._doc_weights: Dict[str, float] = {
             'summary_presence': 0.25,
             'param_section':    0.10,
@@ -186,8 +208,6 @@ class DocstringVisitor(BaseVisitor):
             'return_bonus':     0.20,
             'formatting':       0.15,
         }
-        self._min_func_size: int = 5
-        self._k_doc_sensitivity: float = 2.0
         
         self._total_score: float = 0.0
         self._checked_count: int = 0
@@ -267,8 +287,8 @@ class DocstringVisitor(BaseVisitor):
 
         expects_return: bool = False
         if is_func and node.returns: # type: ignore
-             if not (isinstance(node.returns, nodes.Const) and node.returns.value is None): # type: ignore
-                 expects_return = True
+            if not (isinstance(node.returns, nodes.Const) and node.returns.value is None): # type: ignore
+                expects_return = True
         
         if expects_return:
             if any(x in doc_lower for x in ('return:', 'returns:', 'yields:', 'yield:')):
@@ -293,13 +313,18 @@ class ConsistencyVisitor(BaseVisitor):
         "_k_string_consistency"
     )
 
-    def __init__(self) -> None:
+    def __init__(self) -> None:        
+        # Global Config
+        self._readability_tuning: ConfigNamespace = Config().metrics.tuning.readability
+
+        # vvv Settings vvv
+        self._k_annotation_consistency: float    = self._readability_tuning.sensitivity.annotation_consistency
+        self._k_string_format_consistency: float = self._readability_tuning.sensitivity.string_format_consistency
+
+        # vvv Internals vvv
         self._annotation_counter: Counter[str] = Counter()
         self._format_counter: Counter[str] = Counter()
         self._seen_assignments: Dict[nodes.NodeNG, Set[str]] = {}
-        
-        self._k_annotation_consistency: float = 1.4
-        self._k_string_consistency: float     = 1.8
 
     @override
     def Visit(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
@@ -354,7 +379,7 @@ class ConsistencyVisitor(BaseVisitor):
         # String Formatting Consistency
         sfc_score: float = 0.0
         if self._format_counter:
-            sfc_score = ShannonEntropyFromCounts(self._format_counter) * self._k_string_consistency
+            sfc_score = ShannonEntropyFromCounts(self._format_counter) * self._k_string_format_consistency
 
         ctx.AddReadabilitySignal(
             ReadabilityMetric.STRING_FORMATTING_CONSISTENCY,

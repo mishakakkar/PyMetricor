@@ -4,6 +4,7 @@ from core.context   import FileContext, SignalContext
 from core.error     import ErrorContext, ErrorKind
 from core.enums     import ReadabilityMetric
 from utils.math     import ShannonEntropyFromCounts
+from config         import Config, ConfigNamespace
 
 # Python stuff
 from io             import StringIO
@@ -51,18 +52,21 @@ class S0TokenScan(BasePipelineStage):
     def __init__(self) -> None:
         super().__init__()
 
+        # Global config
+        self._readability_tuning: ConfigNamespace = Config().metrics.tuning.readability
+
         # vvv Thresholds vvv
-        self._preferred_line_length: int     = 120
-        self._ideal_comment_ratio: float     = 0.10
-        self._comment_ratio_tolerance: float = 0.035
-        self._max_blank_lines: int           = 2
-        self._blank_lines_tolerance: int     = 5     # Counted in LOC
+        self._preferred_line_length: int     = self._readability_tuning.thresholds.preferred_line_length
+        self._ideal_comment_ratio: float     = self._readability_tuning.thresholds.ideal_comment_ratio
+        self._comment_ratio_tolerance: float = self._readability_tuning.thresholds.comment_ratio_tolerance
+        self._max_blank_lines: int           = self._readability_tuning.thresholds.max_blank_lines
+        self._blank_lines_tolerance: int     = self._readability_tuning.thresholds.blank_lines_tolerance
 
         # vvv Sensitivity Coefficients (Higher the harsher) vvv
-        self._k_line_length: float        = 0.01
-        self._k_indent_stability: float   = 1.0
-        self._k_comment_density: float    = 4.5
-        self._k_blank_rhythm: float       = 0.15
+        self._k_line_length: float        = self._readability_tuning.sensitivity.line_length
+        self._k_indent_stability: float   = self._readability_tuning.sensitivity.indent_stability
+        self._k_comment_density: float    = self._readability_tuning.sensitivity.comment_density
+        self._k_blank_rhythm: float       = self._readability_tuning.sensitivity.blank_rhythm
 
         # vvv Internals vvv
         self._ignore_token_types: Set[int] = {

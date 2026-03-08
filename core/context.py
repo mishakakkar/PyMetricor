@@ -3,6 +3,7 @@ from .error       import ErrorContext, ErrorKind
 from .enums       import Section, ReadabilityMetric, EfficiencyMetric, MaintainabilityMetric, SecurityMetric
 from utils.logger import logger
 from utils.math   import FLOAT_EPSILON
+from config       import Config, ConfigNamespace
 
 # Python stuff
 from dataclasses  import dataclass
@@ -39,15 +40,15 @@ class FileContext:
         self.file_handle: Optional[TextIO] = None
         self.file_data: Optional[str]      = None
 
-        # Parent section scores: 'Readability', 'Efficiency' and 'Maintainability'
+        # Parent section scores: 'Readability', 'Efficiency', 'Maintainability' and 'Security'
         self._section_scores: List[float] = [0.0] * Section.COUNT
 
         # Per metric scores
         # Each metric is made up of multiple signals collected across stages
         self._readability: List[List[SignalContext]]     = [[] for _ in range(ReadabilityMetric.COUNT)]
         self._efficiency: List[List[SignalContext]]      = [[] for _ in range(EfficiencyMetric.COUNT)]
-        self._security: List[List[SignalContext]]        = [[] for _ in range(SecurityMetric.COUNT)]
         self._maintainability: List[List[SignalContext]] = [[] for _ in range(MaintainabilityMetric.COUNT)]
+        self._security: List[List[SignalContext]]        = [[] for _ in range(SecurityMetric.COUNT)]
 
         # Code mass components
         self._loc: int         = 0
@@ -192,11 +193,11 @@ class FileContext:
         '''
 
         # DEBUG
+        for enum, metric in zip(ReadabilityMetric, self._readability):
+            print(enum.name, ' : ', metric)
         for enum, metric in zip(EfficiencyMetric, self._efficiency):
             print(enum.name, ' : ', metric)
         for enum, metric in zip(MaintainabilityMetric, self._maintainability):
-            print(enum.name, ' : ', metric)
-        for enum, metric in zip(SecurityMetric, self._security):
             print(enum.name, ' : ', metric)
 
         # READABILITY
@@ -227,12 +228,7 @@ class FileContext:
                 in zip(self._maintainability, m_weights)
         )
 
-    def ComputeCompositeMass(
-        self,
-        w_loc: float = 0.2,
-        w_tokens: float = 0.4,
-        w_ast: float = 0.4,
-    ) -> float:
+    def ComputeCompositeMass(self, w_loc: float, w_tokens: float, w_ast: float) -> float:
         '''
         The composite mass currently accounts only for LOC, token count, and AST node count.
         While this captures file size, it does not reflect structural or algorithmic complexity.
@@ -265,6 +261,7 @@ class ProjectContext:
         "_final_score",
         "aborted_analysis",
         "files_have_errors",
+        "_global_config",
     )
 
     def __init__(self, source_files: List[str], aborted_analysis: bool = False) -> None:
@@ -277,8 +274,14 @@ class ProjectContext:
         self.aborted_analysis: bool  = aborted_analysis
         self.files_have_errors: bool = False
 
+        # Global config
+        self._global_config: Config = Config()
+
     # vvv Main Functions vvv
     def ComputeFinalScore(self, section_weights: List[float]) -> float:
+        '''
+        Order of 'section_weights' is: Readability, Efficiency, Maintainability and Security
+        '''
         # Sanity checks
         if len(section_weights) != Section.COUNT:
             logger.Fatal(
@@ -286,7 +289,7 @@ class ProjectContext:
                 f"expected={Section.COUNT}, got={len(section_weights)}"
             )
 
-        weight_sum = sum(section_weights)
+        weight_sum: float = sum(section_weights)
         if not isclose(weight_sum, 1.0, rel_tol = FLOAT_EPSILON, abs_tol = FLOAT_EPSILON):
             logger.Fatal(
                 "[ProjectContext]: 'ComputeFinalScore' received invalid 'section_weights': "
@@ -303,17 +306,21 @@ class ProjectContext:
 
         # Compute total for each section including all files
         for file_ctx in self._file_outputs:
-            mass: float = file_ctx.ComputeCompositeMass()
+            mass: float = file_ctx.ComputeCompositeMass(
+                self._global_config.metrics.weights.file_composite.loc,
+                self._global_config.metrics.weights.file_composite.tokens,
+                self._global_config.metrics.weights.file_composite.ast_nodes
+            )
             if mass <= 0.0:
                 continue  # Zero mass files contribute nothing
 
             total_mass += mass
 
             file_ctx.ComputeSectionScores(
-                [0.22, 0.15, 0.13, 0.10, 0.16, 0.06, 0.10, 0.08],
-                [0.24, 0.20, 0.15, 0.18, 0.23],
-                [0.5, 0.5],
-                [0.20, 0.15, 0.10, 0.08, 0.06, 0.10, 0.10, 0.06, 0.15]
+                self._GetReadabilityWeightsFromConfig(),
+                self._GetEfficiencyWeightsFromConfig(),
+                self._GetSecurityWeightsFromConfig(),
+                self._GetMaintainabilityWeightsFromConfig()
             )
 
             for i in range(Section.COUNT):
@@ -386,3 +393,43 @@ class ProjectContext:
             yield None
         finally:
             file_ctx.CloseFile()
+
+    # vvv Helper Functions vvv
+    def _GetReadabilityWeightsFromConfig(self) -> List[float]:
+        r: ConfigNamespace = self._global_config.metrics.weights.readability
+        return [
+            r.line_length_distribution,
+            r.indentation_stability,
+            r.identifier_style,
+            r.comment_density,
+            r.nesting_depth,
+            r.blank_line_rhythm,
+            r.annotation_consistency,
+            r.string_formatting_consistency,
+        ]
+
+    def _GetEfficiencyWeightsFromConfig(self) -> List[float]:
+        e: ConfigNamespace = self._global_config.metrics.weights.efficiency
+        return [
+            e.cyclomatic_complexity,
+            e.redundant_code,
+            e.dead_code,
+        ]
+
+    def _GetMaintainabilityWeightsFromConfig(self) -> List[float]:
+        m: ConfigNamespace = self._global_config.metrics.weights.maintainability
+        return [
+            m.inheritance_depth,
+            m.method_receiver_naming_consistency,
+            m.parameter_bloat,
+            m.exception_hygiene,
+            m.function_length,
+            m.class_complexity,
+        ]
+
+    def _GetSecurityWeightsFromConfig(self) -> List[float]:
+        s: ConfigNamespace = self._global_config.metrics.weights.security
+        return [
+            s.broken_cryptography,
+            s.arbitrary_code_execution,
+        ]

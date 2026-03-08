@@ -4,8 +4,8 @@ from enum import IntEnum, auto
 class Section(IntEnum):
     READABILITY     = 0
     EFFICIENCY      = auto()
-    SECURITY        = auto()
     MAINTAINABILITY = auto()
+    SECURITY        = auto()
     COUNT = auto()
 
 # vvv Metric Indexing vvv
@@ -32,8 +32,7 @@ class SecurityMetric(IntEnum):
     COUNT = auto()
 
 class MaintainabilityMetric(IntEnum):
-    COUPLING                           = 0
-    INHERITANCE_DEPTH                  = auto()
+    INHERITANCE_DEPTH                  = 0
     METHOD_RECEIVER_NAMING_CONSISTENCY = auto()
     PARAMETER_BLOAT                    = auto()
     EXCEPTION_HYGIENE                  = auto()

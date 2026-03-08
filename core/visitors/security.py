@@ -3,6 +3,7 @@ from core.context       import FileContext, SignalContext
 from core.enums         import SecurityMetric
 from core.interface     import BaseVisitor
 from core.matcher       import SECURITY_RISK_CONFIG, SecurityClass
+from config             import Config, ConfigNamespace
 
 # Python stuff
 from astroid            import nodes                           # type: ignore
@@ -20,11 +21,16 @@ class SecurityRiskVisitor(BaseVisitor):
     )
 
     def __init__(self) -> None:
-        self._crypto_violations: int = 0
-        self._rce_violations: int    = 0
+        # Global Config
+        self._security_tuning: ConfigNamespace = Config().metrics.tuning.security
 
-        self._k_crypto: float = 0.5
-        self._k_rce: float    = 2.0 
+        # vvv Settings vvv
+        self._k_crypto: float = self._security_tuning.sensitivity.broken_cryptography
+        self._k_rce: float    = self._security_tuning.sensitivity.arbitrary_code_execution
+
+        # vvv Internals vvv
+        self._crypto_violations: int = 0
+        self._rce_violations: int    = 0 
 
     # vvv Main Functions vvv
     @override

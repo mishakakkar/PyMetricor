@@ -2,6 +2,7 @@
 from core.context       import FileContext, SignalContext
 from core.enums         import EfficiencyMetric
 from core.interface     import BaseVisitor
+from config             import Config, ConfigNamespace
 
 # Python stuff
 from astroid            import nodes                           # type: ignore
@@ -22,9 +23,16 @@ class ComplexityVisitor(BaseVisitor):
     )
 
     def __init__(self) -> None:
+        # Global Config
+        self._efficiency_tuning: ConfigNamespace = Config().metrics.tuning.efficiency
+
+        # vvv Settings vvv
+        self._complexity_base: float = self._efficiency_tuning.thresholds.avg_complexity_base
+        self._k_complexity: float    = self._efficiency_tuning.sensitivity.cyclomatic_complexity
+
+        # vvv Internals vvv
         self._decisions: int      = 0
         self._function_count: int = 0
-        self._k_complexity: float = 0.2
 
         self._complexity_nodes: Set[Type[nodes.NodeNG]] = {
             nodes.If,
@@ -65,7 +73,7 @@ class ComplexityVisitor(BaseVisitor):
         # Heuristic:
         # Avg < 10 : Good
         # Avg > 10 : Starts to decay
-        excess: float = max(0.0, avg_complexity - 10.0)
+        excess: float = max(0.0, avg_complexity - self._complexity_base)
         final_score: float = 100.0 * exp(-excess * self._k_complexity)
 
         ctx.AddEfficiencySignal(
@@ -93,10 +101,15 @@ class RedundantCodeVisitor(BaseVisitor):
     )
 
     def __init__(self) -> None:
-        self._violations: int = 0
-        self._k_sensitivity: float = 0.4
+        # Global Config
+        self._efficiency_tuning: ConfigNamespace = Config().metrics.tuning.efficiency
 
-        # vvv Configuration vvv
+        # vvv Settings vvv
+        self._config_min_mass: int = self._efficiency_tuning.thresholds.min_mass_for_duplication
+        self._k_sensitivity: float = self._efficiency_tuning.sensitivity.redundant_code
+
+        # vvv Internals vvv
+        self._violations: int = 0
         self._cast_map: Dict[str, Optional[Type[nodes.NodeNG]]] = {
             # Containers with AST literals
             'list': nodes.List,
@@ -119,7 +132,6 @@ class RedundantCodeVisitor(BaseVisitor):
         }
 
         # Minimum lines of code to consider for duplication checks
-        self._config_min_mass: int = 3
         self._config_check_types: Set[Type[nodes.NodeNG]] = {
             nodes.FunctionDef,
             nodes.AsyncFunctionDef,
@@ -373,15 +385,20 @@ class DeadCodeVisitor(BaseVisitor):
     IMPORT_COUNTER: int = -1
 
     def __init__(self) -> None:
-        self._violations: int         = 0
-        self._k_sensitivity: float    = 0.1
-        self._flag_globals: bool      = False
-        self._flag_class_public: bool = False
+        # Global Config
+        self._efficiency_tuning: ConfigNamespace = Config().metrics.tuning.efficiency
 
+        # vvv Settings vvv
+        self._k_sensitivity: float    = self._efficiency_tuning.sensitivity.dead_code
+        self._flag_globals: bool      = self._efficiency_tuning.flags.flag_globals
+        self._flag_class_public: bool = self._efficiency_tuning.flags.flag_class_public
+
+        # vvv Internals vvv
         # Nodes that definitively end the execution of a block
         self._terminal_nodes: Tuple[Type[nodes.NodeNG], ...] = (
             nodes.Return, nodes.Raise, nodes.Break, nodes.Continue,
         )
+        self._violations: int = 0
 
         self._ignored_names: Set[str] = {
             # Special Variable Names
@@ -519,9 +536,12 @@ class DeadCodeVisitor(BaseVisitor):
                         class_scope[rest] += 1
             else:
                 self._RegisterUse(base)
-                if isinstance(node, nodes.AssignAttr):
-                    self._RegisterDefinition(full)  # type: ignore
-                else:
+                # For attribute reads on non-self locals, the full dotted name
+                # is not a separate symbol - only the base variable matters
+                # For attribute writes (e.g. file_ctx.file_data = ...), registering
+                # the dotted name as a definition creates a phantom symbol that is
+                # never looked up again and would always appear unused
+                if not isinstance(node, nodes.AssignAttr):
                     self._RegisterUse(full)  # type: ignore
 
         elif isinstance(node, nodes.AugAssign):
@@ -539,6 +559,14 @@ class DeadCodeVisitor(BaseVisitor):
 
         elif isinstance(node, nodes.Name):
             self._RegisterUse(node.name)
+
+        elif isinstance(node, nodes.Comprehension):
+            # Comprehension loop variables (eg. 'x' in '[f(x) for x in y]',-
+            # -or 'avg, w' in 'sum(avg * w for avg, w in zip(...))') are always consumed by the-
+            # -element expression. Because astroid visits the element expression before the generator-
+            # -targets in DFS pre-order, the use fires before the definition, leaving the counter at 0
+            # Pre-register each target name with count 1 so they are never flagged
+            self._PreRegisterComprehensionTargets(node.target)
 
         elif isinstance(node, nodes.ExceptHandler) and node.name:
             self._RegisterDefinition(node.name.name)
@@ -599,19 +627,16 @@ class DeadCodeVisitor(BaseVisitor):
 
             # Inside a function, any unused thing (variable, import, etc) is dead
             if scope_type == self.SCOPE_FUNCTION:
-                print(">>>>>>>>>>>>>> ", name)
                 self._violations += 1
 
             elif scope_type == self.SCOPE_CLASS:
                 # Flag everything not used, be it public or private
                 if self._flag_class_public:
-                    print("<<<<<<<<<<>>>>>>>>>> ", name)
                     self._violations += 1
 
                 # Methods or Attributes are usually for external use
                 # Only flag private identifiers, functions and so on (starting with underscore)
                 elif name.startswith('_'):
-                    print("?????????????? ", name)
                     self._violations += 1
 
             elif scope_type == self.SCOPE_GLOBAL:
@@ -622,21 +647,34 @@ class DeadCodeVisitor(BaseVisitor):
 
                 # If user wants to flag everything
                 if self._flag_globals:
-                    print("++++++++++++++++ ", name)
                     self._violations += 1
                 else:
                     # Only flag if it looks PRIVATE (starts with _)
                     # "class User:" -> Public (Ignore)
                     # "_INTERNAL_VAR = 1" -> Private (Flag if unused)
                     if name.startswith('_'):
-                        print("------------------ ", name)
                         self._violations += 1
 
+    def _PreRegisterComprehensionTargets(self, target: nodes.NodeNG) -> None:
+        """
+        Pre-registers comprehension loop variables as already-used (count=1).
+        Handles simple names (x) and tuple unpacking ((a, b) or (avg, w)).
+        """
+        if isinstance(target, nodes.AssignName):
+            # Register at 0 first, then immediately mark as used
+            self._RegisterDefinition(target.name)
+            self._RegisterUse(target.name)
+
+        elif isinstance(target, (nodes.Tuple, nodes.List)):
+            # Tuple unpacking: for avg, w in ...  or  for (a, b, c) in ...
+            for elt in target.elts:
+                self._PreRegisterComprehensionTargets(elt) # type: ignore
+
     def _RegisterDefinition(self, name: str, is_import: bool = False) -> None:
-        #
-        # NOTE: Import identifiers will start their counter from -1 to distinguish-
-        #       -from other identifiers. Using them bumps it up to 1 directly, skipping 0
-        #
+        """
+        NOTE: Import identifiers will start their counter from -1 to distinguish-
+            -from other identifiers. Using them bumps it up to 1 directly, skipping 0
+        """
         if not self._scope_stack:
             return
 
@@ -656,7 +694,7 @@ class DeadCodeVisitor(BaseVisitor):
         # Search scopes in reverse (nearest first)
         for scope in reversed(self._scope_stack):
             counter: Optional[int] = scope.get(name)
-            if not counter:
+            if counter is None:
                 continue
 
             # 'import' counters handled specifically for the first iteration (when its -1)

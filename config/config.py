@@ -55,7 +55,7 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
 # -----------------------------------------
 # Dot-access wrapper
 # -----------------------------------------
-class _ConfigNamespace:
+class ConfigNamespace:
     __slots__ = ("_data",)
 
     def __init__(self, data: Dict[str, Any]):
@@ -65,7 +65,7 @@ class _ConfigNamespace:
         val: Union[Dict[str, Any], Any] = self._data.get(key)
         if isinstance(val, dict):
             # Wrap dict lazily, no extra memory upfront
-            ns: _ConfigNamespace = _ConfigNamespace(val) # type: ignore
+            ns: ConfigNamespace = ConfigNamespace(val) # type: ignore
             self._data[key] = ns  # Replace dict with namespace in-place
             return ns
 
@@ -85,17 +85,23 @@ class Config:
     Thread-safe singleton configuration manager.
     Loads 'pymetricor.yml' and merges in-place with _DEFAULT_CONFIG.
     Access metrics via dot notation:
-        config.tuning.maintainability.thresholds.max_parameter_bloat
+        config.metrics.tuning.maintainability.thresholds.max_parameter_bloat
     """
     _instance: Optional["Config"] = None
     _lock: threading.Lock = threading.Lock()
+    _config_path: Path = Path()
 
     def __new__(cls: Type[T], path: str = "pymetricor.yml") -> T:
         if cls._instance is None:
             with cls._lock:
                 if cls._instance is None:
                     cls._instance = super().__new__(cls)  # type: ignore
-                    cls._instance._InitConfig(Path(path))
+                    cls._instance._config_path = Path(path)
+                    cls._instance._InitConfig(cls._instance._config_path)
+
+        elif Path(path) != cls._instance._config_path:
+            raise RuntimeError("Config already initialized with a different path")
+
         return cls._instance  # type: ignore
 
     def _InitConfig(self, path: Path) -> None:
@@ -103,7 +109,7 @@ class Config:
         # Single default dict, modified in-place
         self._data: Dict[str, Any] = _DEFAULT_CONFIG
         self._LoadOrCreateFile()
-        self.metrics: _ConfigNamespace = _ConfigNamespace(self._data)
+        self.metrics: ConfigNamespace = ConfigNamespace(self._data)
 
     def _LoadOrCreateFile(self) -> None:
         if not self._user_path.exists():
