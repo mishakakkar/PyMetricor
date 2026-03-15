@@ -81,12 +81,12 @@ class ConfigNamespace:
 # Main Config Singleton
 # -----------------------------------------
 class Config:
-    """
+    '''
     Thread-safe singleton configuration manager.
     Loads 'pymetricor.yml' and merges in-place with _DEFAULT_CONFIG.
     Access metrics via dot notation:
         config.metrics.tuning.maintainability.thresholds.max_parameter_bloat
-    """
+    '''
     _instance: Optional["Config"] = None
     _lock: threading.Lock = threading.Lock()
     _config_path: Path = Path()

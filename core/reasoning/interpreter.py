@@ -1,8 +1,4 @@
-"""
-engine/interpreter.py
-
-Abstract interpreter — astroid node edition.
-
+'''
 Walks an astroid Module node, propagates abstract values through the program,
 detects capability invocations, and collects CapabilityRecords.
 
@@ -22,26 +18,25 @@ Design:
   Loop widening: one pass + join with pre-loop state.
   Fixed-point guaranteed by monotone transfer functions + finite lattice.
   String recursion bounded by string_analyzer.MAX_DEPTH (default 5).
-"""
+'''
 
 # My stuff
 from .loader          import SchemaBundle
 from .state           import AbstractValue, CapabilityRecord, Environment, make_constant, make_external, make_unknown
-from .transfer        import TransferExpr, TransferCallExpr, ApplyRefinement, ExtractCallName, TryConcatStrings, _COMPAREOP_TO_SCHEMA
+from .transfer        import TransferExpr, TransferCallExpr, ApplyRefinement, ExtractCallName, TryConcatStrings, COMPAREOP_TO_SCHEMA
 from .string_analyzer import AnalyzeStringLiteral, StringAnalysisResult
 
 # Python stuff
-from astroid import nodes                             # type: ignore
+from astroid import nodes  # type: ignore
 from typing  import List, Optional
-
 
 # vvv Main Stuff vvv
 class Interpreter:
-    """
+    '''
     Abstract interpreter over astroid nodes.
     Call Analyze(module) to get all CapabilityRecords.
     Returned list includes synthetic records from recursive string analysis.
-    """
+    '''
 
     __slots__ = ("_schema", "_capabilities", "_string_analyses")
 
@@ -51,87 +46,89 @@ class Interpreter:
         self._string_analyses: List[Optional[StringAnalysisResult]] = []
 
     def Analyze(self, module: nodes.Module) -> List[CapabilityRecord]:
-        """Analyze an astroid Module node. Returns all detected capability records."""
+        '''Analyze an astroid Module node. Returns all detected capability records.'''
         self._capabilities    = []
         self._string_analyses = []
-        env                   = Environment()
+        env: Environment      = Environment()
+
         self._SeedGlobals(env)
         self._ExecBody(module.body, env)
+
         return list(self._capabilities)
 
     def GetStringAnalyses(self) -> List[Optional[StringAnalysisResult]]:
-        """Return string analysis results parallel to the capabilities list."""
+        '''Return string analysis results parallel to the capabilities list.'''
         return list(self._string_analyses)
 
     # vvv Statement Execution vvv
-    def _ExecBody(self, stmts: list, env: Environment) -> Environment:  # type: ignore
+    def _ExecBody(self, stmts: List[nodes.NodeNG], env: Environment) -> Environment:  # type: ignore
         for stmt in stmts:
             env = self._ExecStmt(stmt, env)
+
         return env
 
     def _ExecStmt(self, node: nodes.NodeNG, env: Environment) -> Environment:
-
-        # ── x = expr ──────────────────────────────────────────────────────────
+        # x = expr
         if isinstance(node, nodes.Assign):
-            val = self._EvalAndDetect(node.value, env)
+            val: AbstractValue = self._EvalAndDetect(node.value, env)
             for target in node.targets:
                 env = self._ExecAssign(target, val, env)
 
-        # ── x: T = expr ───────────────────────────────────────────────────────
+        # x: T = expr
         elif isinstance(node, nodes.AnnAssign):
             if node.value:
                 val = self._EvalAndDetect(node.value, env)
                 env = self._ExecAssign(node.target, val, env)
 
-        # ── x += expr ─────────────────────────────────────────────────────────
+        # x += expr
         elif isinstance(node, nodes.AugAssign):
-            current = self._ReadTarget(node.target, env)
-            new_val = self._EvalAndDetect(node.value, env)
-            env     = self._ExecAssign(node.target, current.join(new_val), env)
+            current: AbstractValue = self._ReadTarget(node.target, env)
+            new_val: AbstractValue = self._EvalAndDetect(node.value, env)
+            env                    = self._ExecAssign(node.target, current.join(new_val), env)
 
-        # ── expr;  (standalone call) ───────────────────────────────────────────
+        # expr;  (standalone call)
         elif isinstance(node, nodes.Expr):
             self._EvalAndDetect(node.value, env)
 
-        # ── if / else ─────────────────────────────────────────────────────────
+        # if / else
         elif isinstance(node, nodes.If):
             env = self._ExecIf(node, env)
 
-        # ── for ───────────────────────────────────────────────────────────────
+        # for
         elif isinstance(node, nodes.For):
             env = self._ExecFor(node, env)
 
-        # ── while ─────────────────────────────────────────────────────────────
+        # while
         elif isinstance(node, nodes.While):
             env = self._ExecWhile(node, env)
 
-        # ── try / except ──────────────────────────────────────────────────────
+        # try / except
         elif isinstance(node, nodes.Try):
             env = self._ExecTry(node, env)
 
-        # ── with ──────────────────────────────────────────────────────────────
+        # with
         elif isinstance(node, nodes.With):
             # astroid With.items: list of (context_expr_node, optional_vars_node | None)
             for context_expr, as_name in node.items:
-                cm_val = self._EvalAndDetect(context_expr, env)
+                cm_val: AbstractValue = self._EvalAndDetect(context_expr, env)
                 if as_name is not None:
                     env = self._ExecAssign(as_name, cm_val, env)
             env = self._ExecBody(node.body, env)
 
-        # ── def / async def ───────────────────────────────────────────────────
+        # def / async def
         elif isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
             env = self._ExecFuncDef(node, env)
 
-        # ── class ─────────────────────────────────────────────────────────────
+        # class
         elif isinstance(node, nodes.ClassDef):
             env = self._ExecClassDef(node, env)
 
-        # ── return ────────────────────────────────────────────────────────────
+        # return
         elif isinstance(node, nodes.Return):
             if node.value:
                 self._EvalAndDetect(node.value, env)
 
-        # ── import / from import ───────────────────────────────────────────────
+        # import / from import
         elif isinstance(node, nodes.Import):
             for name, asname in node.names:
                 env.set(asname or name, make_constant("module", node.lineno or 0))
@@ -144,7 +141,7 @@ class Interpreter:
 
     # vvv Core: Evaluate + Detect vvv
     def _EvalAndDetect(self, node: nodes.NodeNG, env: Environment) -> AbstractValue:
-        """
+        '''
         Evaluate an astroid expression node AND detect any capabilities it invokes.
 
         For capability-producing calls:
@@ -152,8 +149,8 @@ class Interpreter:
           2. If any argument is a string literal, parse it with astroid and run
              a recursive sub-analysis, injecting inner capabilities as synthetic
              records so the query system sees them.
-        """
-        line = node.lineno or 0
+        '''
+        line: int = node.lineno or 0
 
         if isinstance(node, nodes.Call):
             # Evaluate arguments first (also detects nested call capabilities)
@@ -162,11 +159,11 @@ class Interpreter:
                 if kw.value:
                     arg_vals.append(self._EvalAndDetect(kw.value, env))
 
-            func_name = ExtractCallName(node.func)
-            spec      = self._schema.functions.lookup(func_name)
+            func_name: str = ExtractCallName(node.func)
+            spec            = self._schema.functions.lookup(func_name)
 
             if spec.produces_capability:
-                record = CapabilityRecord(
+                record: CapabilityRecord = CapabilityRecord(
                     capability_used = spec.produces_capability,
                     call_name       = func_name,
                     argument_state  = list(arg_vals),
@@ -174,7 +171,7 @@ class Interpreter:
                 )
                 self._capabilities.append(record)
 
-                string_analysis = self._AnalyzeStringArgs(node.args, func_name)
+                string_analysis: Optional[StringAnalysisResult] = self._AnalyzeStringArgs(node.args, func_name)
                 self._string_analyses.append(string_analysis)
 
                 if string_analysis is not None:
@@ -183,23 +180,19 @@ class Interpreter:
             return TransferCallExpr(node, env, self._schema)
 
         # Non-call: evaluate via transfer function, recurse into sub-expressions
-        result = TransferExpr(node, env, self._schema)
+        result: AbstractValue = TransferExpr(node, env, self._schema)
         for child in node.get_children():
-            if isinstance(child, nodes.NodeNG) and not isinstance(node, nodes.Call):
+            if not isinstance(node, nodes.Call):
                 self._EvalAndDetect(child, env)
+
         return result
 
-    def _AnalyzeStringArgs(
-        self,
-        args:      list,  # type: ignore
-        func_name: str,
-    ) -> Optional[StringAnalysisResult]:
-        """Check if any argument is a string literal or concatenation that parses as Python."""
+    def _AnalyzeStringArgs(self, args: List[nodes.NodeNG], func_name: str) -> Optional[StringAnalysisResult]:
+        '''Check if any argument is a string literal or concatenation that parses as Python.'''
         for arg in args:
-
             # Direct string constant: exec("code here")
             if isinstance(arg, nodes.Const) and isinstance(arg.value, str):
-                result = AnalyzeStringLiteral(
+                result: Optional[StringAnalysisResult] = AnalyzeStringLiteral(
                     arg.value, self._schema, depth=0, outer_call_name=func_name
                 )
                 if result is not None:
@@ -207,7 +200,7 @@ class Interpreter:
 
             # String concatenation: exec("part1" + "part2")
             elif isinstance(arg, nodes.BinOp) and arg.op == "+":
-                combined = TryConcatStrings(arg)
+                combined: Optional[str] = TryConcatStrings(arg)
                 if combined is not None:
                     result = AnalyzeStringLiteral(
                         combined, self._schema, depth=0, outer_call_name=func_name
@@ -223,17 +216,17 @@ class Interpreter:
         outer_line:    int,
         outer_func:    str,
     ) -> None:
-        """
+        '''
         Inject capabilities found inside a string literal as synthetic CapabilityRecords
         so the query system evaluates them at the outer call site.
 
         Arguments are tagged with embedded_depth_N and "embedded_code" origins so
         findings clearly show nesting context in their output.
-        """
-        depth_tag = f"embedded_depth_{string_result.depth + 1}"
+        '''
+        depth_tag: str = f"embedded_depth_{string_result.depth + 1}"
 
         for inner_cap in string_result.capabilities:
-            marked_args = [
+            marked_args: List[AbstractValue] = [
                 AbstractValue(
                     type_set     = av.type_set,
                     property_set = av.property_set,
@@ -255,22 +248,17 @@ class Interpreter:
 
     # vvv Control Flow vvv
     def _ExecIf(self, node: nodes.If, env: Environment) -> Environment:
-        then_env = self._ApplyTestRefinements(node.test, env.copy(), negate=False)
-        else_env = self._ApplyTestRefinements(node.test, env.copy(), negate=True)
-        then_env = self._ExecBody(node.body,   then_env)
-        else_env = self._ExecBody(node.orelse, else_env)
+        then_env: Environment = self._ApplyTestRefinements(node.test, env.copy(), negate=False)
+        else_env: Environment = self._ApplyTestRefinements(node.test, env.copy(), negate=True)
+        then_env              = self._ExecBody(node.body,   then_env)
+        else_env              = self._ExecBody(node.orelse, else_env)
         return then_env.join(else_env)
 
-    def _ApplyTestRefinements(
-        self,
-        test:   nodes.NodeNG,
-        env:    Environment,
-        negate: bool,
-    ) -> Environment:
+    def _ApplyTestRefinements(self, test: nodes.NodeNG, env: Environment, negate: bool) -> Environment:
         # astroid Compare: .left and .ops is list of (op_string, comparator_node)
         if isinstance(test, nodes.Compare) and not negate:
             for op_str, comparator in test.ops:
-                schema_op = _COMPAREOP_TO_SCHEMA.get(op_str)
+                schema_op: Optional[str] = COMPAREOP_TO_SCHEMA.get(op_str)
                 if not schema_op:
                     continue
                 op_def = self._schema.operators.get(schema_op)
@@ -280,7 +268,7 @@ class Interpreter:
                     env = ApplyRefinement(op_def.refinement, test.left.name, env, self._schema, comparator)
 
         if isinstance(test, nodes.Call) and not negate:
-            fname = ExtractCallName(test.func)
+            fname: str = ExtractCallName(test.func)
             if fname == "isinstance" and len(test.args) >= 1:
                 if isinstance(test.args[0], nodes.Name):
                     env = ApplyRefinement("isinstance", test.args[0].name, env, self._schema)
@@ -293,34 +281,36 @@ class Interpreter:
         return env
 
     def _ExecFor(self, node: nodes.For, env: Environment) -> Environment:
-        iter_val = self._EvalAndDetect(node.iter, env)
-        elt_val  = iter_val.with_props("DYNAMIC")
-        env_loop = self._ExecAssign(node.target, elt_val, env.copy())
-        env_loop = self._ExecBody(node.body, env_loop)
+        iter_val: AbstractValue = self._EvalAndDetect(node.iter, env)
+        elt_val: AbstractValue  = iter_val.with_props("DYNAMIC")
+        env_loop: Environment   = self._ExecAssign(node.target, elt_val, env.copy())
+        env_loop                = self._ExecBody(node.body, env_loop)
         return env.join(env_loop)
 
     def _ExecWhile(self, node: nodes.While, env: Environment) -> Environment:
-        env_loop = self._ExecBody(node.body, env.copy())
+        env_loop: Environment = self._ExecBody(node.body, env.copy())
         return env.join(env_loop)
 
     def _ExecTry(self, node: nodes.Try, env: Environment) -> Environment:
-        try_env     = self._ExecBody(node.body, env.copy())
-        branch_envs = [try_env]
+        try_env: Environment           = self._ExecBody(node.body, env.copy())
+        branch_envs: List[Environment] = [try_env]
 
         for handler in node.handlers:
-            h_env = env.copy()
-            # astroid ExceptHandler.name is AssignName node or None
+            h_env: Environment = env.copy()
+
             if handler.name:
-                exc_name = handler.name.name if isinstance(handler.name, nodes.AssignName) else str(handler.name)
+                exc_name: str = handler.name.name
                 h_env.set(exc_name, make_unknown(handler.lineno or 0))
+
             branch_envs.append(self._ExecBody(handler.body, h_env))
 
         if node.orelse:    branch_envs.append(self._ExecBody(node.orelse,    env.copy()))
         if node.finalbody: branch_envs.append(self._ExecBody(node.finalbody, env.copy()))
 
-        result = branch_envs[0]
+        result: Environment = branch_envs[0]
         for e in branch_envs[1:]:
             result = result.join(e)
+
         return result
 
     def _ExecFuncDef(
@@ -328,14 +318,14 @@ class Interpreter:
         node:      nodes.FunctionDef | nodes.AsyncFunctionDef,
         outer_env: Environment,
     ) -> Environment:
-        inner = outer_env.copy()
-        line  = node.lineno or 0
+        inner: Environment = outer_env.copy()
+        line: int          = node.lineno or 0
 
         # astroid Arguments: .args, .posonlyargs, .kwonlyargs are lists of AssignName
         all_args = (
-            (node.args.args         or []) +
-            (node.args.posonlyargs  or []) +
-            (node.args.kwonlyargs   or [])
+            (node.args.args        or []) +
+            (node.args.posonlyargs or []) +
+            (node.args.kwonlyargs  or [])
         )
         for arg in all_args:
             inner.set(arg.name, make_unknown(line))
@@ -357,19 +347,16 @@ class Interpreter:
         return env
 
     # vvv Helpers vvv
-    def _ExecAssign(
-        self,
-        target: nodes.NodeNG,
-        val:    AbstractValue,
-        env:    Environment,
-    ) -> Environment:
+    def _ExecAssign(self, target: nodes.NodeNG, val: AbstractValue, env: Environment) -> Environment:
         # astroid uses AssignName (not Name) for assignment targets
         if isinstance(target, nodes.AssignName):
             env.set(target.name, val)
+
         elif isinstance(target, (nodes.Tuple, nodes.List)):
-            spread = val.with_props("DYNAMIC")
+            spread: AbstractValue = val.with_props("DYNAMIC")
             for elt in target.elts:
-                env = self._ExecAssign(elt, spread, env)
+                env = self._ExecAssign(elt, spread, env) # type: ignore
+
         return env
 
     def _ReadTarget(self, target: nodes.NodeNG, env: Environment) -> AbstractValue:

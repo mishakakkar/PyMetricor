@@ -1,5 +1,3 @@
-import sys
-
 HELLO: int = 10
 x: int = 3
 
@@ -13,6 +11,4 @@ class F(I):
     def E(self) -> int:
         return 10
 
-x: str = "os"
-cmd: str = x + ".getcwd()"
 exec("a = input(); exec(a)")

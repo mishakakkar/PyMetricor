@@ -77,7 +77,7 @@ class SecurityRiskVisitor(BaseVisitor):
 
     # vvv Internals vvv
     def _ComputeScore(self, findings: List[Finding], capabilities: frozenset[str], k: float) -> float:
-        """
+        '''
         Compute a 0-100 score for a capability group via severity-weighted
         exponential decay.
 
@@ -88,7 +88,7 @@ class SecurityRiskVisitor(BaseVisitor):
           medium   -> 1.0    equivalent to one violation in the original formula
           high     -> 2.0    equivalent to two violations
           critical -> 4.0    equivalent to four violations
-        """
+        '''
         _SEVERITY_WEIGHT: Dict[str, float] = {
             "info":     0.0,
             "low":      0.1,

@@ -1,6 +1,4 @@
-"""
-engine/loader.py
-
+'''
 Loads schema.yml and builds every data structure the engine needs.
 
 Produces:
@@ -11,19 +9,15 @@ Produces:
     .operators    — dict[name → OperatorDef]
     .refinements  — dict[name → RefinementDef]
     .queries      — list[QueryDef]
-"""
+'''
 
 # Python stuff
 import yaml
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib     import Path
-from typing      import Dict, FrozenSet, List, Optional
+from typing      import Any, Dict, FrozenSet, List, Optional
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Schema Data Classes  (1:1 with YAML structure)
-# ─────────────────────────────────────────────────────────────────────────────
-
+# vvv Schema Data Classes  (1:1 with YAML structure) vvv
 @dataclass
 class PropertyDef:
     name:    str
@@ -81,21 +75,17 @@ class QueryDef:
     condition: QueryCondition
     severity:  str          # info | low | medium | high | critical
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Derived Structures
-# ─────────────────────────────────────────────────────────────────────────────
-
+# vvv Derived Structures vvv
 class PropertyLattice:
-    """
+    '''
     Property lattice. Join = set union. Meet = intersection.
     Bot = empty set. Fixed-point guaranteed by monotone transfer + finite lattice.
-    """
+    '''
     def __init__(self, defs: Dict[str, PropertyDef]) -> None:
         self._defs: Dict[str, PropertyDef] = defs
 
     def join(self, a: FrozenSet[str], b: FrozenSet[str]) -> FrozenSet[str]:
-        """a ⊔ b = a ∪ b  (least upper bound)"""
+        '''a ⊔ b = a ∪ b  (least upper bound)'''
         return a | b
 
     def add(self, props: FrozenSet[str], *names: str) -> FrozenSet[str]:
@@ -107,12 +97,11 @@ class PropertyLattice:
     def has(self, props: FrozenSet[str], name: str) -> bool:
         return name in props
 
-
 class FunctionTable:
-    """
+    '''
     Lookup table for function specs.
     Resolution order: exact qualified name → base name → wildcard "*".
-    """
+    '''
     def __init__(self, specs: Dict[str, FunctionSpec]) -> None:
         self._specs:   Dict[str, FunctionSpec] = specs
         self._default: Optional[FunctionSpec]  = specs.get("*")
@@ -120,14 +109,15 @@ class FunctionTable:
     def lookup(self, qualified_name: str) -> FunctionSpec:
         if qualified_name in self._specs:
             return self._specs[qualified_name]
-        base = qualified_name.split(".")[-1]
+
+        base: str = qualified_name.split(".")[-1]
         if base in self._specs:
             return self._specs[base]
+
         return self._default or _MakeDefaultSpec()
 
-
 def _MakeDefaultSpec() -> FunctionSpec:
-    """Fallback spec: propagate args, mark DYNAMIC."""
+    '''Fallback spec: propagate args, mark DYNAMIC.'''
     return FunctionSpec(
         name    = "*",
         returns = ReturnSpec(
@@ -140,10 +130,9 @@ def _MakeDefaultSpec() -> FunctionSpec:
         produces_capability = None,
     )
 
-
 @dataclass
 class SchemaBundle:
-    """Everything the engine needs, built once from the YAML."""
+    '''Everything the engine needs, built once from the YAML.'''
     version:      int
     lattice:      PropertyLattice
     capabilities: Dict[str, CapabilityDef]
@@ -152,91 +141,88 @@ class SchemaBundle:
     refinements:  Dict[str, RefinementDef]
     queries:      List[QueryDef]
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Parser
-# ─────────────────────────────────────────────────────────────────────────────
-
+# vvv Parser vvv
 def LoadSchema(path: str | Path) -> SchemaBundle:
-    """Parse schema.yml and build the full SchemaBundle. Raises ValueError on bad schema."""
+    '''Parse schema.yml and build the full SchemaBundle. Raises ValueError on bad schema.'''
     with open(path) as f:
-        raw = yaml.safe_load(f)
+        raw: Dict[str, Any] = yaml.safe_load(f)
 
     version: int = raw.get("version", 1)
 
-    # ── Properties ────────────────────────────────────────────────────────────
+    # Properties
     prop_defs: Dict[str, PropertyDef] = {}
-    for name, spec in (raw.get("properties") or {}).items():
+    for name, spec in (raw.get("properties") or {}).items(): # type: ignore
         prop_defs[name] = PropertyDef(
-            name    = name,
-            kind    = spec.get("kind", "base"),
-            refines = spec.get("refines"),
+            name    = name,                     # type: ignore
+            kind    = spec.get("kind", "base"), # type: ignore
+            refines = spec.get("refines"),      # type: ignore
         )
+
     for p in prop_defs.values():
         if p.refines and p.refines not in prop_defs:
             raise ValueError(f"Property '{p.name}' refines unknown '{p.refines}'")
 
-    # ── Capabilities ──────────────────────────────────────────────────────────
+    # Capabilities
     cap_defs: Dict[str, CapabilityDef] = {}
-    for name, spec in (raw.get("capabilities") or {}).items():
+    for name, spec in (raw.get("capabilities") or {}).items(): # type: ignore
         cap_defs[name] = CapabilityDef(
-            name     = name,
-            consumes = spec.get("consumes", []),
+            name     = name,                     # type: ignore
+            consumes = spec.get("consumes", []), # type: ignore
         )
 
-    # ── Functions ─────────────────────────────────────────────────────────────
+    # Functions
     func_specs: Dict[str, FunctionSpec] = {}
-    for name, spec in (raw.get("functions") or {}).items():
-        ret_raw = spec.get("returns", {})
+    for name, spec in (raw.get("functions") or {}).items(): # type: ignore
+        ret_raw: Dict[str, Any] = spec.get("returns", {}) # type: ignore
         func_specs[name] = FunctionSpec(
-            name    = name,
+            name    = name, # type: ignore
             returns = ReturnSpec(
-                type               = ret_raw.get("type"),
-                adds               = ret_raw.get("adds", []),
-                removes            = ret_raw.get("removes", []),
-                propagate_args     = ret_raw.get("propagate_args", False),
-                dynamic_if_unknown = ret_raw.get("dynamic_if_unknown", False),
+                type               = ret_raw.get("type"),                       # type: ignore
+                adds               = ret_raw.get("adds", []),                   # type: ignore
+                removes            = ret_raw.get("removes", []),                # type: ignore
+                propagate_args     = ret_raw.get("propagate_args", False),      # type: ignore
+                dynamic_if_unknown = ret_raw.get("dynamic_if_unknown", False),  # type: ignore
             ),
-            produces_capability = spec.get("produces_capability"),
+            produces_capability = spec.get("produces_capability"), # type: ignore
         )
 
-    # ── Operators ─────────────────────────────────────────────────────────────
+    # Operators
     op_defs: Dict[str, OperatorDef] = {}
-    for name, spec in (raw.get("operators") or {}).items():
+    for name, spec in (raw.get("operators") or {}).items(): # type: ignore
         op_defs[name] = OperatorDef(
-            name       = name,
-            propagate  = spec.get("propagate", False),
-            refinement = spec.get("refinement"),
+            name       = name,                          # type: ignore
+            propagate  = spec.get("propagate", False),  # type: ignore
+            refinement = spec.get("refinement"),        # type: ignore
         )
 
-    # ── Refinements ───────────────────────────────────────────────────────────
+    # Refinements
     ref_defs: Dict[str, RefinementDef] = {}
-    for name, spec in (raw.get("refinements") or {}).items():
-        eff_raw = spec.get("effect", {})
+    for name, spec in (raw.get("refinements") or {}).items(): # type: ignore
+        eff_raw: Dict[str, Any] = spec.get("effect", {}) # type: ignore
         ref_defs[name] = RefinementDef(
-            name    = name,
-            pattern = spec.get("pattern"),
+            name    = name,                 # type: ignore
+            pattern = spec.get("pattern"),  # type: ignore
             effect  = RefinementEffect(
-                remove      = eff_raw.get("remove", []),
-                add         = eff_raw.get("add", []),
-                narrow_type = eff_raw.get("narrow_type", False),
+                remove      = eff_raw.get("remove", []),         # type: ignore
+                add         = eff_raw.get("add", []),            # type: ignore
+                narrow_type = eff_raw.get("narrow_type", False), # type: ignore
             ),
         )
 
-    # ── Queries ───────────────────────────────────────────────────────────────
+    # Queries
     query_list: List[QueryDef] = []
-    for name, spec in (raw.get("queries") or {}).items():
-        when = spec.get("when", {})
+    for name, spec in (raw.get("queries") or {}).items(): # type: ignore
+        when: Dict[str, Any] = spec.get("when", {}) # type: ignore
         query_list.append(QueryDef(
-            name      = name,
+            name      = name, # type: ignore
             condition = QueryCondition(
-                capability     = when.get("capability", ""),
-                argument_has   = when.get("argument_has", []),
-                argument_lacks = when.get("argument_lacks", []),
-                origin_has     = when.get("origin_has", []),
-                type_is        = when.get("type_is", []),
+                capability     = when.get("capability", ""),     # type: ignore
+                argument_has   = when.get("argument_has", []),   # type: ignore
+                argument_lacks = when.get("argument_lacks", []), # type: ignore
+                origin_has     = when.get("origin_has", []),     # type: ignore
+                type_is        = when.get("type_is", []),        # type: ignore
             ),
-            severity = spec.get("severity", "info"),
+            severity = spec.get("severity", "info"), # type: ignore
         ))
 
     return SchemaBundle(

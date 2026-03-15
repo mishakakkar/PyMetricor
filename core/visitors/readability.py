@@ -21,14 +21,19 @@ def _ResolveScope(node: nodes.NodeNG, name: str) -> nodes.NodeNG:
     is_global: bool   = False
     is_nonlocal: bool = False
 
-    if getattr(current_scope, 'body', None):
-        for child in current_scope.body: # type: ignore
-            if isinstance(child, nodes.Global) and name in child.names:
-                is_global = True
-                break
-            if isinstance(child, nodes.Nonlocal) and name in child.names:
-                is_nonlocal = True
-                break
+    body: List[nodes.NodeNG] = (
+        getattr(current_scope, 'body', [])
+        if not isinstance(current_scope, nodes.Lambda)
+        else []
+    )
+
+    for child in body:
+        if isinstance(child, nodes.Global) and name in child.names:
+            is_global = True
+            break
+        if isinstance(child, nodes.Nonlocal) and name in child.names:
+            is_nonlocal = True
+            break
 
     if is_global:
         return node.root()

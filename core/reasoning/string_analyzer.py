@@ -1,7 +1,5 @@
-"""
-engine/string_analyzer.py
-
-Recursive string literal analysis — astroid edition.
+'''
+Recursive string literal analysis.
 
 Uses astroid.builder.parse() to parse embedded string literals so the same
 interpreter and node types are used throughout. No stdlib ast anywhere.
@@ -21,29 +19,25 @@ Solution:
     the query system evaluates them at the outer call site.
 
     Recursion is bounded by MAX_DEPTH (default 5).
-"""
+'''
+
+# My stuff
+from .queries     import SEVERITY_RANK, EvaluateAll, Finding
+from .loader      import SchemaBundle
+from .state       import CapabilityRecord
 
 # Python stuff
-from dataclasses import dataclass, field
-from typing      import TYPE_CHECKING, List, Optional, Set
-from astroid     import nodes # type: ignore
+from dataclasses  import dataclass, field
+from typing       import List, Optional, Set
+from astroid      import nodes, builder  # type: ignore
 
-if TYPE_CHECKING:
-    from .loader  import SchemaBundle
-    from .queries import Finding
-    from .state   import CapabilityRecord
-
-# Constants
+# vvv Constants vvv
 MAX_DEPTH: int = 5
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# String Analysis Result
-# ─────────────────────────────────────────────────────────────────────────────
-
+# vvv String Analysis Result vvv
 @dataclass
 class StringAnalysisResult:
-    """Capabilities and findings discovered by recursively analyzing a string literal."""
+    '''Capabilities and findings discovered by recursively analyzing a string literal.'''
     depth:           int
     source_fragment: str
     outer_call_name: str                          = ""
@@ -53,35 +47,32 @@ class StringAnalysisResult:
 
     @property
     def AllFindings(self) -> List["Finding"]:
-        """Flatten findings from this level and all nested levels."""
+        '''Flatten findings from this level and all nested levels.'''
         result: List[Finding] = list(self.findings)
         for n in self.nested:
             result.extend(n.AllFindings)
+
         return result
 
     @property
     def WorstSeverity(self) -> Optional[str]:
-        from .queries import SEVERITY_RANK
-        all_f = self.AllFindings
+        all_f: List[Finding] = self.AllFindings
         if not all_f:
             return None
+
         return max(all_f, key=lambda f: SEVERITY_RANK.get(f.severity, 0)).severity
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Analysis
-# ─────────────────────────────────────────────────────────────────────────────
-
+# vvv Analysis vvv
 def AnalyzeStringLiteral(
     value:           str,
-    schema:          "SchemaBundle",
+    schema:          SchemaBundle,
     depth:           int = 0,
     outer_call_name: str = "",
 ) -> Optional[StringAnalysisResult]:
-    """
+    '''
     Try to parse value as Python source with astroid and run a sub-analysis.
     Returns None if not valid Python, empty/trivial, or depth exceeded.
-    """
+    '''
     if depth >= MAX_DEPTH:
         return None
 
@@ -91,7 +82,6 @@ def AnalyzeStringLiteral(
 
     # Parse with astroid so the same interpreter and node types are used throughout
     try:
-        from astroid import builder, nodes
         module = builder.parse(value)
     except Exception:
         return None
@@ -99,8 +89,8 @@ def AnalyzeStringLiteral(
     if not module.body:
         return None
 
-    # Skip plain string expressions — "hello world" parses as Expr(Const(...)) but
-    # is not executable code worth analyzing
+    # Skip plain string expressions. "hello world" parses as Expr(Const(...))-
+    # -but is not executable code worth analyzing
     if (
         len(module.body) == 1
         and isinstance(module.body[0], nodes.Expr)
@@ -108,15 +98,14 @@ def AnalyzeStringLiteral(
     ):
         return None
 
-    # Run full sub-analysis
+    # Doing it in global space will not work due to circular import
     from .interpreter import Interpreter
-    from .queries      import EvaluateAll
 
-    interp   = Interpreter(schema)
-    caps     = interp.Analyze(module)
-    findings = EvaluateAll(caps, schema)
+    interp:   Interpreter         = Interpreter(schema)
+    caps:     List[CapabilityRecord] = interp.Analyze(module)
+    findings: List[Finding]          = EvaluateAll(caps, schema)
 
-    result = StringAnalysisResult(
+    result: StringAnalysisResult = StringAnalysisResult(
         depth           = depth,
         source_fragment = value[:120] + ("..." if len(value) > 120 else ""),
         outer_call_name = outer_call_name,
@@ -124,21 +113,16 @@ def AnalyzeStringLiteral(
         findings        = findings,
     )
 
-    # Recurse into exec/eval calls found inside this string's AST
     result.nested.extend(_WalkForStringLiterals(module, schema, depth + 1))
     return result
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Internals
-# ─────────────────────────────────────────────────────────────────────────────
-
+# vvv Internals vvv
 def _WalkForStringLiterals(
-    module: "nodes.Module",  # type: ignore
-    schema: "SchemaBundle",
+    module: nodes.Module,
+    schema: SchemaBundle,
     depth:  int,
 ) -> List[StringAnalysisResult]:
-    """Walk an astroid Module and recursively analyze string literals passed to exec/eval/compile."""
+    '''Walk an astroid Module and recursively analyze string literals passed to exec/eval/compile.'''
     if depth >= MAX_DEPTH:
         return []
 
@@ -146,7 +130,7 @@ def _WalkForStringLiterals(
     exec_eval_names: Set[str]                   = {"exec", "eval", "compile", "execfile"}
 
     for call_node in module.nodes_of_class(nodes.Call):
-        fname = ""
+        fname: str = ""
         if isinstance(call_node.func, nodes.Name):
             fname = call_node.func.name
         elif isinstance(call_node.func, nodes.Attribute):
@@ -157,7 +141,7 @@ def _WalkForStringLiterals(
 
         for arg in call_node.args:
             if isinstance(arg, nodes.Const) and isinstance(arg.value, str):
-                sub = AnalyzeStringLiteral(arg.value, schema, depth, fname)
+                sub: Optional[StringAnalysisResult] = AnalyzeStringLiteral(arg.value, schema, depth, fname)
                 if sub is not None:
                     results.append(sub)
 

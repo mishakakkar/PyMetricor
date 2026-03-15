@@ -1,6 +1,4 @@
-"""
-engine/state.py
-
+'''
 Abstract state model.
 
 Each variable:
@@ -8,27 +6,23 @@ Each variable:
 
 Each call site:
   { capability_used, call_name, argument_state, line }
-"""
+'''
 
 # Python stuff
 from dataclasses import dataclass, field
 from typing      import Dict, FrozenSet, List, Optional
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Abstract Value
-# ─────────────────────────────────────────────────────────────────────────────
-
+# vvv Abstract Value vvv
 @dataclass(frozen=True)
 class AbstractValue:
-    """
+    '''
     Abstract representation of a single runtime value.
 
     type_set     : which abstract types this value could have
     property_set : current lattice element (set of property names)
     origin_set   : provenance strings for reporting
     source_line  : where this value was first introduced
-    """
+    '''
     type_set:     FrozenSet[str] = field(default_factory=frozenset)  # type: ignore
     property_set: FrozenSet[str] = field(default_factory=frozenset)  # type: ignore
     origin_set:   FrozenSet[str] = field(default_factory=frozenset)  # type: ignore
@@ -36,7 +30,7 @@ class AbstractValue:
 
     # vvv Lattice Operations vvv
     def join(self, other: "AbstractValue") -> "AbstractValue":
-        """Merge two abstract values at a control-flow join point."""
+        '''Merge two abstract values at a control-flow join point.'''
         return AbstractValue(
             type_set     = self.type_set     | other.type_set,
             property_set = self.property_set | other.property_set,
@@ -93,7 +87,6 @@ class AbstractValue:
         parts.append(f"line={self.source_line}")
         return f"Value({', '.join(parts)})"
 
-
 # vvv Canonical Constructors vvv
 def make_constant(type_name: str = "", line: int = 0) -> AbstractValue:
     types: FrozenSet[str] = frozenset({type_name}) if type_name else frozenset()
@@ -121,49 +114,41 @@ def make_unknown(line: int = 0) -> AbstractValue:
     )
 
 def make_bottom(line: int = 0) -> AbstractValue:
-    """⊥ — no information at all."""
+    '''⊥ — no information at all.'''
     return AbstractValue(source_line=line)
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Capability Record
-# ─────────────────────────────────────────────────────────────────────────────
-
+# vvv Capability Record vvv
 @dataclass
 class CapabilityRecord:
-    """Records a single capability use at a call site."""
+    '''Records a single capability use at a call site.'''
     capability_used: str
     call_name:       str
     argument_state:  List[AbstractValue]
     line:            int
 
     def argument_lacks(self, props: List[str]) -> bool:
-        """True if NO argument carries ANY of the listed properties."""
+        '''True if NO argument carries ANY of the listed properties.'''
         return not any(av.has_any_prop(props) for av in self.argument_state)
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Environment
-# ─────────────────────────────────────────────────────────────────────────────
-
+# vvv Environment vvv
 class Environment:
-    """
+    '''
     Maps variable names → AbstractValue.
     join() returns a new merged Environment; set() mutates in-place for
     performance during the forward pass.
-    """
+    '''
     def __init__(self, bindings: Optional[Dict[str, AbstractValue]] = None) -> None:
         self._env: Dict[str, AbstractValue] = dict(bindings or {})
 
     def get(self, name: str) -> AbstractValue:
-        """Return value for name, or DYNAMIC if not bound."""
+        '''Return value for name, or DYNAMIC if not bound.'''
         return self._env.get(name, make_unknown())
 
     def set(self, name: str, value: AbstractValue) -> None:
         self._env[name] = value
 
     def join(self, other: "Environment") -> "Environment":
-        """Merge two environments at a control-flow join point."""
+        '''Merge two environments at a control-flow join point.'''
         all_names = set(self._env) | set(other._env)
         merged: Dict[str, AbstractValue] = {
             name: self._env.get(name, make_unknown()).join(other._env.get(name, make_unknown()))

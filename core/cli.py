@@ -110,13 +110,13 @@ def PrintResults(
     depth:           int,
     top_metrics:     int,
 ) -> None:
-    """
+    '''
     Print the full results panel:
       - Header with file/error counts
       - Overall score + section breakdown
       - Worst N files with per-section breakdown
       - Top M globally worst metrics
-    """
+    '''
     files: List[FileContext] = ctx.GetFileOutputs()
     file_count: int          = len(files)
     error_count: int         = sum(1 for f in files if f.HasErrors())
@@ -287,7 +287,7 @@ def PrintJSON(
 
 # vvv Helpers vvv
 def _RelPath(path: str) -> str:
-    """Return path relative to cwd if possible, otherwise absolute."""
+    '''Return path relative to cwd if possible, otherwise absolute.'''
     try:
         return os.path.relpath(path)
     except ValueError:

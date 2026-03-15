@@ -256,13 +256,13 @@ class InheritanceDepth(BaseVisitor):
         )
 
 class ExceptionHygiene(BaseVisitor):
-    """
+    '''
     This visitor flags the following four anti-patterns as violations:
     1. Bare except clauses (e.g., `except:`).
     2. Catching broad exceptions (`Exception` or `BaseException`).
     3. Raising broad exceptions (`Exception` or `BaseException`).
     4. Swallowing exceptions (an `except` block containing only `pass` or `...`).
-    """
+    '''
     __slots__ = (
         "_max_allowed_violations",
         "_violations",
@@ -342,7 +342,7 @@ class ExceptionHygiene(BaseVisitor):
         )
 
 class ClassComplexity(BaseVisitor):
-    """
+    '''
     Composite complexity score for each ClassDef, built from three dimensions:
 
       1. Public method count  — methods whose names do not start with '_'.
@@ -362,7 +362,7 @@ class ClassComplexity(BaseVisitor):
     summed before applying sensitivity scaling so that a class that is
     simultaneously wide, attribute-heavy, and multi-inherited is penalised
     proportionally harder than one that violates only a single dimension.
-    """
+    '''
     __slots__ = (
         "_max_feasible_methods",
         "_max_feasible_attributes",

@@ -122,7 +122,7 @@ class S0TokenScan(BasePipelineStage):
 
             # Docstring state check
             inside_docstring_body: bool = in_docstring
-            for delim in ["'''", '"""']:
+            for delim in ["'''", "'''"]:
                 if delim in s:
                     # Closing existing docstring
                     if in_docstring and doc_delimiter == delim:

@@ -175,9 +175,9 @@ class RedundantCodeVisitor(BaseVisitor):
 
     # vvv Internal Checks vvv
     def _CheckIdentityComprehension(self, node: nodes.NodeNG) -> None:
-        """
+        '''
         Flags: [x for x in y], {x for x in y}, (x for x in y)
-        """
+        '''
         if not isinstance(node, (nodes.ListComp, nodes.SetComp, nodes.GeneratorExp)):
             return
 
@@ -195,9 +195,9 @@ class RedundantCodeVisitor(BaseVisitor):
                 self._violations += 1
 
     def _CheckRedundantFullSlicing(self, node: nodes.NodeNG) -> None:
-        """
+        '''
         Flags: my_list[:]
-        """
+        '''
         if not isinstance(node, nodes.Subscript):
             return
 
@@ -208,12 +208,12 @@ class RedundantCodeVisitor(BaseVisitor):
                 self._violations += 1
 
     def _CheckRedundantCasting(self, node: nodes.NodeNG) -> None:
-        """
+        '''
         Dynamically flags redundant casts for all Python built-in types.
         Detects: 
         1. Nested identical casts: frozenset(frozenset(x)), int(int(x))
         2. Literal / Variable to self casts: complex(1j), float(5.0), list([])
-        """
+        '''
         if not isinstance(node, nodes.Call):
             return
 
@@ -284,9 +284,9 @@ class RedundantCodeVisitor(BaseVisitor):
                 pass
 
     def _CheckUnnecessaryUnpacking(self, node: nodes.NodeNG) -> None:
-        """
+        '''
         Flags: [*iterable] or {**mapping}
-        """
+        '''
         # Check List/Set Unpacking: [*x]
         if isinstance(node, (nodes.List, nodes.Set)):
             if len(node.elts) == 1 and isinstance(node.elts[0], nodes.Starred):
@@ -572,9 +572,9 @@ class DeadCodeVisitor(BaseVisitor):
 
     @override
     def Leave(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
-        """
+        '''
         Called when exiting a node. Triggers scope analysis for the scope we just finished.
-        """
+        '''
         if isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
             self._PopScope(scope_type=self.SCOPE_FUNCTION)
             self._method_first_param.pop()
@@ -604,12 +604,12 @@ class DeadCodeVisitor(BaseVisitor):
         self._scope_stack.append(Counter())
 
     def _PopScope(self, scope_type: int) -> None:
-        """
+        '''
         On scope exit, calculate violations.
 
         Args:
             scope_type: 'function', 'class', or 'module' determines strictness.
-        """
+        '''
         if not self._scope_stack:
             return
 
@@ -655,10 +655,10 @@ class DeadCodeVisitor(BaseVisitor):
                         self._violations += 1
 
     def _PreRegisterComprehensionTargets(self, target: nodes.NodeNG) -> None:
-        """
+        '''
         Pre-registers comprehension loop variables as already-used (count=1).
         Handles simple names (x) and tuple unpacking ((a, b) or (avg, w)).
-        """
+        '''
         if isinstance(target, nodes.AssignName):
             # Register at 0 first, then immediately mark as used
             self._RegisterDefinition(target.name)
@@ -670,10 +670,10 @@ class DeadCodeVisitor(BaseVisitor):
                 self._PreRegisterComprehensionTargets(elt) # type: ignore
 
     def _RegisterDefinition(self, name: str, is_import: bool = False) -> None:
-        """
+        '''
         NOTE: Import identifiers will start their counter from -1 to distinguish-
             -from other identifiers. Using them bumps it up to 1 directly, skipping 0
-        """
+        '''
         if not self._scope_stack:
             return
 
@@ -686,10 +686,10 @@ class DeadCodeVisitor(BaseVisitor):
             self._scope_stack[-1][name] = self.IMPORT_COUNTER if is_import else 0
 
     def _RegisterUse(self, name: str) -> None:
-        """
+        '''
         Registers a symbol usage. 
         Searches from current scope upwards (LEGB rule approx).
-        """
+        '''
         # Search scopes in reverse (nearest first)
         for scope in reversed(self._scope_stack):
             counter: Optional[int] = scope.get(name)
@@ -727,9 +727,9 @@ class DeadCodeVisitor(BaseVisitor):
         return base, full
 
     def _CheckUnreachableStatements(self, node: nodes.NodeNG) -> None:
-        """
+        '''
         Flags code immediately following return/break/continue/raise.
-        """
+        '''
         # Only check nodes that have a body list
         if not hasattr(node, 'body') or not isinstance(node.body, list): # type: ignore
             return
@@ -756,7 +756,9 @@ class DeadCodeVisitor(BaseVisitor):
                     terminal_found = True
 
     def _CheckDeadBranches(self, node: nodes.NodeNG) -> None:
-        """Flags 'if False:', 'while 0:', 'if []:'"""
+        '''
+        Flags 'if False:', 'while 0:', 'if []:'
+        '''
         if not isinstance(node, (nodes.If, nodes.While)):
             return
 
@@ -772,9 +774,9 @@ class DeadCodeVisitor(BaseVisitor):
                 self._AddBlockViolations(node.body)
 
     def _CheckShadowedExceptions(self, node: nodes.NodeNG) -> None:
-        """
+        '''
         Flags specific except blocks that appear after generic ones.
-        """
+        '''
         if not isinstance(node, nodes.Try):
             return
 
@@ -794,9 +796,9 @@ class DeadCodeVisitor(BaseVisitor):
                     catch_all_found = True
 
     def _CheckPointlessExpressions(self, node: nodes.NodeNG) -> None:
-        """
+        '''
         Flags self-assignments and floating literals.
-        """
+        '''
         # Self assignment: x = x
         if isinstance(node, nodes.Assign) and len(node.targets) == 1:
             target: nodes.NodeNG = node.targets[0]
