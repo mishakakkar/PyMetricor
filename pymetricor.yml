@@ -154,5 +154,5 @@ tuning:
   # -----------------------------------------
   security:
     sensitivity:
-      broken_cryptography: 0.7       # Penalty scaling for using deprecated/unsafe crypto functions/methods
-      arbitrary_code_execution: 0.6  # Penalty scaling for using exec/eval functions
+      broken_cryptography: 0.5       # Penalty scaling for using deprecated/unsafe crypto functions/methods
+      arbitrary_code_execution: 0.5  # Penalty scaling for using exec/eval functions

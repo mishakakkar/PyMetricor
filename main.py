@@ -1,34 +1,138 @@
 # My stuff
-from core   import Analyser, S0TokenScan, S1ASTScan
+from core   import Analyser, S0TokenScan, S1ASTScan, PrintResults, PrintJSON, PrintProgress, SetColorEnabled
 from config import Config
 
 # Python stuff
-from typing import List
+from typing import Callable, List, Optional
+import argparse
 import sys
 
-def Main(files: List[str]):
-    global_config: Config = Config() # This also initializes the singleton
+# vvv Helper Functions vvv
+def _BuildParser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog        = "pymetricor",
+        description = "PyMetricor - Python code quality analyser",
+        formatter_class = argparse.RawDescriptionHelpFormatter,
+        epilog = '''
+examples:
+  pymetricor src/                         analyse all .py files under src/
+  pymetricor main.py utils.py             analyse two specific files
+  pymetricor src/ --depth 5               show 5 worst files
+  pymetricor src/ --metrics 10            show 10 worst metrics
+  pymetricor src/ --quiet                 print score only
+  pymetricor src/ --json                  machine-readable JSON output
+  pymetricor src/ --no-color              disable ANSI colors (for pipes)
+        ''',
+    )
 
-    analyser: Analyser = Analyser([S0TokenScan(), S1ASTScan()])
-    ctx, has_errors = analyser.Run(files)
+    p.add_argument(
+        "paths",
+        nargs   = "+",
+        metavar = "PATH",
+        help    = "files or directories to analyse (.py files only, __init__.py excluded)",
+    )
+    p.add_argument(
+        "-d", "--depth",
+        type    = int,
+        default = 3,
+        metavar = "N",
+        help    = "show the N worst-scoring files in the report (default: 3)",
+    )
+    p.add_argument(
+        "-m", "--metrics",
+        type    = int,
+        default = 5,
+        metavar = "N",
+        help    = "show the N worst-scoring metrics globally (default: 5)",
+    )
+    p.add_argument(
+        "-q", "--quiet",
+        action  = "store_true",
+        help    = "print only the final score (no breakdown)",
+    )
+    p.add_argument(
+        "--json",
+        action  = "store_true",
+        help    = "output full results as JSON (suppresses all other output)",
+    )
+    p.add_argument(
+        "--no-color",
+        action  = "store_true",
+        help    = "disable ANSI color codes (auto-disabled when not a TTY)",
+    )
+    p.add_argument(
+        "--max-errors",
+        type    = int,
+        default = 10,
+        metavar = "N",
+        help    = "abort analysis after N file errors (default: 10)",
+    )
 
-    if has_errors:
-        ctx.PrettyPrintErrors()
+    return p
 
-    if ctx.aborted_analysis:
-        print("[PyMetricor]: Analysis aborted, no score was computed")
+# vvv Main Function vvv
+def Main(argv: List[str] = sys.argv[1:]) -> int:
+    parser: argparse.ArgumentParser = _BuildParser()
+    args: argparse.Namespace = parser.parse_args(argv)
+
+    # Auto-disable color when stdout is not a TTY or --no-color is set
+    use_color: bool = not args.no_color and sys.stdout.isatty()
+    SetColorEnabled(use_color)
+
+    global_config: Config = Config()
+
+    # Build section info from config (order must match Section enum)
+    section_weights: List[float] = [
+        global_config.metrics.weights.sections.readability,
+        global_config.metrics.weights.sections.efficiency,
+        global_config.metrics.weights.sections.maintainability,
+        global_config.metrics.weights.sections.security,
+    ]
+    section_names: List[str] = [
+        "Readability",
+        "Efficiency",
+        "Maintainability",
+        "Security",
+    ]
+
+    # Progress callback - suppressed in quiet/json modes or non-TTY stderr
+    progress_cb: Optional[Callable[[int, int, str], None]] = None
+    if not args.quiet and not args.json and sys.stderr.isatty():
+        progress_cb = PrintProgress
+
+    analyser: Analyser = Analyser([S0TokenScan(), S1ASTScan()], max_file_errors=args.max_errors)
+    ctx, has_errors = analyser.Run(args.paths, progress_callback=progress_cb)
+
+    if ctx.aborted_analysis and not args.json:
+        print("[PyMetricor]: Analysis aborted - too many file errors", file=sys.stderr)
+        if has_errors:
+            ctx.PrettyPrintErrors()
+
+        return 1
+
+    final_score: float = ctx.ComputeFinalScore(section_weights)
+
+    # Output modes
+    if args.json:
+        PrintJSON(ctx, final_score, section_weights, section_names)
+
+    elif args.quiet:
+        print(f"{final_score:.2f}")
+
     else:
-        print(f"[PyMetricor]: Computed score {"(with errors)" if has_errors else ''}"
-              f": {ctx.ComputeFinalScore([
-                    global_config.metrics.weights.sections.readability,
-                    global_config.metrics.weights.sections.efficiency,
-                    global_config.metrics.weights.sections.maintainability,
-                    global_config.metrics.weights.sections.security
-                ])}")
+        PrintResults(
+            ctx,
+            final_score,
+            section_weights,
+            section_names,
+            depth       = max(1, args.depth),
+            top_metrics = max(1, args.metrics),
+        )
+        if has_errors:
+            ctx.PrettyPrintErrors()
 
+    return 1 if has_errors else 0
+
+# Driver
 if __name__ == "__main__":
-    files: List[str] = sys.argv[1:]
-    if not files:
-        print("Usage: python main.py [...]")
-    else:
-        Main(files)
+    sys.exit(Main())

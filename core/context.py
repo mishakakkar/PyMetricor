@@ -7,7 +7,7 @@ from config       import Config, ConfigNamespace
 
 # Python stuff
 from dataclasses  import dataclass
-from typing       import List, TextIO, Optional, Iterator
+from typing       import List, TextIO, Optional, Iterator, Tuple
 from contextlib   import contextmanager
 from math         import log1p, isclose
 
@@ -137,8 +137,8 @@ class FileContext:
         self._ast_nodes = count
 
     #   Getters
-    def GetSectionScore(self, section: Section) -> float:
-        return self._section_scores[section]
+    def GetSectionScore(self, section: Section | int) -> float:
+        return self._section_scores[int(section)]
 
     def GetReadabilityScore(self, metric: ReadabilityMetric) -> List[SignalContext]:
         return self._readability[metric]
@@ -151,6 +151,27 @@ class FileContext:
 
     def GetSecurityScore(self, metric: SecurityMetric) -> List[SignalContext]:
         return self._security[metric]
+
+    def GetAllMetricScores(self) -> List[Tuple[str, float]]:
+        '''
+        Returns (metric_name, score) for every metric across all four sections.
+        Only meaningful after the file has been fully processed (signals added).
+        '''
+        scores: List[Tuple[str, float]] = []
+
+        for metric, signals in zip(ReadabilityMetric, self._readability):
+            scores.append((metric.name, self._ComputeMetricScore(signals)))
+
+        for metric, signals in zip(EfficiencyMetric, self._efficiency):
+            scores.append((metric.name, self._ComputeMetricScore(signals)))
+
+        for metric, signals in zip(MaintainabilityMetric, self._maintainability):
+            scores.append((metric.name, self._ComputeMetricScore(signals)))
+
+        for metric, signals in zip(SecurityMetric, self._security):
+            scores.append((metric.name, self._ComputeMetricScore(signals)))
+
+        return scores
 
     #   Errors
     def HasErrors(self) -> bool:
@@ -191,14 +212,6 @@ class FileContext:
         NOTE: No error checking for weights is done here.
               Assuming the input fed to this will always be correct as this is an internal function.
         '''
-
-        # DEBUG
-        for enum, metric in zip(ReadabilityMetric, self._readability):
-            print(enum.name, ' : ', metric)
-        for enum, metric in zip(EfficiencyMetric, self._efficiency):
-            print(enum.name, ' : ', metric)
-        for enum, metric in zip(MaintainabilityMetric, self._maintainability):
-            print(enum.name, ' : ', metric)
 
         # READABILITY
         self._section_scores[Section.READABILITY] = sum(
@@ -341,6 +354,12 @@ class ProjectContext:
         )
 
         return self._final_score
+
+    def GetFileOutputs(self) -> List[FileContext]:
+        '''
+        Return all per-file analysis results.
+        '''
+        return self._file_outputs
 
     def PrettyPrintErrors(self):
         for file_ctx in self._file_outputs:

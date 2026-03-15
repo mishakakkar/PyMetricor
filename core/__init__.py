@@ -4,6 +4,7 @@ from .context              import FileContext, ProjectContext
 from .enums                import Section, ReadabilityMetric, EfficiencyMetric, MaintainabilityMetric
 from .stages.s0_token_scan import S0TokenScan
 from .stages.s1_ast_scan   import S1ASTScan
+from .cli                  import PrintResults, PrintJSON, PrintProgress, SetColorEnabled
 
 __all__ = [
     "Analyser",
@@ -15,4 +16,8 @@ __all__ = [
     "ReadabilityMetric",
     "EfficiencyMetric",
     "MaintainabilityMetric",
+    "PrintResults",
+    "PrintJSON",
+    "PrintProgress",
+    "SetColorEnabled"
 ]

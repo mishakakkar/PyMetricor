@@ -161,7 +161,6 @@ class RedundantCodeVisitor(BaseVisitor):
         duplication_penalty: int = 0
         for _, occurrences in self._seen_hashes.items():
             if len(occurrences) > 1:
-                print(occurrences)
                 duplication_penalty += (len(occurrences) - 1)
 
         total_violations: int = self._violations + duplication_penalty

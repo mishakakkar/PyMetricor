@@ -13,7 +13,6 @@ class F(I):
     def E(self) -> int:
         return 10
 
-def E():
-    return HELLO + x + int(sys.argv[0])
-
-print(E())
+x: str = "os"
+cmd: str = x + ".getcwd()"
+exec("a = input(); exec(a)")

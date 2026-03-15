@@ -1,7 +1,7 @@
 # Python stuff
 import logging
 import sys
-from typing import Tuple, Any, cast
+from typing import TextIO, Tuple, Any, cast
 
 class CustomLogger(logging.Logger):
     def Critical(self, msg: str, *args: Tuple[Any], **kwargs: Any) -> None:
@@ -24,15 +24,14 @@ class CustomLogger(logging.Logger):
         super().debug(msg, *args, **kwargs)
 
 # Setup function
-
 def InitLogger(name: str = "PyMetricor_Logger") -> CustomLogger:
     logging.setLoggerClass(CustomLogger)
 
-    logger = cast(CustomLogger, logging.getLogger(name))
+    logger: CustomLogger = cast(CustomLogger, logging.getLogger(name))
     logger.setLevel(logging.INFO)
 
     if not logger.handlers:
-        console = logging.StreamHandler(sys.stderr)
+        console: logging.StreamHandler[TextIO | Any] = logging.StreamHandler(sys.stderr)
         console.setFormatter(
             logging.Formatter(
                 "[%(levelname)s] %(asctime)s - %(message)s",
