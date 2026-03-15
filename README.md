@@ -21,8 +21,9 @@ pip install -r requirements.txt
 ```
 
 Dependencies:
+- `xxhash` - Duplicate code detection
 - `astroid` - AST parsing and inference
-- `pyyaml` - PyMetricor configuration and Schema for Reasoning Engine
+- `PyYAML` - PyMetricor configuration and Schema for Reasoning Engine
 
 ## Configuration
 
