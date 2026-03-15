@@ -135,7 +135,7 @@ tuning:
     thresholds:
       max_parameter_bloat: 6        # Maximum feasible parameters per function/method
       max_function_length: 200      # Maximum feasible function length (in terms of LOC)
-      max_inheritance_depth: 3      # Maximum feasible inheritance depth for classes
+      max_inheritance_depth: 5      # Maximum feasible inheritance depth for classes
       max_exception_violations: 2   # Maximum (try-except) exception violations before penalty applies
       max_class_methods: 10         # Maximum feasible number of methods in a class before complexity penalties apply
       max_class_attributes: 10      # Maximum feasible number of attributes in a class before complexity penalties apply

@@ -10,18 +10,18 @@ import sys
 # vvv Helper Functions vvv
 def _BuildParser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog        = "pymetricor",
+        prog        = "python main.py",
         description = "PyMetricor - Python code quality analyser",
         formatter_class = argparse.RawDescriptionHelpFormatter,
         epilog = '''
 examples:
-  pymetricor src/                         analyse all .py files under src/
-  pymetricor main.py utils.py             analyse two specific files
-  pymetricor src/ --depth 5               show 5 worst files
-  pymetricor src/ --metrics 10            show 10 worst metrics
-  pymetricor src/ --quiet                 print score only
-  pymetricor src/ --json                  machine-readable JSON output
-  pymetricor src/ --no-color              disable ANSI colors (for pipes)
+  python main.py src/                         analyse all .py files under src/
+  python main.py dummy.py utils.py            analyse two specific files
+  python main.py src/ --depth 5               show 5 worst files
+  python main.py src/ --metrics 10            show 10 worst metrics
+  python main.py src/ --quiet                 print score only
+  python main.py src/ --json                  machine-readable JSON output
+  python main.py src/ --no-color              disable ANSI colors (for pipes)
         ''',
     )
 
