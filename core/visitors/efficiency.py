@@ -81,6 +81,10 @@ class ComplexityVisitor(BaseVisitor):
             SignalContext(final_score, 1.0)
         )
 
+        # Reset for future use
+        self._decisions      = 0
+        self._function_count = 0
+
 class RedundantCodeVisitor(BaseVisitor):
     '''
     Detects:
@@ -172,6 +176,10 @@ class RedundantCodeVisitor(BaseVisitor):
             EfficiencyMetric.REDUNDANT_CODE,
             SignalContext(final_score, 1.0)
         )
+
+        # Reset for future use
+        self._violations  = 0
+        self._seen_hashes = defaultdict(list)
 
     # vvv Internal Checks vvv
     def _CheckIdentityComprehension(self, node: nodes.NodeNG) -> None:
@@ -598,6 +606,12 @@ class DeadCodeVisitor(BaseVisitor):
             EfficiencyMetric.DEAD_CODE,
             SignalContext(final_score, 1.0)
         )
+
+        # Reset for future use
+        self._violations          = 0
+        self._scope_stack         = []
+        self._class_stack         = []
+        self._method_first_param  = []
 
     # vvv Internal Functions vvv
     def _PushScope(self) -> None:

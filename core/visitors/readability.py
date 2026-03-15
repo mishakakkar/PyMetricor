@@ -1,5 +1,5 @@
 # My stuff
-from core.context   import FileContext, SignalContext
+from core.context   import FileContext, MetricExplanation, OffenderContext, SignalContext
 from core.enums     import ReadabilityMetric
 from core.interface import BaseVisitor
 from utils.pattern  import *
@@ -8,7 +8,7 @@ from config         import Config, ConfigNamespace
 
 # Python stuff
 from astroid        import nodes # type: ignore
-from typing         import Any, Dict, List, Optional, Set, Type, Pattern, override
+from typing         import Any, Dict, List, Optional, Set, Tuple, Type, Pattern, override
 from collections    import Counter
 from math           import exp
 
@@ -69,12 +69,12 @@ class NestingVisitor(BaseVisitor):
         self._k_nesting_sensitivity: float = self._readability_tuning.sensitivity.nesting_depth
 
         # vvv Internals vvv
-        self._excessive_depths: List[int]  = []
+        self._excessive_depths: List[Tuple[int, int]]  = [] # (depth, line)
 
     @override
-    def Visit(self, _: nodes.NodeNG, depth: int) -> None: # type: ignore
+    def Visit(self, node: nodes.NodeNG, depth: int) -> None:
         if depth > self._max_feasible_nesting:
-            self._excessive_depths.append(depth)
+            self._excessive_depths.append((depth, node.lineno or 0))
 
     @override
     def Leave(self, _: nodes.NodeNG, __: int) -> None: # type: ignore
@@ -86,13 +86,36 @@ class NestingVisitor(BaseVisitor):
         if self._excessive_depths:
             penalty = sum(
                 (d - self._max_feasible_nesting) / self._max_feasible_nesting 
-                for d in self._excessive_depths
+                for d, _ in self._excessive_depths
             ) * self._k_nesting_sensitivity
 
         ctx.AddReadabilitySignal(
             ReadabilityMetric.NESTING_DEPTH,
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
+
+        # Build explanation: top 3 worst depths
+        if self._excessive_depths:
+            worst: List[Tuple[int, int]] = sorted(self._excessive_depths, key=lambda x: -x[0])[:3]
+            avg_depth: float = sum(d for d, _ in self._excessive_depths) / len(self._excessive_depths)
+
+            ctx.SetMetricExplanation("NESTING_DEPTH", MetricExplanation(
+                summary   = f"avg depth {avg_depth:.1f}, max allowed is {self._max_feasible_nesting}."
+                            f"{len(self._excessive_depths)} violation(s).",
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"depth {depth}",
+                        severity = "high" if depth > self._max_feasible_nesting + 2 else "medium",
+                    )
+                    for depth, line in worst
+                ],
+                fix = "Flatten deeply nested logic into named helper functions.",
+            ))
+
+        # Reset for future use
+        self._excessive_depths = []
 
 class StyleVisitor(BaseVisitor):
     __slots__ = (
@@ -121,6 +144,7 @@ class StyleVisitor(BaseVisitor):
         self._seen_constants: Dict[nodes.NodeNG, Set[str]] = {}
         self._total_score: float = 0.0
         self._checked_count: int = 0
+        self._violations: List[Tuple[str, int, str, float]] = []  # (name, line, kind, match_pct)
 
     # vvv Main Functions vvv
     @override
@@ -129,6 +153,23 @@ class StyleVisitor(BaseVisitor):
         if score >= 0.0:
             self._total_score += score
             self._checked_count += 1
+
+            # Track violations for explanation (anything below 100% match)
+            if score < 100.0:
+                name: Optional[str] = _GetNodeName(node)
+                if not name and isinstance(node, nodes.AssignName):
+                    name = node.name
+                elif not name and isinstance(node, nodes.Attribute):
+                    name = node.attrname
+
+                kind: str = type(node).__name__
+                if isinstance(node, nodes.AssignName):
+                    kind = "variable"
+                elif isinstance(node, nodes.Attribute):
+                    kind = "instance_attr"
+
+                if name:
+                    self._violations.append((name, node.lineno or 0, kind, score))
 
     @override
     def Leave(self, _: nodes.NodeNG, __: int) -> None: # type: ignore
@@ -146,6 +187,36 @@ class StyleVisitor(BaseVisitor):
             ReadabilityMetric.IDENTIFIER_STYLE,
             SignalContext(max(0.0, 100 * exp(-score)), 1.0)
         )
+
+        if self._violations:
+            # Sort by worst match percentage first
+            worst: List[Tuple[str, int, str, float]] = sorted(
+                self._violations, key=lambda x: x[3]
+            )[:3]
+            total_violations: int = len(self._violations)
+
+            ctx.SetMetricExplanation("IDENTIFIER_STYLE", MetricExplanation(
+                summary   = (
+                    f"{total_violations} identifier(s) don't match the configured naming style. "
+                    f"{self._checked_count} total identifiers checked."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{name!r}  ({kind})",
+                        severity = "high" if match_pct == 0.0 else "medium",
+                    )
+                    for name, line, kind, match_pct in worst
+                ],
+                fix = "Rename identifiers to match the configured style (see identifier_style in pymetricor.yml).",
+            ))
+
+        # Reset for future use
+        self._seen_constants = {}
+        self._total_score    = 0.0
+        self._checked_count  = 0
+        self._violations     = []
 
     # vvv Internal Function vvv
     def _CalculateScore(self, node: nodes.NodeNG) -> float:
@@ -216,6 +287,7 @@ class DocstringVisitor(BaseVisitor):
         
         self._total_score: float = 0.0
         self._checked_count: int = 0
+        self._missing_docs: List[Tuple[str, int, str]] = []  # (name, line, kind)
 
     # vvv Main Functions vvv
     @override
@@ -224,6 +296,11 @@ class DocstringVisitor(BaseVisitor):
         if score >= 0.0:
             self._total_score += score
             self._checked_count += 1
+
+            # Track undocumented callables for explanation
+            if score == 0.0 and isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef, nodes.ClassDef)):
+                kind: str = "class" if isinstance(node, nodes.ClassDef) else "function"
+                self._missing_docs.append((node.name, node.lineno or 0, kind))
 
     @override
     def Leave(self, _: nodes.NodeNG, __: int) -> None: # type: ignore
@@ -241,6 +318,32 @@ class DocstringVisitor(BaseVisitor):
             ReadabilityMetric.COMMENT_DENSITY,
             SignalContext(max(0.0, 100 * exp(-penalty)), 1.0)
         )
+
+        if self._missing_docs:
+            worst: List[Tuple[str, int, str]] = self._missing_docs[:3]
+            total_missing: int = len(self._missing_docs)
+
+            ctx.SetMetricExplanation("COMMENT_DENSITY", MetricExplanation(
+                summary   = (
+                    f"{total_missing} function(s)/class(es) are missing docstrings out of "
+                    f"{self._checked_count} checked."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{name!r}  ({kind})",
+                        severity = "medium",
+                    )
+                    for name, line, kind in worst
+                ],
+                fix = "Add a docstring to every public function and class. At minimum include a one-line summary.",
+            ))
+
+        # Reset for future use
+        self._total_score   = 0.0
+        self._checked_count = 0
+        self._missing_docs  = []
 
     # vvv Internal Function vvv
     def _Analyze(self, node: nodes.NodeNG) -> float:
@@ -283,6 +386,7 @@ class DocstringVisitor(BaseVisitor):
         if args_to_check:
             if any(x in doc_lower for x in ('args:', 'arguments:', 'parameters:', 'params:')):
                 score += weights['param_section']
+
             mentioned_count: int = sum(1 for arg in args_to_check if arg in docstring)
             coverage: float = mentioned_count / len(args_to_check)
             score += (weights['param_coverage'] * coverage)
@@ -381,6 +485,24 @@ class ConsistencyVisitor(BaseVisitor):
             SignalContext(max(0.0, 100.0 * exp(-an_score)), 1.0)
         )
 
+        if an_score > 0.0 and self._annotation_counter:
+            antd:   int = self._annotation_counter.get('antd',   0)
+            unantd: int = self._annotation_counter.get('unantd', 0)
+            total:  int = antd + unantd
+            majority: str = "annotated" if antd >= unantd else "unannotated"
+
+            ctx.SetMetricExplanation("ANNOTATION_CONSISTENCY", MetricExplanation(
+                summary   = (
+                    f"{antd} annotated vs {unantd} unannotated assignments ({total} total). "
+                    f"File is inconsistently mixed, majority is {majority}."
+                ),
+                offenders = [],  # No line-level offenders, this is a file-wide ratio
+                fix       = (
+                    "Annotate all variables consistently. "
+                    "Either annotate everything or nothing - mixed usage scores poorly."
+                ),
+            ))
+
         # String Formatting Consistency
         sfc_score: float = 0.0
         if self._format_counter:
@@ -390,3 +512,32 @@ class ConsistencyVisitor(BaseVisitor):
             ReadabilityMetric.STRING_FORMATTING_CONSISTENCY,
             SignalContext(max(0.0, 100.0 * exp(-sfc_score)), 1.0)
         )
+
+        if sfc_score > 0.0 and self._format_counter:
+            # Sort styles by usage count descending
+            styles: List[Tuple[str, int]] = self._format_counter.most_common()
+            dominant: str                 = styles[0][0]
+            others: List[str]             = [s for s, _ in styles[1:] if _ > 0]
+
+            _STYLE_NAMES: Dict[str, str] = {
+                "fstring":       "f-strings",
+                "percent":       "%-formatting",
+                "format_method": ".format()",
+            }
+
+            dominant_name: str    = _STYLE_NAMES.get(dominant, dominant)
+            other_names:   str    = ", ".join(_STYLE_NAMES.get(o, o) for o in others)
+
+            ctx.SetMetricExplanation("STRING_FORMATTING_CONSISTENCY", MetricExplanation(
+                summary   = (
+                    f"Multiple string formatting styles in use: "
+                    f"{dominant_name} (dominant) mixed with {other_names}."
+                ),
+                offenders = [],  # No line-level offenders, entropy is file-wide
+                fix       = f"Standardise on one style. Prefer f-strings for new code.",
+            ))
+
+        # Reset for future use
+        self._annotation_counter = Counter()
+        self._format_counter     = Counter()
+        self._seen_assignments   = {}

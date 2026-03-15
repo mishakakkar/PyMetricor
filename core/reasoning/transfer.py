@@ -171,10 +171,9 @@ def TransferExpr(node: nodes.NodeNG, env: Environment, schema: SchemaBundle) -> 
 
     if isinstance(node, nodes.Dict):
         result = make_bottom(line)
-        for k in (node.keys or []): # type: ignore
-            if k: result = result.join(TransferExpr(k, env, schema)) # type: ignore
-
-        for v in node.values:
+        for k, v in node.items:
+            if k:
+                result = result.join(TransferExpr(k, env, schema)) # type: ignore
             result = result.join(TransferExpr(v, env, schema))
 
         return result.with_types("dict")

@@ -1,8 +1,8 @@
 # My stuff
-from .context import FileContext, ProjectContext
+from .context import FileContext, MetricExplanation, OffenderContext, ProjectContext
 
 # Python stuff
-from typing   import Any, Dict, List, Tuple
+from typing   import Any, Dict, List, Optional, Tuple
 import os
 import sys
 import json
@@ -19,8 +19,10 @@ _RESET: str  = "\033[0m"
 
 _BAR_WIDTH: int = 26
 
-_W: int        = 64
-_RULE_FAT: str = "━" * _W
+_W: int         = 64
+_RULE_FAT: str  = "━" * _W
+_RULE_THIN: str = "─" * _W
+_RULE_DOT: str  = "· " * (_W // 2)
 
 # vvv Flags vvv
 _use_color: bool = True
@@ -81,11 +83,79 @@ def _MetricRow(label: str, score: float, note: str = "", label_w: int = 30) -> s
         f"{note_str}"
     )
 
+def _PrintFileExplanations(fc: FileContext, n_worst: int = 3) -> None:
+    """
+    Print the worst N metric explanations for a single file.
+    Only metrics that have an explanation are shown.
+    Printed inline below the file's section scores when --explain is active.
+    """
+    _SEV_ORDER: Dict[str, int] = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+ 
+    # Collect all metrics that have an explanation, sorted worst first
+    candidates: List[Tuple[str, float, MetricExplanation]] = []
+    for metric_name, score in fc.GetAllMetricScores():
+        expl: Optional[MetricExplanation] = fc.GetMetricExplanation(metric_name)
+        if expl is not None:
+            candidates.append((metric_name, score, expl))
+ 
+    if not candidates:
+        print()
+        return
+ 
+    candidates.sort(key=lambda x: x[1])
+    worst: List[Tuple[str, float, MetricExplanation]] = candidates[:n_worst]
+ 
+    for metric_name, score, expl in worst:
+        # Metric header
+        print(f"    {_C(_DIM, _RULE_DOT)}")
+        print(
+            f"    {_C(_BOLD + _WHITE, metric_name.lower().ljust(24))}"
+            f"  {_Score(score)}"
+            f"  {_Bar(score)}"
+            f"{_Warn(score)}"
+        )
+        print()
+ 
+        # Reason
+        if expl.summary:
+            print(f"    {_C(_DIM, 'Reason')}   {expl.summary}")
+            print()
+ 
+        # Offenders
+        if expl.offenders:
+            top: List[OffenderContext] = sorted(
+                expl.offenders, key=lambda o: _SEV_ORDER.get(o.severity, 4)
+            )[:3]
+ 
+            print(f"    {_C(_DIM, 'Where')}")
+            for off in top:
+                sev_color: str = (
+                    _RED    if off.severity in ("critical", "high") else
+                    _YELLOW if off.severity == "medium"             else
+                    _DIM
+                )
+                # Truncate long detail strings cleanly at a word boundary
+                detail: str = off.detail
+                if len(detail) > 52:
+                    detail = detail[:49].rstrip() + "…"
+ 
+                print(
+                    f"      {_C(_DIM, '·')}  "
+                    f"{_C(sev_color, detail.ljust(54))}"
+                    f"  {_C(_DIM, f'line {off.line}')}"
+                )
+            print()
+ 
+        # Fix
+        if expl.fix:
+            print(f"    {_C(_DIM, 'Fix')}      {_C(_GREEN, expl.fix)}")
+ 
+        print()
+
 # vvv Progress (written to stderr so --json stays clean on stdout) vvv
 def PrintProgress(current: int, total: int, filepath: str) -> None:
-    bar_w: int  = 22
-    filled: int = round(current / total * bar_w) if total else 0
-    bar: str    = "█" * filled + "░" * (bar_w - filled)
+    filled: int = round(current / total * _BAR_WIDTH) if total else 0
+    bar: str    = "█" * filled + "░" * (_BAR_WIDTH - filled)
     name: str   = os.path.basename(filepath)
 
     if len(name) > 32:
@@ -100,7 +170,6 @@ def PrintProgress(current: int, total: int, filepath: str) -> None:
 
     sys.stderr.flush()
 
-
 # vvv Main Results Printer vvv
 def PrintResults(
     ctx:             ProjectContext,
@@ -109,13 +178,15 @@ def PrintResults(
     section_names:   List[str],
     depth:           int,
     top_metrics:     int,
+    explain:         bool = False,
 ) -> None:
     '''
     Print the full results panel:
       - Header with file/error counts
       - Overall score + section breakdown
       - Worst N files with per-section breakdown
-      - Top M globally worst metrics
+        (+ per-metric explanations inline when --explain is active)
+      - Top M globally worst metrics - always plain rows
     '''
     files: List[FileContext] = ctx.GetFileOutputs()
     file_count: int          = len(files)
@@ -184,7 +255,7 @@ def PrintResults(
 
         print(f"  {_C(_BOLD, f'#{rank}')}  {rel_path.ljust(46)}  {score_str}")
 
-        # Show all 4 sections sorted worst → best
+        # Sections sorted worst → best
         sections: List[Tuple[str, float]] = sorted(
             [(section_names[i], fc.GetSectionScore(i)) for i in range(n_sections)],
             key=lambda x: x[1],
@@ -193,12 +264,23 @@ def PrintResults(
         for sec_name, sec_score in sections:
             print(_SectionRow(f"    {sec_name.lower()}", sec_score, label_w=21))
 
-        print()
+        # Per-file metric explanations when --explain is active
+        # No extra blank line here - _PrintFileExplanations handles its own spacing
+        if explain:
+            print()
+            print(f"    {_C(_DIM, '┌─ why this file scored low')}")
+            _PrintFileExplanations(fc)
+        else:
+            print()
 
-    # Worst metrics (averaged across all files)
-    # Build: metric_name -> (avg_score, worst_file_path, worst_score)
+        if rank < shown_depth:
+            print(_C(_DIM, f"  {_RULE_THIN}"))
+            print()
+
+    # Worst metrics - always plain rows
+    # Global averages give orientation; explanations are only meaningful per-file
     metric_totals: Dict[str, List[float]] = {}
-    metric_worst:  Dict[str, Tuple[float, str]] = {}  # (worst_score, path)
+    metric_worst:  Dict[str, Tuple[float, str]] = {}
 
     for fc in files:
         for metric_name, score in fc.GetAllMetricScores():
@@ -210,7 +292,7 @@ def PrintResults(
 
     metric_avgs: List[Tuple[str, float, str]] = []
     for name, scores in metric_totals.items():
-        avg  = sum(scores) / len(scores)
+        avg: float = sum(scores) / len(scores)
         _, worst_file = metric_worst.get(name, (0.0, ""))
         metric_avgs.append((name, avg, worst_file))
 

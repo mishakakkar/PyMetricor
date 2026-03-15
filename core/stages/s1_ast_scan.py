@@ -102,7 +102,12 @@ class S1ASTScan(BasePipelineStage):
             children: List[nodes.NodeNG] = list(current_node.get_children())
             if children:
                 for child in reversed(children):
-                    increment: int = 1 if type(child) in self._block_nodes else 0
+                    is_elif: bool = (
+                        isinstance(child, nodes.If)
+                        and isinstance(current_node, nodes.If)
+                        and child in current_node.orelse
+                    )
+                    increment: int = 1 if (type(child) in self._block_nodes and not is_elif) else 0
                     stack.append((child, current_depth + increment, False))
 
         # Finalize metrics

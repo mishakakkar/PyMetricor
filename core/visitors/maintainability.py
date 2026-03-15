@@ -84,6 +84,10 @@ class ParameterBloat(BaseVisitor):
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
 
+        # Rest for future use
+        self._excessive_param_count = []
+        self._class_scopes          = 0
+
 class MethodReceiverNamingConsistency(BaseVisitor):
     __slots__ = (
         "_class_scopes",
@@ -154,6 +158,11 @@ class MethodReceiverNamingConsistency(BaseVisitor):
             SignalContext(max(0.0, score), 1.0)
         )
 
+        # Reset for future use
+        self._class_scopes  = 0
+        self._total_methods = 0
+        self._violations    = 0
+
 class FunctionLength(BaseVisitor):
     __slots__ = (
         "_max_feasible_length",
@@ -203,6 +212,9 @@ class FunctionLength(BaseVisitor):
             MaintainabilityMetric.FUNCTION_LENGTH,
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
+
+        # Reset for future use
+        self._excessive_lengths = []
 
 class InheritanceDepth(BaseVisitor):
     __slots__ = (
@@ -254,6 +266,9 @@ class InheritanceDepth(BaseVisitor):
             MaintainabilityMetric.INHERITANCE_DEPTH,
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
+
+        # Reset for future use
+        self._excessive_depths = []
 
 class ExceptionHygiene(BaseVisitor):
     '''
@@ -340,6 +355,9 @@ class ExceptionHygiene(BaseVisitor):
             MaintainabilityMetric.EXCEPTION_HYGIENE,
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
+
+        # Reset for future use
+        self._violations = 0
 
 class ClassComplexity(BaseVisitor):
     '''
@@ -469,3 +487,10 @@ class ClassComplexity(BaseVisitor):
             MaintainabilityMetric.CLASS_COMPLEXITY,
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
+
+        # Reset for future use
+        self._in_class_scope           = 0
+        self._current_method_count     = 0
+        self._current_attribute_names  = set()
+        self._current_base_count       = 0
+        self._class_penalties          = []

@@ -1,12 +1,12 @@
 # My stuff
-from core.context               import FileContext, SignalContext
+from core.context               import FileContext, MetricExplanation, OffenderContext, SignalContext
 from core.enums                 import SecurityMetric
 from core.interface             import BaseVisitor
 from config                     import Config, ConfigNamespace
 
 from core.reasoning.loader      import LoadSchema, SchemaBundle
 from core.reasoning.interpreter import Interpreter
-from core.reasoning.queries     import EvaluateAll, Finding
+from core.reasoning.queries     import EvaluateAll, Finding, SEVERITY_RANK
 
 # Python stuff
 from astroid  import nodes # type: ignore
@@ -22,6 +22,30 @@ _SCHEMA_BUNDLE: SchemaBundle = LoadSchema(Path(__file__).parent.parent.parent / 
 _RCE_CAPABILITIES:    frozenset[str] = frozenset({"INVOKE_DYNAMIC", "SPAWN_PROCESS", "PERFORM_REFLECTION"})
 _CRYPTO_CAPABILITIES: frozenset[str] = frozenset({"PERFORM_CRYPTO"})
 
+_SEVERITY_WEIGHT: Dict[str, float] = {
+    "info":     0.0,
+    "low":      0.1,
+    "medium":   1.0,
+    "high":     2.0,
+    "critical": 4.0,
+}
+
+_SEVERITY_MAP: Dict[str, str] = {
+    "critical": "high",
+    "high": "high",
+    "medium": "medium",
+    "low": "low",
+    "info": "low"
+}
+
+# Fix advice keyed by capability group
+_FIX_ADVICE: Dict[str, str] = {
+    "rce":    "Never pass user-controlled or dynamically-constructed strings to exec/eval/subproces/etc. "
+              "Use allowlists, parameterised commands, or restructure logic to avoid dynamic execution entirely.",
+    "crypto": "Replace MD5/SHA1 with a modern hash (SHA-256 or higher). "
+              "For password hashing use bcrypt, scrypt, or argon2 - never a raw digest.",
+}
+
 # vvv Main Visitor vvv
 class SecurityRiskVisitor(BaseVisitor):
     __slots__ = (
@@ -35,7 +59,7 @@ class SecurityRiskVisitor(BaseVisitor):
 
         # vvv Settings vvv
         self._k_crypto: float = _tuning.sensitivity.broken_cryptography
-        self._k_rce: float    = _tuning.sensitivity.arbitrary_code_execution
+        self._k_rce:    float = _tuning.sensitivity.arbitrary_code_execution
 
         # vvv Internals vvv
         self._module: Optional[nodes.Module] = None
@@ -57,6 +81,7 @@ class SecurityRiskVisitor(BaseVisitor):
             # Module never visited, emit worst-case scores
             ctx.AddSecuritySignal(SecurityMetric.ARBITRARY_CODE_EXECUTION, SignalContext(0.0, 1.0))
             ctx.AddSecuritySignal(SecurityMetric.BROKEN_CRYPTOGRAPHY,      SignalContext(0.0, 1.0))
+            self._module = None
             return
 
         # Run reasoning engine on the already-parsed astroid module
@@ -65,40 +90,79 @@ class SecurityRiskVisitor(BaseVisitor):
             _SCHEMA_BUNDLE,
         )
 
+        rce_findings:    List[Finding] = [f for f in findings if f.capability in _RCE_CAPABILITIES]
+        crypto_findings: List[Finding] = [f for f in findings if f.capability in _CRYPTO_CAPABILITIES]
+
         # Compute scores and emit signals
         ctx.AddSecuritySignal(
             SecurityMetric.ARBITRARY_CODE_EXECUTION,
-            SignalContext(self._ComputeScore(findings, _RCE_CAPABILITIES, self._k_rce), 1.0),
+            SignalContext(self._ComputeScore(rce_findings,    self._k_rce),    1.0),
         )
         ctx.AddSecuritySignal(
             SecurityMetric.BROKEN_CRYPTOGRAPHY,
-            SignalContext(self._ComputeScore(findings, _CRYPTO_CAPABILITIES, self._k_crypto), 1.0),
+            SignalContext(self._ComputeScore(crypto_findings, self._k_crypto), 1.0),
         )
 
+        # Emit explanations
+        self._EmitExplanation(ctx, "ARBITRARY_CODE_EXECUTION", rce_findings,    "rce")
+        self._EmitExplanation(ctx, "BROKEN_CRYPTOGRAPHY",      crypto_findings, "crypto")
+
+        # Reset
+        self._module = None
+
     # vvv Internals vvv
-    def _ComputeScore(self, findings: List[Finding], capabilities: frozenset[str], k: float) -> float:
-        '''
-        Compute a 0-100 score for a capability group via severity-weighted
-        exponential decay.
+    def _EmitExplanation(
+        self,
+        ctx:         FileContext,
+        metric_name: str,
+        findings:    List[Finding],
+        group:       str,
+    ) -> None:
+        if not findings:
+            return
+
+        # Sort worst severity first, then by line number
+        sorted_findings: List[Finding] = sorted(
+            findings, key=lambda f: (-SEVERITY_RANK.get(f.severity, 0), f.line)
+        )
+        worst: List[Finding] = sorted_findings[:3]
+
+        # Summary: count by severity
+        by_severity: Dict[str, int] = {}
+        for f in findings:
+            by_severity[f.severity] = by_severity.get(f.severity, 0) + 1
+
+        severity_parts: List[str] = [
+            f"{count} {sev}"
+            for sev, count in sorted(by_severity.items(), key=lambda x: -SEVERITY_RANK.get(x[0], 0))
+        ]
+        summary: str = f"{len(findings)} finding(s): {', '.join(severity_parts)}."
+
+        ctx.SetMetricExplanation(metric_name, MetricExplanation(
+            summary   = summary,
+            offenders = [
+                OffenderContext(
+                    filepath = ctx.file_path,
+                    line     = f.line,
+                    detail   = f"'{f.call_name}' - {f.description}",
+                    severity = _SEVERITY_MAP[f.severity],
+                )
+                for f in worst
+            ],
+            fix = _FIX_ADVICE[group],
+        ))
+
+    def _ComputeScore(self, findings: List[Finding], k: float) -> float:
+        """
+        Compute a 0-100 score via severity-weighted exponential decay.
 
         Weight is the sum of per-finding severity multipliers, preserving the
         original k tuning:
           info     -> 0.0    no penalty
           low      -> 0.1    mild penalty
-          medium   -> 1.0    equivalent to one violation in the original formula
+          medium   -> 1.0    equivalent to one violation
           high     -> 2.0    equivalent to two violations
           critical -> 4.0    equivalent to four violations
-        '''
-        _SEVERITY_WEIGHT: Dict[str, float] = {
-            "info":     0.0,
-            "low":      0.1,
-            "medium":   1.0,
-            "high":     2.0,
-            "critical": 4.0,
-        }
-        weight: float = sum(
-            _SEVERITY_WEIGHT.get(f.severity, 1.0)
-            for f in findings
-            if f.capability in capabilities
-        )
+        """
+        weight: float = sum(_SEVERITY_WEIGHT.get(f.severity, 1.0) for f in findings)
         return 100.0 * exp(-weight * k)

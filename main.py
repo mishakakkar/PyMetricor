@@ -21,6 +21,7 @@ examples:
   python main.py src/ --metrics 10            show 10 worst metrics
   python main.py src/ --quiet                 print score only
   python main.py src/ --json                  machine-readable JSON output
+  python main.py src/ --explain               output explanation for penalties applied
   python main.py src/ --no-color              disable ANSI colors (for pipes)
         ''',
     )
@@ -49,6 +50,11 @@ examples:
         "-q", "--quiet",
         action  = "store_true",
         help    = "print only the final score (no breakdown)",
+    )
+    p.add_argument(
+        "-e", "--explain",
+        action  = "store_true",
+        help    = "show why each metric scored poorly (offenders + fix)",
     )
     p.add_argument(
         "--json",
@@ -104,7 +110,7 @@ def Main(argv: List[str] = sys.argv[1:]) -> int:
     ctx, has_errors = analyser.Run(args.paths, progress_callback=progress_cb)
 
     if ctx.aborted_analysis and not args.json:
-        print("[PyMetricor]: Analysis aborted - too many file errors", file=sys.stderr)
+        print("[PyMetricor]: Analysis aborted", file=sys.stderr)
         if has_errors:
             ctx.PrettyPrintErrors()
 
@@ -127,6 +133,7 @@ def Main(argv: List[str] = sys.argv[1:]) -> int:
             section_names,
             depth       = max(1, args.depth),
             top_metrics = max(1, args.metrics),
+            explain     = args.explain,
         )
         if has_errors:
             ctx.PrettyPrintErrors()

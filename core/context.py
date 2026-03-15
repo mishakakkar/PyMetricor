@@ -7,7 +7,7 @@ from config       import Config, ConfigNamespace
 
 # Python stuff
 from dataclasses  import dataclass
-from typing       import List, TextIO, Optional, Iterator, Tuple
+from typing       import Dict, List, TextIO, Optional, Iterator, Tuple
 from contextlib   import contextmanager
 from math         import log1p, isclose
 
@@ -16,6 +16,19 @@ from math         import log1p, isclose
 class SignalContext:
     score: float   # [0.0, 100.0]
     weight: float  # [0.0, 1.0]
+
+@dataclass
+class OffenderContext:
+    filepath:    str
+    line:        int
+    detail:      str   # "depth 8  _ResolveScope -> _Walk -> ..."
+    severity:    str   # "high" | "medium" | "low", for coloring
+
+@dataclass
+class MetricExplanation:
+    summary:    str                    # "avg nesting 4.2, target <= 3. 5 files exceed max of 6"
+    offenders:  List[OffenderContext]  # Top 3, pre-sorted worst first
+    fix:        str                    # Flatten deeply nested logic into named helpers
 
 # vvv Per-file Context vvv
 class FileContext:
@@ -32,6 +45,7 @@ class FileContext:
         "_token_count",
         "_ast_nodes",
         "_errors",
+        "_explanations",
     )
 
     def __init__(self, file_path: str = "") -> None:
@@ -55,8 +69,9 @@ class FileContext:
         self._token_count: int = 0
         self._ast_nodes: int   = 0
 
-        # Errors if any
+        # Misc
         self._errors: List[ErrorContext] = []
+        self._explanations: Dict[str, MetricExplanation] = {}
 
     # vvv Internal Functions vvv
     #   Validators
@@ -135,6 +150,12 @@ class FileContext:
     def SetASTNodeCount(self, count: int) -> None:
         self._ValidateMass(count)
         self._ast_nodes = count
+
+    def SetMetricExplanation(self, metric_name: str, explanation: MetricExplanation) -> None:
+        self._explanations[metric_name] = explanation
+
+    def GetMetricExplanation(self, metric_name: str) -> Optional[MetricExplanation]:
+        return self._explanations.get(metric_name)
 
     #   Getters
     def GetSectionScore(self, section: Section | int) -> float:

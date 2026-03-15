@@ -120,22 +120,6 @@ functions:
         requires: [CODE_LIKE]
     produces_capability: INVOKE_DYNAMIC
 
-  getattr:
-    match:
-      any: true
-    produces_capability: PERFORM_REFLECTION
-    returns:
-      adds: [REFLECTIVE, DYNAMIC]
-      propagate_args: true
-
-  __import__:
-    match:
-      any: true
-    produces_capability: PERFORM_REFLECTION
-    returns:
-      adds: [REFLECTIVE, DYNAMIC]
-      propagate_args: true
-
   input:
     match:
       any: true

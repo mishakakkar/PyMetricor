@@ -1,6 +1,6 @@
 # My stuff
 from core.interface import BasePipelineStage
-from core.context   import FileContext, SignalContext
+from core.context   import FileContext, SignalContext, MetricExplanation, OffenderContext
 from core.error     import ErrorContext, ErrorKind
 from core.enums     import ReadabilityMetric
 from utils.math     import ShannonEntropyFromCounts
@@ -63,41 +63,45 @@ class S0TokenScan(BasePipelineStage):
         self._blank_lines_tolerance: int     = self._readability_tuning.thresholds.blank_lines_tolerance
 
         # vvv Sensitivity Coefficients (Higher the harsher) vvv
-        self._k_line_length: float        = self._readability_tuning.sensitivity.line_length
-        self._k_indent_stability: float   = self._readability_tuning.sensitivity.indent_stability
-        self._k_comment_density: float    = self._readability_tuning.sensitivity.comment_density
-        self._k_blank_rhythm: float       = self._readability_tuning.sensitivity.blank_rhythm
+        self._k_line_length: float      = self._readability_tuning.sensitivity.line_length
+        self._k_indent_stability: float = self._readability_tuning.sensitivity.indent_stability
+        self._k_comment_density: float  = self._readability_tuning.sensitivity.comment_density
+        self._k_blank_rhythm: float     = self._readability_tuning.sensitivity.blank_rhythm
 
         # vvv Internals vvv
         self._ignore_token_types: Set[int] = {
             tokenize.ENCODING,
             tokenize.ENDMARKER,
-            tokenize.NL,       # Non-significant newline
+            tokenize.NL,
         }
 
     # vvv Internal Functions vvv
-    def _ScanLines(self, source: str) \
-        -> Tuple[int, int, int, List[int], List[int], Counter[str], List[int]]:
-        '''
-        First pass: Raw line processing. Basic metrics extracted.
-        '''
-        # vvv Accumulators vvv
+    def _ScanLines(self, source: str) -> Tuple[
+        int, int, int,
+        List[Tuple[int, int]],   # (length, line_no)
+        List[Tuple[int, int]],   # (gap_size, start_line_no)
+        Counter[str],
+        List[int],
+        List[Tuple[int, int]],   # (delta, line_no) for indent violations
+    ]:
+        '''First pass: Raw line processing. Basic metrics extracted.'''
         loc: int           = 0
         blank_lines: int   = 0
         hash_comments: int = 0
 
-        line_lengths: List[int] = []
-        blank_runs: List[int]   = []
-        cur_blank_run: int      = 0
+        line_lengths:    List[Tuple[int, int]] = []  # (length, line_no)
+        blank_runs:      List[Tuple[int, int]] = []  # (gap_size, start_line_no)
+        cur_blank_run:   int                   = 0
+        blank_run_start: int                   = 0
 
         prev_indent: int                  = 0
         indent_char_counter: Counter[str] = Counter()
-        indent_delta_list: List[int]      = []
+        indent_delta_list:   List[int]    = []
+        indent_violations:   List[Tuple[int, int]] = []  # (delta, line_no)
 
         in_docstring: bool = False
         doc_delimiter: str = ""
 
-        # Process file line by line
         for line in source.splitlines():
             loc += 1
 
@@ -107,12 +111,14 @@ class S0TokenScan(BasePipelineStage):
             # Blank line detection
             if not s:
                 blank_lines += 1
+                if cur_blank_run == 0:
+                    blank_run_start = loc
                 cur_blank_run += 1
                 continue
 
             # End of a blank run
             if cur_blank_run:
-                blank_runs.append(cur_blank_run)
+                blank_runs.append((cur_blank_run, blank_run_start))
                 cur_blank_run = 0
 
             # Hash comment detection
@@ -122,42 +128,42 @@ class S0TokenScan(BasePipelineStage):
 
             # Docstring state check
             inside_docstring_body: bool = in_docstring
-            for delim in ["'''", "'''"]:
+            for delim in ["'''", '"""']:
                 if delim in s:
                     # Closing existing docstring
                     if in_docstring and doc_delimiter == delim:
                         if s.count(delim) % 2 != 0:
-                            in_docstring = False
+                            in_docstring  = False
                             doc_delimiter = ""
                     # Opening new docstring
                     elif not in_docstring:
                         if s.count(delim) % 2 != 0:
-                            in_docstring = True
-                            doc_delimiter = delim
-                            # Start line is structural, do not skip its indent
+                            in_docstring          = True
+                            doc_delimiter         = delim
                             inside_docstring_body = False
 
             # Physical line length
             raw_line_length: int = len(raw)
-            line_lengths.append(raw_line_length)
+            line_lengths.append((raw_line_length, loc))
 
             # Indentation Analysis (Skipped if inside docstring body)
             if not inside_docstring_body:
                 # 'indent' is the physical width (len of leading whitespace)
                 indent: int = raw_line_length - len(s)
-                
-                # Count individual indentation characters (tabs vs spaces)
+
                 if indent:
                     indent_char_counter.update(raw[:indent])
 
                 # Delta tracking for consistency
                 if indent != prev_indent:
-                    indent_delta_list.append(indent - prev_indent)
+                    delta: int = indent - prev_indent
+                    indent_delta_list.append(delta)
+                    indent_violations.append((delta, loc))
                     prev_indent = indent
 
         # Capture trailing blank run
         if cur_blank_run:
-            blank_runs.append(cur_blank_run)
+            blank_runs.append((cur_blank_run, blank_run_start))
 
         return (
             loc,
@@ -167,6 +173,7 @@ class S0TokenScan(BasePipelineStage):
             blank_runs,
             indent_char_counter,
             indent_delta_list,
+            indent_violations,
         )
 
     def _CalculateIndentConsistency(self, deltas: List[int]) -> float:
@@ -202,7 +209,7 @@ class S0TokenScan(BasePipelineStage):
                 abs_vm: int         = abs(vm)
                 remainder: float    = abs_vm % step
                 dist_to_sync: float = min(remainder, step - remainder)
-                
+
                 error = dist_to_sync / step
                 squared_errors.append(error * error)
 
@@ -216,14 +223,12 @@ class S0TokenScan(BasePipelineStage):
         #   Small errors (mse < 0.1) -> Score < 0.2
         #   Large errors (mse > 1.0) -> Score > 0.96
         score: float = tanh(mse * 2.0)
-        
         return round(score, 3)
 
     # vvv Main Function vvv
     @override
     def Run(self, ctx: FileContext) -> bool:
-        # All file checks are done before invoking stages
-        source: str = ctx.file_data # type: ignore
+        source: str = ctx.file_data  # type: ignore
 
         # vvv Line Scans vvv
         (
@@ -233,13 +238,12 @@ class S0TokenScan(BasePipelineStage):
             line_lengths,
             blank_runs,
             indent_char_counter,
-            indent_delta_list
+            indent_delta_list,
+            indent_violations,
         ) = self._ScanLines(source)
 
         # vvv Token Scans vvv
         token_count: int = 0
-
-        # Tokenize requires a 'readline' like interface, 'StringIO' provides this
         stream: StringIO = StringIO(source)
         try:
             for t in tokenize.generate_tokens(stream.readline):
@@ -247,7 +251,6 @@ class S0TokenScan(BasePipelineStage):
                     continue
                 token_count += 1
 
-        # Add errors to file context for upstream reporting
         except tokenize.TokenError as e:
             ctx.AddError(ErrorContext(
                 kind    = ErrorKind.FILE,
@@ -264,13 +267,8 @@ class S0TokenScan(BasePipelineStage):
         #   LINE_LENGTH_DISTRIBUTION
         lld_penalty: float = 0.0
         if line_lengths:
-            # Square the excess to punish large outliers heavily
-            squared_excess = [max(0, l - self._preferred_line_length) ** 2 for l in line_lengths]
-
-            # Mean Squared Error
-            mse = sum(squared_excess) / len(line_lengths)
-
-            # Normalize by multiplying 'mse' by sensitivity factor to scale it reasonably
+            squared_excess = [max(0, l - self._preferred_line_length) ** 2 for l, _ in line_lengths]
+            mse: float = sum(squared_excess) / len(line_lengths)
             lld_penalty = mse * self._k_line_length
 
         ctx.AddReadabilitySignal(
@@ -278,38 +276,85 @@ class S0TokenScan(BasePipelineStage):
             SignalContext(max(0.0, 100.0 * exp(-lld_penalty)), 1.0)
         )
 
-        #   INDENTATION_STABILITY
+        if lld_penalty > 0.0:
+            # Top 3 longest lines over limit
+            over_limit: List[Tuple[int, int]] = [
+                (l, n) for l, n in line_lengths if l > self._preferred_line_length
+            ]
+            worst_lines: List[Tuple[int, int]] = sorted(over_limit, key=lambda x: -x[0])[:3]
+
+            if worst_lines:
+                ctx.SetMetricExplanation("LINE_LENGTH_DISTRIBUTION", MetricExplanation(
+                    summary   = (
+                        f"{len(over_limit)} line(s) exceed the {self._preferred_line_length}-char limit. "
+                        f"Longest is {worst_lines[0][0]} chars."
+                    ),
+                    offenders = [
+                        OffenderContext(
+                            filepath = ctx.file_path,
+                            line     = line_no,
+                            detail   = f"{length} chars",
+                            severity = "high" if length > self._preferred_line_length * 1.5 else "medium",
+                        )
+                        for length, line_no in worst_lines
+                    ],
+                    fix = f"Keep lines under {self._preferred_line_length} characters."
+                            " Break long expressions across multiple lines.",
+                ))
+
+        # INDENTATION_STABILITY
         is_score: float = 0.0
         if indent_char_counter:
             char_entropy: float = ShannonEntropyFromCounts(indent_char_counter)
             step_penalty: float = self._CalculateIndentConsistency(indent_delta_list)
-
-            # Apply sensitivity to the combined stability score
-            is_score = (char_entropy + step_penalty) * self._k_indent_stability
+            is_score            = (char_entropy + step_penalty) * self._k_indent_stability
 
         ctx.AddReadabilitySignal(
             ReadabilityMetric.INDENTATION_STABILITY,
             SignalContext(max(0.0, 100.0 * exp(-is_score)), 1.0)
         )
 
-        #   HASH_COMMENT_DENSITY
+        if is_score > 0.0:
+            has_tabs:   bool = "\t" in indent_char_counter
+            has_spaces: bool = " "  in indent_char_counter
+            mixed: bool      = has_tabs and has_spaces
+
+            # Top 3 largest unexpected indent jumps
+            worst_deltas: List[Tuple[int, int]] = sorted(
+                indent_violations, key=lambda x: abs(x[0]), reverse=True
+            )[:3]
+
+            summary: str = (
+                "Mixed tabs and spaces detected." if mixed
+                else f"Inconsistent indentation width across {len(indent_violations)} transition(s)."
+            )
+
+            ctx.SetMetricExplanation("INDENTATION_STABILITY", MetricExplanation(
+                summary   = summary,
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line_no,
+                        detail   = f"delta {delta:+d}",
+                        severity = "high" if mixed else "medium",
+                    )
+                    for delta, line_no in worst_deltas
+                ],
+                fix = "Use a consistent indent width (4 spaces recommended). Never mix tabs and spaces.",
+            ))
+
+        # HASH_COMMENT_DENSITY
         hcd_penalty: float = 100.0
+        actual_ratio: float = 0.0
         if hash_comments > 0:
             total_non_blank: int = loc - blank_lines
-            actual_ratio: float = hash_comments / total_non_blank
-
-            # Calculate the raw distance from the ideal
+            actual_ratio         = hash_comments / total_non_blank
             raw_deviation: float = abs(actual_ratio - self._ideal_comment_ratio)
+            eff_dev: float       = max(0.0, raw_deviation - self._comment_ratio_tolerance)
 
-            # If we are within the tolerance, the deviation becomes 0.0
-            effective_deviation: float = max(0.0, raw_deviation - self._comment_ratio_tolerance)
-
-            # Quadratic penalty
-            if effective_deviation > 0:
-                # We divide effective by the ideal to see how bad the miss is relative to our goal
-                relative_miss: float = effective_deviation / self._ideal_comment_ratio
-                hcd_penalty = (relative_miss ** 2) * self._k_comment_density
-            # No penalty
+            if eff_dev > 0:
+                relative_miss: float = eff_dev / self._ideal_comment_ratio
+                hcd_penalty          = (relative_miss ** 2) * self._k_comment_density
             else:
                 hcd_penalty = 0.0
 
@@ -318,40 +363,78 @@ class S0TokenScan(BasePipelineStage):
             SignalContext(max(0.0, 100.0 * exp(-hcd_penalty)), 1.0)
         )
 
-        #   BLANK_LINE_RHYTHM
-        # Naive check to allow 0 blank spaces for very simple code
+        if hcd_penalty > 0.0:
+            ideal_pct:  int = round(self._ideal_comment_ratio * 100)
+            actual_pct: int = round(actual_ratio * 100)
+            too_few:   bool = actual_ratio < self._ideal_comment_ratio
+
+            ctx.SetMetricExplanation("COMMENT_DENSITY", MetricExplanation(
+                summary   = (
+                    f"Comment ratio is {actual_pct}%, target is ~{ideal_pct}%. "
+                    f"{'Too few comments.' if too_few else 'Excessive comment noise.'}"
+                ),
+                offenders = [],  # No line-level offenders, this is a file-level ratio
+                fix = (
+                    "Add docstrings to public functions and inline comments for non-obvious logic."
+                    if too_few else
+                    "Reduce redundant or noisy comments. Prefer self-documenting code."
+                ),
+            ))
+
+        # BLANK_LINE_RHYTHM
         blr_score: float = 100.0 if loc > self._blank_lines_tolerance else 0.0
         if blank_runs:
             excess_penalty: float = 0.0
             sane_gaps: List[int]  = []
 
-            for gap in blank_runs:
+            for gap, _ in blank_runs:
                 if gap > self._max_blank_lines:
-                    # Quadratic penalty
                     excess_gap: int = gap - self._max_blank_lines
                     excess_penalty += (excess_gap ** 2)
                     sane_gaps.append(self._max_blank_lines)
                 else:
                     sane_gaps.append(gap)
 
-            counts = Counter(sane_gaps)
-            modes = [m[0] for m in counts.most_common(2)]
-            
+            counts        = Counter(sane_gaps)
+            modes         = [m[0] for m in counts.most_common(2)]
             noise_penalty: float = 0.0
+
             if modes:
                 for gap in sane_gaps:
-                    dist = min(abs(gap - m) for m in modes)
-                    # Square the distance to punish 'rhythm breakers'
+                    dist           = min(abs(gap - m) for m in modes)
                     noise_penalty += (dist ** 2)
 
             avg_excess: float = excess_penalty / len(blank_runs)
-            avg_noise: float  = noise_penalty / len(blank_runs)
-
-            blr_score = (avg_excess + avg_noise) * self._k_blank_rhythm
+            avg_noise: float  = noise_penalty  / len(blank_runs)
+            blr_score         = (avg_excess + avg_noise) * self._k_blank_rhythm
 
         ctx.AddReadabilitySignal(
             ReadabilityMetric.BLANK_LINE_RHYTHM,
             SignalContext(max(0.0, 100.0 * exp(-blr_score)), 1.0)
         )
+
+        if blank_runs and blr_score > 0.0:
+            over_limit_runs: List[Tuple[int, int]] = [
+                (gap, start) for gap, start in blank_runs if gap > self._max_blank_lines
+            ]
+            worst_gaps: List[Tuple[int, int]] = sorted(over_limit_runs, key=lambda x: -x[0])[:3]
+
+            if worst_gaps:
+                ctx.SetMetricExplanation("BLANK_LINE_RHYTHM", MetricExplanation(
+                    summary   = (
+                        f"{len(over_limit_runs)} gap(s) exceed the {self._max_blank_lines}-line max. "
+                        f"Largest gap is {worst_gaps[0][0]} blank lines."
+                    ),
+                    offenders = [
+                        OffenderContext(
+                            filepath = ctx.file_path,
+                            line     = start_line,
+                            detail   = f"{gap} blank lines",
+                            severity = "medium",
+                        )
+                        for gap, start_line in worst_gaps
+                    ],
+                    fix = f"Keep vertical gaps to {self._max_blank_lines} blank lines maximum.",
+                ))
 
         return True
