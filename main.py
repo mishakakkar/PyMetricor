@@ -18,7 +18,6 @@ examples:
   python main.py src/                         analyse all .py files under src/
   python main.py dummy.py utils.py            analyse two specific files
   python main.py src/ --depth 5               show 5 worst files
-  python main.py src/ --metrics 10            show 10 worst metrics
   python main.py src/ --quiet                 print score only
   python main.py src/ --json                  machine-readable JSON output
   python main.py src/ --explain               output explanation for penalties applied
@@ -40,11 +39,18 @@ examples:
         help    = "show the N worst-scoring files in the report (default: 3)",
     )
     p.add_argument(
-        "-m", "--metrics",
+        "-gm", "--global-metrics",
         type    = int,
         default = 5,
         metavar = "N",
         help    = "show the N worst-scoring metrics globally (default: 5)",
+    )
+    p.add_argument(
+        "-fm", "--file-metrics",
+        type    = int,
+        default = 3,
+        metavar = "N",
+        help    = "show the N worst-scoring metrics per file (default: 3)",
     )
     p.add_argument(
         "-q", "--quiet",
@@ -131,9 +137,10 @@ def Main(argv: List[str] = sys.argv[1:]) -> int:
             final_score,
             section_weights,
             section_names,
-            depth       = max(1, args.depth),
-            top_metrics = max(1, args.metrics),
-            explain     = args.explain,
+            depth         = max(1, args.depth),
+            top_metrics   = max(1, args.global_metrics),
+            worst_metrics = max(1, args.file_metrics),
+            explain       = args.explain,
         )
         if has_errors:
             ctx.PrettyPrintErrors()

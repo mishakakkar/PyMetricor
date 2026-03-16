@@ -90,21 +90,21 @@ def _PrintFileExplanations(fc: FileContext, n_worst: int = 3) -> None:
     Printed inline below the file's section scores when --explain is active.
     """
     _SEV_ORDER: Dict[str, int] = {"critical": 0, "high": 1, "medium": 2, "low": 3}
- 
+
     # Collect all metrics that have an explanation, sorted worst first
     candidates: List[Tuple[str, float, MetricExplanation]] = []
     for metric_name, score in fc.GetAllMetricScores():
         expl: Optional[MetricExplanation] = fc.GetMetricExplanation(metric_name)
         if expl is not None:
             candidates.append((metric_name, score, expl))
- 
+
     if not candidates:
         print()
         return
- 
+
     candidates.sort(key=lambda x: x[1])
     worst: List[Tuple[str, float, MetricExplanation]] = candidates[:n_worst]
- 
+
     for metric_name, score, expl in worst:
         # Metric header
         print(f"    {_C(_DIM, _RULE_DOT)}")
@@ -115,19 +115,19 @@ def _PrintFileExplanations(fc: FileContext, n_worst: int = 3) -> None:
             f"{_Warn(score)}"
         )
         print()
- 
+
         # Reason
         if expl.summary:
             print(f"    {_C(_DIM, 'Reason')}   {expl.summary}")
             print()
- 
+
         # Offenders
         if expl.offenders:
             top: List[OffenderContext] = sorted(
                 expl.offenders, key=lambda o: _SEV_ORDER.get(o.severity, 4)
             )[:3]
- 
-            print(f"    {_C(_DIM, 'Where')}")
+
+            print(f"    {_C(_DIM, 'Worst offenders')}")
             for off in top:
                 sev_color: str = (
                     _RED    if off.severity in ("critical", "high") else
@@ -137,20 +137,31 @@ def _PrintFileExplanations(fc: FileContext, n_worst: int = 3) -> None:
                 # Truncate long detail strings cleanly at a word boundary
                 detail: str = off.detail
                 if len(detail) > 52:
-                    detail = detail[:49].rstrip() + "…"
- 
+                    detail = detail[:49].rstrip() + "..."
+
                 print(
                     f"      {_C(_DIM, '·')}  "
                     f"{_C(sev_color, detail.ljust(54))}"
                     f"  {_C(_DIM, f'line {off.line}')}"
                 )
             print()
- 
+
         # Fix
         if expl.fix:
-            print(f"    {_C(_DIM, 'Fix')}      {_C(_GREEN, expl.fix)}")
- 
-        print()
+            parts: List[str] = [s.strip() for s in expl.fix.split(". ") if s.strip()]
+            # Re-add the period that split() consumed, except the last part keeps its own ending
+            sentences: List[str] = [
+                s if s.endswith(".") else s + "."
+                for s in parts
+            ]
+
+            print(f"    {_C(_DIM, 'Fix')}")
+            for sentence in sentences:
+                print(
+                    f"      {_C(_DIM, '·')}  "
+                    f"{_C(_GREEN, sentence)}"
+                )
+            print()
 
 # vvv Progress (written to stderr so --json stays clean on stdout) vvv
 def PrintProgress(current: int, total: int, filepath: str) -> None:
@@ -178,6 +189,7 @@ def PrintResults(
     section_names:   List[str],
     depth:           int,
     top_metrics:     int,
+    worst_metrics:   int,
     explain:         bool = False,
 ) -> None:
     '''
@@ -269,7 +281,7 @@ def PrintResults(
         if explain:
             print()
             print(f"    {_C(_DIM, '┌─ why this file scored low')}")
-            _PrintFileExplanations(fc)
+            _PrintFileExplanations(fc, worst_metrics)
         else:
             print()
 

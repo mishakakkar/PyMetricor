@@ -1,13 +1,14 @@
 # My stuff
-from core.context   import FileContext, SignalContext
+from core.context   import FileContext, MetricExplanation, OffenderContext, SignalContext
 from core.enums     import MaintainabilityMetric
 from core.interface import BaseVisitor
 from config         import Config, ConfigNamespace
 
 # Python stuff
 from astroid        import nodes # type: ignore
-from typing         import List, Set, override
+from typing         import List, Set, Tuple, override
 from math           import exp
+from collections    import Counter
 
 # vvv Visitors vvv
 class ParameterBloat(BaseVisitor):
@@ -15,6 +16,7 @@ class ParameterBloat(BaseVisitor):
         "_max_feasible_param_count",
         "_k_param_count_sensitivity",
         "_excessive_param_count",
+        "_excessive_details",
         "_class_scopes",
     )
 
@@ -28,6 +30,7 @@ class ParameterBloat(BaseVisitor):
 
         # vvv Internals vvv
         self._excessive_param_count: List[int] = []
+        self._excessive_details: List[Tuple[str, int, int]] = []
         self._class_scopes: int = 0
 
     @override
@@ -63,6 +66,7 @@ class ParameterBloat(BaseVisitor):
 
         if param_count > self._max_feasible_param_count:
             self._excessive_param_count.append(param_count)
+            self._excessive_details.append((node.name, node.lineno or 0, param_count))
 
     @override
     def Leave(self, node: nodes.NodeNG, _: int) -> None:  # type: ignore
@@ -84,8 +88,31 @@ class ParameterBloat(BaseVisitor):
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
 
-        # Rest for future use
+        if self._excessive_details:
+            worst: List[Tuple[str, int, int]] = sorted(self._excessive_details, key=lambda x: -x[2])[:3]
+            ctx.SetMetricExplanation("PARAMETER_BLOAT", MetricExplanation(
+                summary   = (
+                    f"{len(self._excessive_details)} function(s) exceed the "
+                    f"{self._max_feasible_param_count}-parameter limit."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{name!r}  ({count} params)",
+                        severity = "high" if count > self._max_feasible_param_count * 2 else "medium",
+                    )
+                    for name, line, count in worst
+                ],
+                fix = (
+                    "Group related parameters into a dataclass or config object. "
+                    f"Aim for {self._max_feasible_param_count} or fewer parameters per function."
+                ),
+            ))
+
+        # Reset for future use
         self._excessive_param_count = []
+        self._excessive_details     = []
         self._class_scopes          = 0
 
 class MethodReceiverNamingConsistency(BaseVisitor):
@@ -93,6 +120,7 @@ class MethodReceiverNamingConsistency(BaseVisitor):
         "_class_scopes",
         "_total_methods",
         "_violations",
+        "_violation_details",
         "_k_receiver_consistency",
     )
 
@@ -107,6 +135,7 @@ class MethodReceiverNamingConsistency(BaseVisitor):
         self._class_scopes: int = 0
         self._total_methods: int = 0
         self._violations: int = 0
+        self._violation_details: List[Tuple[str, int, str, str]] = []
 
     @override
     def Visit(self, node: nodes.NodeNG, _: int) -> None:  # type: ignore
@@ -134,13 +163,12 @@ class MethodReceiverNamingConsistency(BaseVisitor):
         receiver_name: str = node.args.args[0].name # type: ignore
         self._total_methods += 1
 
-        if "classmethod" in dec_names:
-            if receiver_name != "cls":
-                self._violations += 1
-        else:
-            # This covers @property and standard instance methods naturally
-            if receiver_name != "self":
-                self._violations += 1
+        expected: str = "cls" if "classmethod" in dec_names else "self"
+        if receiver_name != expected:
+            self._violations += 1
+            self._violation_details.append(
+                (node.name, node.lineno or 0, receiver_name, expected)
+            )
 
     @override
     def Leave(self, node: nodes.NodeNG, _: int) -> None:  # type: ignore
@@ -158,16 +186,37 @@ class MethodReceiverNamingConsistency(BaseVisitor):
             SignalContext(max(0.0, score), 1.0)
         )
 
+        if self._violation_details:
+            worst: List[Tuple[str, int, str, str]] = self._violation_details[:3]
+            ctx.SetMetricExplanation("METHOD_RECEIVER_NAMING_CONSISTENCY", MetricExplanation(
+                summary   = (
+                    f"{self._violations}/{self._total_methods} method(s) use a non-standard "
+                    "receiver name."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{name!r}  (got {bad!r}, expected {expected!r})",
+                        severity = "low",
+                    )
+                    for name, line, bad, expected in worst
+                ],
+                fix = "Rename the first parameter to 'self' for instance methods and 'cls' for classmethods.",
+            ))
+
         # Reset for future use
-        self._class_scopes  = 0
-        self._total_methods = 0
-        self._violations    = 0
+        self._class_scopes      = 0
+        self._total_methods     = 0
+        self._violations        = 0
+        self._violation_details = []
 
 class FunctionLength(BaseVisitor):
     __slots__ = (
         "_max_feasible_length",
         "_k_length_sensitivity",
         "_excessive_lengths",
+        "_excessive_details",
     )
 
     def __init__(self) -> None:
@@ -181,6 +230,7 @@ class FunctionLength(BaseVisitor):
         # vvv Internals vvv
         # List of functions exceeding the limit (exceeding depth)
         self._excessive_lengths: List[int] = []
+        self._excessive_details: List[Tuple[str, int, int]] = []
 
     @override
     def Visit(self, node: nodes.NodeNG, _: int) -> None:  # type: ignore
@@ -194,6 +244,7 @@ class FunctionLength(BaseVisitor):
 
         if length > self._max_feasible_length:
             self._excessive_lengths.append(length)
+            self._excessive_details.append((node.name, node.lineno, length))
 
     @override
     def Leave(self, _: nodes.NodeNG, __: int) -> None:  # type: ignore
@@ -213,14 +264,38 @@ class FunctionLength(BaseVisitor):
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
 
+        if self._excessive_details:
+            worst: List[Tuple[str, int, int]] = sorted(self._excessive_details, key=lambda x: -x[2])[:3]
+            ctx.SetMetricExplanation("FUNCTION_LENGTH", MetricExplanation(
+                summary   = (
+                    f"{len(self._excessive_details)} function(s) exceed "
+                    f"{self._max_feasible_length} lines."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{name!r}  ({length} lines)",
+                        severity = "high" if length > self._max_feasible_length * 2 else "medium",
+                    )
+                    for name, line, length in worst
+                ],
+                fix = (
+                    "Split long functions into smaller, single-purpose helpers. "
+                    f"Aim for under {self._max_feasible_length} lines per function."
+                ),
+            ))
+
         # Reset for future use
         self._excessive_lengths = []
+        self._excessive_details = []
 
 class InheritanceDepth(BaseVisitor):
     __slots__ = (
         "_max_feasible_depth",
         "_k_depth_sensitivity",
         "_excessive_depths",
+        "_excessive_details",
     )
 
     def __init__(self) -> None:
@@ -234,6 +309,7 @@ class InheritanceDepth(BaseVisitor):
         # vvv Internals vvv
         # List of classes exceeding depth limit (exceeding depth)
         self._excessive_depths: List[int] = []
+        self._excessive_details: List[Tuple[str, int, int]] = []
 
     @override
     def Visit(self, node: nodes.NodeNG, _: int) -> None:  # type: ignore
@@ -248,6 +324,7 @@ class InheritanceDepth(BaseVisitor):
 
         if depth > self._max_feasible_depth:
             self._excessive_depths.append(depth)
+            self._excessive_details.append((node.name, node.lineno or 0, depth))
 
     @override
     def Leave(self, _: nodes.NodeNG, __: int) -> None:  # type: ignore
@@ -267,8 +344,31 @@ class InheritanceDepth(BaseVisitor):
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
 
+        if self._excessive_details:
+            worst: List[Tuple[str, int, int]] = sorted(self._excessive_details, key=lambda x: -x[2])[:3]
+            ctx.SetMetricExplanation("INHERITANCE_DEPTH", MetricExplanation(
+                summary   = (
+                    f"{len(self._excessive_details)} class(es) exceed "
+                    f"inheritance depth {self._max_feasible_depth}."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{name!r}  (depth {depth})",
+                        severity = "high" if depth > self._max_feasible_depth * 2 else "medium",
+                    )
+                    for name, line, depth in worst
+                ],
+                fix = (
+                    "Prefer composition over deep inheritance chains. "
+                    "Consider flattening the hierarchy or using mixins."
+                ),
+            ))
+
         # Reset for future use
         self._excessive_depths = []
+        self._excessive_details = []
 
 class ExceptionHygiene(BaseVisitor):
     '''
@@ -281,6 +381,7 @@ class ExceptionHygiene(BaseVisitor):
     __slots__ = (
         "_max_allowed_violations",
         "_violations",
+        "_violation_details",
         "_k_penalty",
     )
 
@@ -294,6 +395,7 @@ class ExceptionHygiene(BaseVisitor):
 
         # vvv Internals vvv
         self._violations: int = 0
+        self._violation_details: List[Tuple[str, int]] = []
         self._broad_names: Set[str] = {"Exception", "BaseException"}
 
     @override
@@ -302,14 +404,17 @@ class ExceptionHygiene(BaseVisitor):
             # Bare except
             if node.type is None:
                 self._violations += 1
+                self._violation_details.append(("bare except", node.lineno or 0))
             
             # Catching Exception or BaseException
             elif isinstance(node.type, nodes.Name) and node.type.name in self._broad_names:
                 self._violations += 1
+                self._violation_details.append((f"catches {node.type.name}", node.lineno or 0))
             
             elif isinstance(node.type, nodes.Tuple):
                 if any(isinstance(elt, nodes.Name) and elt.name in self._broad_names for elt in node.type.elts):
                     self._violations += 1
+                    self._violation_details.append(("catches broad exception in tuple", node.lineno or 0))
 
             # Swallowed exception (only pass or ...)
             if len(node.body) == 1:
@@ -320,9 +425,10 @@ class ExceptionHygiene(BaseVisitor):
                     isinstance(stmt.value, nodes.Const) and 
                     stmt.value.value is Ellipsis
                 )
-                
+
                 if is_pass or is_ellipsis:
                     self._violations += 1
+                    self._violation_details.append(("swallowed exception", node.lineno or 0))
             return
 
         if isinstance(node, nodes.Raise):
@@ -338,7 +444,7 @@ class ExceptionHygiene(BaseVisitor):
             # Raising Exception or BaseException
             if exc_name in self._broad_names:
                 self._violations += 1
-            return
+                self._violation_details.append((f"raises {exc_name}", node.lineno or 0))
 
     @override
     def Leave(self, _: nodes.NodeNG, __: int) -> None:  # type: ignore
@@ -356,8 +462,34 @@ class ExceptionHygiene(BaseVisitor):
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
 
+        if self._violations > self._max_allowed_violations:
+            worst: List[Tuple[str, int]] = sorted(self._violation_details, key=lambda x: x[1])[:3]
+            kind_counts: Counter[str] = Counter(k for k, _ in self._violation_details)
+
+            ctx.SetMetricExplanation("EXCEPTION_HYGIENE", MetricExplanation(
+                summary   = (
+                    f"{self._violations} exception hygiene violation(s): "
+                    + ", ".join(f"{c} {k}" for k, c in kind_counts.most_common()) + "."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = kind,
+                        severity = "high" if "swallowed" in kind or "bare" in kind else "medium",
+                    )
+                    for kind, line in worst
+                ],
+                fix = (
+                    "Catch specific exception types. "
+                    "Never silence exceptions with bare pass. "
+                    "Raise specific exceptions instead of Exception/BaseException."
+                ),
+            ))
+
         # Reset for future use
         self._violations = 0
+        self._violation_details = []
 
 class ClassComplexity(BaseVisitor):
     '''
@@ -388,11 +520,14 @@ class ClassComplexity(BaseVisitor):
         "_k_complexity_sensitivity",
         # per-class accumulators
         "_in_class_scope",
+        "_current_class_name",
+        "_current_class_line",
         "_current_method_count",
         "_current_attribute_names",
         "_current_base_count",
         # collected per-class penalties
         "_class_penalties",
+        "_class_details",
     )
 
     def __init__(self) -> None:
@@ -407,10 +542,13 @@ class ClassComplexity(BaseVisitor):
 
         # vvv Internals vvv
         self._in_class_scope: int = 0
+        self._current_class_name: str = ""
+        self._current_class_line: int = 0 
         self._current_method_count: int = 0
         self._current_attribute_names: Set[str] = set()
         self._current_base_count: int = 0
         self._class_penalties: List[float] = []
+        self._class_details: List[Tuple[str, int, int, int, int]] = [] # (name, line, methods, attrs, bases)
 
     def _is_dunder(self, name: str) -> bool:
         return name.startswith("__") and name.endswith("__")
@@ -421,6 +559,8 @@ class ClassComplexity(BaseVisitor):
             self._in_class_scope += 1
             # Only initialise counters when entering the outermost class
             if self._in_class_scope == 1:
+                self._current_class_name = node.name
+                self._current_class_line = node.lineno or 0
                 self._current_method_count = 0
                 self._current_attribute_names = set()
                 # Count direct bases, excluding bare 'object'
@@ -471,11 +611,20 @@ class ClassComplexity(BaseVisitor):
             class_penalty: float = (method_excess + attr_excess + base_excess)
             if class_penalty > 0.0:
                 self._class_penalties.append(class_penalty)
+                self._class_details.append((
+                    self._current_class_name,
+                    self._current_class_line,
+                    self._current_method_count,
+                    len(self._current_attribute_names),
+                    self._current_base_count,
+                ))
 
             # Reset for the next class
-            self._current_method_count = 0
+            self._current_class_name      = ""
+            self._current_class_line      = 0
+            self._current_method_count    = 0
             self._current_attribute_names = set()
-            self._current_base_count = 0
+            self._current_base_count      = 0
 
     @override
     def Finalize(self, ctx: FileContext) -> None:
@@ -488,9 +637,52 @@ class ClassComplexity(BaseVisitor):
             SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
         )
 
+        if self._class_details:
+            # Sort by total overage (methods + attrs + bases) descending
+            worst: List[Tuple[str, int, int, int, int]] = sorted(
+                self._class_details,
+                key=lambda x: x[2] + x[3] + x[4],
+                reverse=True,
+            )[:3]
+
+            def _dims(m: int, a: int, b: int) -> str:
+                parts: List[str] = []
+
+                if m > self._max_feasible_methods:    parts.append(f"{m} methods")
+                if a > self._max_feasible_attributes: parts.append(f"{a} attributes")
+                if b > self._max_feasible_bases:      parts.append(f"{b} bases")
+
+                return ", ".join(parts) if parts else "over threshold"
+
+            ctx.SetMetricExplanation("CLASS_COMPLEXITY", MetricExplanation(
+                summary   = (
+                    f"{len(self._class_details)} class(es) exceed complexity thresholds "
+                    f"(methods >{self._max_feasible_methods}, "
+                    f"attributes >{self._max_feasible_attributes}, "
+                    f"bases >{self._max_feasible_bases})."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{name!r}  ({_dims(m, a, b)})",
+                        severity = "high" if (m + a + b) > (self._max_feasible_methods + self._max_feasible_attributes + self._max_feasible_bases) * 1.5 else "medium",
+                    )
+                    for name, line, m, a, b in worst
+                ],
+                fix = (
+                    "Split large classes using the Single Responsibility Principle. "
+                    "Move attributes into smaller data classes. "
+                    "Replace multiple inheritance with composition."
+                ),
+            ))
+
         # Reset for future use
-        self._in_class_scope           = 0
-        self._current_method_count     = 0
-        self._current_attribute_names  = set()
-        self._current_base_count       = 0
-        self._class_penalties          = []
+        self._in_class_scope          = 0
+        self._current_class_name      = ""
+        self._current_class_line      = 0
+        self._current_method_count    = 0
+        self._current_attribute_names = set()
+        self._current_base_count      = 0
+        self._class_penalties         = []
+        self._class_details           = []

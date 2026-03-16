@@ -1,5 +1,5 @@
 # My stuff
-from core.context       import FileContext, SignalContext
+from core.context       import FileContext, MetricExplanation, OffenderContext, SignalContext
 from core.enums         import EfficiencyMetric
 from core.interface     import BaseVisitor
 from config             import Config, ConfigNamespace
@@ -17,6 +17,7 @@ from typing             import Any, Dict, Generator, Optional, Set, Type, Tuple,
 class ComplexityVisitor(BaseVisitor):
     __slots__ = (
         "_decisions",
+        "_complex_functions",
         "_function_count",
         "_complexity_nodes",
         "_k_complexity",
@@ -44,6 +45,8 @@ class ComplexityVisitor(BaseVisitor):
             nodes.MatchCase,           # Python 3.10+ Pattern Matching
         }
 
+        self._complex_functions: List[Tuple[str, int, float]] = []  # (name, line, complexity)
+
     # vvv Main Functions vvv
     @override
     def Visit(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
@@ -56,6 +59,7 @@ class ComplexityVisitor(BaseVisitor):
 
         if isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
             self._function_count += 1
+            self._complex_functions.append((node.name, node.lineno or 0, 0.0))  # filled in Finalize
 
     @override
     def Leave(self, _: nodes.NodeNG, __: int) -> None: # type: ignore
@@ -70,9 +74,6 @@ class ComplexityVisitor(BaseVisitor):
         total_complexity: int = effective_units + self._decisions
         avg_complexity: float = total_complexity / effective_units
 
-        # Heuristic:
-        # Avg < 10 : Good
-        # Avg > 10 : Starts to decay
         excess: float = max(0.0, avg_complexity - self._complexity_base)
         final_score: float = 100.0 * exp(-excess * self._k_complexity)
 
@@ -80,6 +81,29 @@ class ComplexityVisitor(BaseVisitor):
             EfficiencyMetric.CYCLOMATIC_COMPLEXITY,
             SignalContext(final_score, 1.0)
         )
+
+        if excess > 0.0:
+            ctx.SetMetricExplanation("CYCLOMATIC_COMPLEXITY", MetricExplanation(
+                summary   = (
+                    f"Average cyclomatic complexity is {avg_complexity:.1f} "
+                    f"(threshold: {self._complexity_base}). "
+                    f"{self._decisions} decision point(s) across {effective_units} function(s)."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{name!r}  (contributes to avg {avg_complexity:.1f})",
+                        severity = "high" if avg_complexity > self._complexity_base + 5 else "medium",
+                    )
+                    for name, line, _ in self._complex_functions[:3]
+                ],
+                fix = (
+                    "Break large functions into smaller named helpers. "
+                    "Each function ideally has a single responsibility and fewer than "
+                    f"{int(self._complexity_base)} branches."
+                ),
+            ))
 
         # Reset for future use
         self._decisions      = 0
@@ -102,6 +126,7 @@ class RedundantCodeVisitor(BaseVisitor):
         "_seen_hashes",
         "_config_min_mass",
         "_config_check_types",
+        "_violation_details",
     )
 
     def __init__(self) -> None:
@@ -145,6 +170,7 @@ class RedundantCodeVisitor(BaseVisitor):
 
         # Internal State: Hash -> List of (LineNo, ScopeName)
         self._seen_hashes: defaultdict[str, List[Tuple[int, str]]] = defaultdict(list)
+        self._violation_details: List[Tuple[str, int]] = []  # (description, line)
 
     # vvv Main Functions vvv
     @override
@@ -163,13 +189,18 @@ class RedundantCodeVisitor(BaseVisitor):
     def Finalize(self, ctx: FileContext) -> None:
         # We only count extra copies as violations
         duplication_penalty: int = 0
+        dupe_details: List[Tuple[str, int]] = []
+
         for _, occurrences in self._seen_hashes.items():
             if len(occurrences) > 1:
-                duplication_penalty += (len(occurrences) - 1)
+                extras: List[Tuple[int, str]] = occurrences[1:]   # first is original
+                duplication_penalty += len(extras)
+                for line, name in extras:
+                    dupe_details.append((f"duplicate block {name!r}", line))
 
-        total_violations: int = self._violations + duplication_penalty
+        all_details: List[Tuple[str, int]] = self._violation_details + dupe_details
+        total_violations: int = len(all_details)
 
-        # Exponential decay scoring
         final_score: float = 100.0 * exp(-total_violations * self._k_sensitivity)
 
         ctx.AddEfficiencySignal(
@@ -177,9 +208,32 @@ class RedundantCodeVisitor(BaseVisitor):
             SignalContext(final_score, 1.0)
         )
 
-        # Reset for future use
-        self._violations  = 0
-        self._seen_hashes = defaultdict(list)
+        if all_details:
+            worst: List[Tuple[str, int]] = sorted(all_details, key=lambda x: x[1])[:3]
+            ctx.SetMetricExplanation("REDUNDANT_CODE", MetricExplanation(
+                summary   = (
+                    f"{total_violations} redundant code instance(s) found: "
+                    f"{len(self._violation_details)} micro-redundancies, "
+                    f"{duplication_penalty} duplicate block(s)."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = desc,
+                        severity = "high" if "duplicate" in desc else "low",
+                    )
+                    for desc, line in worst
+                ],
+                fix = (
+                    "Remove identity comprehensions, redundant slices, and self-casts. "
+                    "Extract duplicated blocks into shared functions."
+                ),
+            ))
+
+        self._violations        = 0
+        self._violation_details = []
+        self._seen_hashes       = defaultdict(list)
 
     # vvv Internal Checks vvv
     def _CheckIdentityComprehension(self, node: nodes.NodeNG) -> None:
@@ -201,6 +255,7 @@ class RedundantCodeVisitor(BaseVisitor):
         if isinstance(target, nodes.Name) and isinstance(elt, nodes.Name):
             if target.name == elt.name:
                 self._violations += 1
+                self._violation_details.append(("identity comprehension", node.lineno or 0))
 
     def _CheckRedundantFullSlicing(self, node: nodes.NodeNG) -> None:
         '''
@@ -214,6 +269,7 @@ class RedundantCodeVisitor(BaseVisitor):
             # A full slice [:] has None for lower, upper, and step
             if node.slice.lower is None and node.slice.upper is None and node.slice.step is None:
                 self._violations += 1
+                self._violation_details.append(("redundant full slice [:]", node.lineno or 0))
 
     def _CheckRedundantCasting(self, node: nodes.NodeNG) -> None:
         '''
@@ -242,6 +298,7 @@ class RedundantCodeVisitor(BaseVisitor):
         if isinstance(arg, nodes.Call) and isinstance(arg.func, nodes.Name):
             if arg.func.name == cast_type:
                 self._violations += 1
+                self._violation_details.append((f"redundant cast {cast_type}({cast_type}(...))", node.lineno or 0))
             return
 
         # Literal to Self
@@ -257,9 +314,11 @@ class RedundantCodeVisitor(BaseVisitor):
                 # Verify primitive type matches (e.g., ensures int(5.0) is allowed, but int(5) is flagged)
                 if type(arg.value).__name__ == cast_type: # type: ignore
                     self._violations += 1
+                    self._violation_details.append((f"redundant cast {cast_type}({cast_type}(...))", node.lineno or 0))
             else:
                 # Containers (list, dict, set, tuple) are already confirmed by isinstance
                 self._violations += 1
+                self._violation_details.append((f"redundant cast {cast_type}({cast_type}(...))", node.lineno or 0))
 
         # Try to infer it (Slow path)
         else:
@@ -287,6 +346,7 @@ class RedundantCodeVisitor(BaseVisitor):
                     return 
                 except StopIteration:
                     self._violations += 1
+                    self._violation_details.append((f"redundant cast {cast_type}({cast_type}(...))", node.lineno or 0))
 
             except (InferenceError, StopIteration):
                 pass
@@ -299,6 +359,7 @@ class RedundantCodeVisitor(BaseVisitor):
         if isinstance(node, (nodes.List, nodes.Set)):
             if len(node.elts) == 1 and isinstance(node.elts[0], nodes.Starred):
                 self._violations += 1
+                self._violation_details.append(("unnecessary unpack [*x] or {**x}", node.lineno or 0))
                 return
 
         # Check Dict Unpacking: {**x}
@@ -308,6 +369,7 @@ class RedundantCodeVisitor(BaseVisitor):
                 key, _ = node.items[0]
                 if isinstance(key, nodes.DictUnpack):
                     self._violations += 1
+                    self._violation_details.append(("unnecessary unpack [*x] or {**x}", node.lineno or 0))
 
     def _CheckCodeDuplication(self, node: nodes.NodeNG) -> None:
         if type(node) not in self._config_check_types:
@@ -374,10 +436,12 @@ class DeadCodeVisitor(BaseVisitor):
 
     __slots__ = (
         "_violations",
+        "_violation_details",
         "_k_sensitivity",
         "_terminal_nodes",
         "_ignored_names",
         "_scope_stack",
+        "_scope_line_stack",
         "_flag_globals",
         "_class_stack",
         "_method_first_param",
@@ -406,6 +470,7 @@ class DeadCodeVisitor(BaseVisitor):
             nodes.Return, nodes.Raise, nodes.Break, nodes.Continue,
         )
         self._violations: int = 0
+        self._violation_details: List[Tuple[str, int, str]] = []
 
         self._ignored_names: Set[str] = {
             # Special Variable Names
@@ -455,6 +520,7 @@ class DeadCodeVisitor(BaseVisitor):
 
         # Symbol Table Stack
         self._scope_stack: List[Counter[str]] = []
+        self._scope_line_stack: List[Dict[str, int]] = []
         self._class_stack: List[bool] = []
         self._method_first_param: List[Optional[str]] = []
 
@@ -475,7 +541,7 @@ class DeadCodeVisitor(BaseVisitor):
 
         elif isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
             # The function name itself is defined in the enclosing scope
-            self._RegisterDefinition(node.name)
+            self._RegisterDefinition(node.name, line=node.lineno or 0)
             self._PushScope()
 
             first_param: Optional[str] = None
@@ -487,17 +553,17 @@ class DeadCodeVisitor(BaseVisitor):
 
             # Register arguments as definitions in the new local scope
             for arg in node.args.args: # type: ignore
-                self._RegisterDefinition(arg.as_string())
+                self._RegisterDefinition(arg.as_string(), line=arg.lineno or 0)
 
             if node.args.vararg:
-                self._RegisterDefinition(node.args.vararg)
+                self._RegisterDefinition(node.args.vararg, line=node.lineno or 0)
 
             if node.args.kwarg:
-                self._RegisterDefinition(node.args.kwarg)
+                self._RegisterDefinition(node.args.kwarg, line=node.lineno or 0)
             
         elif isinstance(node, nodes.ClassDef):
             # Class name is defined in enclosing scope
-            self._RegisterDefinition(node.name)
+            self._RegisterDefinition(node.name, line=node.lineno or 0)
             self._PushScope()
             self._class_stack.append(True)
 
@@ -508,7 +574,7 @@ class DeadCodeVisitor(BaseVisitor):
             #   from os import abort as myabort
             # 'node.names' will have [(abort, myabort)], so if the 2nd item is not None, register it
             for alias in node.names:
-                self._RegisterDefinition(alias[1] or alias[0], True)
+                self._RegisterDefinition(alias[1] or alias[0], is_import=True, line=node.lineno or 0)
 
         elif isinstance(node, nodes.Expr):
             if isinstance(node.value, nodes.Call):
@@ -562,7 +628,7 @@ class DeadCodeVisitor(BaseVisitor):
                     self._RegisterUse(full)  # type: ignore
 
         elif isinstance(node, nodes.AssignName):
-            self._RegisterDefinition(node.name)
+            self._RegisterDefinition(node.name, line=node.lineno or 0)
 
         elif isinstance(node, nodes.Name):
             self._RegisterUse(node.name)
@@ -576,7 +642,7 @@ class DeadCodeVisitor(BaseVisitor):
             self._PreRegisterComprehensionTargets(node.target)
 
         elif isinstance(node, nodes.ExceptHandler) and node.name:
-            self._RegisterDefinition(node.name.name)
+            self._RegisterDefinition(node.name.name, line=node.lineno or 0)
 
     @override
     def Leave(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
@@ -607,15 +673,50 @@ class DeadCodeVisitor(BaseVisitor):
             SignalContext(final_score, 1.0)
         )
 
+        if self._violations > 0:
+            # Sort by line, pick top 3 for offenders
+            sorted_details: List[Tuple[str, int, str]] = sorted(self._violation_details, key=lambda x: x[1])
+            worst: List[Tuple[str, int, str]] = sorted_details[:3]
+
+            # Bucket counts for summary
+            reason_counts: Counter[str] = Counter(reason for _, _, reason in self._violation_details)
+
+            ctx.SetMetricExplanation("DEAD_CODE", MetricExplanation(
+                summary = (
+                    f"{self._violations} dead code instance(s): "
+                    + ", ".join(
+                        f"{count} {reason}"
+                        for reason, count in reason_counts.most_common()
+                    ) + "."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{name!r}  ({reason})",
+                        severity = "high" if reason == "unused import" else "medium" if reason == "unreachable code" else "low",
+                    )
+                    for name, line, reason in worst
+                ],
+                fix = (
+                    "Remove unused imports and variables. "
+                    "Delete unreachable code after return/raise/break. "
+                    "Remove branches that are always False."
+                ),
+            ))
+
         # Reset for future use
-        self._violations          = 0
-        self._scope_stack         = []
-        self._class_stack         = []
-        self._method_first_param  = []
+        self._violations         = 0
+        self._violation_details  = []
+        self._scope_stack        = []
+        self._scope_line_stack   = []
+        self._class_stack        = []
+        self._method_first_param = []
 
     # vvv Internal Functions vvv
     def _PushScope(self) -> None:
         self._scope_stack.append(Counter())
+        self._scope_line_stack.append({})
 
     def _PopScope(self, scope_type: int) -> None:
         '''
@@ -628,6 +729,7 @@ class DeadCodeVisitor(BaseVisitor):
             return
 
         scope: Counter[str] = self._scope_stack.pop()
+        line_map: Dict[str, int] = self._scope_line_stack.pop()
         
         for name, count in scope.items():
             # If used, it is not dead code
@@ -638,35 +740,43 @@ class DeadCodeVisitor(BaseVisitor):
             if name in self._ignored_names:
                 continue
 
+            def_line: int = line_map.get(name, 0)
+            should_flag: bool = False
+            reason: str = "unused symbol"
+
             # Inside a function, any unused thing (variable, import, etc) is dead
             if scope_type == self.SCOPE_FUNCTION:
-                self._violations += 1
+                should_flag = True
 
             elif scope_type == self.SCOPE_CLASS:
                 # Flag everything not used, be it public or private
                 if self._flag_class_public:
-                    self._violations += 1
+                    should_flag = True
 
                 # Methods or Attributes are usually for external use
                 # Only flag private identifiers, functions and so on (starting with underscore)
                 elif name.startswith('_'):
-                    self._violations += 1
+                    should_flag = True
 
             elif scope_type == self.SCOPE_GLOBAL:
                 # Imports will always be flagged regardless
                 if count == self.IMPORT_COUNTER:
-                    self._violations += 1
-                    continue
+                    should_flag = True
+                    reason = "unused import"
 
                 # If user wants to flag everything
-                if self._flag_globals:
-                    self._violations += 1
-                else:
-                    # Only flag if it looks PRIVATE (starts with _)
-                    # "class User:" -> Public (Ignore)
-                    # "_INTERNAL_VAR = 1" -> Private (Flag if unused)
-                    if name.startswith('_'):
-                        self._violations += 1
+                elif self._flag_globals:
+                    should_flag = True
+
+                # Only flag if it looks PRIVATE (starts with _)
+                # "class User:" -> Public (Ignore)
+                # "_INTERNAL_VAR = 1" -> Private (Flag if unused)
+                elif name.startswith('_'):
+                    should_flag = True
+
+            if should_flag:
+                self._violations += 1
+                self._violation_details.append((name, def_line, reason))
 
     def _PreRegisterComprehensionTargets(self, target: nodes.NodeNG) -> None:
         '''
@@ -683,7 +793,7 @@ class DeadCodeVisitor(BaseVisitor):
             for elt in target.elts:
                 self._PreRegisterComprehensionTargets(elt) # type: ignore
 
-    def _RegisterDefinition(self, name: str, is_import: bool = False) -> None:
+    def _RegisterDefinition(self, name: str, is_import: bool = False, line: int = 0) -> None:
         '''
         NOTE: Import identifiers will start their counter from -1 to distinguish-
             -from other identifiers. Using them bumps it up to 1 directly, skipping 0
@@ -698,6 +808,7 @@ class DeadCodeVisitor(BaseVisitor):
         # Initialize with 0 uses if not already present
         if name not in self._scope_stack[-1]:
             self._scope_stack[-1][name] = self.IMPORT_COUNTER if is_import else 0
+            self._scope_line_stack[-1][name] = line
 
     def _RegisterUse(self, name: str) -> None:
         '''
@@ -711,11 +822,7 @@ class DeadCodeVisitor(BaseVisitor):
                 continue
 
             # 'import' counters handled specifically for the first iteration (when its -1)
-            if counter == self.IMPORT_COUNTER:
-                scope[name] = 1
-            else:
-                scope[name] += 1
-
+            scope[name] = 1 if counter == self.IMPORT_COUNTER else counter + 1
             return
 
         # If not found in any scope, it's most likely a builtin or global import-
@@ -754,6 +861,7 @@ class DeadCodeVisitor(BaseVisitor):
         for stmt in body:
             if terminal_found:
                 self._violations += 1 # Every statement after is dead
+                self._violation_details.append(("<stmt>", stmt.lineno or 0, "unreachable code"))
 
             elif isinstance(stmt, self._terminal_nodes):
                 terminal_found = True
@@ -765,6 +873,7 @@ class DeadCodeVisitor(BaseVisitor):
             for stmt in node.orelse: # type: ignore
                 if terminal_found:
                     self._violations += 1
+                    self._violation_details.append(("<stmt>", stmt.lineno or 0, "unreachable code")) # type: ignore
 
                 elif isinstance(stmt, self._terminal_nodes):
                     terminal_found = True
@@ -780,12 +889,12 @@ class DeadCodeVisitor(BaseVisitor):
 
         # Check for literal False, 0, None, "", etc.
         if isinstance(test, nodes.Const) and not bool(test.value):
-            self._AddBlockViolations(node.body)
+            self._AddBlockViolations(node.body, reason="dead branch")
 
         # Empty collections evaluate to False
         elif isinstance(test, (nodes.List, nodes.Tuple, nodes.Dict, nodes.Set)):
             if not test.elts and not getattr(test, 'items', None):
-                self._AddBlockViolations(node.body)
+                self._AddBlockViolations(node.body, reason="dead branch")
 
     def _CheckShadowedExceptions(self, node: nodes.NodeNG) -> None:
         '''
@@ -800,6 +909,7 @@ class DeadCodeVisitor(BaseVisitor):
             if catch_all_found:
                 # Dead Code: This handler can never be reached
                 self._violations += 1
+                self._violation_details.append(("<except>", handler.lineno or 0, "shadowed handler"))
                 continue
 
             if handler.type is None: # bare 'except:'
@@ -820,6 +930,7 @@ class DeadCodeVisitor(BaseVisitor):
             if isinstance(target, nodes.AssignName) and isinstance(node.value, nodes.Name):
                 if target.name == node.value.name:
                     self._violations += 1
+                    self._violation_details.append((target.name, node.lineno or 0, "self-assignment"))
             return
 
         if isinstance(node, nodes.Expr):
@@ -830,8 +941,12 @@ class DeadCodeVisitor(BaseVisitor):
             # Flag pointless expressions of Constants, BinOps, Bools
             if isinstance(node.value, (nodes.Const, nodes.List, nodes.Dict, nodes.Tuple, nodes.BinOp, nodes.BoolOp, nodes.UnaryOp)):
                 self._violations += 1
+                self._violation_details.append(("<expr>", node.lineno or 0, "pointless expression"))
 
-    def _AddBlockViolations(self, body: List[nodes.NodeNG]) -> None:
-        if body:
-            lines: int = body[-1].tolineno - body[0].fromlineno + 1
-            self._violations += lines
+    def _AddBlockViolations(self, body: List[nodes.NodeNG], reason: str = "dead branch") -> None:
+        if not body:
+            return
+
+        for stmt in body:
+            self._violations += 1
+            self._violation_details.append(("<stmt>", stmt.lineno or 0, reason))
