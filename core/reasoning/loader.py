@@ -112,7 +112,9 @@ class FunctionTable:
 
         base: str = qualified_name.split(".")[-1]
         if base in self._specs:
-            return self._specs[base]
+            spec: FunctionSpec = self._specs[base]
+            if spec.produces_capability is None:
+                return spec
 
         return self._default or _MakeDefaultSpec()
 

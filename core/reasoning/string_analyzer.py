@@ -101,7 +101,7 @@ def AnalyzeStringLiteral(
     # Doing it in global space will not work due to circular import
     from .interpreter import Interpreter
 
-    interp:   Interpreter         = Interpreter(schema)
+    interp:   Interpreter            = Interpreter(schema)
     caps:     List[CapabilityRecord] = interp.Analyze(module)
     findings: List[Finding]          = EvaluateAll(caps, schema)
 

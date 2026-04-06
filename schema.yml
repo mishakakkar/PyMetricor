@@ -5,7 +5,6 @@ version: 1
 # Defines abstract runtime types. Forms a DAG. No semantics implied.
 # ─────────────────────────────────────────────────────────────────────────────
 types:
-
   str:
     parents: []
 
@@ -30,7 +29,6 @@ types:
 # Defines semantic traits. Join = set union. Meet = intersection.
 # ─────────────────────────────────────────────────────────────────────────────
 properties:
-
   CONSTANT:
     kind: base
 
@@ -65,7 +63,6 @@ properties:
 # Describes power, not danger. Engine only records use — queries decide policy.
 # ─────────────────────────────────────────────────────────────────────────────
 capabilities:
-
   INVOKE_DYNAMIC:
     consumes: [CODE_LIKE]
 
@@ -87,7 +84,6 @@ capabilities:
 # Defines how functions modify abstract state.
 # ─────────────────────────────────────────────────────────────────────────────
 functions:
-
   # Default rule: applied to any function not explicitly listed
   "*":
     match:
@@ -249,27 +245,12 @@ functions:
       adds: [BYTES_LIKE]
       propagate_args: true
 
-  decode:
-    match:
-      any: true
-    returns:
-      adds: [TEXTUAL, DYNAMIC]
-      propagate_args: true
-
-  encode:
-    match:
-      any: true
-    returns:
-      adds: [BYTES_LIKE, DYNAMIC]
-      propagate_args: true
-
 
 # ─────────────────────────────────────────────────────────────────────────────
 # OPERATOR SEMANTICS
 # Transfer rules for AST binary/comparison operators.
 # ─────────────────────────────────────────────────────────────────────────────
 operators:
-
   Add:
     propagate: true
 
@@ -304,7 +285,6 @@ operators:
 # Applied at branch conditions to narrow abstract values.
 # ─────────────────────────────────────────────────────────────────────────────
 refinements:
-
   membership:
     pattern: finite_set
     effect:
@@ -326,7 +306,6 @@ refinements:
 # Queries define what is problematic. Engine never decides this.
 # ─────────────────────────────────────────────────────────────────────────────
 queries:
-
   dynamic_execution_external:
     when:
       capability: INVOKE_DYNAMIC

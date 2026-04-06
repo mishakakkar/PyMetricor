@@ -22,6 +22,7 @@ examples:
   python main.py src/ --json                  machine-readable JSON output
   python main.py src/ --explain               output explanation for penalties applied
   python main.py src/ --no-color              disable ANSI colors (for pipes)
+  python main.py src/ --ignore tests/ docs/   skip tests/ and docs/ directories
         ''',
     )
 
@@ -79,6 +80,13 @@ examples:
         metavar = "N",
         help    = "abort analysis after N file errors (default: 10)",
     )
+    p.add_argument(
+        "--ignore",
+        nargs   = "+",
+        default = [],
+        metavar = "PATH",
+        help    = "files or directories to exclude from analysis (supports partial path matching)",
+    )
 
     return p
 
@@ -113,7 +121,7 @@ def Main(argv: List[str] = sys.argv[1:]) -> int:
         progress_cb = PrintProgress
 
     analyser: Analyser = Analyser([S0TokenScan(), S1ASTScan()], max_file_errors=args.max_errors)
-    ctx, has_errors = analyser.Run(args.paths, progress_callback=progress_cb)
+    ctx, has_errors = analyser.Run(args.paths, ignore_paths=args.ignore, progress_callback=progress_cb)
 
     if ctx.aborted_analysis and not args.json:
         print("[PyMetricor]: Analysis aborted", file=sys.stderr)

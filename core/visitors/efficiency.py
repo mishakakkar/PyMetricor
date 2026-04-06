@@ -441,10 +441,12 @@ class DeadCodeVisitor(BaseVisitor):
         "_terminal_nodes",
         "_ignored_names",
         "_scope_stack",
+        "_scope_type_stack",
         "_scope_line_stack",
         "_flag_globals",
         "_class_stack",
         "_method_first_param",
+        "_class_method_sets",
     )
 
     # Scope constants
@@ -472,55 +474,11 @@ class DeadCodeVisitor(BaseVisitor):
         self._violations: int = 0
         self._violation_details: List[Tuple[str, int, str]] = []
 
-        self._ignored_names: Set[str] = {
-            # Special Variable Names
-            '_', 'args', 'kwargs', 'self', 'cls', 
-            '__class__', '__dict__', '__doc__', '__module__', '__all__',
-
-            # Lifecycle & Object Construction
-            '__new__', '__init__', '__del__', '__slots__',
-
-            # String/Bytes Representation
-            '__repr__', '__str__', '__bytes__', '__format__',
-
-            # Comparison
-            '__lt__', '__le__', '__eq__', '__ne__', '__gt__', '__ge__', '__hash__', '__bool__',
-
-            # Attribute Access
-            '__getattr__', '__getattribute__', '__setattr__', '__delattr__', '__dir__',
-
-            # Descriptors
-            '__get__', '__set__', '__delete__', '__set_name__',
-
-            # Container Types
-            '__len__', '__getitem__', '__setitem__', '__delitem__', '__iter__', 
-            '__reversed__', '__contains__', '__missing__',
-
-            # Context Managers
-            '__enter__', '__exit__', '__aenter__', '__aexit__',
-
-            # Callable
-            '__call__',
-
-            # Arithmetic & Bitwise
-            '__add__', '__sub__', '__mul__', '__matmul__', '__truediv__', '__floordiv__', 
-            '__mod__', '__divmod__', '__pow__', '__lshift__', '__rshift__', '__and__', 
-            '__xor__', '__or__', '__radd__', '__rsub__', '__rmul__', '__rmatmul__', 
-            '__rtruediv__', '__rfloordiv__', '__rmod__', '__rdivmod__', '__rpow__', 
-            '__rlshift__', '__rrshift__', '__rand__', '__rxor__', '__ror__', 
-            '__iadd__', '__isub__', '__imul__', '__imatmul__', '__itruediv__', 
-            '__ifloordiv__', '__imod__', '__ipow__', '__ilshift__', '__irshift__', 
-            '__iand__', '__ixor__', '__ior__', '__neg__', '__pos__', '__abs__', '__invert__',
-            '__complex__', '__int__', '__float__', '__index__', '__round__', 
-            '__trunc__', '__floor__', '__ceil__',
-
-            # Awaitables
-            '__await__', '__aiter__', '__anext__',
-        }
-
         # Symbol Table Stack
         self._scope_stack: List[Counter[str]] = []
+        self._scope_type_stack: List[int] = []
         self._scope_line_stack: List[Dict[str, int]] = []
+        self._class_method_sets: List[Set[str]] = []
         self._class_stack: List[bool] = []
         self._method_first_param: List[Optional[str]] = []
 
@@ -537,12 +495,17 @@ class DeadCodeVisitor(BaseVisitor):
 
         # Scope / Symbol table logic
         if isinstance(node, nodes.Module):
-            self._PushScope()
+            self._PushScope(self.SCOPE_GLOBAL)
 
         elif isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
             # The function name itself is defined in the enclosing scope
             self._RegisterDefinition(node.name, line=node.lineno or 0)
-            self._PushScope()
+
+            # Track this as a method name in the enclosing class scope (if any)
+            if self._class_stack and self._class_stack[-1] and self._class_method_sets:
+                self._class_method_sets[-1].add(node.name)
+
+            self._PushScope(self.SCOPE_FUNCTION)
 
             first_param: Optional[str] = None
             if self._class_stack and self._class_stack[-1]:
@@ -564,10 +527,15 @@ class DeadCodeVisitor(BaseVisitor):
         elif isinstance(node, nodes.ClassDef):
             # Class name is defined in enclosing scope
             self._RegisterDefinition(node.name, line=node.lineno or 0)
-            self._PushScope()
+            self._PushScope(self.SCOPE_CLASS)
             self._class_stack.append(True)
+            self._class_method_sets.append(set())
 
         elif isinstance(node, (nodes.Import, nodes.ImportFrom)):
+            # '__future__' imports are compiler directives, not real symbols
+            if isinstance(node, nodes.ImportFrom) and node.modname == '__future__':
+                return
+
             # Ex: 'from os import abort, system'
             #   'node.names' contains [(abort, None), (system, None)], register all of them
             # But in the case we do:
@@ -656,6 +624,7 @@ class DeadCodeVisitor(BaseVisitor):
         elif isinstance(node, nodes.ClassDef):
             self._PopScope(scope_type=self.SCOPE_CLASS)
             self._class_stack.pop()
+            self._class_method_sets.pop()
 
         elif isinstance(node, nodes.Module):
             self._PopScope(scope_type=self.SCOPE_GLOBAL)
@@ -694,7 +663,7 @@ class DeadCodeVisitor(BaseVisitor):
                         filepath = ctx.file_path,
                         line     = line,
                         detail   = f"{name!r}  ({reason})",
-                        severity = "high" if reason == "unused import" else "medium" if reason == "unreachable code" else "low",
+                        severity = "medium" if reason == "unused import" or reason == "unreachable code" else "low",
                     )
                     for name, line, reason in worst
                 ],
@@ -712,11 +681,28 @@ class DeadCodeVisitor(BaseVisitor):
         self._scope_line_stack   = []
         self._class_stack        = []
         self._method_first_param = []
+        self._class_method_sets  = []
 
     # vvv Internal Functions vvv
-    def _PushScope(self) -> None:
+    def _IsIgnorableName(self, name: str) -> bool:
+        # Ignore pure underscores
+        if name and all(c == '_' for c in name):
+            return True
+
+        # Ignore all dunder methods generically (future-proof)
+        if len(name) > 4 and name.startswith("__") and name.endswith("__"):
+            return True
+
+        # Keep minimal explicit ignores
+        if name in {"self", "cls"}:
+            return True
+
+        return False
+
+    def _PushScope(self, scope_type: int) -> None:
         self._scope_stack.append(Counter())
         self._scope_line_stack.append({})
+        self._scope_type_stack.append(scope_type)
 
     def _PopScope(self, scope_type: int) -> None:
         '''
@@ -728,19 +714,24 @@ class DeadCodeVisitor(BaseVisitor):
         if not self._scope_stack:
             return
 
+        self._scope_type_stack.pop()
+
         scope: Counter[str] = self._scope_stack.pop()
         line_map: Dict[str, int] = self._scope_line_stack.pop()
-        
+
         for name, count in scope.items():
             # If used, it is not dead code
             if count > 0:
                 continue
-            
+
             # If explicitly ignored (e.g. self, __init__)
-            if name in self._ignored_names:
+            if self._IsIgnorableName(name):
                 continue
 
-            def_line: int = line_map.get(name, 0)
+            def_line: Optional[int] = line_map.get(name)
+            if not def_line:
+                continue
+
             should_flag: bool = False
             reason: str = "unused symbol"
 
@@ -749,13 +740,16 @@ class DeadCodeVisitor(BaseVisitor):
                 should_flag = True
 
             elif scope_type == self.SCOPE_CLASS:
-                # Flag everything not used, be it public or private
-                if self._flag_class_public:
-                    should_flag = True
+                current_methods: Set[str] = self._class_method_sets[-1] if self._class_method_sets else set()
+
+                # Methods (even private) may be called by subclasses in other files, never flag them
+                if name in current_methods:
+                    continue
 
                 # Methods or Attributes are usually for external use
                 # Only flag private identifiers, functions and so on (starting with underscore)
-                elif name.startswith('_'):
+                # Or public functions as well if toggled
+                if self._flag_class_public or name.startswith('_'):
                     should_flag = True
 
             elif scope_type == self.SCOPE_GLOBAL:
@@ -816,12 +810,18 @@ class DeadCodeVisitor(BaseVisitor):
         Searches from current scope upwards (LEGB rule approx).
         '''
         # Search scopes in reverse (nearest first)
-        for scope in reversed(self._scope_stack):
+        for i, scope in enumerate(reversed(self._scope_stack)):
             counter: Optional[int] = scope.get(name)
+
             if counter is None:
                 continue
 
-            # 'import' counters handled specifically for the first iteration (when its -1)
+            # Python's LEGB rule skips class scopes for enclosed lookups.
+            # Don't credit a class-scope non-import entry; keep searching outward.
+            scope_type: int = self._scope_type_stack[len(self._scope_type_stack) - 1 - i]
+            if scope_type == self.SCOPE_CLASS and counter != self.IMPORT_COUNTER:
+                continue
+
             scope[name] = 1 if counter == self.IMPORT_COUNTER else counter + 1
             return
 

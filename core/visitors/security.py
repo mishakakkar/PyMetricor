@@ -24,7 +24,7 @@ _CRYPTO_CAPABILITIES: frozenset[str] = frozenset({"PERFORM_CRYPTO"})
 
 _SEVERITY_WEIGHT: Dict[str, float] = {
     "info":     0.0,
-    "low":      0.1,
+    "low":      0.01,
     "medium":   1.0,
     "high":     2.0,
     "critical": 4.0,

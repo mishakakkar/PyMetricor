@@ -337,7 +337,7 @@ class DocstringVisitor(BaseVisitor):
                     )
                     for name, line, kind in worst
                 ],
-                fix = "Add a docstring to every public function and class. At minimum include a one-line summary.",
+                fix = "Public functions and classes should ideally include docstrings. At minimum include a one-line summary.",
             ))
 
         # Reset for future use
@@ -498,8 +498,7 @@ class ConsistencyVisitor(BaseVisitor):
                 ),
                 offenders = [],  # No line-level offenders, this is a file-wide ratio
                 fix       = (
-                    "Annotate all variables consistently. "
-                    "Either annotate everything or nothing - mixed usage scores poorly."
+                    "Inconsistent annotation usage may reduce clarity; consider standardizing where beneficial."
                 ),
             ))
 

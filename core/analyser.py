@@ -5,7 +5,7 @@ from utils.logger import logger
 
 # Python stuff
 from os           import path as os_path, walk as os_walk
-from typing       import List, Tuple, Callable, Optional
+from typing       import List, Tuple, Callable, Optional, Set
 
 class Analyser:
     __slots__ = (
@@ -21,22 +21,63 @@ class Analyser:
         self._max_file_errors: int            = max_file_errors
 
     # vvv Internal Functions vvv
-    def _CollectPyFiles(self, paths: List[str]) -> List[str]:
+    def _NormalizeIgnorePaths(self, source_paths: List[str], ignore_paths: List[str]) -> Set[str]:
+        normalized: Set[str] = set()
+        for ig in ignore_paths:
+            if os_path.isabs(ig):
+                normalized.add(ig)
+                continue
+
+            for src in source_paths:
+                base: str = src if os_path.isdir(src) else os_path.dirname(src)
+                abs_base: str = os_path.abspath(base)
+                candidate: str = os_path.abspath(os_path.join(abs_base, ig))
+
+                # Reject paths that escaped the source root
+                if not candidate.startswith(abs_base + os_path.sep):
+                    logger.Warn(f"[Pipeline]: Ignoring path outside source root, skipping: {ig!r}")
+                    continue
+
+                normalized.add(candidate)
+        return normalized
+
+    def _IsIgnored(self, file_path: str, ignored: Set[str]) -> bool:
         '''
-        Collect .py files excluding __init__.py recursively
+        Returns True if file_path lives under (or is exactly) any ignored path.
+        '''
+        abs_file: str = os_path.abspath(file_path)
+        return any(
+            abs_file == ig or abs_file.startswith(ig + os_path.sep)
+            for ig in ignored
+        )
+
+    def _CollectPyFiles(self, paths: List[str], ignored: Set[str]) -> List[str]:
+        '''
+        Collect .py files excluding __init__.py recursively,
+        skipping anything under an ignored path.
         '''
         py_files: List[str] = []
 
         for path in paths:
+            if self._IsIgnored(path, ignored):
+                logger.Info(f"[Pipeline]: Ignoring path: {path}")
+                continue
+
             if os_path.isfile(path) and path.endswith(".py") and os_path.basename(path) != "__init__.py":
                 py_files.append(path)
 
             # Recursively collect .py files from directories
             elif os_path.isdir(path):
-                for root, _, files in os_walk(path):
+                for root, dirs, files in os_walk(path):
+                    # Prune ignored subdirectories in-place so 'os_walk' won't descend into them
+                    dirs[:] = [
+                        d for d in dirs
+                        if not self._IsIgnored(os_path.join(root, d), ignored)
+                    ]
                     for f in files:
-                        if f.endswith(".py") and f != "__init__.py":
-                            py_files.append(os_path.join(root, f))
+                        full: str = os_path.join(root, f)
+                        if f.endswith(".py") and f != "__init__.py" and not self._IsIgnored(full, ignored):
+                            py_files.append(full)
             else:
                 logger.Warn(f"[Pipeline]: Skipping invalid path: {path}")
 
@@ -64,9 +105,12 @@ class Analyser:
     def Run(
         self,
         source_paths:      List[str],
+        ignore_paths:      Optional[List[str]]                       = None,
         progress_callback: Optional[Callable[[int, int, str], None]] = None,
     ) -> Tuple[ProjectContext, bool]:
-        source_files: List[str] = self._CollectPyFiles(source_paths)
+        ignored: Set[str] = self._NormalizeIgnorePaths(source_paths, ignore_paths or [])
+        source_files: List[str] = self._CollectPyFiles(source_paths, ignored)
+
         if not source_files:
             logger.Info("[Pipeline]: No Python files found to process")
             return (ProjectContext([], True), False)
