@@ -113,6 +113,15 @@ def test_embedded_analysis_is_depth_bounded():
     findings: List[Finding] = Findings(src)  # must not recurse forever or raise
     assert all(f.call_name.count("→") < 12 for f in findings)
 
+# vvv Chained calls vvv
+@pytest.mark.parametrize("source, call", [
+    ("import hashlib\nhashlib.sha1(b'k').hexdigest()",    "hashlib.sha1"),
+    ("import os\nos.popen(input()).read()",               "os.popen"),
+    ("import subprocess\nsubprocess.Popen(input(), shell=True).wait()", "subprocess.Popen"),
+])
+def test_capability_in_call_receiver_is_detected(source: str, call: str):
+    assert call in {name for name, _ in Calls(source)}
+
 # vvv Other capabilities vvv
 def test_weak_hash_fires_on_constant_input():
     assert "weak_hash_used" in Queries("import hashlib\nhashlib.md5(b'x')")

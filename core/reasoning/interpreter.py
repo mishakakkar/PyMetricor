@@ -173,6 +173,11 @@ class Interpreter:
         line: int = node.lineno or 0
 
         if isinstance(node, nodes.Call):
+            # Chained calls: in hashlib.md5(x).hexdigest() or os.popen(c).read() the
+            # capability-producing call is the receiver, so detect inside it too
+            if isinstance(node.func, nodes.Attribute):
+                self._EvalAndDetect(node.func.expr, env)
+
             # Evaluate arguments first (also detects nested call capabilities)
             arg_vals: List[AbstractValue] = [self._EvalAndDetect(a, env) for a in node.args]
             for kw in node.keywords:
