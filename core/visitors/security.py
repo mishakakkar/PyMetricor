@@ -21,6 +21,7 @@ _SCHEMA_BUNDLE: SchemaBundle = LoadSchema(Path(__file__).parent.parent.parent / 
 # Capabilities that map to each SecurityMetric
 _RCE_CAPABILITIES:    frozenset[str] = frozenset({"INVOKE_DYNAMIC", "SPAWN_PROCESS", "PERFORM_REFLECTION"})
 _CRYPTO_CAPABILITIES: frozenset[str] = frozenset({"PERFORM_CRYPTO"})
+_FILE_CAPABILITIES:   frozenset[str] = frozenset({"MODIFY_FILESYSTEM"})
 
 _SEVERITY_WEIGHT: Dict[str, float] = {
     "info":     0.0,
@@ -44,6 +45,8 @@ _FIX_ADVICE: Dict[str, str] = {
               "Use allowlists, parameterised commands, or restructure logic to avoid dynamic execution entirely.",
     "crypto": "Replace MD5/SHA1 with a modern hash (SHA-256 or higher). "
               "For password hashing use bcrypt, scrypt, or argon2 - never a raw digest.",
+    "file":   "Resolve user-supplied paths against a fixed base directory and reject anything that escapes it "
+              "(e.g. Path(base, name).resolve().is_relative_to(base)), or map user input to an allowlist of files.",
 }
 
 # vvv Main Visitor vvv
@@ -51,6 +54,7 @@ class SecurityRiskVisitor(BaseVisitor):
     __slots__ = (
         "_k_crypto",
         "_k_rce",
+        "_k_file",
         "_module",
     )
 
@@ -60,6 +64,7 @@ class SecurityRiskVisitor(BaseVisitor):
         # vvv Settings vvv
         self._k_crypto: float = _tuning.sensitivity.broken_cryptography
         self._k_rce:    float = _tuning.sensitivity.arbitrary_code_execution
+        self._k_file:   float = _tuning.sensitivity.unsafe_file_access
 
         # vvv Internals vvv
         self._module: Optional[nodes.Module] = None
@@ -81,6 +86,7 @@ class SecurityRiskVisitor(BaseVisitor):
             # Module never visited, emit worst-case scores
             ctx.AddSecuritySignal(SecurityMetric.ARBITRARY_CODE_EXECUTION, SignalContext(0.0, 1.0))
             ctx.AddSecuritySignal(SecurityMetric.BROKEN_CRYPTOGRAPHY,      SignalContext(0.0, 1.0))
+            ctx.AddSecuritySignal(SecurityMetric.UNSAFE_FILE_ACCESS,       SignalContext(0.0, 1.0))
             self._module = None
             return
 
@@ -92,6 +98,7 @@ class SecurityRiskVisitor(BaseVisitor):
 
         rce_findings:    List[Finding] = [f for f in findings if f.capability in _RCE_CAPABILITIES]
         crypto_findings: List[Finding] = [f for f in findings if f.capability in _CRYPTO_CAPABILITIES]
+        file_findings:   List[Finding] = [f for f in findings if f.capability in _FILE_CAPABILITIES]
 
         # Compute scores and emit signals
         ctx.AddSecuritySignal(
@@ -102,10 +109,15 @@ class SecurityRiskVisitor(BaseVisitor):
             SecurityMetric.BROKEN_CRYPTOGRAPHY,
             SignalContext(self._ComputeScore(crypto_findings, self._k_crypto), 1.0),
         )
+        ctx.AddSecuritySignal(
+            SecurityMetric.UNSAFE_FILE_ACCESS,
+            SignalContext(self._ComputeScore(file_findings,   self._k_file),   1.0),
+        )
 
         # Emit explanations
         self._EmitExplanation(ctx, "ARBITRARY_CODE_EXECUTION", rce_findings,    "rce")
         self._EmitExplanation(ctx, "BROKEN_CRYPTOGRAPHY",      crypto_findings, "crypto")
+        self._EmitExplanation(ctx, "UNSAFE_FILE_ACCESS",       file_findings,   "file")
 
         # Reset
         self._module = None
@@ -159,7 +171,7 @@ class SecurityRiskVisitor(BaseVisitor):
         Weight is the sum of per-finding severity multipliers, preserving the
         original k tuning:
           info     -> 0.0    no penalty
-          low      -> 0.1    mild penalty
+          low      -> 0.01   near-zero penalty (recorded, barely scored)
           medium   -> 1.0    equivalent to one violation
           high     -> 2.0    equivalent to two violations
           critical -> 4.0    equivalent to four violations

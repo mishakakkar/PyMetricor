@@ -29,6 +29,7 @@ class EfficiencyMetric(IntEnum):
 class SecurityMetric(IntEnum):
     BROKEN_CRYPTOGRAPHY      = 0
     ARBITRARY_CODE_EXECUTION = auto()
+    UNSAFE_FILE_ACCESS       = auto()
     COUNT = auto()
 
 class MaintainabilityMetric(IntEnum):

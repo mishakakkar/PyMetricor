@@ -49,8 +49,9 @@ weights:
     class_complexity: 0.30
 
   security:
-    broken_cryptography: 0.5
-    arbitrary_code_execution: 0.5
+    broken_cryptography: 0.25
+    arbitrary_code_execution: 0.50
+    unsafe_file_access: 0.25
 
 # -----------------------------------------
 # Internal Metric Tuning
@@ -156,3 +157,4 @@ tuning:
     sensitivity:
       broken_cryptography: 0.5       # Penalty scaling for using deprecated/unsafe crypto functions/methods
       arbitrary_code_execution: 0.5  # Penalty scaling for using exec/eval functions
+      unsafe_file_access: 0.5        # Penalty scaling for tainted/dynamic paths reaching open()

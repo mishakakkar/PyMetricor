@@ -472,4 +472,5 @@ class ProjectContext:
         return [
             s.broken_cryptography,
             s.arbitrary_code_execution,
+            s.unsafe_file_access,
         ]
