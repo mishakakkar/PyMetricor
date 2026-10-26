@@ -1,17 +1,28 @@
 from utils.logger import logger
+import copy
+import os
 import yaml
 import threading
 from pathlib import Path
-from typing import Any, Dict, Optional, Type, TypeVar, Union
+from typing import Any, Dict, List, Optional, Type, TypeVar, Union
 
 T = TypeVar("T", bound="Config")
 
+# Tool root (where main.py, pymetricor.yml and schema.yml live).
+# Config is resolved relative to this, never the current working directory,
+# so results do not depend on where the tool is launched from.
+TOOL_ROOT: Path           = Path(__file__).resolve().parent.parent
+DEFAULT_CONFIG_PATH: Path = TOOL_ROOT / "pymetricor.yml"
+CONFIG_ENV_VAR: str       = "PYMETRICOR_CONFIG"
+
 # -----------------------------------------
-# Single default config
+# Built-in defaults
+# NOTE: Must stay identical to the shipped 'pymetricor.yml' (enforced by test/test_config.py).
+#       Used when no config file is found so the tool still runs with the documented values.
 # -----------------------------------------
 _DEFAULT_CONFIG: Dict[str, Any] = {
     "weights": {
-        "sections": {"readability": 0.25, "efficiency": 0.25, "maintainability": 0.25, "security": 0.25},
+        "sections": {"readability": 0.30, "efficiency": 0.25, "maintainability": 0.25, "security": 0.20},
         "file_composite": {"loc": 0.2, "tokens": 0.4, "ast_nodes": 0.4},
         "readability": {
             "line_length_distribution": 0.12, "indentation_stability": 0.12,
@@ -19,38 +30,57 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
             "blank_line_rhythm": 0.10, "annotation_consistency": 0.15,
             "string_formatting_consistency": 0.16,
         },
-        "efficiency": {
-            "cyclomatic_complexity": 0.4, "redundant_code": 0.3, "dead_code": 0.2,
-            "temporary_object_count": 0.05, "allocation_density": 0.05,
-        },
+        "efficiency": {"cyclomatic_complexity": 0.4, "redundant_code": 0.3, "dead_code": 0.3},
         "maintainability": {
-            "coupling": 0.15, "cohesion": 0.15, "construction_chain_depth": 0.10,
-            "api_surface_size": 0.10, "parameter_bloat": 0.15, "exception_hygiene": 0.10,
-            "resource_management": 0.10, "mutable_defaults": 0.15,
+            "inheritance_depth": 0.10, "method_receiver_naming_consistency": 0.10,
+            "parameter_bloat": 0.20, "exception_hygiene": 0.15,
+            "function_length": 0.15, "class_complexity": 0.30,
         },
-        "security": {"broken_cryptography": 0.5, "arbitrary_code_execution": 0.5},
+        "security": {"broken_cryptography": 0.25, "arbitrary_code_execution": 0.50, "unsafe_file_access": 0.25},
     },
     "tuning": {
         "readability": {
             "thresholds": {
-                "preferred_line_length": 120, "max_blank_lines": 2, "ideal_comment_ratio": 0.10,
-                "comment_ratio_tolerance": 0.035, "max_feasible_nesting": 6, "min_function_size": 5,
+                "preferred_line_length": 140, "ideal_comment_ratio": 0.06, "comment_ratio_tolerance": 0.135,
+                "max_blank_lines": 2, "blank_lines_tolerance": 4, "max_feasible_nesting": 7,
+                "min_function_size": 10,
             },
             "sensitivity": {
-                "line_length": 0.01, "indent_stability": 1.0, "comment_density": 4.5,
+                "line_length": 0.4, "indent_stability": 1.0, "comment_density": 2.2,
                 "blank_rhythm": 0.15, "nesting_depth": 1.2, "identifier_style": 2.5,
-                "docstring_quality": 2.0, "annotation_consistency": 1.4, "string_format_consistency": 1.8,
+                "docstring_quality": 0.5, "annotation_consistency": 0.8, "string_format_consistency": 1.8,
+            },
+            "identifier_style": {
+                "function_def": "SNAKE_CASE", "async_function_def": "SNAKE_CASE", "class_def": "PASCAL_CASE",
+                "instance_attr": "SNAKE_CASE", "variable": "SNAKE_CASE",
             },
         },
         "efficiency": {
             "thresholds": {"avg_complexity_base": 10.0, "min_mass_for_duplication": 3},
-            "sensitivity": {"cyclomatic_complexity": 0.2, "redundant_code": 0.4, "dead_code": 0.1},
-            "flags": {"dead_code": {"flag_globals": False, "flag_class_public": False}},
+            "sensitivity": {"cyclomatic_complexity": 0.45, "redundant_code": 0.3, "dead_code": 0.35},
+            "flags": {"flag_globals": False, "flag_class_public": False},
         },
-        "maintainability": {"thresholds": {"max_parameter_bloat": 6}, "sensitivity": {"parameter_bloat": 0.6}},
-        "security": {"sensitivity": {"broken_cryptography": 0.7, "arbitrary_code_execution": 0.6}},
+        "maintainability": {
+            "thresholds": {
+                "max_parameter_bloat": 8, "max_function_length": 200, "max_inheritance_depth": 5,
+                "max_exception_violations": 2, "max_class_methods": 18, "max_class_attributes": 15,
+                "max_class_bases": 3,
+            },
+            "sensitivity": {
+                "parameter_bloat": 0.4, "method_receiver_naming": 2.0, "function_length": 0.5,
+                "inheritance_depth": 1.2, "exception_violations": 0.5, "class_complexity": 0.5,
+            },
+        },
+        "security": {
+            "sensitivity": {"broken_cryptography": 0.5, "arbitrary_code_execution": 0.5, "unsafe_file_access": 0.5},
+        },
     },
 }
+
+# Weight groups that must each sum to 1.0
+_WEIGHT_GROUPS: List[str] = [
+    "sections", "file_composite", "readability", "efficiency", "maintainability", "security",
+]
 
 # -----------------------------------------
 # Dot-access wrapper
@@ -83,51 +113,74 @@ class ConfigNamespace:
 class Config:
     '''
     Thread-safe singleton configuration manager.
-    Loads 'pymetricor.yml' and merges in-place with _DEFAULT_CONFIG.
+
+    Resolution order for the config file:
+      1. explicit path passed to the first Config(path) call (main.py --config)
+      2. $PYMETRICOR_CONFIG
+      3. <tool root>/pymetricor.yml
+    A missing file is never created. A missing explicit path is a fatal error;
+    a missing default file falls back to the built-in defaults (identical values).
+
     Access metrics via dot notation:
         config.metrics.tuning.maintainability.thresholds.max_parameter_bloat
     '''
     _instance: Optional["Config"] = None
     _lock: threading.Lock = threading.Lock()
-    _config_path: Path = Path()
 
-    def __new__(cls: Type[T], path: str = "pymetricor.yml") -> T:
+    def __new__(cls: Type[T], path: Optional[Union[str, Path]] = None) -> T:
         if cls._instance is None:
             with cls._lock:
                 if cls._instance is None:
-                    cls._instance = super().__new__(cls)  # type: ignore
-                    cls._instance._config_path = Path(path)
-                    cls._instance._InitConfig(cls._instance._config_path)
+                    instance = super().__new__(cls)
+                    instance._InitConfig(path)  # type: ignore
+                    cls._instance = instance    # type: ignore
 
-        elif Path(path) != cls._instance._config_path:
+        elif path is not None and Path(path).resolve() != cls._instance.config_path:
             raise RuntimeError("Config already initialized with a different path")
 
         return cls._instance  # type: ignore
 
-    def _InitConfig(self, path: Path) -> None:
-        self._user_path: Path = path
-        # Single default dict, modified in-place
-        self._data: Dict[str, Any] = _DEFAULT_CONFIG
-        self._LoadOrCreateFile()
+    @classmethod
+    def Reset(cls) -> None:
+        '''Drop the singleton. Only meant for tests.'''
+        with cls._lock:
+            cls._instance = None
+
+    def _InitConfig(self, path: Optional[Union[str, Path]]) -> None:
+        explicit: bool = path is not None or bool(os.environ.get(CONFIG_ENV_VAR))
+        chosen: Path   = Path(path or os.environ.get(CONFIG_ENV_VAR) or DEFAULT_CONFIG_PATH).resolve()
+
+        self.config_path: Optional[Path] = chosen
+        self._data: Dict[str, Any]       = copy.deepcopy(_DEFAULT_CONFIG)
+
+        if chosen.exists():
+            self._MergeFile(chosen)
+        elif explicit:
+            logger.Fatal(f"[Config]: Config file '{chosen}' not found")
+        else:
+            self.config_path = None  # Built-in defaults only
+
+        self._Validate()
         self.metrics: ConfigNamespace = ConfigNamespace(self._data)
 
-    def _LoadOrCreateFile(self) -> None:
-        if not self._user_path.exists():
-            try:
-                self._user_path.parent.mkdir(parents=True, exist_ok=True)
-                with self._user_path.open("w", encoding="utf-8") as f:
-                    yaml.safe_dump(self._data, f, sort_keys=False)
-                logger.Info(f"[Config]: '{self._user_path}' created with default configuration")
-            except Exception as e:
-                logger.Fatal(f"[Config]: Failed to create default config '{self._user_path}': {e}")
+    def _MergeFile(self, path: Path) -> None:
+        try:
+            with path.open("r", encoding="utf-8") as f:
+                user_cfg: Dict[str, Any] = yaml.safe_load(f) or {}
+        except yaml.YAMLError as e:
+            logger.Fatal(f"[Config]: Failed to parse YAML '{path}': {e}")
             return
 
-        try:
-            with self._user_path.open("r", encoding="utf-8") as f:
-                user_cfg: Dict[str, Any] = yaml.safe_load(f) or {}
-            self._DeepMergeInto(self._data, user_cfg)
-        except yaml.YAMLError as e:
-            logger.Fatal(f"[Config]: Failed to parse YAML '{self._user_path}': {e}")
+        self._WarnUnknownKeys(_DEFAULT_CONFIG, user_cfg, "")
+        self._DeepMergeInto(self._data, user_cfg)
+
+    def _WarnUnknownKeys(self, known: Dict[str, Any], given: Dict[str, Any], prefix: str) -> None:
+        for key, value in given.items():
+            dotted: str = f"{prefix}{key}"
+            if key not in known:
+                logger.Warn(f"[Config]: Unknown key '{dotted}' is ignored by PyMetricor")
+            elif isinstance(known[key], dict) and isinstance(value, dict):
+                self._WarnUnknownKeys(known[key], value, dotted + ".")  # type: ignore
 
     def _DeepMergeInto(self, target: Dict[str, Any], override: Dict[str, Any]) -> None:
         for key, value in override.items():
@@ -135,6 +188,13 @@ class Config:
                 self._DeepMergeInto(target[key], value)  # type: ignore
             else:
                 target[key] = value
+
+    def _Validate(self) -> None:
+        weights: Dict[str, Any] = self._data["weights"]
+        for group in _WEIGHT_GROUPS:
+            total: float = sum(float(v) for v in weights[group].values())
+            if abs(total - 1.0) > 1e-6:
+                logger.Fatal(f"[Config]: weights.{group} must sum to 1.0, got {total:.6f}")
 
     # ----------------------
     # Raw dict access if needed

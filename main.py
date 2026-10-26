@@ -23,6 +23,7 @@ examples:
   python main.py src/ --explain               output explanation for penalties applied
   python main.py src/ --no-color              disable ANSI colors (for pipes)
   python main.py src/ --ignore tests/ docs/   skip tests/ and docs/ directories
+  python main.py src/ --config my.yml         use a project-specific configuration
         ''',
     )
 
@@ -81,6 +82,12 @@ examples:
         help    = "abort analysis after N file errors (default: 10)",
     )
     p.add_argument(
+        "-c", "--config",
+        default = None,
+        metavar = "FILE",
+        help    = "config file to use (default: $PYMETRICOR_CONFIG, else pymetricor.yml next to main.py)",
+    )
+    p.add_argument(
         "--ignore",
         nargs   = "+",
         default = [],
@@ -99,7 +106,7 @@ def Main(argv: List[str] = sys.argv[1:]) -> int:
     use_color: bool = not args.no_color and sys.stdout.isatty()
     SetColorEnabled(use_color)
 
-    global_config: Config = Config()
+    global_config: Config = Config(args.config)
 
     # Build section info from config (order must match Section enum)
     section_weights: List[float] = [
