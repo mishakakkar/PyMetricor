@@ -1,3 +1,5 @@
+__version__ = "1.0.0"
+
 # My stuff
 from .analyser             import Analyser
 from .context              import FileContext, ProjectContext

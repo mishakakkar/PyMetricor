@@ -1,5 +1,5 @@
 # My stuff
-from core   import Analyser, S0TokenScan, S1ASTScan, PrintResults, PrintJSON, PrintProgress, SetColorEnabled
+from core   import __version__, Analyser, S0TokenScan, S1ASTScan, PrintResults, PrintJSON, PrintProgress, SetColorEnabled
 from config import Config
 
 # Python stuff
@@ -80,6 +80,11 @@ examples:
         default = 10,
         metavar = "N",
         help    = "abort analysis after N file errors (default: 10)",
+    )
+    p.add_argument(
+        "--version",
+        action  = "version",
+        version = f"PyMetricor {__version__}",
     )
     p.add_argument(
         "-c", "--config",

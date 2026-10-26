@@ -12,7 +12,7 @@ so larger and more complex files contribute proportionally more than trivial one
 
 ## Installation
 
-Requires Python 3.11+
+Requires Python 3.12+ (the code uses `typing.override`)
 
 ```bash
 git clone https://github.com/Altered-commits/PyMetricor
@@ -20,7 +20,7 @@ cd PyMetricor
 pip install -r requirements.txt
 ```
 
-Dependencies:
+Dependencies (pinned in `requirements.txt` so scores are reproducible):
 - `xxhash` - Duplicate code detection
 - `astroid` - AST parsing and inference
 - `PyYAML` - PyMetricor configuration and Schema for Reasoning Engine
@@ -29,6 +29,14 @@ Dependencies:
 
 ### `pymetricor.yml` - Project Configuration
 
+The config file is looked up in this order, and is never created implicitly:
+
+1. `--config FILE` on the command line
+2. the `PYMETRICOR_CONFIG` environment variable
+3. `pymetricor.yml` next to `main.py` (the shipped defaults)
+
+Results therefore do not depend on the directory PyMetricor is run from. A user file only needs the keys it changes; everything else falls back to the shipped values. Every weight group must sum to 1.0, and unknown keys are reported as warnings.
+
 Controls all scoring weights and per-metric tuning parameters.
 
 **Section weights** - how much each dimension contributes to the final score:
@@ -36,9 +44,9 @@ Controls all scoring weights and per-metric tuning parameters.
 weights:
   sections:
     readability: 0.30
-    efficiency: 0.20
-    maintainability: 0.20
-    security: 0.30
+    efficiency: 0.25
+    maintainability: 0.25
+    security: 0.20
 ```
 
 **Composite mass** - how file size is computed for aggregation weighting. Larger/more complex files contribute more to the project score:
@@ -68,6 +76,7 @@ tuning:
     sensitivity:
       broken_cryptography: 0.5
       arbitrary_code_execution: 0.5
+      unsafe_file_access: 0.5
 ```
 
 Higher sensitivity values produce steeper score decay for the same number of violations.
@@ -112,7 +121,15 @@ No security logic is hardcoded in Python - adding or changing an entry here imme
 | `MODIFY_FILESYSTEM` | `open` |
 | `SPAWN_PROCESS` | `os.system`, `subprocess.run`, `subprocess.Popen`, etc. |
 | `PERFORM_CRYPTO` | `hashlib.md5`, `hashlib.sha1` |
-| `PERFORM_REFLECTION` | `getattr`, `__import__` |
+| `PERFORM_REFLECTION` | `getattr`, `__import__` (no schema entries yet) |
+
+Capabilities feed three security metrics: `arbitrary_code_execution` (INVOKE_DYNAMIC, SPAWN_PROCESS, PERFORM_REFLECTION), `broken_cryptography` (PERFORM_CRYPTO) and `unsafe_file_access` (MODIFY_FILESYSTEM).
+
+**Sources** - where untrusted data enters without a call: attribute names such as `argv`, `environ` and `form`, and globals such as `request`, are listed under `sources` in `schema.yml`.
+
+**Sanitisers** - `shlex.quote`, `shlex.join`, `os.path.basename`, `int` and `float` are function specs that remove `EXTERNAL_ORIGIN` (and `DYNAMIC` where the result is safe to splice) and add `SANITIZED`.
+
+**Import aliases** - `import subprocess as sp` and `from os import system` are resolved to their qualified names before schema lookup.
 
 **Functions** - how each function transforms abstract values.
 Each entry defines what properties the return value carries and whether calling it produces a capability:
@@ -184,5 +201,18 @@ python main.py src/ --no-color
 | `--json` | off | Output full results as JSON |
 | `--no-color` | off | Disable ANSI color codes |
 | `--max-errors N` | 10 | Abort after N file errors |
+| `--ignore PATH...` | none | Skip files or directories |
+| `-e / --explain` | off | Show offenders and fix advice per metric |
+| `-c / --config FILE` | tool's `pymetricor.yml` | Use a different config file |
+| `--version` | | Print the version |
 
 `__init__.py` files are always excluded.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests/
+```
+
+Every metric has a clean-vs-violation test (`tests/test_metrics.py` fails if a new metric has none), and the reasoning engine, config resolution, score aggregation and pipeline robustness each have their own test module.
