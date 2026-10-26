@@ -108,3 +108,10 @@ def test_more_violations_score_lower():
 
 def test_identical_input_gives_identical_scores():
     assert Metrics(BAD["REDUNDANT_CODE"]) == Metrics(BAD["REDUNDANT_CODE"])
+
+
+def test_empty_docstring_does_not_crash():
+    """An empty or whitespace-only docstring used to raise IndexError and abort the whole run."""
+    body = "".join(f"    x = x + {i}\n" for i in range(12))   # long enough to require a docstring
+    m = Metrics('def f(x):\n    """   """\n' + body + '    return x\n')
+    assert m

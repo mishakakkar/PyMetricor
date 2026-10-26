@@ -408,7 +408,7 @@ class DocstringVisitor(BaseVisitor):
         if len(lines) > 1:
             if not lines[1].strip():
                 score += weights['formatting']
-        elif docstring.strip()[-1] in ".!":
+        elif docstring.strip().endswith((".", "!")):
             score += weights['formatting']
 
         return min(1.0, score)

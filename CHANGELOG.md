@@ -4,6 +4,7 @@
 
 ### Fixed
 - Capabilities inside a chained call's receiver were missed: `hashlib.md5(x).hexdigest()`, `os.popen(c).read()`. Found by the security micro-benchmark.
+- An empty or whitespace-only docstring on a function long enough to need one raised `IndexError` in the readability visitor and aborted the whole run. Found while scoring the readability-survey snippets.
 
 ## 1.0.0 (unreleased)
 
