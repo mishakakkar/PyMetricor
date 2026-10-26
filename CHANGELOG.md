@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (unreleased)
+
+### Fixed
+- Capabilities inside a chained call's receiver were missed: `hashlib.md5(x).hexdigest()`, `os.popen(c).read()`. Found by the security micro-benchmark.
+
 ## 1.0.0 (unreleased)
 
 First tagged release, intended as the version cited in the paper.
