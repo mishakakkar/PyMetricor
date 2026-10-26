@@ -251,7 +251,9 @@ class S0TokenScan(BasePipelineStage):
                     continue
                 token_count += 1
 
-        except tokenize.TokenError as e:
+        # SyntaxError covers IndentationError/TabError, which Python 3.12+ tokenize raises
+        # directly; without this a single malformed file aborted the whole run
+        except (tokenize.TokenError, SyntaxError) as e:
             ctx.AddError(ErrorContext(
                 kind    = ErrorKind.FILE,
                 message = f"{str(e)}",
