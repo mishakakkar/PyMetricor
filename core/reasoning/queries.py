@@ -71,6 +71,10 @@ _QUERY_DESCRIPTIONS: Dict[str, str] = {
         "User-controlled input is used in a reflective operation. "
         "External data is directly controlling which attributes or modules are accessed."
     ),
+    "weak_hash_used":              (
+        "A broken hash function (MD5/SHA-1) is used. "
+        "It is unsuitable for passwords, signatures or integrity checks."
+    ),
     "crypto_external_data":        (
         "User-controlled input is passed to a cryptographic function. "
         "The integrity and authenticity of the data cannot be guaranteed."

@@ -2,7 +2,8 @@
 Schema-driven transfer functions.
 
 Every rule reads from the SchemaBundle, no hardcoded domain knowledge.
-The only hardcoded knowledge is the astroid node dispatch and _EXTERNAL_ATTRS.
+The only hardcoded knowledge is the astroid node dispatch; external sources
+(attributes such as sys.argv) come from the schema's `sources` section.
 '''
 
 # My stuff
@@ -31,13 +32,6 @@ COMPAREOP_TO_SCHEMA: Dict[str, str] = {
     "in":     "In",
     "not in": "NotIn",
 }
-
-# Attributes that indicate external data origin
-_EXTERNAL_ATTRS: frozenset[str] = frozenset({
-    "argv", "environ", "stdin",
-    "query_string", "body", "data", "form", "args", "json",
-    "GET", "POST", "FILES",
-})
 
 # vvv Expression Transfer vvv
 def TransferExpr(node: nodes.NodeNG, env: Environment, schema: SchemaBundle) -> AbstractValue:
@@ -73,7 +67,7 @@ def TransferExpr(node: nodes.NodeNG, env: Environment, schema: SchemaBundle) -> 
         obj: AbstractValue = TransferExpr(node.expr, env, schema)
         props: FrozenSet[str] = obj.property_set
 
-        if node.attrname in _EXTERNAL_ATTRS:
+        if node.attrname in schema.sources.attributes:
             props = lat.add(props, "EXTERNAL_ORIGIN", "DYNAMIC", "TEXTUAL")
 
         return AbstractValue(
@@ -211,9 +205,13 @@ def TransferCallExpr(node: nodes.Call, env: Environment, schema: SchemaBundle) -
 
     # For method calls (obj.method()), include the receiver as an implicit
     # first argument so EXTERNAL_ORIGIN propagates through chains.
+    # Module receivers (os.path.join) are namespaces, not data: skip them so
+    # their CONSTANT does not mask a dynamic argument.
     arg_vals: List[AbstractValue] = []
     if isinstance(node.func, nodes.Attribute):
-        arg_vals.append(TransferExpr(node.func.expr, env, schema))
+        receiver: AbstractValue = TransferExpr(node.func.expr, env, schema)
+        if receiver.type_set != frozenset({"module"}):
+            arg_vals.append(receiver)
 
     for arg in node.args:
         arg_vals.append(TransferExpr(arg, env, schema))
@@ -222,7 +220,7 @@ def TransferCallExpr(node: nodes.Call, env: Environment, schema: SchemaBundle) -
         if kw.value:
             arg_vals.append(TransferExpr(kw.value, env, schema))
 
-    spec = schema.functions.lookup(ExtractCallName(node.func))
+    spec = schema.functions.lookup(ResolveCallName(node.func, env))
     ret  = spec.returns
 
     props:   FrozenSet[str] = frozenset()
@@ -294,6 +292,13 @@ def ExtractCallName(node: nodes.NodeNG) -> str:
     if isinstance(node, nodes.Name):      return node.name
     if isinstance(node, nodes.Attribute): return f"{ExtractCallName(node.expr)}.{node.attrname}"
     return "<unknown>"
+
+def ResolveCallName(node: nodes.NodeNG, env: Environment) -> str:
+    '''ExtractCallName with import aliases expanded (sp.run -> subprocess.run).'''
+    name: str = ExtractCallName(node)
+    head, dot, rest = name.partition(".")
+    target: Optional[str] = env.aliases.get(head)
+    return f"{target}{dot}{rest}" if target else name
 
 def TryConcatStrings(node: nodes.BinOp) -> Optional[str]:
     '''

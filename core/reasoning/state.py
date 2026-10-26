@@ -136,9 +136,18 @@ class Environment:
     Maps variable names → AbstractValue.
     join() returns a new merged Environment; set() mutates in-place for
     performance during the forward pass.
+
+    aliases maps a local name to the qualified name it was imported as, e.g.
+      import subprocess as sp      ->  sp     : subprocess
+      from os import system        ->  system : os.system
     '''
-    def __init__(self, bindings: Optional[Dict[str, AbstractValue]] = None) -> None:
-        self._env: Dict[str, AbstractValue] = dict(bindings or {})
+    def __init__(
+        self,
+        bindings: Optional[Dict[str, AbstractValue]] = None,
+        aliases:  Optional[Dict[str, str]]           = None,
+    ) -> None:
+        self._env:    Dict[str, AbstractValue] = dict(bindings or {})
+        self.aliases: Dict[str, str]           = dict(aliases or {})
 
     def get(self, name: str) -> AbstractValue:
         '''Return value for name, or DYNAMIC if not bound.'''
@@ -154,10 +163,13 @@ class Environment:
             name: self._env.get(name, make_unknown()).join(other._env.get(name, make_unknown()))
             for name in all_names
         }
-        return Environment(merged)
+        return Environment(merged, {**other.aliases, **self.aliases})
 
     def copy(self) -> "Environment":
-        return Environment(dict(self._env))
+        return Environment(self._env, self.aliases)
+
+    def __eq__(self, other: object) -> bool:
+        return isinstance(other, Environment) and self._env == other._env and self.aliases == other.aliases
 
     def __repr__(self) -> str:
         lines = [f"  {k}: {v}" for k, v in sorted(self._env.items())]

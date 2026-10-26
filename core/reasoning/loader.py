@@ -9,6 +9,7 @@ Produces:
     .operators    — dict[name → OperatorDef]
     .refinements  — dict[name → RefinementDef]
     .queries      — list[QueryDef]
+    .sources      — SourcesDef (external attributes / globals)
 '''
 
 # Python stuff
@@ -68,6 +69,11 @@ class QueryCondition:
     argument_lacks: List[str]
     origin_has:     List[str]
     type_is:        List[str]
+
+@dataclass
+class SourcesDef:
+    attributes: FrozenSet[str]   # x.<attr> reads that carry EXTERNAL_ORIGIN
+    globals:    Dict[str, str]   # name -> type, seeded as external at module start
 
 @dataclass
 class QueryDef:
@@ -142,6 +148,7 @@ class SchemaBundle:
     operators:    Dict[str, OperatorDef]
     refinements:  Dict[str, RefinementDef]
     queries:      List[QueryDef]
+    sources:      SourcesDef
 
 # vvv Parser vvv
 def LoadSchema(path: str | Path) -> SchemaBundle:
@@ -227,6 +234,13 @@ def LoadSchema(path: str | Path) -> SchemaBundle:
             severity = spec.get("severity", "info"), # type: ignore
         ))
 
+    # Sources
+    src_raw: Dict[str, Any] = raw.get("sources") or {}
+    sources: SourcesDef = SourcesDef(
+        attributes = frozenset(src_raw.get("attributes") or []),  # type: ignore
+        globals    = dict(src_raw.get("globals") or {}),           # type: ignore
+    )
+
     return SchemaBundle(
         version      = version,
         lattice      = PropertyLattice(prop_defs),
@@ -235,4 +249,5 @@ def LoadSchema(path: str | Path) -> SchemaBundle:
         operators    = op_defs,
         refinements  = ref_defs,
         queries      = query_list,
+        sources      = sources,
     )

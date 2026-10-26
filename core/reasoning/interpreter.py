@@ -15,20 +15,25 @@ run as a full sub-analysis. This catches:
 Design:
   Single forward pass per function scope.
   Control-flow join at if/try branches (join = set union per lattice).
-  Loop widening: one pass + join with pre-loop state.
-  Fixed-point guaranteed by monotone transfer functions + finite lattice.
+  Loops: iterate the body (without recording) until the entry state stops
+  changing, then one recording pass. Terminates because transfer functions
+  are monotone over a finite lattice; MAX_LOOP_ITERS is a safety bound.
+  Import aliases (import x as y, from m import f) are resolved before schema lookup.
   String recursion bounded by string_analyzer.MAX_DEPTH (default 5).
 '''
 
 # My stuff
 from .loader          import SchemaBundle
 from .state           import AbstractValue, CapabilityRecord, Environment, make_constant, make_external, make_unknown
-from .transfer        import TransferExpr, TransferCallExpr, ApplyRefinement, ExtractCallName, TryConcatStrings, COMPAREOP_TO_SCHEMA
+from .transfer        import TransferExpr, TransferCallExpr, ApplyRefinement, ExtractCallName, ResolveCallName, TryConcatStrings, COMPAREOP_TO_SCHEMA
 from .string_analyzer import AnalyzeStringLiteral, StringAnalysisResult
 
 # Python stuff
 from astroid import nodes  # type: ignore
-from typing  import List, Optional
+from typing  import Callable, List, Optional
+
+# vvv Constants vvv
+MAX_LOOP_ITERS: int = 10
 
 # vvv Main Stuff vvv
 class Interpreter:
@@ -38,17 +43,19 @@ class Interpreter:
     Returned list includes synthetic records from recursive string analysis.
     '''
 
-    __slots__ = ("_schema", "_capabilities", "_string_analyses")
+    __slots__ = ("_schema", "_capabilities", "_string_analyses", "_recording")
 
     def __init__(self, schema: SchemaBundle) -> None:
         self._schema:          SchemaBundle                         = schema
         self._capabilities:    List[CapabilityRecord]               = []
         self._string_analyses: List[Optional[StringAnalysisResult]] = []
+        self._recording:       bool                                 = True
 
     def Analyze(self, module: nodes.Module) -> List[CapabilityRecord]:
         '''Analyze an astroid Module node. Returns all detected capability records.'''
         self._capabilities    = []
         self._string_analyses = []
+        self._recording       = True
         env: Environment      = Environment()
 
         self._SeedGlobals(env)
@@ -131,11 +138,24 @@ class Interpreter:
         # import / from import
         elif isinstance(node, nodes.Import):
             for name, asname in node.names:
-                env.set(asname or name, make_constant("module", node.lineno or 0))
+                local: str = asname or name.split(".")[0]
+                env.set(local, make_constant("module", node.lineno or 0))
+                if asname:
+                    env.aliases[asname] = name
+                else:
+                    env.aliases.pop(local, None)
 
         elif isinstance(node, nodes.ImportFrom):
             for name, asname in node.names:
-                env.set(asname or name, make_constant("module", node.lineno or 0))
+                if name == "*":
+                    continue
+                local = asname or name
+                env.set(local, make_constant("module", node.lineno or 0))
+                # Relative imports (from . import x) name project code, never the stdlib sinks
+                if node.level:
+                    env.aliases.pop(local, None)
+                else:
+                    env.aliases[local] = f"{node.modname}.{name}"
 
         return env
 
@@ -159,10 +179,10 @@ class Interpreter:
                 if kw.value:
                     arg_vals.append(self._EvalAndDetect(kw.value, env))
 
-            func_name: str = ExtractCallName(node.func)
+            func_name: str = ResolveCallName(node.func, env)
             spec            = self._schema.functions.lookup(func_name)
 
-            if spec.produces_capability:
+            if spec.produces_capability and self._recording:
                 record: CapabilityRecord = CapabilityRecord(
                     capability_used = spec.produces_capability,
                     call_name       = func_name,
@@ -283,13 +303,34 @@ class Interpreter:
     def _ExecFor(self, node: nodes.For, env: Environment) -> Environment:
         iter_val: AbstractValue = self._EvalAndDetect(node.iter, env)
         elt_val: AbstractValue  = iter_val.with_props("DYNAMIC")
-        env_loop: Environment   = self._ExecAssign(node.target, elt_val, env.copy())
-        env_loop                = self._ExecBody(node.body, env_loop)
-        return env.join(env_loop)
+
+        def body(e: Environment) -> Environment:
+            return self._ExecBody(node.body, self._ExecAssign(node.target, elt_val, e))
+
+        return self._ExecLoop(body, env)
 
     def _ExecWhile(self, node: nodes.While, env: Environment) -> Environment:
-        env_loop: Environment = self._ExecBody(node.body, env.copy())
-        return env.join(env_loop)
+        return self._ExecLoop(lambda e: self._ExecBody(node.body, e), env)
+
+    def _ExecLoop(self, body: Callable[[Environment], Environment], env: Environment) -> Environment:
+        '''
+        Iterate the loop body to a fixed point of its entry state without recording
+        capabilities, then run one recording pass from the stable state, so that
+        loop-carried taint (x = input() on iteration 1, exec(x) on iteration 2) is seen
+        and each call site is recorded once.
+        '''
+        was_recording: bool = self._recording
+        self._recording     = False
+
+        state: Environment = env
+        for _ in range(MAX_LOOP_ITERS):
+            nxt: Environment = state.join(body(state.copy()))
+            if nxt == state:
+                break
+            state = nxt
+
+        self._recording = was_recording
+        return state.join(body(state.copy()))
 
     def _ExecTry(self, node: nodes.Try, env: Environment) -> Environment:
         try_env: Environment           = self._ExecBody(node.body, env.copy())
@@ -351,6 +392,7 @@ class Interpreter:
         # astroid uses AssignName (not Name) for assignment targets
         if isinstance(target, nodes.AssignName):
             env.set(target.name, val)
+            env.aliases.pop(target.name, None)  # Rebinding shadows an import alias
 
         elif isinstance(target, (nodes.Tuple, nodes.List)):
             spread: AbstractValue = val.with_props("DYNAMIC")
@@ -365,6 +407,7 @@ class Interpreter:
         return make_unknown()
 
     def _SeedGlobals(self, env: Environment) -> None:
-        env.set("sys",     make_constant("module"))
-        env.set("os",      make_constant("module"))
-        env.set("request", make_external("object"))
+        env.set("sys", make_constant("module"))
+        env.set("os",  make_constant("module"))
+        for name, type_name in self._schema.sources.globals.items():
+            env.set(name, make_external(type_name))
