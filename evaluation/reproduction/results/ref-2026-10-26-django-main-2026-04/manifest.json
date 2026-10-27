@@ -1,0 +1,126 @@
+{
+  "run_id": "test-django-main",
+  "started": "2026-10-26T09:39:30",
+  "host": {
+    "platform": "Linux-6.18.44-fc-v153-x86_64-with-glibc2.39",
+    "python": "3.13.17",
+    "cpu_count": 4
+  },
+  "repos": {
+    "pymetricor": {
+      "url": "https://github.com/Altered-commits/PyMetricor",
+      "ref": "91e6867",
+      "commit": "91e6867cccdc313e3aabc4dfd532d3454e76faa1"
+    },
+    "django": {
+      "url": "https://github.com/django/django",
+      "ref": "4.2",
+      "commit": "879e5d587b84e6fc961829611999431778eb9f6a"
+    },
+    "django-main-2026-04": {
+      "url": "https://github.com/django/django",
+      "ref": "e2abe321a6f1370e05c1a89a742125c9eafcac8c",
+      "commit": "e2abe321a6f1370e05c1a89a742125c9eafcac8c"
+    },
+    "httpx": {
+      "url": "https://github.com/encode/httpx",
+      "ref": "0.28.1",
+      "commit": "26d48e0634e6ee9cdc0533996db289ce4b430177"
+    }
+  },
+  "tools": {
+    "pymetricor": {
+      "pip_freeze": [
+        "astroid==3.3.10",
+        "PyYAML==6.0.2",
+        "xxhash==3.5.0"
+      ]
+    },
+    "pylint": {
+      "pip_freeze": [
+        "astroid==3.3.11",
+        "dill==0.4.1",
+        "isort==6.1.0",
+        "mccabe==0.7.0",
+        "platformdirs==4.13.5",
+        "pylint==3.3.7",
+        "tomlkit==0.15.2"
+      ]
+    },
+    "radon": {
+      "pip_freeze": [
+        "colorama==0.4.6",
+        "mando==0.7.1",
+        "radon==6.0.1",
+        "six==1.17.0"
+      ]
+    },
+    "bandit": {
+      "pip_freeze": [
+        "bandit==1.8.6",
+        "markdown-it-py==4.2.0",
+        "mdurl==0.1.2",
+        "Pygments==2.21.0",
+        "PyYAML==6.0.3",
+        "rich==15.0.0",
+        "stevedore==5.9.1"
+      ]
+    }
+  },
+  "external_cmds": {
+    "dpy": null,
+    "pyexamine": null
+  },
+  "limits": {
+    "timeout_s": 10800,
+    "mem_gb": 12.0
+  },
+  "runs": {
+    "django-main-2026-04": {
+      "src": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django",
+      "py_files_non_init": 703,
+      "pymetricor": {
+        "exit": 0,
+        "seconds": 33.89,
+        "timed_out": false,
+        "peak_rss_mb_children_max": 271.8,
+        "command": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pymetricor/bin/python /mnt/attach/project-files/pymetricor-repro/drivers/pymetricor_driver.py --pymetricor-dir /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/pymetricor --target /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django --out /mnt/attach/project-files/pymetricor-repro/results/test-django-main/raw/django-main-2026-04.pymetricor.json"
+      },
+      "pylint": {
+        "exit": 0,
+        "seconds": 273.9,
+        "timed_out": false,
+        "peak_rss_mb_children_max": 564.8,
+        "command": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/bin/pylint /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django --recursive=y --exit-zero --output-format=json2 --output=/mnt/attach/project-files/pymetricor-repro/results/test-django-main/raw/django-main-2026-04.pylint.json"
+      },
+      "radon": {
+        "cc": {
+          "exit": 0,
+          "seconds": 2.42,
+          "timed_out": false,
+          "peak_rss_mb_children_max": 564.8,
+          "command": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/radon/bin/radon cc -j -O /mnt/attach/project-files/pymetricor-repro/results/test-django-main/raw/django-main-2026-04.radon.cc.json /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django"
+        },
+        "mi": {
+          "exit": 0,
+          "seconds": 5.5,
+          "timed_out": false,
+          "peak_rss_mb_children_max": 564.8,
+          "command": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/radon/bin/radon mi -j -O /mnt/attach/project-files/pymetricor-repro/results/test-django-main/raw/django-main-2026-04.radon.mi.json /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django"
+        },
+        "exit": 0,
+        "seconds": 7.92,
+        "timed_out": false,
+        "command": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/radon/bin/radon cc -j -O /mnt/attach/project-files/pymetricor-repro/results/test-django-main/raw/django-main-2026-04.radon.cc.json /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django ; /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/radon/bin/radon mi -j -O /mnt/attach/project-files/pymetricor-repro/results/test-django-main/raw/django-main-2026-04.radon.mi.json /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django"
+      },
+      "bandit": {
+        "exit": 0,
+        "seconds": 10.43,
+        "timed_out": false,
+        "peak_rss_mb_children_max": 564.8,
+        "command": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/bandit/bin/bandit -r /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django -f json -o /mnt/attach/project-files/pymetricor-repro/results/test-django-main/raw/django-main-2026-04.bandit.json --exit-zero -q"
+      }
+    }
+  },
+  "finished": "2026-10-26T09:44:58"
+}

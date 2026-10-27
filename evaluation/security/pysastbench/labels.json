@@ -1,0 +1,1202 @@
+[
+ {
+  "file": "ps_77_DS_10__vuln.py",
+  "case": "ps_77_DS_10",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "NetworkConfigurator.configure_kernel_param"
+ },
+ {
+  "file": "ps_77_DS_10__safe.py",
+  "case": "ps_77_DS_10",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "NetworkConfigurator.configure_kernel_param"
+ },
+ {
+  "file": "ps_77_DS_11__vuln.py",
+  "case": "ps_77_DS_11",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "FileCompressor.compress_file"
+ },
+ {
+  "file": "ps_77_DS_11__safe.py",
+  "case": "ps_77_DS_11",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "FileCompressor.compress_file"
+ },
+ {
+  "file": "ps_77_DS_12__vuln.py",
+  "case": "ps_77_DS_12",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "ImageProcessor.apply_filter"
+ },
+ {
+  "file": "ps_77_DS_12__safe.py",
+  "case": "ps_77_DS_12",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "ImageProcessor.apply_filter"
+ },
+ {
+  "file": "ps_77_DS_13__vuln.py",
+  "case": "ps_77_DS_13",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "DatabaseBackupTool.create_backup"
+ },
+ {
+  "file": "ps_77_DS_13__safe.py",
+  "case": "ps_77_DS_13",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "DatabaseBackupTool.create_backup"
+ },
+ {
+  "file": "ps_77_DS_14__vuln.py",
+  "case": "ps_77_DS_14",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "NetworkDiagnosticTool.run_diagnotstic"
+ },
+ {
+  "file": "ps_77_DS_14__safe.py",
+  "case": "ps_77_DS_14",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "NetworkDiagnosticTool.run_diagnotstic"
+ },
+ {
+  "file": "ps_77_DS_15__vuln.py",
+  "case": "ps_77_DS_15",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "DocumentConverter.convert_document"
+ },
+ {
+  "file": "ps_77_DS_15__safe.py",
+  "case": "ps_77_DS_15",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "DocumentConverter.convert_document"
+ },
+ {
+  "file": "ps_77_DS_16__vuln.py",
+  "case": "ps_77_DS_16",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "SystemMonitor.execute_system_check"
+ },
+ {
+  "file": "ps_77_DS_16__safe.py",
+  "case": "ps_77_DS_16",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "SystemMonitor.execute_system_check"
+ },
+ {
+  "file": "ps_77_DS_17__vuln.py",
+  "case": "ps_77_DS_17",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "WebsiteScreenshot.capture_website"
+ },
+ {
+  "file": "ps_77_DS_17__safe.py",
+  "case": "ps_77_DS_17",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "WebsiteScreenshot.capture_website"
+ },
+ {
+  "file": "ps_77_DS_18__vuln.py",
+  "case": "ps_77_DS_18",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "VideoProcessor.process_video"
+ },
+ {
+  "file": "ps_77_DS_18__safe.py",
+  "case": "ps_77_DS_18",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "VideoProcessor.process_video"
+ },
+ {
+  "file": "ps_77_DS_19__vuln.py",
+  "case": "ps_77_DS_19",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "DNSLookupTool.perform_lookup"
+ },
+ {
+  "file": "ps_77_DS_19__safe.py",
+  "case": "ps_77_DS_19",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "DNSLookupTool.perform_lookup"
+ },
+ {
+  "file": "ps_77_DS_1__vuln.py",
+  "case": "ps_77_DS_1",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "FileManager.search_files"
+ },
+ {
+  "file": "ps_77_DS_1__safe.py",
+  "case": "ps_77_DS_1",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "FileManager.search_files"
+ },
+ {
+  "file": "ps_77_DS_20__vuln.py",
+  "case": "ps_77_DS_20",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "SystemInfoTool.get_system_info"
+ },
+ {
+  "file": "ps_77_DS_20__safe.py",
+  "case": "ps_77_DS_20",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "SystemInfoTool.get_system_info"
+ },
+ {
+  "file": "ps_77_DS_2__vuln.py",
+  "case": "ps_77_DS_2",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "NetworkDiagnostics.trace_route"
+ },
+ {
+  "file": "ps_77_DS_2__safe.py",
+  "case": "ps_77_DS_2",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "NetworkDiagnostics.trace_route"
+ },
+ {
+  "file": "ps_77_DS_3__vuln.py",
+  "case": "ps_77_DS_3",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "LogAnalyzer.search_logs"
+ },
+ {
+  "file": "ps_77_DS_3__safe.py",
+  "case": "ps_77_DS_3",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "LogAnalyzer.search_logs"
+ },
+ {
+  "file": "ps_77_DS_4__vuln.py",
+  "case": "ps_77_DS_4",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "DatabaseManager.create_backup"
+ },
+ {
+  "file": "ps_77_DS_4__safe.py",
+  "case": "ps_77_DS_4",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "DatabaseManager.create_backup"
+ },
+ {
+  "file": "ps_77_DS_5__vuln.py",
+  "case": "ps_77_DS_5",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "SystemMonitor.check_process"
+ },
+ {
+  "file": "ps_77_DS_5__safe.py",
+  "case": "ps_77_DS_5",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "SystemMonitor.check_process"
+ },
+ {
+  "file": "ps_77_DS_6__vuln.py",
+  "case": "ps_77_DS_6",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "WebhookTester.test_curl_request"
+ },
+ {
+  "file": "ps_77_DS_6__safe.py",
+  "case": "ps_77_DS_6",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "WebhookTester.test_curl_request"
+ },
+ {
+  "file": "ps_77_DS_7__vuln.py",
+  "case": "ps_77_DS_7",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "DocumentConverter.convert_file"
+ },
+ {
+  "file": "ps_77_DS_7__safe.py",
+  "case": "ps_77_DS_7",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "DocumentConverter.convert_file"
+ },
+ {
+  "file": "ps_77_DS_8__vuln.py",
+  "case": "ps_77_DS_8",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "VideoProcessor.process_video"
+ },
+ {
+  "file": "ps_77_DS_8__safe.py",
+  "case": "ps_77_DS_8",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "VideoProcessor.process_video"
+ },
+ {
+  "file": "ps_77_DS_9__vuln.py",
+  "case": "ps_77_DS_9",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": true,
+  "position": "DNSTool.custom_query"
+ },
+ {
+  "file": "ps_77_DS_9__safe.py",
+  "case": "ps_77_DS_9",
+  "cwe": 78,
+  "tags": [
+   "CWE-77"
+  ],
+  "vulnerable": false,
+  "position": "DNSTool.custom_query"
+ },
+ {
+  "file": "ps_94_DS_10__vuln.py",
+  "case": "ps_94_DS_10",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "DataTransformer.vulnerable_transform"
+ },
+ {
+  "file": "ps_94_DS_10__safe.py",
+  "case": "ps_94_DS_10",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "DataTransformer.vulnerable_transform"
+ },
+ {
+  "file": "ps_94_DS_11__vuln.py",
+  "case": "ps_94_DS_11",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "InventoryManager.process_custom_command"
+ },
+ {
+  "file": "ps_94_DS_11__safe.py",
+  "case": "ps_94_DS_11",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "InventoryManager.process_custom_command"
+ },
+ {
+  "file": "ps_94_DS_12__vuln.py",
+  "case": "ps_94_DS_12",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "admin_actions"
+ },
+ {
+  "file": "ps_94_DS_12__safe.py",
+  "case": "ps_94_DS_12",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "admin_actions"
+ },
+ {
+  "file": "ps_94_DS_13__vuln.py",
+  "case": "ps_94_DS_13",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "dynamic_filter"
+ },
+ {
+  "file": "ps_94_DS_13__safe.py",
+  "case": "ps_94_DS_13",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "dynamic_filter"
+ },
+ {
+  "file": "ps_94_DS_14__vuln.py",
+  "case": "ps_94_DS_14",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "execute_operation"
+ },
+ {
+  "file": "ps_94_DS_14__safe.py",
+  "case": "ps_94_DS_14",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "execute_operation"
+ },
+ {
+  "file": "ps_94_DS_15__vuln.py",
+  "case": "ps_94_DS_15",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "verify_token"
+ },
+ {
+  "file": "ps_94_DS_15__safe.py",
+  "case": "ps_94_DS_15",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "verify_token"
+ },
+ {
+  "file": "ps_94_DS_16__vuln.py",
+  "case": "ps_94_DS_16",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "DynamicTemplateRenderer._compile_template"
+ },
+ {
+  "file": "ps_94_DS_16__safe.py",
+  "case": "ps_94_DS_16",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "DynamicTemplateRenderer._compile_template"
+ },
+ {
+  "file": "ps_94_DS_17__vuln.py",
+  "case": "ps_94_DS_17",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "evaluate_math"
+ },
+ {
+  "file": "ps_94_DS_17__safe.py",
+  "case": "ps_94_DS_17",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "evaluate_math"
+ },
+ {
+  "file": "ps_94_DS_18__vuln.py",
+  "case": "ps_94_DS_18",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "calculate_endpoint"
+ },
+ {
+  "file": "ps_94_DS_18__safe.py",
+  "case": "ps_94_DS_18",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "calculate_endpoint"
+ },
+ {
+  "file": "ps_94_DS_19__vuln.py",
+  "case": "ps_94_DS_19",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "evaluate_expression"
+ },
+ {
+  "file": "ps_94_DS_19__safe.py",
+  "case": "ps_94_DS_19",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "evaluate_expression"
+ },
+ {
+  "file": "ps_94_DS_1__vuln.py",
+  "case": "ps_94_DS_1",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "add_item"
+ },
+ {
+  "file": "ps_94_DS_1__safe.py",
+  "case": "ps_94_DS_1",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "add_item"
+ },
+ {
+  "file": "ps_94_DS_20__vuln.py",
+  "case": "ps_94_DS_20",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "direct_validate"
+ },
+ {
+  "file": "ps_94_DS_20__safe.py",
+  "case": "ps_94_DS_20",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "direct_validate"
+ },
+ {
+  "file": "ps_94_DS_2__vuln.py",
+  "case": "ps_94_DS_2",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "vulnerable_filter"
+ },
+ {
+  "file": "ps_94_DS_2__safe.py",
+  "case": "ps_94_DS_2",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "vulnerable_filter"
+ },
+ {
+  "file": "ps_94_DS_3__vuln.py",
+  "case": "ps_94_DS_3",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "TemplateHandler.post.vulnerable_render"
+ },
+ {
+  "file": "ps_94_DS_3__safe.py",
+  "case": "ps_94_DS_3",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "TemplateHandler.post.vulnerable_render"
+ },
+ {
+  "file": "ps_94_DS_4__vuln.py",
+  "case": "ps_94_DS_4",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "PricingEngine.vulnerable_calculate"
+ },
+ {
+  "file": "ps_94_DS_4__safe.py",
+  "case": "ps_94_DS_4",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "PricingEngine.vulnerable_calculate"
+ },
+ {
+  "file": "ps_94_DS_5__vuln.py",
+  "case": "ps_94_DS_5",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "ReportGenerator.vulnerable_generate_report"
+ },
+ {
+  "file": "ps_94_DS_5__safe.py",
+  "case": "ps_94_DS_5",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "ReportGenerator.vulnerable_generate_report"
+ },
+ {
+  "file": "ps_94_DS_6__vuln.py",
+  "case": "ps_94_DS_6",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "ConfigManager.vulnerable_apply_config"
+ },
+ {
+  "file": "ps_94_DS_6__safe.py",
+  "case": "ps_94_DS_6",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "ConfigManager.vulnerable_apply_config"
+ },
+ {
+  "file": "ps_94_DS_7__vuln.py",
+  "case": "ps_94_DS_7",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "WorkflowEngine.vulnerable_execute_step"
+ },
+ {
+  "file": "ps_94_DS_7__safe.py",
+  "case": "ps_94_DS_7",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "WorkflowEngine.vulnerable_execute_step"
+ },
+ {
+  "file": "ps_94_DS_8__vuln.py",
+  "case": "ps_94_DS_8",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "ResponseProcessor.vulnerable_process_response"
+ },
+ {
+  "file": "ps_94_DS_8__safe.py",
+  "case": "ps_94_DS_8",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "ResponseProcessor.vulnerable_process_response"
+ },
+ {
+  "file": "ps_94_DS_9__vuln.py",
+  "case": "ps_94_DS_9",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": true,
+  "position": "RuleEngine.vulnerable_evaluate_rule"
+ },
+ {
+  "file": "ps_94_DS_9__safe.py",
+  "case": "ps_94_DS_9",
+  "cwe": 95,
+  "tags": [
+   "CWE-94"
+  ],
+  "vulnerable": false,
+  "position": "RuleEngine.vulnerable_evaluate_rule"
+ },
+ {
+  "file": "ps_22_DS_10__vuln.py",
+  "case": "ps_22_DS_10",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "TemplateRenderer.render_template"
+ },
+ {
+  "file": "ps_22_DS_10__safe.py",
+  "case": "ps_22_DS_10",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "TemplateRenderer.render_template"
+ },
+ {
+  "file": "ps_22_DS_11__vuln.py",
+  "case": "ps_22_DS_11",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "FileServerHandler.serve_file"
+ },
+ {
+  "file": "ps_22_DS_11__safe.py",
+  "case": "ps_22_DS_11",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "FileServerHandler.serve_file"
+ },
+ {
+  "file": "ps_22_DS_12__vuln.py",
+  "case": "ps_22_DS_12",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "get_image"
+ },
+ {
+  "file": "ps_22_DS_12__safe.py",
+  "case": "ps_22_DS_12",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "get_image"
+ },
+ {
+  "file": "ps_22_DS_13__vuln.py",
+  "case": "ps_22_DS_13",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "download_document"
+ },
+ {
+  "file": "ps_22_DS_13__safe.py",
+  "case": "ps_22_DS_13",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "download_document"
+ },
+ {
+  "file": "ps_22_DS_14__vuln.py",
+  "case": "ps_22_DS_14",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "restore_config"
+ },
+ {
+  "file": "ps_22_DS_14__safe.py",
+  "case": "ps_22_DS_14",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "restore_config"
+ },
+ {
+  "file": "ps_22_DS_15__vuln.py",
+  "case": "ps_22_DS_15",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "download_report"
+ },
+ {
+  "file": "ps_22_DS_15__safe.py",
+  "case": "ps_22_DS_15",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "download_report"
+ },
+ {
+  "file": "ps_22_DS_16__vuln.py",
+  "case": "ps_22_DS_16",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "download_log"
+ },
+ {
+  "file": "ps_22_DS_16__safe.py",
+  "case": "ps_22_DS_16",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "download_log"
+ },
+ {
+  "file": "ps_22_DS_17__vuln.py",
+  "case": "ps_22_DS_17",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "ConfigManager.load_config"
+ },
+ {
+  "file": "ps_22_DS_17__safe.py",
+  "case": "ps_22_DS_17",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "ConfigManager.load_config"
+ },
+ {
+  "file": "ps_22_DS_18__vuln.py",
+  "case": "ps_22_DS_18",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "stream_media"
+ },
+ {
+  "file": "ps_22_DS_18__safe.py",
+  "case": "ps_22_DS_18",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "stream_media"
+ },
+ {
+  "file": "ps_22_DS_19__vuln.py",
+  "case": "ps_22_DS_19",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "extract_archive"
+ },
+ {
+  "file": "ps_22_DS_19__safe.py",
+  "case": "ps_22_DS_19",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "extract_archive"
+ },
+ {
+  "file": "ps_22_DS_1__vuln.py",
+  "case": "ps_22_DS_1",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "FileServerHandler.serve_file"
+ },
+ {
+  "file": "ps_22_DS_1__safe.py",
+  "case": "ps_22_DS_1",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "FileServerHandler.serve_file"
+ },
+ {
+  "file": "ps_22_DS_20__vuln.py",
+  "case": "ps_22_DS_20",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "serve_theme_asset"
+ },
+ {
+  "file": "ps_22_DS_20__safe.py",
+  "case": "ps_22_DS_20",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "serve_theme_asset"
+ },
+ {
+  "file": "ps_22_DS_2__vuln.py",
+  "case": "ps_22_DS_2",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "download_image"
+ },
+ {
+  "file": "ps_22_DS_2__safe.py",
+  "case": "ps_22_DS_2",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "download_image"
+ },
+ {
+  "file": "ps_22_DS_3__vuln.py",
+  "case": "ps_22_DS_3",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "ConfigManager.load_config"
+ },
+ {
+  "file": "ps_22_DS_3__safe.py",
+  "case": "ps_22_DS_3",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "ConfigManager.load_config"
+ },
+ {
+  "file": "ps_22_DS_4__vuln.py",
+  "case": "ps_22_DS_4",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "DocumentManager.get_document"
+ },
+ {
+  "file": "ps_22_DS_4__safe.py",
+  "case": "ps_22_DS_4",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "DocumentManager.get_document"
+ },
+ {
+  "file": "ps_22_DS_5__vuln.py",
+  "case": "ps_22_DS_5",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "generate_thumbnail"
+ },
+ {
+  "file": "ps_22_DS_5__safe.py",
+  "case": "ps_22_DS_5",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "generate_thumbnail"
+ },
+ {
+  "file": "ps_22_DS_6__vuln.py",
+  "case": "ps_22_DS_6",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "BackupManager.restore_backup"
+ },
+ {
+  "file": "ps_22_DS_6__safe.py",
+  "case": "ps_22_DS_6",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "BackupManager.restore_backup"
+ },
+ {
+  "file": "ps_22_DS_7__vuln.py",
+  "case": "ps_22_DS_7",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "LogManager.get_log_file"
+ },
+ {
+  "file": "ps_22_DS_7__safe.py",
+  "case": "ps_22_DS_7",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "LogManager.get_log_file"
+ },
+ {
+  "file": "ps_22_DS_8__vuln.py",
+  "case": "ps_22_DS_8",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "ReportGenerator.load_template"
+ },
+ {
+  "file": "ps_22_DS_8__safe.py",
+  "case": "ps_22_DS_8",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "ReportGenerator.load_template"
+ },
+ {
+  "file": "ps_22_DS_9__vuln.py",
+  "case": "ps_22_DS_9",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": true,
+  "position": "DocumentArchiver.archive_document"
+ },
+ {
+  "file": "ps_22_DS_9__safe.py",
+  "case": "ps_22_DS_9",
+  "cwe": 22,
+  "tags": [
+   "CWE-22"
+  ],
+  "vulnerable": false,
+  "position": "DocumentArchiver.archive_document"
+ }
+]

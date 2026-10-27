@@ -1,0 +1,416 @@
+<title>PyMetricor Evaluation Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: one reading column of research-question sections, each a heading, a verdict chip and a grid of chart cards. */
+:root {
+  --bg: #f6f7f8;
+  --panel: #ffffff;
+  --ink: #17212b;
+  --muted: #5b6672;
+  --line: #dde2e7;
+  --grid: #eceff2;
+  --accent: #1f6f8b;      /* PyMetricor */
+  --base: #a7b1bb;        /* baselines */
+  --ok: #2f7d4f;
+  --warn: #a8661b;
+  --bad: #b23b3b;
+  --ok-bg: #e3f1e8;
+  --warn-bg: #f8ecd9;
+  --bad-bg: #f6e1e1;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161b; --panel: #182028; --ink: #e6ebef; --muted: #98a4af; --line: #2a343e; --grid: #222b34;
+    --accent: #5fb3d1; --base: #5d6873;
+    --ok: #6cc28f; --warn: #e0a55a; --bad: #e57d7d; --ok-bg: #1b3326; --warn-bg: #3a2c17; --bad-bg: #3b2020;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161b; --panel: #182028; --ink: #e6ebef; --muted: #98a4af; --line: #2a343e; --grid: #222b34;
+  --accent: #5fb3d1; --base: #5d6873;
+  --ok: #6cc28f; --warn: #e0a55a; --bad: #e57d7d; --ok-bg: #1b3326; --warn-bg: #3a2c17; --bad-bg: #3b2020;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: grid; gap: 40px; }
+header { display: grid; gap: 10px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0; text-wrap: balance; }
+.lede { max-width: 72ch; color: var(--muted); margin: 0; font-size: 16px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { font-size: 13px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--panel); }
+nav a:hover, nav a:focus-visible { border-color: var(--accent); outline: none; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 6px; align-content: start; }
+.kpi .rq { font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.kpi .big { font-family: var(--font-display); font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi .big small { font-size: 16px; color: var(--muted); font-family: var(--font-body); }
+.kpi .what { font-size: 13px; color: var(--muted); }
+.chip { font-family: var(--font-body); font-size: 12px; font-weight: 500; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.chip.ok { background: var(--ok-bg); color: var(--ok); }
+.chip.warn { background: var(--warn-bg); color: var(--warn); }
+.chip.bad { background: var(--bad-bg); color: var(--bad); }
+section { display: grid; gap: 16px; scroll-margin-top: 16px; }
+.sec-head { display: grid; gap: 6px; }
+.sec-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 26px; margin: 0; text-wrap: balance; }
+.sec-head p { margin: 0; max-width: 80ch; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.card .note { margin: 0; font-size: 13px; color: var(--muted); }
+.chart { width: 100%; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--font-body); font-size: 12px; fill: var(--ink); }
+.chart .tick { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.chart .val { font-family: var(--font-mono); font-size: 11.5px; fill: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 500; color: var(--muted); font-size: 12px; }
+tr.pm td { font-weight: 600; }
+tr.pm td:first-child { color: var(--accent); }
+td.mono { font-family: var(--font-mono); }
+.bar-cell { display: inline-block; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-right: 8px; }
+footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 4px; }
+footer code { font-family: var(--font-mono); font-size: 11.5px; overflow-wrap: anywhere; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">PyMetricor 1.1.0 · evaluation for the JSS submission · 27 Oct 2026</div>
+    <h1>PyMetricor evaluation results</h1>
+    <p class="lede">Five research questions, one page. Detection is competitive with Bandit and Semgrep on controlled code, and weak for every tool on real CVEs. Quality scores are size-independent predictors of bug fixes, and they track human readability after the 1.1.0 recalibration. The tool is fast, crash-free after one fix, and stable under weight changes.</p>
+    <nav aria-label="Sections">
+      <a href="#rq1">RQ1–2 Security</a>
+      <a href="#rq3">RQ3 Readability</a>
+      <a href="#rq4">RQ4 Defects</a>
+      <a href="#rq5">RQ5 Scale</a>
+    </nav>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section id="rq1">
+    <div class="sec-head">
+      <div class="sec-title"><h2>RQ1–2 · Does it find vulnerabilities?</h2><span class="chip warn">Competitive, not leading</span></div>
+      <p>F1 at file level on three benchmarks, against Bandit, Semgrep and CodeQL. Each tool is shown at its best threshold. On real CVEs (PyVul) every tool misses most of the vulnerabilities.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>F1 by benchmark</h3><p class="note">Micro-benchmark: 56 vulnerable/safe twin pairs. PySASTBench: 120 synthetic cases, 3 shared CWEs. PyVul: 186 real CVE fixes, before and after.</p><div class="chart" id="c-f1"></div><div class="legend" id="l-f1"></div></div>
+      <div class="card"><h3>10,229 malicious PyPI packages</h3><p class="note">Share of packages each tool raises. PyMetricor is far quieter at low severity and matches Bandit at high or critical.</p><div class="chart" id="c-mal"></div><div class="legend"><span><i class="sw" style="background:var(--accent)"></i>PyMetricor 1.0.1</span><span><i class="sw" style="background:var(--base)"></i>Bandit</span></div></div>
+    </div>
+  </section>
+
+  <section id="rq3">
+    <div class="sec-head">
+      <div class="sec-title"><h2>RQ3 · Does it agree with human readability ratings?</h2><span class="chip ok">Yes, after 1.1.0</span></div>
+      <p>CodeQual human ratings, held-out half (296 items, split by problem). Within-source Spearman ρ with 95% bootstrap intervals. The rules were tuned on the other half only.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Agreement with humans, held-out half</h3><p class="note">Version 1.0.1's readability section scored ρ ≈ 0. Version 1.1.0 is significantly better and on a par with Radon MI.</p><div class="chart" id="c-rq3"></div></div>
+      <div class="card"><h3>Paired differences</h3><p class="note">Bootstrap difference in ρ. An interval clear of zero is a significant change.</p><div class="chart" id="c-rq3d"></div></div>
+    </div>
+  </section>
+
+  <section id="rq4">
+    <div class="sec-head">
+      <div class="sec-title"><h2>RQ4 · Do low scores predict bug fixes?</h2><span class="chip ok">Yes, beyond file size</span></div>
+      <p>23 projects (17 BugsInPy and 6 maintained libraries), 6,719 files, fixes in the 12 months after a snapshot. Partial ρ controls for SLOC within each project.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Median partial ρ with next-year fixes</h3><p class="note">Over 15 projects. The count is how many projects reach p &lt; .05.</p><div class="chart" id="c-rq4"></div></div>
+      <div class="card"><h3>Pooled AUC gain over size</h3><p class="note">Logit with project fixed effects and log SLOC, 10-fold CV. Base AUC .79.</p><div class="chart" id="c-rq4auc"></div></div>
+    </div>
+  </section>
+
+  <section id="rq5">
+    <div class="sec-head">
+      <div class="sec-title"><h2>RQ5 · Is it fast, robust and stable?</h2><span class="chip ok">Yes, with saturated metrics</span></div>
+      <p>The top 950 PyPI packages: 150,032 files and 35.8 million lines. Baselines were run on a random sample of 200 packages, and speed is compared on the 196 that every tool finished.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>CPU seconds per 1,000 lines</h3><p class="note">Pooled over the 196 common packages. Lower is faster.</p><div class="chart" id="c-speed"></div></div>
+      <div class="card"><h3>Ranking stability under weight changes</h3><p class="note">Kendall τ of the package ranking against the default weights (943 packages).</p><div class="chart" id="c-wts"></div></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Run and file failures</h3><p class="note">A run failure is a timeout (30 min) or a crash. PyMetricor's first pass crashed on 2 packages; that bug is fixed.</p><div class="tablebox"><table id="t-rob"></table></div></div>
+      <div class="card"><h3>Share of files with a perfect 100</h3><p class="note">12 of 21 metrics give 100 to over 90% of files, so they rarely separate files. This is the main tuning target.</p><div class="chart" id="c-sat"></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Sources: <code>evaluation/security/results/</code>, <code>evaluation/quality/results/v1.1.0/</code>, <code>evaluation/scale/results/</code>. Security figures use 1.0.1; 1.1.0 changed only readability scoring and error handling.</div>
+    <div>Reports: security, quality validation (RQ3, RQ4) and RQ5 are in the project's Claude Docs.</div>
+  </footer>
+</div>
+
+<script type="application/json" id="data">
+{
+  "kpis": [
+    {"rq": "RQ1", "chip": ["warn", "Competitive"], "big": ".83", "unit": "F1", "what": "Micro-benchmark, ≥ medium. Bandit .74, Semgrep .78, CodeQL .81."},
+    {"rq": "RQ2", "chip": ["ok", "Quiet"], "big": "12.3%", "unit": "", "what": "Malicious packages flagged at ≥ medium, vs 32.2% for Bandit."},
+    {"rq": "RQ3", "chip": ["ok", "Fixed"], "big": ".13", "unit": "ρ", "what": "Readability vs humans, held out. Was −.00 in 1.0.1."},
+    {"rq": "RQ4", "chip": ["ok", "Valid"], "big": ".17", "unit": "partial ρ", "what": "Composite vs next-year fixes, controlling for size."},
+    {"rq": "RQ5", "chip": ["ok", "Fast"], "big": "0.24", "unit": "s/KLOC", "what": "36M lines in 37 minutes on 4 cores; 0 failures after the fix."}
+  ],
+  "f1": {
+    "groups": ["Micro-benchmark", "PySASTBench", "PyVul (real CVEs)"],
+    "tools": ["PyMetricor 1.0.1", "Bandit", "Semgrep", "CodeQL"],
+    "values": [[0.83, 0.74, 0.78, 0.81], [0.69, 0.80, 0.71, 0.81], [0.25, 0.20, 0.19, 0.01]]
+  },
+  "malware": [
+    {"label": "Any finding", "pm": 32.3, "b": 88.0},
+    {"label": "≥ medium", "pm": 12.3, "b": 32.2},
+    {"label": "High or critical", "pm": 11.7, "b": 11.4},
+    {"label": "exec/eval found*", "pm": 83.4, "b": 87.3}
+  ],
+  "rq3": [
+    {"label": "Readability 1.0.1", "rho": -0.001, "lo": -0.117, "hi": 0.111, "pm": false},
+    {"label": "Readability 1.1.0", "rho": 0.127, "lo": 0.017, "hi": 0.234, "pm": true},
+    {"label": "Composite 1.0.1", "rho": 0.140, "lo": 0.023, "hi": 0.254, "pm": false},
+    {"label": "Composite 1.1.0", "rho": 0.210, "lo": 0.093, "hi": 0.318, "pm": true},
+    {"label": "Radon MI", "rho": 0.181, "lo": 0.070, "hi": 0.291, "pm": false}
+  ],
+  "rq3d": [
+    {"label": "Readability gain", "rho": 0.128, "lo": 0.033, "hi": 0.219, "pm": true},
+    {"label": "Composite gain", "rho": 0.069, "lo": -0.006, "hi": 0.151, "pm": true},
+    {"label": "Readability − Radon", "rho": -0.054, "lo": -0.177, "hi": 0.065, "pm": false},
+    {"label": "Composite − Radon", "rho": 0.029, "lo": -0.086, "hi": 0.139, "pm": false}
+  ],
+  "rq4": [
+    {"label": "PyMetricor composite", "v": 0.169, "sig": "8/15", "auc": 0.031, "pm": true},
+    {"label": "SonarQube cognitive complexity", "v": 0.18, "sig": "9/15", "auc": 0.007, "pm": false},
+    {"label": "PyMetricor efficiency", "v": 0.143, "sig": "7/15", "auc": 0.013, "pm": true},
+    {"label": "PyMetricor readability", "v": 0.112, "sig": "4/15", "auc": 0.026, "pm": true},
+    {"label": "Radon MI", "v": 0.11, "sig": "5/15", "auc": 0.009, "pm": false},
+    {"label": "SonarQube technical debt", "v": 0.11, "sig": "4/15", "auc": 0.000, "pm": false},
+    {"label": "PyMetricor maintainability", "v": 0.11, "sig": "6/14", "auc": 0.007, "pm": true},
+    {"label": "Radon cyclomatic complexity", "v": 0.06, "sig": "5/15", "auc": 0.010, "pm": false}
+  ],
+  "speed": [
+    {"label": "Pylint", "v": 1.782, "pm": false},
+    {"label": "PyMetricor 1.1.0", "v": 0.282, "pm": true},
+    {"label": "Radon MI", "v": 0.118, "pm": false},
+    {"label": "Bandit", "v": 0.102, "pm": false}
+  ],
+  "weights": [
+    {"label": "Random ±25% (median)", "v": 0.947},
+    {"label": "Random ±50% (median)", "v": 0.889},
+    {"label": "Equal section weights", "v": 0.960},
+    {"label": "All weights equal", "v": 0.923},
+    {"label": "Drop security", "v": 0.928},
+    {"label": "Drop maintainability", "v": 0.912},
+    {"label": "Drop readability", "v": 0.780},
+    {"label": "Drop efficiency", "v": 0.627}
+  ],
+  "robust": [
+    {"tool": "PyMetricor 1.1.0", "pkgs": 950, "runfail": "0 (2 before fix)", "filefail": 0.0090, "pm": true},
+    {"tool": "Bandit", "pkgs": 200, "runfail": "1 crash", "filefail": 0.0137, "pm": false},
+    {"tool": "Radon MI", "pkgs": 200, "runfail": "2 timeouts", "filefail": 0.0144, "pm": false},
+    {"tool": "Pylint", "pkgs": 200, "runfail": "3 timeouts", "filefail": 0.0137, "pm": false}
+  ],
+  "saturation": [
+    {"label": "Comment density", "v": 0.061},
+    {"label": "Identifier style", "v": 0.441},
+    {"label": "Dead code", "v": 0.530},
+    {"label": "Line length", "v": 0.672},
+    {"label": "Annotation consistency", "v": 0.746},
+    {"label": "Identifier length", "v": 0.758},
+    {"label": "Redundant code", "v": 0.841},
+    {"label": "Nesting depth", "v": 0.844},
+    {"label": "Receiver naming", "v": 0.860},
+    {"label": "Indentation", "v": 0.918},
+    {"label": "Class complexity", "v": 0.938},
+    {"label": "String formatting", "v": 0.956},
+    {"label": "Exception hygiene", "v": 0.964},
+    {"label": "Parameter bloat", "v": 0.966},
+    {"label": "Function length", "v": 0.977},
+    {"label": "Inheritance depth", "v": 0.984},
+    {"label": "Blank lines", "v": 0.985},
+    {"label": "Cyclomatic complexity", "v": 0.986},
+    {"label": "Code execution", "v": 0.988},
+    {"label": "File access", "v": 0.988},
+    {"label": "Weak crypto", "v": 0.997}
+  ]
+}
+</script>
+
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById("data").textContent);
+  const NS = "http://www.w3.org/2000/svg";
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const el = (tag, attrs, parent, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const fmt2 = (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(2).replace(/^0\./, ".");
+  const pct = (v) => (v * 100).toFixed(v < 0.1 ? 1 : 0) + "%";
+  const probe = document.createElement("canvas").getContext("2d");
+  const textW = (s, size = 12) => { probe.font = `${size}px "IBM Plex Sans", system-ui, sans-serif`; return probe.measureText(s).width; };
+
+  function kpis() {
+    const box = document.getElementById("kpis");
+    D.kpis.forEach((k) => {
+      const d = document.createElement("div"); d.className = "kpi";
+      const rq = document.createElement("div"); rq.className = "rq"; rq.textContent = k.rq;
+      const chip = document.createElement("span"); chip.className = "chip " + k.chip[0]; chip.textContent = k.chip[1]; rq.appendChild(chip);
+      const big = document.createElement("div"); big.className = "big"; big.textContent = k.big + " ";
+      if (k.unit) { const s = document.createElement("small"); s.textContent = k.unit; big.appendChild(s); }
+      const w = document.createElement("div"); w.className = "what"; w.textContent = k.what;
+      d.append(rq, big, w); box.appendChild(d);
+    });
+  }
+
+  // horizontal bars: rows [{label, v, pm, extra}], domain [0, max]
+  function hbars(id, rows, opts) {
+    const host = document.getElementById(id); host.textContent = "";
+    const W = Math.max(300, host.clientWidth || 480);
+    const bh = opts.bar || 18, gap = opts.gap || 10;
+    const left = Math.min(W * 0.45, Math.max(...rows.map((r) => textW(r.label))) + 12);
+    const right = opts.right || 46, top = 6, H = top + rows.length * (bh + gap) + 22;
+    const x = (v) => left + (v / opts.max) * (W - left - right);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": opts.aria });
+    host.appendChild(svg);
+    (opts.ticks || []).forEach((t) => {
+      el("line", { x1: x(t), x2: x(t), y1: top - 2, y2: H - 20, stroke: css("--grid") }, svg);
+      el("text", { x: x(t), y: H - 4, "text-anchor": "middle", class: "tick" }, svg, opts.tickFmt ? opts.tickFmt(t) : t);
+    });
+    if (opts.ref != null) el("line", { x1: x(opts.ref), x2: x(opts.ref), y1: top - 2, y2: H - 20, stroke: css("--muted"), "stroke-dasharray": "3 3" }, svg);
+    rows.forEach((r, i) => {
+      const y = top + i * (bh + gap);
+      el("text", { x: left - 10, y: y + bh / 2 + 4, "text-anchor": "end", "font-weight": r.pm ? 600 : 400 }, svg, r.label);
+      el("rect", { x: left, y, width: Math.max(1, x(r.v) - left), height: bh, rx: 4, fill: r.pm ? css("--accent") : css("--base") }, svg);
+      el("text", { x: x(r.v) + 6, y: y + bh / 2 + 4, class: "val" }, svg, opts.fmt(r.v) + (r.extra ? "  " + r.extra : ""));
+    });
+  }
+
+  function grouped(id, g) {
+    const host = document.getElementById(id); host.textContent = "";
+    const W = Math.max(300, host.clientWidth || 480), H = 240, top = 16, bottom = 40, left = 30, right = 6;
+    const y = (v) => top + (1 - v) * (H - top - bottom);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "F1 by benchmark and tool" });
+    host.appendChild(svg);
+    [0, 0.25, 0.5, 0.75, 1].forEach((t) => {
+      el("line", { x1: left, x2: W - right, y1: y(t), y2: y(t), stroke: css("--grid") }, svg);
+      el("text", { x: left - 6, y: y(t) + 4, "text-anchor": "end", class: "tick" }, svg, t === 0 ? "0" : t === 1 ? "1" : fmt2(t));
+    });
+    const gw = (W - left - right) / g.groups.length, inner = gw * 0.8, bw = inner / g.tools.length;
+    const colors = [css("--accent"), css("--base"), css("--base"), css("--base")];
+    const shades = [1, 1, 0.7, 0.45];
+    g.groups.forEach((name, gi) => {
+      const x0 = left + gi * gw + (gw - inner) / 2;
+      g.values[gi].forEach((v, ti) => {
+        const xx = x0 + ti * bw + 2;
+        el("rect", { x: xx, y: y(v), width: bw - 4, height: Math.max(1, y(0) - y(v)), rx: 3, fill: colors[ti], "fill-opacity": shades[ti] }, svg);
+        el("text", { x: xx + (bw - 4) / 2, y: y(v) - 4, "text-anchor": "middle", class: "val", "font-size": "10.5" }, svg, fmt2(v));
+      });
+      el("text", { x: left + gi * gw + gw / 2, y: H - 16, "text-anchor": "middle" }, svg, name);
+    });
+    const lg = document.getElementById("l-f1"); lg.textContent = "";
+    g.tools.forEach((t, i) => {
+      const s = document.createElement("span"); const sw = document.createElement("i"); sw.className = "sw";
+      sw.style.background = colors[i]; sw.style.opacity = shades[i]; s.append(sw, document.createTextNode(t)); lg.appendChild(s);
+    });
+  }
+
+  function paired(id, rows) {
+    const host = document.getElementById(id); host.textContent = "";
+    const W = Math.max(300, host.clientWidth || 480);
+    const left = Math.min(W * 0.4, Math.max(...rows.map((r) => textW(r.label))) + 12), right = 50, bh = 13, top = 6;
+    const H = top + rows.length * (bh * 2 + 16) + 22;
+    const x = (v) => left + (v / 100) * (W - left - right);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H + 20}`, width: "100%", role: "img", "aria-label": "Malware packages flagged" });
+    host.appendChild(svg);
+    [0, 25, 50, 75, 100].forEach((t) => {
+      el("line", { x1: x(t), x2: x(t), y1: top - 2, y2: H - 20, stroke: css("--grid") }, svg);
+      el("text", { x: x(t), y: H - 4, "text-anchor": "middle", class: "tick" }, svg, t + "%");
+    });
+    rows.forEach((r, i) => {
+      const y = top + i * (bh * 2 + 16);
+      el("text", { x: left - 10, y: y + bh + 4, "text-anchor": "end" }, svg, r.label);
+      [["pm", "--accent"], ["b", "--base"]].forEach(([k, c], j) => {
+        const yy = y + j * (bh + 2);
+        el("rect", { x: left, y: yy, width: Math.max(1, x(r[k]) - left), height: bh, rx: 3, fill: css(c) }, svg);
+        el("text", { x: x(r[k]) + 6, y: yy + bh - 2, class: "val" }, svg, r[k].toFixed(1) + "%");
+      });
+    });
+    el("text", { x: 0, y: H + 14, class: "tick" }, svg, "* among the 1,667 packages that call exec/eval");
+  }
+
+  function ci(id, rows, dom) {
+    const host = document.getElementById(id); host.textContent = "";
+    const W = Math.max(300, host.clientWidth || 480);
+    const left = Math.min(W * 0.42, Math.max(...rows.map((r) => textW(r.label))) + 12), right = 50, row = 32, top = 8;
+    const H = top + rows.length * row + 24;
+    const x = (v) => left + ((v - dom[0]) / (dom[1] - dom[0])) * (W - left - right);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Spearman rho with 95% intervals" });
+    host.appendChild(svg);
+    const ticks = []; for (let t = dom[0]; t <= dom[1] + 1e-9; t += 0.1) ticks.push(Math.round(t * 10) / 10);
+    ticks.forEach((t) => {
+      el("line", { x1: x(t), x2: x(t), y1: top - 4, y2: H - 22, stroke: t === 0 ? css("--muted") : css("--grid"), "stroke-dasharray": t === 0 ? "3 3" : "none" }, svg);
+      el("text", { x: x(t), y: H - 6, "text-anchor": "middle", class: "tick" }, svg, t === 0 ? "0" : fmt2(t));
+    });
+    rows.forEach((r, i) => {
+      const y = top + i * row + row / 2;
+      const c = r.pm ? css("--accent") : css("--base");
+      el("text", { x: left - 10, y: y + 4, "text-anchor": "end", "font-weight": r.pm ? 600 : 400 }, svg, r.label);
+      el("line", { x1: x(r.lo), x2: x(r.hi), y1: y, y2: y, stroke: c, "stroke-width": 3, "stroke-linecap": "round" }, svg);
+      el("circle", { cx: x(r.rho), cy: y, r: 5.5, fill: c, stroke: css("--panel"), "stroke-width": 2 }, svg);
+      el("text", { x: x(r.hi) + 8, y: y + 4, class: "val" }, svg, fmt2(r.rho));
+    });
+  }
+
+  function robust() {
+    const t = document.getElementById("t-rob"); t.textContent = "";
+    const head = t.createTHead().insertRow();
+    ["Tool", "Packages", "Run failures", "Files not analysable"].forEach((h) => { const th = document.createElement("th"); th.textContent = h; head.appendChild(th); });
+    const body = t.createTBody();
+    const max = Math.max(...D.robust.map((r) => r.filefail));
+    D.robust.forEach((r) => {
+      const tr = body.insertRow(); if (r.pm) tr.className = "pm";
+      tr.insertCell().textContent = r.tool;
+      tr.insertCell().textContent = r.pkgs.toLocaleString("en");
+      tr.insertCell().textContent = r.runfail;
+      const c = tr.insertCell(); c.className = "mono";
+      const b = document.createElement("span"); b.className = "bar-cell"; b.style.width = Math.round((r.filefail / max) * 60) + "px";
+      if (!r.pm) b.style.background = "var(--base)";
+      c.append(b, document.createTextNode((r.filefail * 100).toFixed(1) + "%"));
+    });
+  }
+
+  const auc = (v) => "+" + v.toFixed(3).replace(/^0/, "");
+  function draw() {
+    grouped("c-f1", D.f1);
+    paired("c-mal", D.malware);
+    ci("c-rq3", D.rq3, [-0.2, 0.4]);
+    ci("c-rq3d", D.rq3d, [-0.2, 0.3]);
+    hbars("c-rq4", D.rq4.map((r) => ({ label: r.label, v: r.v, pm: r.pm, extra: r.sig })), { max: 0.2, right: 80, ticks: [0, 0.05, 0.1, 0.15, 0.2], tickFmt: (t) => t === 0 ? "0" : fmt2(t), fmt: fmt2, aria: "Median partial rho" });
+    hbars("c-rq4auc", D.rq4.slice().sort((a, b) => b.auc - a.auc).map((r) => ({ label: r.label, v: r.auc, pm: r.pm })), { max: 0.035, right: 52, ticks: [0, 0.01, 0.02, 0.03], tickFmt: (t) => t === 0 ? "0" : auc(t).replace(/0$/, ""), fmt: auc, aria: "AUC gain over size" });
+    hbars("c-speed", D.speed, { max: 2, ticks: [0, 0.5, 1, 1.5, 2], fmt: (v) => v.toFixed(2), aria: "CPU seconds per KLOC" });
+    hbars("c-wts", D.weights.map((r) => ({ ...r, pm: r.v >= 0.85 })), { max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], tickFmt: (t) => t === 0 ? "0" : t === 1 ? "1" : fmt2(t), fmt: fmt2, aria: "Kendall tau", bar: 16, gap: 8 });
+    hbars("c-sat", D.saturation.map((r) => ({ ...r, pm: r.v < 0.9 })), { max: 1, ticks: [0, 0.5, 0.9, 1], tickFmt: (t) => Math.round(t * 100) + "%", fmt: pct, ref: 0.9, aria: "Share of files at 100", bar: 11, gap: 5 });
+  }
+
+  kpis(); robust(); draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 120); });
+  if (window.matchMedia) { const m = matchMedia("(prefers-color-scheme: dark)"); if (m.addEventListener) m.addEventListener("change", draw); }
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>

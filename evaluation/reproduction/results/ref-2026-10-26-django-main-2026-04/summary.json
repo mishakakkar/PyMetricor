@@ -1,0 +1,350 @@
+{
+  "django-main-2026-04": {
+    "pymetricor": {
+      "final_score": 94.08,
+      "file_count": 703,
+      "files_with_errors": 0,
+      "sections_mass": {
+        "Readability": 92.3,
+        "Efficiency": 87.78,
+        "Maintainability": 98.07,
+        "Security": 99.62
+      },
+      "sections_unweighted": {
+        "Readability": 92.43,
+        "Efficiency": 90.05,
+        "Maintainability": 98.59,
+        "Security": 99.66
+      },
+      "worst_files": [
+        "db/models/query.py",
+        "contrib/admin/options.py",
+        "db/migrations/questioner.py"
+      ],
+      "worst_file_scores": [
+        73.46,
+        73.6,
+        74.27
+      ],
+      "security_findings": [
+        {
+          "file": "db/migrations/questioner.py",
+          "line": 168,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "high",
+          "detail": "'eval' - User-controlled input is passed directly to exec/eval. An attacker can supply arbitrary Python code for immediate execution."
+        },
+        {
+          "file": "db/migrations/questioner.py",
+          "line": 168,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "low",
+          "detail": "'eval' - A string literal is passed to exec/eval. The literal may itself contain dangerous patterns or embedded calls to input/exec."
+        },
+        {
+          "file": "utils/autoreload.py",
+          "line": 290,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "high",
+          "detail": "'subprocess.run' - User-controlled input is passed directly to a subprocess or shell command. An attacker can inject shell metacharacters to execute arbitrary OS commands."
+        },
+        {
+          "file": "utils/autoreload.py",
+          "line": 290,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "high",
+          "detail": "'subprocess.run' - A dynamically-constructed command string is passed to a subprocess. The command cannot be statically verified as safe against injection."
+        },
+        {
+          "file": "core/management/commands/shell.py",
+          "line": 88,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "high",
+          "detail": "'compile' - User-controlled input is passed directly to exec/eval. An attacker can supply arbitrary Python code for immediate execution."
+        },
+        {
+          "file": "core/management/commands/shell.py",
+          "line": 271,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "high",
+          "detail": "'exec' - User-controlled input is passed directly to exec/eval. An attacker can supply arbitrary Python code for immediate execution."
+        },
+        {
+          "file": "core/management/commands/shell.py",
+          "line": 88,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "medium",
+          "detail": "'exec' - A dynamically-constructed string is passed to exec/eval. The source of the string cannot be statically verified as safe."
+        },
+        {
+          "file": "db/backends/mysql/creation.py",
+          "line": 78,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "high",
+          "detail": "'subprocess.Popen' - User-controlled input is passed directly to a subprocess or shell command. An attacker can inject shell metacharacters to execute arbitrary OS commands."
+        },
+        {
+          "file": "db/backends/mysql/creation.py",
+          "line": 81,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "high",
+          "detail": "'subprocess.Popen' - User-controlled input is passed directly to a subprocess or shell command. An attacker can inject shell metacharacters to execute arbitrary OS commands."
+        },
+        {
+          "file": "db/backends/base/client.py",
+          "line": 31,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "high",
+          "detail": "'subprocess.run' - User-controlled input is passed directly to a subprocess or shell command. An attacker can inject shell metacharacters to execute arbitrary OS commands."
+        },
+        {
+          "file": "db/backends/base/client.py",
+          "line": 31,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "high",
+          "detail": "'subprocess.run' - A dynamically-constructed command string is passed to a subprocess. The command cannot be statically verified as safe against injection."
+        }
+      ],
+      "worst_metrics": [
+        [
+          "COMMENT_DENSITY",
+          69.4
+        ],
+        [
+          "DEAD_CODE",
+          76.4
+        ],
+        [
+          "STRING_FORMATTING_CONSISTENCY",
+          87.3
+        ],
+        [
+          "REDUNDANT_CODE",
+          91.8
+        ],
+        [
+          "IDENTIFIER_STYLE",
+          93.9
+        ]
+      ],
+      "seconds": 26.36
+    },
+    "pylint": {
+      "score": 7.67,
+      "messages": 14895,
+      "top": [
+        [
+          "C0209",
+          2193
+        ],
+        [
+          "C0116",
+          2078
+        ],
+        [
+          "W0212",
+          1509
+        ]
+      ]
+    },
+    "radon": {
+      "functions_graded": 11307,
+      "avg_cc": 3.03,
+      "max_cc": 94,
+      "cc_ge_10": 518,
+      "files_mi": 903,
+      "avg_mi": 75.5
+    },
+    "bandit": {
+      "findings": 276,
+      "by_severity": {
+        "LOW": 105,
+        "HIGH": 7,
+        "MEDIUM": 164
+      },
+      "exec_eval_shell": [
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/core/management/commands/shell.py",
+          "line": 88,
+          "test": "B102",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/core/management/commands/shell.py",
+          "line": 261,
+          "test": "B102",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/core/management/commands/shell.py",
+          "line": 271,
+          "test": "B102",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/core/management/utils.py",
+          "line": 24,
+          "test": "B603",
+          "severity": "LOW"
+        },
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/core/management/utils.py",
+          "line": 175,
+          "test": "B603",
+          "severity": "LOW"
+        },
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/db/backends/base/client.py",
+          "line": 31,
+          "test": "B603",
+          "severity": "LOW"
+        },
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/db/backends/mysql/creation.py",
+          "line": 78,
+          "test": "B603",
+          "severity": "LOW"
+        },
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/db/backends/mysql/creation.py",
+          "line": 81,
+          "test": "B603",
+          "severity": "LOW"
+        },
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/db/migrations/questioner.py",
+          "line": 168,
+          "test": "B307",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/utils/autoreload.py",
+          "line": 290,
+          "test": "B603",
+          "severity": "LOW"
+        },
+        {
+          "file": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/django-main-2026-04/django/utils/version.py",
+          "line": 95,
+          "test": "B602",
+          "severity": "LOW"
+        }
+      ],
+      "parse_errors": 0
+    },
+    "security_cross_check": [
+      {
+        "file": "db/migrations/questioner.py",
+        "line": 168,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "high",
+        "detail": "'eval' - User-controlled input is passed directly to exec/eval. An attacker can supply arbitrary Python code for immediate execution.",
+        "bandit_also_flagged": [
+          "B307@168"
+        ]
+      },
+      {
+        "file": "db/migrations/questioner.py",
+        "line": 168,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "low",
+        "detail": "'eval' - A string literal is passed to exec/eval. The literal may itself contain dangerous patterns or embedded calls to input/exec.",
+        "bandit_also_flagged": [
+          "B307@168"
+        ]
+      },
+      {
+        "file": "utils/autoreload.py",
+        "line": 290,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "high",
+        "detail": "'subprocess.run' - User-controlled input is passed directly to a subprocess or shell command. An attacker can inject shell metacharacters to execute arbitrary OS commands.",
+        "bandit_also_flagged": [
+          "B603@290"
+        ]
+      },
+      {
+        "file": "utils/autoreload.py",
+        "line": 290,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "high",
+        "detail": "'subprocess.run' - A dynamically-constructed command string is passed to a subprocess. The command cannot be statically verified as safe against injection.",
+        "bandit_also_flagged": [
+          "B603@290"
+        ]
+      },
+      {
+        "file": "core/management/commands/shell.py",
+        "line": 88,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "high",
+        "detail": "'compile' - User-controlled input is passed directly to exec/eval. An attacker can supply arbitrary Python code for immediate execution.",
+        "bandit_also_flagged": [
+          "B102@88"
+        ]
+      },
+      {
+        "file": "core/management/commands/shell.py",
+        "line": 271,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "high",
+        "detail": "'exec' - User-controlled input is passed directly to exec/eval. An attacker can supply arbitrary Python code for immediate execution.",
+        "bandit_also_flagged": [
+          "B102@271"
+        ]
+      },
+      {
+        "file": "core/management/commands/shell.py",
+        "line": 88,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "medium",
+        "detail": "'exec' - A dynamically-constructed string is passed to exec/eval. The source of the string cannot be statically verified as safe.",
+        "bandit_also_flagged": [
+          "B102@88"
+        ]
+      },
+      {
+        "file": "db/backends/mysql/creation.py",
+        "line": 78,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "high",
+        "detail": "'subprocess.Popen' - User-controlled input is passed directly to a subprocess or shell command. An attacker can inject shell metacharacters to execute arbitrary OS commands.",
+        "bandit_also_flagged": [
+          "B603@78",
+          "B603@81"
+        ]
+      },
+      {
+        "file": "db/backends/mysql/creation.py",
+        "line": 81,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "high",
+        "detail": "'subprocess.Popen' - User-controlled input is passed directly to a subprocess or shell command. An attacker can inject shell metacharacters to execute arbitrary OS commands.",
+        "bandit_also_flagged": [
+          "B603@78",
+          "B603@81"
+        ]
+      },
+      {
+        "file": "db/backends/base/client.py",
+        "line": 31,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "high",
+        "detail": "'subprocess.run' - User-controlled input is passed directly to a subprocess or shell command. An attacker can inject shell metacharacters to execute arbitrary OS commands.",
+        "bandit_also_flagged": [
+          "B603@31"
+        ]
+      },
+      {
+        "file": "db/backends/base/client.py",
+        "line": 31,
+        "metric": "ARBITRARY_CODE_EXECUTION",
+        "severity": "high",
+        "detail": "'subprocess.run' - A dynamically-constructed command string is passed to a subprocess. The command cannot be statically verified as safe against injection.",
+        "bandit_also_flagged": [
+          "B603@31"
+        ]
+      }
+    ]
+  }
+}

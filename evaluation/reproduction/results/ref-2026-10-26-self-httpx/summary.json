@@ -1,0 +1,184 @@
+{
+  "self": {
+    "pymetricor": {
+      "final_score": 95.52,
+      "file_count": 24,
+      "files_with_errors": 0,
+      "sections_mass": {
+        "Readability": 92.43,
+        "Efficiency": 92.4,
+        "Maintainability": 99.68,
+        "Security": 98.84
+      },
+      "sections_unweighted": {
+        "Readability": 92.5,
+        "Efficiency": 92.65,
+        "Maintainability": 99.72,
+        "Security": 98.11
+      },
+      "worst_files": [
+        "test/dummy.py",
+        "core/interface.py",
+        "core/visitors/maintainability.py"
+      ],
+      "worst_file_scores": [
+        85.1,
+        88.14,
+        91.38
+      ],
+      "security_findings": [
+        {
+          "file": "test/dummy.py",
+          "line": 14,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "high",
+          "detail": "'exec(\u2192exec)' - User-controlled input is passed directly to exec/eval. An attacker can supply arbitrary Python code for immediate execution."
+        },
+        {
+          "file": "test/dummy.py",
+          "line": 14,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "low",
+          "detail": "'exec' - A string literal is passed to exec/eval. The literal may itself contain dangerous patterns or embedded calls to input/exec."
+        },
+        {
+          "file": "utils/pattern.py",
+          "line": 6,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "low",
+          "detail": "'compile' - A string literal is passed to exec/eval. The literal may itself contain dangerous patterns or embedded calls to input/exec."
+        },
+        {
+          "file": "utils/pattern.py",
+          "line": 7,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "low",
+          "detail": "'compile' - A string literal is passed to exec/eval. The literal may itself contain dangerous patterns or embedded calls to input/exec."
+        },
+        {
+          "file": "utils/pattern.py",
+          "line": 8,
+          "metric": "ARBITRARY_CODE_EXECUTION",
+          "severity": "low",
+          "detail": "'compile' - A string literal is passed to exec/eval. The literal may itself contain dangerous patterns or embedded calls to input/exec."
+        }
+      ],
+      "worst_metrics": [
+        [
+          "IDENTIFIER_STYLE",
+          73.6
+        ],
+        [
+          "COMMENT_DENSITY",
+          82.0
+        ],
+        [
+          "DEAD_CODE",
+          86.9
+        ],
+        [
+          "ANNOTATION_CONSISTENCY",
+          90.0
+        ],
+        [
+          "REDUNDANT_CODE",
+          91.0
+        ]
+      ],
+      "seconds": 2.21
+    },
+    "pylint": null,
+    "radon": null,
+    "bandit": null,
+    "security_cross_check": []
+  },
+  "httpx": {
+    "pymetricor": {
+      "final_score": 92.33,
+      "file_count": 21,
+      "files_with_errors": 0,
+      "sections_mass": {
+        "Readability": 92.63,
+        "Efficiency": 83.7,
+        "Maintainability": 94.45,
+        "Security": 100.0
+      },
+      "sections_unweighted": {
+        "Readability": 92.55,
+        "Efficiency": 84.65,
+        "Maintainability": 95.28,
+        "Security": 100.0
+      },
+      "worst_files": [
+        "_client.py",
+        "_models.py",
+        "_main.py"
+      ],
+      "worst_file_scores": [
+        80.91,
+        87.11,
+        88.62
+      ],
+      "security_findings": [],
+      "worst_metrics": [
+        [
+          "DEAD_CODE",
+          67.2
+        ],
+        [
+          "COMMENT_DENSITY",
+          72.7
+        ],
+        [
+          "REDUNDANT_CODE",
+          81.7
+        ],
+        [
+          "IDENTIFIER_STYLE",
+          88.7
+        ],
+        [
+          "INHERITANCE_DEPTH",
+          89.8
+        ]
+      ],
+      "seconds": 2.1
+    },
+    "pylint": {
+      "score": 8.52,
+      "messages": 389,
+      "top": [
+        [
+          "C0116",
+          88
+        ],
+        [
+          "R0913",
+          42
+        ],
+        [
+          "C0115",
+          23
+        ]
+      ]
+    },
+    "radon": {
+      "functions_graded": 527,
+      "avg_cc": 2.79,
+      "max_cc": 48,
+      "cc_ge_10": 12,
+      "files_mi": 23,
+      "avg_mi": 61.5
+    },
+    "bandit": {
+      "findings": 29,
+      "by_severity": {
+        "LOW": 28,
+        "HIGH": 1
+      },
+      "exec_eval_shell": [],
+      "parse_errors": 0
+    },
+    "security_cross_check": []
+  }
+}

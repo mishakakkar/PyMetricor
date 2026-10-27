@@ -1,0 +1,158 @@
+# -----------------------------------------
+#  All Weight-Related Settings
+# -----------------------------------------
+weights:
+  # -----------------------------------------
+  # Overall section weights
+  # These determine how much each parent metric contributes to the final score
+  # -----------------------------------------
+  sections:
+    readability: 0.30
+    efficiency: 0.25
+    maintainability: 0.25
+    security: 0.20
+
+  # -----------------------------------------
+  # Per-file mass calculation
+  # Determines how much file size and structure affects the total file score
+  # -----------------------------------------
+  file_composite:
+    loc: 0.2        # Lines of code
+    tokens: 0.4     # Token count
+    ast_nodes: 0.4  # Number of AST nodes
+
+  # -----------------------------------------
+  # Internal weights for individual metrics
+  # How much each signal contributes to its parent section
+  # -----------------------------------------
+  readability:
+    line_length_distribution: 0.12
+    indentation_stability: 0.12
+    identifier_style: 0.10
+    comment_density: 0.15
+    nesting_depth: 0.10
+    blank_line_rhythm: 0.10
+    annotation_consistency: 0.15
+    string_formatting_consistency: 0.16
+
+  efficiency:
+    cyclomatic_complexity: 0.4
+    redundant_code: 0.3
+    dead_code: 0.3
+
+  maintainability:
+    inheritance_depth: 0.10
+    method_receiver_naming_consistency: 0.10
+    parameter_bloat: 0.20
+    exception_hygiene: 0.15
+    function_length: 0.15
+    class_complexity: 0.30
+
+  security:
+    broken_cryptography: 0.5
+    arbitrary_code_execution: 0.5
+
+# -----------------------------------------
+# Internal Metric Tuning
+# NOTE: Higher 'sensitivity' values = stricter / harsher penalties
+# -----------------------------------------
+tuning:
+  # -----------------------------------------
+  # Readability Metrics Fine-Tuning
+  # -----------------------------------------
+  readability:
+    thresholds:
+      preferred_line_length: 140         # Maximum preferred characters per line
+      ideal_comment_ratio: 0.06          # Target ratio of comments to LOC
+      comment_ratio_tolerance: 0.135     # Allowed deviation from ideal comment ratio
+      max_blank_lines: 2                 # Max consecutive blank lines
+      blank_lines_tolerance: 4           # Max number of violating lines before penalties apply
+      max_feasible_nesting: 7            # Max nesting depth before penalties apply
+      min_function_size: 10              # Minimum lines for a function to be documented
+
+    sensitivity:
+      line_length: 0.4                    # Penalty scaling for long lines
+      indent_stability: 1.0               # Penalty for inconsistent indentation
+      comment_density: 2.2                # Penalty for docstring / comment deficiencies
+      blank_rhythm: 0.15                  # Penalty for irregular blank line spacing
+      nesting_depth: 1.2                  # Penalty for excessive nesting
+      identifier_style: 2.5               # Penalty for style violations (snake_case, PascalCase, etc.)
+      docstring_quality: 0.5              # Penalty for docstring completeness / formatting
+      annotation_consistency: 0.8         # Penalty for consistent type annotation usage
+      string_format_consistency: 1.8      # Penalty for consistent string formatting
+
+    # Identifier naming style rules used by the identifier_style readability metric
+    # Each entry defines the required naming convention for a specific symbol category
+    #
+    # Supported keys:
+    #   function_def        -> regular function definitions
+    #   async_function_def  -> async function definitions
+    #   class_def           -> class definitions
+    #   instance_attr       -> attributes assigned to `self` inside class methods
+    #   variable            -> regular variables across module
+    #
+    # Supported naming styles (case-sensitive):
+    #   CAMEL_CASE
+    #   PASCAL_CASE
+    #   SNAKE_CASE
+    #   KEBAB_CASE
+    #   SCREAMING_SNAKE_CASE
+    #   TRAIN_CASE
+    #   FLATCASE
+    #   UPPERFLATCASE
+    #   COBOL_CASE
+    #
+    # Example: setting `function_def: PASCAL_CASE` requires functions like `MyFunction`,
+    # while `instance_attr: SNAKE_CASE` requires attributes like `user_id`.
+    identifier_style:
+      function_def: SNAKE_CASE
+      async_function_def: SNAKE_CASE
+      class_def: PASCAL_CASE
+      instance_attr: SNAKE_CASE
+      variable: SNAKE_CASE
+
+  # -----------------------------------------
+  # Efficiency Metrics Fine-Tuning
+  # -----------------------------------------
+  efficiency:
+    thresholds:
+      avg_complexity_base: 10.0           # Base cyclomatic complexity where scoring starts to decay
+      min_mass_for_duplication: 3         # Minimum number of lines a node must have to check for duplication
+
+    sensitivity:
+      cyclomatic_complexity: 0.45         # Decay factor for cyclomatic complexity violations
+      redundant_code: 0.3                 # Decay factor for redundant code violations
+      dead_code: 0.35                     # Decay factor for dead code violations
+
+    flags:
+      flag_globals: false                 # Whether to flag unused global identifiers
+      flag_class_public: false            # Whether to flag unused public class members
+
+  # -----------------------------------------
+  # Maintainability Metrics Fine-Tuning
+  # -----------------------------------------
+  maintainability:
+    thresholds:
+      max_parameter_bloat: 8        # Maximum feasible parameters per function/method
+      max_function_length: 200      # Maximum feasible function length (in terms of LOC)
+      max_inheritance_depth: 5      # Maximum feasible inheritance depth for classes
+      max_exception_violations: 2   # Maximum (try-except) exception violations before penalty applies
+      max_class_methods: 18         # Maximum feasible number of methods in a class before complexity penalties apply
+      max_class_attributes: 15      # Maximum feasible number of attributes in a class before complexity penalties apply
+      max_class_bases: 3            # Maximum feasible number of base classes before complexity penalties apply
+
+    sensitivity:
+      parameter_bloat: 0.4           # Penalty scaling for exceeding max_parameter_bloat
+      method_receiver_naming: 2.0    # Penalty scaling for inconsistent receiver names in class methods
+      function_length: 0.5           # Penalty scaling for exceeding max_function_length
+      inheritance_depth: 1.2         # Penalty scaling for exceeding max_inheritance_depth
+      exception_violations: 0.5      # Penalty scaling for exceeding max_exception_violations
+      class_complexity: 0.5          # Penalty scaling for excessive class complexity (methods, attributes, inheritance)
+
+  # -----------------------------------------
+  # Security Metrics Fine-Tuning
+  # -----------------------------------------
+  security:
+    sensitivity:
+      broken_cryptography: 0.5       # Penalty scaling for using deprecated/unsafe crypto functions/methods
+      arbitrary_code_execution: 0.5  # Penalty scaling for using exec/eval functions

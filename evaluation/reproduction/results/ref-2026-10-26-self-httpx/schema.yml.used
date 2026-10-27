@@ -1,0 +1,377 @@
+version: 1
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TYPE SYSTEM
+# Defines abstract runtime types. Forms a DAG. No semantics implied.
+# ─────────────────────────────────────────────────────────────────────────────
+types:
+  str:
+    parents: []
+
+  int:
+    parents: []
+
+  bool:
+    parents: [int]
+
+  list:
+    parents: []
+
+  dict:
+    parents: []
+
+  callable:
+    parents: []
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PROPERTIES SECTION  (Lattice Layer)
+# Defines semantic traits. Join = set union. Meet = intersection.
+# ─────────────────────────────────────────────────────────────────────────────
+properties:
+  CONSTANT:
+    kind: base
+
+  DYNAMIC:
+    kind: base
+
+  EXTERNAL_ORIGIN:
+    kind: base
+
+  TEXTUAL:
+    kind: base
+
+  NUMERIC:
+    kind: base
+
+  BYTES_LIKE:
+    kind: base
+
+  CODE_LIKE:
+    kind: base
+
+  REFLECTIVE:
+    kind: base
+
+  FINITE_DOMAIN:
+    kind: refinement
+    refines: DYNAMIC
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CAPABILITIES SECTION  (Effect Algebra)
+# Describes power, not danger. Engine only records use — queries decide policy.
+# ─────────────────────────────────────────────────────────────────────────────
+capabilities:
+  INVOKE_DYNAMIC:
+    consumes: [CODE_LIKE]
+
+  MODIFY_FILESYSTEM:
+    consumes: [TEXTUAL]
+
+  SPAWN_PROCESS:
+    consumes: [TEXTUAL]
+
+  PERFORM_CRYPTO:
+    consumes: [BYTES_LIKE]
+
+  PERFORM_REFLECTION:
+    consumes: [REFLECTIVE]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# FUNCTION SPECIFICATIONS  (Transformer Layer)
+# Defines how functions modify abstract state.
+# ─────────────────────────────────────────────────────────────────────────────
+functions:
+  # Default rule: applied to any function not explicitly listed
+  "*":
+    match:
+      any: true
+    returns:
+      propagate_args: true
+      dynamic_if_unknown: true
+
+  exec:
+    match:
+      any: true
+    args:
+      0:
+        requires: [CODE_LIKE]
+    produces_capability: INVOKE_DYNAMIC
+
+  eval:
+    match:
+      any: true
+    args:
+      0:
+        requires: [CODE_LIKE]
+    produces_capability: INVOKE_DYNAMIC
+
+  compile:
+    match:
+      any: true
+    args:
+      0:
+        requires: [CODE_LIKE]
+    produces_capability: INVOKE_DYNAMIC
+
+  input:
+    match:
+      any: true
+    returns:
+      type: str
+      adds: [EXTERNAL_ORIGIN, DYNAMIC, TEXTUAL]
+
+  open:
+    match:
+      any: true
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: MODIFY_FILESYSTEM
+    returns:
+      adds: [EXTERNAL_ORIGIN, DYNAMIC]
+
+  read:
+    match:
+      any: true
+    returns:
+      adds: [EXTERNAL_ORIGIN, DYNAMIC, TEXTUAL]
+
+  readline:
+    match:
+      any: true
+    returns:
+      adds: [EXTERNAL_ORIGIN, DYNAMIC, TEXTUAL]
+
+  base64.b64decode:
+    match:
+      module: base64
+    returns:
+      adds: [BYTES_LIKE, DYNAMIC, CODE_LIKE]
+
+  base64.b64encode:
+    match:
+      module: base64
+    returns:
+      adds: [BYTES_LIKE, DYNAMIC]
+
+  os.system:
+    match:
+      module: os
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: SPAWN_PROCESS
+
+  os.popen:
+    match:
+      module: os
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: SPAWN_PROCESS
+
+  subprocess.run:
+    match:
+      module: subprocess
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: SPAWN_PROCESS
+
+  subprocess.Popen:
+    match:
+      module: subprocess
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: SPAWN_PROCESS
+
+  subprocess.call:
+    match:
+      module: subprocess
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: SPAWN_PROCESS
+
+  hashlib.md5:
+    match:
+      module: hashlib
+    args:
+      0:
+        requires: [BYTES_LIKE]
+    produces_capability: PERFORM_CRYPTO
+
+  hashlib.sha1:
+    match:
+      module: hashlib
+    args:
+      0:
+        requires: [BYTES_LIKE]
+    produces_capability: PERFORM_CRYPTO
+
+  len:
+    match:
+      any: true
+    returns:
+      type: int
+      adds: [NUMERIC]
+      dynamic_if_unknown: true
+
+  str:
+    match:
+      any: true
+    returns:
+      type: str
+      adds: [TEXTUAL]
+      propagate_args: true
+
+  int:
+    match:
+      any: true
+    returns:
+      type: int
+      adds: [NUMERIC]
+      propagate_args: true
+
+  bytes:
+    match:
+      any: true
+    returns:
+      type: bytes
+      adds: [BYTES_LIKE]
+      propagate_args: true
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OPERATOR SEMANTICS
+# Transfer rules for AST binary/comparison operators.
+# ─────────────────────────────────────────────────────────────────────────────
+operators:
+  Add:
+    propagate: true
+
+  Sub:
+    propagate: true
+
+  Mult:
+    propagate: true
+
+  Mod:
+    propagate: true
+
+  Compare:
+    returns:
+      type: bool
+      adds: []
+
+  In:
+    refinement: membership
+
+  Eq:
+    refinement: equality_constant
+
+  NotEq:
+    returns:
+      type: bool
+      adds: []
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# REFINEMENTS  (Control-Flow Narrowing)
+# Applied at branch conditions to narrow abstract values.
+# ─────────────────────────────────────────────────────────────────────────────
+refinements:
+  membership:
+    pattern: finite_set
+    effect:
+      remove: [DYNAMIC]
+      add: [FINITE_DOMAIN]
+
+  isinstance:
+    effect:
+      narrow_type: true
+
+  equality_constant:
+    effect:
+      remove: [DYNAMIC]
+      add: [CONSTANT]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# QUERY SYSTEM  (Reasoning / Policy Layer)
+# Queries define what is problematic. Engine never decides this.
+# ─────────────────────────────────────────────────────────────────────────────
+queries:
+  dynamic_execution_external:
+    when:
+      capability: INVOKE_DYNAMIC
+      argument_has: [EXTERNAL_ORIGIN]
+    severity: critical
+
+  dynamic_execution_decoded:
+    when:
+      capability: INVOKE_DYNAMIC
+      argument_has: [CODE_LIKE, DYNAMIC]
+    severity: critical
+
+  dynamic_execution_unknown:
+    when:
+      capability: INVOKE_DYNAMIC
+      argument_has: [DYNAMIC]
+      argument_lacks: [CONSTANT, EXTERNAL_ORIGIN]
+    severity: medium
+
+  dynamic_execution_constant:
+    when:
+      capability: INVOKE_DYNAMIC
+      argument_has: [CONSTANT]
+      argument_lacks: [DYNAMIC, EXTERNAL_ORIGIN]
+    severity: low
+
+  filesystem_external_input:
+    when:
+      capability: MODIFY_FILESYSTEM
+      argument_has: [EXTERNAL_ORIGIN]
+    severity: high
+
+  filesystem_dynamic_path:
+    when:
+      capability: MODIFY_FILESYSTEM
+      argument_has: [DYNAMIC]
+      argument_lacks: [CONSTANT]
+    severity: medium
+
+  spawn_external_command:
+    when:
+      capability: SPAWN_PROCESS
+      argument_has: [EXTERNAL_ORIGIN]
+    severity: critical
+
+  spawn_dynamic_command:
+    when:
+      capability: SPAWN_PROCESS
+      argument_has: [DYNAMIC]
+      argument_lacks: [CONSTANT]
+    severity: high
+
+  reflective_chain:
+    when:
+      capability: PERFORM_REFLECTION
+      argument_has: [DYNAMIC]
+    severity: medium
+
+  reflective_external:
+    when:
+      capability: PERFORM_REFLECTION
+      argument_has: [EXTERNAL_ORIGIN]
+    severity: high
+
+  crypto_external_data:
+    when:
+      capability: PERFORM_CRYPTO
+      argument_has: [EXTERNAL_ORIGIN]
+    severity: low

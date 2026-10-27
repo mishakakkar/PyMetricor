@@ -1,0 +1,58 @@
+{
+ "pymetricor": {
+  "exit": 0,
+  "seconds": 2.19,
+  "cmd": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pymetricor/bin/python /mnt/attach/project-files/pymetricor-seceval/pymetricor_findings.py --pymetricor-dir /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/pm-1.0.0 /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/bench",
+  "file_errors": 0,
+  "findings": 125
+ },
+ "pymetricor_101": {
+  "exit": 0,
+  "seconds": 2.42,
+  "cmd": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pymetricor/bin/python /mnt/attach/project-files/pymetricor-seceval/pymetricor_findings.py --pymetricor-dir /home/claude/altered-commits/pymetricor /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/bench",
+  "file_errors": 0,
+  "findings": 130
+ },
+ "pymetricor_orig": {
+  "exit": 0,
+  "seconds": 2.57,
+  "cmd": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pymetricor/bin/python /mnt/attach/project-files/pymetricor-seceval/pymetricor_findings.py --pymetricor-dir /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/src/pymetricor /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/bench",
+  "file_errors": 0,
+  "findings": 64
+ },
+ "pymetricor_norec": {
+  "exit": 0,
+  "seconds": 2.39,
+  "cmd": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pymetricor/bin/python /mnt/attach/project-files/pymetricor-seceval/pymetricor_findings.py --pymetricor-dir /home/claude/altered-commits/pymetricor --max-depth 0 /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/bench",
+  "file_errors": 0,
+  "findings": 130
+ },
+ "bandit": {
+  "exit": 0,
+  "seconds": 1.34,
+  "cmd": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/bandit/bin/bandit -r /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/bench -f json -o /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/results/bandit.raw.json --exit-zero -q",
+  "file_errors": 0,
+  "findings": 269
+ },
+ "semgrep": {
+  "exit": 0,
+  "seconds": 17.57,
+  "cmd": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/tools/semgrep/bin/semgrep scan --config /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/tools/semgrep-python-rules --json --output=/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/results/semgrep.raw.json --metrics=off --disable-version-check /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/bench",
+  "file_errors": 0,
+  "findings": 326
+ },
+ "codeql": {
+  "exit": 0,
+  "seconds": 22.54,
+  "cmd": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/tools/codeql/codeql database analyze /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/results/codeql-db codeql/python-queries:codeql-suites/python-security-extended.qls --format=sarif-latest --output=/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/results/codeql.raw.sarif --threads=0 --rerun",
+  "file_errors": 0,
+  "findings": 251
+ },
+ "codeql_local": {
+  "exit": 0,
+  "seconds": 20.24,
+  "cmd": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/tools/codeql/codeql database analyze /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/results/codeql-db codeql/python-queries:codeql-suites/python-security-extended.qls --format=sarif-latest --output=/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/seceval/pysastbench/results/codeql_local.raw.sarif --threat-model=local --threads=0 --rerun",
+  "file_errors": 0,
+  "findings": 376
+ }
+}

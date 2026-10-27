@@ -220,3 +220,7 @@ python -m pytest tests/
 ```
 
 Every metric has a clean-vs-violation test (`tests/test_metrics.py` fails if a new metric has none), and the reasoning engine, config resolution, score aggregation and pipeline robustness each have their own test module.
+
+## Evaluation
+
+The scripts and results behind the paper (security benchmarks, readability against human ratings, defect prediction, and speed on the top PyPI packages) are in [`evaluation/`](evaluation/README.md).

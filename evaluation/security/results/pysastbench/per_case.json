@@ -1,0 +1,2906 @@
+{
+ "PyMetricor 1.0.0 (any)": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_11": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_14": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_19": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_9": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_15": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_16": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_17": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_18": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_7": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_8": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_9": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.0 (>=medium)": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_11": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_14": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_19": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_9": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_15": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_16": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_9": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.1 (any)": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_11": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_14": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_19": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_9": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_15": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_16": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_17": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_18": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_7": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_8": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_9": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.1 (>=medium)": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_11": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_14": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_19": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_9": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_15": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_16": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_9": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 91e6867 (any)": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_11": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_14": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_19": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_9": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_15": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_16": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_9": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 91e6867 (>=medium)": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_11": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_14": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_19": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_9": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_15": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_16": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_9": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.1, no string recursion (>=medium)": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_11": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_14": {
+   "vuln": false,
+   "safe": true
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_19": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_9": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_15": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_16": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_9": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "Bandit (any)": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_11": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_12": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_13": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_14": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_16": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_17": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_18": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_19": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_1": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_20": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_2": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_3": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_4": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_5": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_6": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_9": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_15": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_16": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_9": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "Bandit (>=medium)": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_2": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_15": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_16": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_9": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "Semgrep": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_14": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_17": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_18": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_2": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_4": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_5": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_6": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_9": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_15": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_16": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_9": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "CodeQL (remote sources)": {
+  "ps_77_DS_10": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_12": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_14": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_15": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_17": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_18": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_19": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_1": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_2": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_4": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_5": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_77_DS_9": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_15": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_3": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_6": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_7": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_8": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_9": {
+   "vuln": true,
+   "safe": true
+  }
+ },
+ "CodeQL (local+remote sources)": {
+  "ps_77_DS_10": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_11": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_14": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_17": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_18": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_2": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_77_DS_3": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_4": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_5": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_6": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_7": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_8": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_77_DS_9": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_94_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_11": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_14": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_15": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_2": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_3": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_5": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_94_DS_6": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_7": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_8": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_94_DS_9": {
+   "vuln": false,
+   "safe": false
+  },
+  "ps_22_DS_10": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_11": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_12": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_13": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_14": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_15": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_16": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_17": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_18": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_19": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_1": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_20": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_2": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_3": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_4": {
+   "vuln": true,
+   "safe": false
+  },
+  "ps_22_DS_5": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_6": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_7": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_8": {
+   "vuln": true,
+   "safe": true
+  },
+  "ps_22_DS_9": {
+   "vuln": true,
+   "safe": true
+  }
+ }
+}

@@ -1,0 +1,2714 @@
+{
+ "PyMetricor 1.0.0 (any)": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_popen": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_flask_shell": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_string": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_nested": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_flask_eval": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_open_input": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_write": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_allowlist": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_flask": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_constant": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_sha1_token": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_alias_module": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.0 (>=medium)": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_popen": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_flask_shell": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_string": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_embedded_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_nested": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_flask_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_input": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_write": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_allowlist": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_flask": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_constant": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_sha1_token": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_alias_module": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.1 (any)": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_popen": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_flask_shell": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_string": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_nested": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_flask_eval": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_open_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_write": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_flask": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "hash_md5_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_sha1_token": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": true,
+   "safe": true
+  },
+  "hash_alias_module": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": true,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.1 (>=medium)": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_popen": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_flask_shell": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_string": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_embedded_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_nested": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_flask_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_write": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_sha1_token": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": true,
+   "safe": true
+  },
+  "hash_alias_module": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": true,
+   "safe": false
+  }
+ },
+ "PyMetricor 91e6867 (any)": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_popen": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_from_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_loop_carried": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask_shell": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_string": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_nested": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_flask_eval": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_open_input": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_open_write": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_allowlist": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_flask": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_constant": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_sha1_token": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_alias_module": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 91e6867 (>=medium)": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_popen": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_from_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_loop_carried": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask_shell": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_string": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_embedded_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_nested": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_flask_eval": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_input": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_open_write": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_allowlist": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_flask": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_constant": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_sha1_token": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_alias_module": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.1, no string recursion (>=medium)": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_popen": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_flask_shell": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_nested": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_flask_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_write": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_sha1_token": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": true,
+   "safe": true
+  },
+  "hash_alias_module": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": true,
+   "safe": false
+  }
+ },
+ "Bandit (any)": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_popen": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_alias_module": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_from_import": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_loop_carried": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_string": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_nested": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_flask_eval": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_open_input": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_write": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_allowlist": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_flask": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_constant": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_sha1_token": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_alias_module": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": true,
+   "safe": false
+  }
+ },
+ "Bandit (>=medium)": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_os_popen": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_from_import": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_loop_carried": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_flask_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_string": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_nested": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_flask_eval": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_open_input": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_write": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_allowlist": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_flask": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_constant": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_sha1_token": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_alias_module": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": true,
+   "safe": false
+  }
+ },
+ "Semgrep": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_os_popen": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_from_import": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_flask_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_embedded_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_nested": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_flask_eval": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": true
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_input": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_write": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_allowlist": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_flask": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_constant": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_sha1_token": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_alias_module": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": true,
+   "safe": false
+  }
+ },
+ "CodeQL (remote sources)": {
+  "cmd_os_system_fstring": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_os_system_concat": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_popen_shell": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_os_popen": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_from_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_allowlist": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_equality_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_int_cast": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_loop_carried": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_flask_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_constant_only": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_shlex_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_method_receiver": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_eval_constant": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_exec_fstring": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_nested": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_base64_exec": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_flask_eval": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_equality": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_file_contents": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_input": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_open_write": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_allowlist": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_flask": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_constant": {
+   "vuln": false,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": true,
+   "safe": true
+  },
+  "hash_sha1_token": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_alias_module": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "CodeQL (local+remote sources)": {
+  "cmd_os_system_fstring": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_os_system_concat": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_subprocess_shell_true": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_subprocess_list_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "cmd_popen_shell": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_os_popen": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_alias_module": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_from_import": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_allowlist": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_equality_check": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_int_cast": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_loop_carried": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_interproc": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_flask": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_flask_shell": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_constant_only": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_variable_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_shlex_join": {
+   "vuln": true,
+   "safe": true
+  },
+  "cmd_method_receiver": {
+   "vuln": true,
+   "safe": false
+  },
+  "cmd_env_var": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_input": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_argv": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_compile_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_exec_fstring": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_eval_allowlist": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_embedded_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_embedded_nested": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_base64_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_alias_builtins": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_loop_carried": {
+   "vuln": false,
+   "safe": false
+  },
+  "code_interproc": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_flask_eval": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_flask_exec": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_int_sanitized": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_equality": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_file_contents": {
+   "vuln": true,
+   "safe": false
+  },
+  "code_concat_constants": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_open_input": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_open_join": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_open_write": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_resolve_check": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_allowlist": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_flask": {
+   "vuln": true,
+   "safe": true
+  },
+  "path_constant": {
+   "vuln": true,
+   "safe": false
+  },
+  "path_interproc": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_md5_password": {
+   "vuln": true,
+   "safe": true
+  },
+  "hash_sha1_token": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_from_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_new_md5": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_usedforsecurity": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_alias_module": {
+   "vuln": false,
+   "safe": false
+  },
+  "hash_web_password": {
+   "vuln": true,
+   "safe": false
+  },
+  "hash_in_function": {
+   "vuln": false,
+   "safe": false
+  }
+ }
+}

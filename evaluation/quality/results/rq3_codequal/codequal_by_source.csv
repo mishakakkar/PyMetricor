@@ -1,0 +1,31 @@
+model,source,n,rho,p,partial_rho_sloc,partial_p
+PyMetricor readability,all,637,-0.025,0.537,0.015,0.71
+PyMetricor readability,codeeval,76,0.068,0.557,0.113,0.33
+PyMetricor readability,codenet,221,-0.011,0.866,-0.014,0.831
+PyMetricor readability,codesearchnet,238,-0.011,0.869,0.068,0.299
+PyMetricor readability,mbpp,98,0.283,0.005,0.003,0.975
+PyMetricor composite,all,637,0.116,0.003,0.096,0.016
+PyMetricor composite,codeeval,76,0.185,0.109,0.207,0.073
+PyMetricor composite,codenet,221,0.013,0.852,0.017,0.804
+PyMetricor composite,codesearchnet,238,0.317,0.0,0.261,0.0
+PyMetricor composite,mbpp,98,0.327,0.001,0.058,0.572
+Radon MI,all,637,0.436,0.0,0.384,0.0
+Radon MI,codeeval,76,-0.18,0.12,-0.105,0.365
+Radon MI,codenet,221,-0.004,0.955,0.029,0.673
+Radon MI,codesearchnet,238,0.419,0.0,0.215,0.001
+Radon MI,mbpp,98,0.462,0.0,0.232,0.022
+SLOC (negated),all,637,0.256,0.0,,
+SLOC (negated),codeeval,76,-0.273,0.017,,
+SLOC (negated),codenet,221,-0.036,0.597,,
+SLOC (negated),codesearchnet,238,0.454,0.0,,
+SLOC (negated),mbpp,98,0.428,0.0,,
+CC sum (negated),all,637,-0.174,0.0,-0.327,0.0
+CC sum (negated),codeeval,76,-0.137,0.238,0.082,0.484
+CC sum (negated),codenet,221,-0.067,0.322,-0.057,0.401
+CC sum (negated),codesearchnet,238,0.423,0.0,0.195,0.002
+CC sum (negated),mbpp,98,0.459,0.0,0.22,0.029
+o3-mini (LLM reference),all,618,0.468,0.0,0.426,0.0
+o3-mini (LLM reference),codeeval,76,0.541,0.0,0.508,0.0
+o3-mini (LLM reference),codenet,202,0.11,0.118,0.119,0.092
+o3-mini (LLM reference),codesearchnet,238,0.41,0.0,0.317,0.0
+o3-mini (LLM reference),mbpp,98,0.502,0.0,0.408,0.0

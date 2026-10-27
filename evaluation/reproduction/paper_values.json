@@ -1,0 +1,24 @@
+{
+  "_source": "PyMetricor_manuscript_Springer_v3.docx, Sections 4.2 and 4.4 (Table 4). Used only to print paper-vs-reproduced deltas.",
+  "self": {
+    "pymetricor": {"file_count": 24, "final_score": 95.2,
+                   "sections": {"Readability": 91.2, "Efficiency": 94.6, "Maintainability": 98.4, "Security": 97.4}}
+  },
+  "django": {
+    "pymetricor": {"file_count": 703, "final_score": 93.9,
+                   "sections": {"Readability": 92.4, "Efficiency": 90.1, "Maintainability": 98.1, "Security": 99.7},
+                   "worst_files": ["db/models/query.py", "contrib/admin/options.py", "db/migrations/questioner.py"],
+                   "critical_finding": "db/migrations/questioner.py:168"},
+    "pylint": {"score": 7.69, "messages": 14693},
+    "radon": {"avg_cc": 1.84, "max_cc": 79},
+    "dpy": {"decode_failures": 738}
+  },
+  "httpx": {
+    "pymetricor": {"file_count": 21, "final_score": 92.3,
+                   "sections": {"Readability": 92.6, "Efficiency": 84.7, "Maintainability": 95.3, "Security": 100.0},
+                   "worst_files": ["_client.py", "_models.py", "_main.py"]},
+    "pylint": {"score": 8.53, "messages": 387},
+    "radon": {"avg_cc": 3.07, "functions_graded": 1205},
+    "dpy": {"nonetype_errors": 16}
+  }
+}

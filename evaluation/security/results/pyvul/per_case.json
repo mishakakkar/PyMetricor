@@ -1,0 +1,8208 @@
+{
+ "PyMetricor 1.0.0 (any)": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0032_download_compressed": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0055_extract": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0069_rpn": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0095_run": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0149_cpu_profile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.0 (>=medium)": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0032_download_compressed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0055_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0069_rpn": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0095_run": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0149_cpu_profile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.1 (any)": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0032_download_compressed": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0055_extract": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0069_rpn": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0095_run": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0149_cpu_profile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 1.0.1 (>=medium)": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0032_download_compressed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0055_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0069_rpn": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0095_run": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0149_cpu_profile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 91e6867 (any)": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0032_download_compressed": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": false,
+   "safe": true
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": false,
+   "safe": true
+  },
+  "pv0055_extract": {
+   "vuln": false,
+   "safe": true
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0069_rpn": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0095_run": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0149_cpu_profile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "PyMetricor 91e6867 (>=medium)": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0032_download_compressed": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": false,
+   "safe": true
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": false,
+   "safe": true
+  },
+  "pv0055_extract": {
+   "vuln": false,
+   "safe": true
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0069_rpn": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0095_run": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0149_cpu_profile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "Bandit (any)": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0032_download_compressed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0055_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0069_rpn": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": true
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0095_run": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0149_cpu_profile": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "Bandit (>=medium)": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0032_download_compressed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0055_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0069_rpn": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": true
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0095_run": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0149_cpu_profile": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "Semgrep": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0032_download_compressed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0055_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0069_rpn": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0095_run": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0149_cpu_profile": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": true,
+   "safe": true
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "CodeQL (remote sources)": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0032_download_compressed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0055_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0069_rpn": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0095_run": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0149_cpu_profile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ },
+ "CodeQL (local+remote sources)": {
+  "pv0001_trigger": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0002_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0003_static_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0004__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0005_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0006_property_from_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0007_values_from_list": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0008__post_init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0009_snake_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0010__sanitize": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0011_pascal_case": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0012_set_mgmt_parameters": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0013_deserialize_item_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0014_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0015_deserialize_raw": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0016__test_setup_modules": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0017__test_setup_settings": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0018_local_get_cobbler_xmlrpc_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0019_local_get_cobbler_api_url": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0020_application": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0021__handle": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0022_url_for": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0023__secure_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0024_handle_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0025_lookup_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0026_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0027__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0028_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0029_dump_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0030_get_mediastatic_content": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0031_put": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0032_download_compressed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0033_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0034_job_browse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0035__get_index_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0036__get_obj_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0037__get_object_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0038__get_obj_abosolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0039_get_object_src_http": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0040_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0041_save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0042_generate_filename": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0043__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0044_retrieveBoilerplateFile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0045_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0046_processTags": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0047_boboAwareZopeTraverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0048_traverse": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0049_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0050_get_context_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0051_make_after_request_function": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0052_make_after_request_function_cors_after_r": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0053__extract_tar_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0054_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0055_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0056_get_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0057_sanitized_join": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0058_put_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0059__build_api": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0060_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0061_sendfile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0062__unzip_iter": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0063_get_base_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0064_preprocess_input_exprs_arg_string": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0065__from_pickled_value": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0066_ebp_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0067_exporters_v1tov2": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0068_get_resolved_ref": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0069_rpn": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0070_calc_handleMatch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0071_calc": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0072_icalc": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0073__wget_download": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0074_convert_shape_compare_reduce_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0075_convert_shape_compare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0076_run": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0077__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0078_other": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0079_decompile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0080_exception_to_python": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0081_get_base_rev_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0082_fetch_docker_image": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0083_parse_type_line": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0084__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0085_is_local_uri": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0086__validate_source": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0087_custom_guarded_import": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0088__register_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0089_save_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0090_register_custom_functions": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0091_parse_env_variables": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0092_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0093_element": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0094_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0095_run": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0096_check": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0097_main": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0098_render_and_merge_yaml": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0099_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0100_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0101_do_template": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0102_validate_binary_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0103_validate_absolute_path": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0104_get": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0105__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0106_handle_html_static": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0107_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0108_setup_shadow_filesystem": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0109_install": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0110_is_in_or_equal": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0111_load": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0112_add_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0113_edit_package": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0114_serve_protected_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0115__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0116_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0117_get_available_name": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0118__save": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0119_unpack_model": {
+   "vuln": true,
+   "safe": false
+  },
+  "pv0120__decompress": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0121_unarchive": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0122_relative": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0123__init_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0124__load_prompt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0125__clean_code": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0126_get_window": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0127_predict": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0128_get_cmd": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0129_run_command": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0130_prepare": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0131_configure_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0132__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0133_update_remote": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0134_push": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0135_get_remote_branch": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0136__clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0137_get_remote_args": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0138_parse_config": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0139_list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0140_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0141_driver": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0142_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0143__pkcs1_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0144_decrypt": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0145_MD5": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0146_prepare_key": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0147_decode": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0148_trace_dump": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0149_cpu_profile": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0150__can_passwordless_sudo": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0151_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0152_export_with_optimum": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0153__top_k_average": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0154_create_dagrun": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0155_create_app_file": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0156_writef": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0157__extract_single": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0158__extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0159_extract": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0160_writestr": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0161_upload_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0162__delete_artifact_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0163__complete_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0164_get_model_version_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0165__create_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0166_get_artifact_handler": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0167__download_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0168__abort_multipart_upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0169__list_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0170__list_artifacts_mlflow_artifacts": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0171__upload_artifact": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0172_start_httpd_login": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0173__call_": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0174_clone_from": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0175_clone": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0176_validate_path_is_safe": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0177_read_other_paths": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0178_include_is_allowed": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0179_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0180_side_effect": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0181_eval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0182_get_online_pass_interval": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0183__base_get_object": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0184_base_set": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0185__parse_returned_data": {
+   "vuln": false,
+   "safe": false
+  },
+  "pv0186_load": {
+   "vuln": false,
+   "safe": false
+  }
+ }
+}

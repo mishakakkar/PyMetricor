@@ -1,0 +1,1602 @@
+item,code
+S01,"def button3(self, event):
+    """"""
+    Process an button-3 event (remove a label if not in inline mode).
+
+    Unfortunately, if one is doing inline labels, then there is currently
+    no way to fix the broken contour - once humpty-dumpty is broken, he
+    can't be put back together.  In inline mode, this does nothing.
+
+    Parameters
+    ----------
+    event : `~.backend_bases.MouseEvent`
+    """"""
+    if self.inline:
+        pass
+    else:
+        self.cs.pop_label()
+        self.cs.ax.figure.canvas.draw()
+"
+S02,"def _real_extract(self, url):
+    video_id = self._match_id(url)
+    webpage = self._download_webpage(
+        url, video_id, 'Downloading trailer page')
+
+    if '>Missing Media<' in webpage:
+        raise ExtractorError(
+            'Trailer %s does not exist' % video_id, expected=True)
+
+    video_title = self._html_search_regex(
+        r'<title>MacGameStore: (.*?) Trailer</title>', webpage, 'title')
+
+    video_url = self._html_search_regex(
+        r'(?s)<div\s+id=""video-player"".*?href=""([^""]+)""\s*>',
+        webpage, 'video URL')
+
+    return {
+        'id': video_id,
+        'url': video_url,
+        'title': video_title
+    }
+"
+S03,"def echo_via_pager(
+    text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str,
+    color: bool | None = None,
+) -> None:
+    """"""This function takes a text and shows it via an environment specific
+    pager on stdout.
+
+    .. versionchanged:: 3.0
+       Added the `color` flag.
+
+    :param text_or_generator: the text to page, or alternatively, a
+                              generator emitting the text to page.
+    :param color: controls if the pager supports ANSI colors or not.  The
+                  default is autodetection.
+    """"""
+    color = resolve_color_default(color)
+
+    if inspect.isgeneratorfunction(text_or_generator):
+        i = t.cast(""t.Callable[[], cabc.Iterable[str]]"", text_or_generator)()
+    elif isinstance(text_or_generator, str):
+        i = [text_or_generator]
+    else:
+        i = iter(t.cast(""cabc.Iterable[str]"", text_or_generator))
+
+    # convert every element of i to a text type if necessary
+    text_generator = (el if isinstance(el, str) else str(el) for el in i)
+
+    from ._termui_impl import pager
+
+    return pager(itertools.chain(text_generator, ""\n""), color)
+"
+S04,"@lru_cache(maxsize=ROUTER_CACHE_SIZE)
+def find_route_by_view_name(self, view_name, name=None):
+    """"""Find a route in the router based on the specified view name.
+
+    :param view_name: string of view name to search by
+    :param kwargs: additional params, usually for static files
+    :return: tuple containing (uri, Route)
+    """"""
+    if not view_name:
+        return (None, None)
+
+    if view_name == ""static"" or view_name.endswith("".static""):
+        return self.routes_static_files.get(name, (None, None))
+
+    return self.routes_names.get(view_name, (None, None))
+"
+S05,"@property
+def size(self) -> ConsoleDimensions:
+    """"""Get the size of the console.
+
+    Returns:
+        ConsoleDimensions: A named tuple containing the dimensions.
+    """"""
+
+    if self._width is not None and self._height is not None:
+        return ConsoleDimensions(self._width - self.legacy_windows, self._height)
+
+    if self.is_dumb_terminal:
+        return ConsoleDimensions(80, 25)
+
+    width: Optional[int] = None
+    height: Optional[int] = None
+
+    if WINDOWS:  # pragma: no cover
+        try:
+            width, height = os.get_terminal_size()
+        except (AttributeError, ValueError, OSError):  # Probably not a terminal
+            pass
+    else:
+        for file_descriptor in _STD_STREAMS:
+            try:
+                width, height = os.get_terminal_size(file_descriptor)
+            except (AttributeError, ValueError, OSError):
+                pass
+            else:
+                break
+
+    columns = self._environ.get(""COLUMNS"")
+    if columns is not None and columns.isdigit():
+        width = int(columns)
+    lines = self._environ.get(""LINES"")
+    if lines is not None and lines.isdigit():
+        height = int(lines)
+
+    # get_terminal_size can report 0, 0 if run from pseudo-terminal
+    width = width or 80
+    height = height or 25
+    return ConsoleDimensions(
+        width - self.legacy_windows if self._width is None else self._width,
+        height if self._height is None else self._height,
+    )
+"
+S06,"def prepare_request(self, spider, request, opts):
+    def callback(response):
+        # memorize first request
+        if not self.first_response:
+            self.first_response = response
+
+        # determine real callback
+        cb = response.meta['_callback']
+        if not cb:
+            if opts.rules and self.first_response == response:
+                cb = self.get_callback_from_rules(spider, response)
+            else:
+                cb = 'parse'
+
+        if not callable(cb):
+            cb_method = getattr(spider, cb, None)
+            if callable(cb_method):
+                cb = cb_method
+            else:
+                logger.error('Cannot find callback %(callback)r in spider: %(spider)s',
+                             {'callback': callback, 'spider': spider.name})
+                return
+
+        # parse items and requests
+        depth = response.meta['_depth']
+
+        items, requests = self.run_callback(response, cb)
+        if opts.pipelines:
+            itemproc = self.pcrawler.engine.scraper.itemproc
+            for item in items:
+                itemproc.process_item(item, spider)
+        self.add_items(depth, items)
+        self.add_requests(depth, requests)
+
+        if depth < opts.depth:
+            for req in requests:
+                req.meta['_depth'] = depth + 1
+                req.meta['_callback'] = req.callback
+                req.callback = callback
+            return requests
+
+    request.meta['_depth'] = 1
+    request.meta['_callback'] = request.callback
+    request.callback = callback
+    return request
+"
+S07,"def get_vars_from_inventory_sources(loader, sources, entities, stage):
+
+    data = {}
+    for path in sources:
+
+        if path is None:
+            continue
+        if ',' in path and not os.path.exists(path):  # skip host lists
+            continue
+        elif not os.path.isdir(to_bytes(path)):
+            # always pass the directory of the inventory source file
+            path = os.path.dirname(path)
+
+        data = combine_vars(data, get_vars_from_path(loader, path, entities, stage))
+
+    return data
+"
+S08,"def get_openapi_operation_parameters(
+    all_route_params: Sequence[Field]
+) -> List[Dict[str, Any]]:
+    parameters = []
+    for param in all_route_params:
+        schema = param.schema
+        schema = cast(Param, schema)
+        parameter = {
+            ""name"": param.alias,
+            ""in"": schema.in_.value,
+            ""required"": param.required,
+            ""schema"": field_schema(param, model_name_map={})[0],
+        }
+        if schema.description:
+            parameter[""description""] = schema.description
+        if schema.deprecated:
+            parameter[""deprecated""] = schema.deprecated
+        parameters.append(parameter)
+    return parameters
+"
+S09,"def add_route(
+    self,
+    handler,
+    uri,
+    methods=frozenset({""GET""}),
+    host=None,
+    strict_slashes=None,
+    version=None,
+    name=None,
+    stream=False,
+):
+    """"""Create a blueprint route from a function.
+
+    :param handler: function for handling uri requests. Accepts function,
+                    or class instance with a view_class method.
+    :param uri: endpoint at which the route will be accessible.
+    :param methods: list of acceptable HTTP methods.
+    :param host: IP Address of FQDN for the sanic server to use.
+    :param strict_slashes: Enforce the API urls are requested with a
+        training */*
+    :param version: Blueprint Version
+    :param name: user defined route name for url_for
+    :param stream: boolean specifying if the handler is a stream handler
+    :return: function or class instance
+    """"""
+    # Handle HTTPMethodView differently
+    if hasattr(handler, ""view_class""):
+        methods = set()
+
+        for method in HTTP_METHODS:
+            if getattr(handler.view_class, method.lower(), None):
+                methods.add(method)
+
+    if strict_slashes is None:
+        strict_slashes = self.strict_slashes
+
+    # handle composition view differently
+    if isinstance(handler, CompositionView):
+        methods = handler.handlers.keys()
+
+    self.route(
+        uri=uri,
+        methods=methods,
+        host=host,
+        strict_slashes=strict_slashes,
+        stream=stream,
+        version=version,
+        name=name,
+    )(handler)
+    return handler
+"
+S10,"def iob2json(input_data, n_sents=10, no_print=False, *args, **kwargs):
+    """"""
+    Convert IOB files with one sentence per line and tags separated with '|'
+    into JSON format for use with train cli. IOB and IOB2 are accepted.
+
+    Sample formats:
+
+    I|O like|O London|I-GPE and|O New|B-GPE York|I-GPE City|I-GPE .|O
+    I|O like|O London|B-GPE and|O New|B-GPE York|I-GPE City|I-GPE .|O
+    I|PRP|O like|VBP|O London|NNP|I-GPE and|CC|O New|NNP|B-GPE York|NNP|I-GPE City|NNP|I-GPE .|.|O
+    I|PRP|O like|VBP|O London|NNP|B-GPE and|CC|O New|NNP|B-GPE York|NNP|I-GPE City|NNP|I-GPE .|.|O
+    """"""
+    msg = Printer(no_print=no_print)
+    docs = read_iob(input_data.split(""\n""))
+    if n_sents > 0:
+        n_sents_info(msg, n_sents)
+        docs = merge_sentences(docs, n_sents)
+    return docs
+"
+S11,"def start_session(self):
+    """"""
+    Starts a Salesforce session and determines which SF instance to use for future requests.
+    """"""
+    if self.has_active_session():
+        raise Exception(""Session already in progress."")
+
+    response = requests.post(self._get_login_url(),
+                             headers=self._get_login_headers(),
+                             data=self._get_login_xml())
+    response.raise_for_status()
+
+    root = ET.fromstring(response.text)
+    for e in root.iter(""%ssessionId"" % self.SOAP_NS):
+        if self.session_id:
+            raise Exception(""Invalid login attempt.  Multiple session ids found."")
+        self.session_id = e.text
+
+    for e in root.iter(""%sserverUrl"" % self.SOAP_NS):
+        if self.server_url:
+            raise Exception(""Invalid login attempt.  Multiple server urls found."")
+        self.server_url = e.text
+
+    if not self.has_active_session():
+        raise Exception(""Invalid login attempt resulted in null sessionId [%s] and/or serverUrl [%s]."" %
+                        (self.session_id, self.server_url))
+    self.hostname = urlsplit(self.server_url).hostname
+"
+S12,"def _real_extract(self, url):
+    playlist_id = self._match_id(url)
+
+    webpage = self._download_webpage(url, playlist_id)
+
+    entries = [
+        self.url_result('http://www.webofstories.com/play/%s' % video_number, 'WebOfStories')
+        for video_number in set(re.findall('href=""/playAll/%s\?sId=(\d+)""' % playlist_id, webpage))
+    ]
+
+    title = self._search_regex(
+        r'<div id=""speakerName"">\s*<span>([^<]+)</span>',
+        webpage, 'speaker', default=None)
+    if title:
+        field = self._search_regex(
+            r'<span id=""primaryField"">([^<]+)</span>',
+            webpage, 'field', default=None)
+        if field:
+            title += ' (%s)' % field
+
+    if not title:
+        title = self._search_regex(
+            r'<title>Play\s+all\s+stories\s*-\s*([^<]+)\s*-\s*Web\s+of\s+Stories</title>',
+            webpage, 'title')
+
+    return self.playlist_result(entries, playlist_id, title)
+"
+S13,"def __call__(self, doc):
+    """"""Find matches in document and add them as entities.
+
+    doc (Doc): The Doc object in the pipeline.
+    RETURNS (Doc): The Doc with added entities, if available.
+
+    DOCS: https://spacy.io/api/entityruler#call
+    """"""
+    matches = list(self.matcher(doc)) + list(self.phrase_matcher(doc))
+    matches = set(
+        [(m_id, start, end) for m_id, start, end in matches if start != end]
+    )
+    get_sort_key = lambda m: (m[2] - m[1], m[1])
+    matches = sorted(matches, key=get_sort_key, reverse=True)
+    entities = list(doc.ents)
+    new_entities = []
+    seen_tokens = set()
+    for match_id, start, end in matches:
+        if any(t.ent_type for t in doc[start:end]) and not self.overwrite:
+            continue
+        # check for end - 1 here because boundaries are inclusive
+        if start not in seen_tokens and end - 1 not in seen_tokens:
+            if match_id in self._ent_ids:
+                label, ent_id = self._ent_ids[match_id]
+                span = Span(doc, start, end, label=label)
+                if ent_id:
+                    for token in span:
+                        token.ent_id_ = ent_id
+            else:
+                span = Span(doc, start, end, label=match_id)
+            new_entities.append(span)
+            entities = [
+                e for e in entities if not (e.start < end and e.end > start)
+            ]
+            seen_tokens.update(range(start, end))
+    doc.ents = entities + new_entities
+    return doc
+"
+S14,"def convert(
+    self, value: t.Any, param: Parameter | None, ctx: Context | None
+) -> t.Any:
+    if isinstance(value, bytes):
+        enc = _get_argv_encoding()
+        try:
+            value = value.decode(enc)
+        except UnicodeError:
+            fs_enc = sys.getfilesystemencoding()
+            if fs_enc != enc:
+                try:
+                    value = value.decode(fs_enc)
+                except UnicodeError:
+                    value = value.decode(""utf-8"", ""replace"")
+            else:
+                value = value.decode(""utf-8"", ""replace"")
+        return value
+    return str(value)
+"
+S15,"def __init__(self, client):
+    super(TaskParameters, self).__init__()
+    self.client = client
+
+    self.volume_name = None
+    self.driver = None
+    self.driver_options = None
+    self.labels = None
+    self.force = None
+    self.recreate = None
+    self.debug = None
+
+    for key, value in iteritems(client.module.params):
+        setattr(self, key, value)
+
+    if self.force is not None:
+        if self.recreate != 'never':
+            client.fail('Cannot use the deprecated ""force"" '
+                        'option when ""recreate"" is set. Please stop '
+                        'using the force option.')
+        client.module.warn('The ""force"" option of docker_volume has been deprecated '
+                           'in Ansible 2.8. Please use the ""recreate"" '
+                           'option, which provides the same functionality as ""force"".')
+        self.recreate = 'options-changed' if self.force else 'never'
+"
+S16,"def raise_for_status(self) -> Response:
+    """"""
+    Raise the `HTTPStatusError` if one occurred.
+    """"""
+    request = self._request
+    if request is None:
+        raise RuntimeError(
+            ""Cannot call `raise_for_status` as the request ""
+            ""instance has not been set on this response.""
+        )
+
+    if self.is_success:
+        return self
+
+    if self.has_redirect_location:
+        message = (
+            ""{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n""
+            ""Redirect location: '{0.headers[location]}'\n""
+            ""For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}""
+        )
+    else:
+        message = (
+            ""{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n""
+            ""For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}""
+        )
+
+    status_class = self.status_code // 100
+    error_types = {
+        1: ""Informational response"",
+        3: ""Redirect response"",
+        4: ""Client error"",
+        5: ""Server error"",
+    }
+    error_type = error_types.get(status_class, ""Invalid status code"")
+    message = message.format(self, error_type=error_type)
+    raise HTTPStatusError(message, request=request, response=self)
+"
+S17,"def _dump_loader_info(loader: BaseLoader) -> t.Iterator[str]:
+    yield f""class: {type(loader).__module__}.{type(loader).__name__}""
+    for key, value in sorted(loader.__dict__.items()):
+        if key.startswith(""_""):
+            continue
+        if isinstance(value, (tuple, list)):
+            if not all(isinstance(x, str) for x in value):
+                continue
+            yield f""{key}:""
+            for item in value:
+                yield f""  - {item}""
+            continue
+        elif not isinstance(value, (str, int, float, bool)):
+            continue
+        yield f""{key}: {value!r}""
+"
+S18,"def from_key_val_list(value):
+    """"""Take an object and test to see if it can be represented as a
+    dictionary. Unless it can not be represented as such, return an
+    OrderedDict, e.g.,
+
+    ::
+
+        >>> from_key_val_list([('key', 'val')])
+        OrderedDict([('key', 'val')])
+        >>> from_key_val_list('string')
+        Traceback (most recent call last):
+        ...
+        ValueError: cannot encode objects that are not 2-tuples
+        >>> from_key_val_list({'key': 'val'})
+        OrderedDict([('key', 'val')])
+
+    :rtype: OrderedDict
+    """"""
+    if value is None:
+        return None
+
+    if isinstance(value, (str, bytes, bool, int)):
+        raise ValueError(""cannot encode objects that are not 2-tuples"")
+
+    return OrderedDict(value)
+"
+S19,"def concatenate_lists(*layers, **kwargs):  # pragma: no cover
+    """"""Compose two or more models `f`, `g`, etc, such that their outputs are
+    concatenated, i.e. `concatenate(f, g)(x)` computes `hstack(f(x), g(x))`
+    """"""
+    if not layers:
+        return noop()
+    drop_factor = kwargs.get(""drop_factor"", 1.0)
+    ops = layers[0].ops
+    layers = [chain(layer, flatten) for layer in layers]
+    concat = concatenate(*layers)
+
+    def concatenate_lists_fwd(Xs, drop=0.0):
+        if drop is not None:
+            drop *= drop_factor
+        lengths = ops.asarray([len(X) for X in Xs], dtype=""i"")
+        flat_y, bp_flat_y = concat.begin_update(Xs, drop=drop)
+        ys = ops.unflatten(flat_y, lengths)
+
+        def concatenate_lists_bwd(d_ys, sgd=None):
+            return bp_flat_y(ops.flatten(d_ys), sgd=sgd)
+
+        return ys, concatenate_lists_bwd
+
+    model = wrap(concatenate_lists_fwd, concat)
+    return model
+"
+S20,"def _indicator_pre_merge(
+    self, left: ""DataFrame"", right: ""DataFrame""
+) -> Tuple[""DataFrame"", ""DataFrame""]:
+
+    columns = left.columns.union(right.columns)
+
+    for i in [""_left_indicator"", ""_right_indicator""]:
+        if i in columns:
+            raise ValueError(
+                ""Cannot use `indicator=True` option when ""
+                ""data contains a column named {name}"".format(name=i)
+            )
+    if self.indicator_name in columns:
+        raise ValueError(
+            ""Cannot use name of an existing column for indicator column""
+        )
+
+    left = left.copy()
+    right = right.copy()
+
+    left[""_left_indicator""] = 1
+    left[""_left_indicator""] = left[""_left_indicator""].astype(""int8"")
+
+    right[""_right_indicator""] = 2
+    right[""_right_indicator""] = right[""_right_indicator""].astype(""int8"")
+
+    return left, right
+"
+S21,"def listenMulticast(port, protocol, interface='', maxPacketSize=8192,
+                    listenMultiple=False):
+    """"""
+    Connects a given
+    L{DatagramProtocol<twisted.internet.protocol.DatagramProtocol>} to the
+    given numeric UDP port.
+
+    @param listenMultiple: If set to True, allows multiple sockets to
+        bind to the same address and port number at the same time.
+    @type listenMultiple: C{bool}
+
+    @returns: An object which provides L{IListeningPort}.
+
+    @see: L{twisted.internet.interfaces.IMulticastTransport}
+    @see: U{http://twistedmatrix.com/documents/current/core/howto/udp.html}
+    """"""
+"
+S22,"def _make_getattr(mod_name: str) -> Callable:
+    """"""
+    Create a metadata proxy for packaging information that uses *mod_name* in
+    its warnings and errors.
+    """"""
+
+    def __getattr__(name: str) -> str:
+        if name not in (""__version__"", ""__version_info__""):
+            msg = f""module {mod_name} has no attribute {name}""
+            raise AttributeError(msg)
+
+        try:
+            from importlib.metadata import metadata
+        except ImportError:
+            from importlib_metadata import metadata
+
+        meta = metadata(""attrs"")
+
+        if name == ""__version_info__"":
+            return VersionInfo._from_version_string(meta[""version""])
+
+        return meta[""version""]
+
+    return __getattr__
+"
+S23,"def proxy_headers(self, proxy):
+    """"""Returns a dictionary of the headers to add to any request sent
+    through a proxy. This works with urllib3 magic to ensure that they are
+    correctly sent to the proxy, rather than in a tunnelled request if
+    CONNECT is being used.
+
+    This should not be called from user code, and is only exposed for use
+    when subclassing the
+    :class:`HTTPAdapter <requests.adapters.HTTPAdapter>`.
+
+    :param proxy: The url of the proxy being used for this request.
+    :rtype: dict
+    """"""
+    headers = {}
+    username, password = get_auth_from_url(proxy)
+
+    if username:
+        headers[""Proxy-Authorization""] = _basic_auth_str(username, password)
+
+    return headers
+"
+S24,"async def options(
+    self,
+    url: URLTypes,
+    *,
+    params: QueryParamTypes | None = None,
+    headers: HeaderTypes | None = None,
+    cookies: CookieTypes | None = None,
+    auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT,
+    follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT,
+    timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT,
+    extensions: RequestExtensions | None = None,
+) -> Response:
+    """"""
+    Send an `OPTIONS` request.
+
+    **Parameters**: See `httpx.request`.
+    """"""
+    return await self.request(
+        ""OPTIONS"",
+        url,
+        params=params,
+        headers=headers,
+        cookies=cookies,
+        auth=auth,
+        follow_redirects=follow_redirects,
+        timeout=timeout,
+        extensions=extensions,
+    )
+"
+S25,"def create_url_adapter(self, request: Request | None) -> MapAdapter | None:
+    """"""Creates a URL adapter for the given request. The URL adapter
+    is created at a point where the request context is not yet set
+    up so the request is passed explicitly.
+
+    .. versionadded:: 0.6
+
+    .. versionchanged:: 0.9
+       This can now also be called without a request object when the
+       URL adapter is created for the application context.
+
+    .. versionchanged:: 1.0
+        :data:`SERVER_NAME` no longer implicitly enables subdomain
+        matching. Use :attr:`subdomain_matching` instead.
+    """"""
+    if request is not None:
+        # If subdomain matching is disabled (the default), use the
+        # default subdomain in all cases. This should be the default
+        # in Werkzeug but it currently does not have that feature.
+        if not self.subdomain_matching:
+            subdomain = self.url_map.default_subdomain or None
+        else:
+            subdomain = None
+
+        return self.url_map.bind_to_environ(
+            request.environ,
+            server_name=self.config[""SERVER_NAME""],
+            subdomain=subdomain,
+        )
+    # We need at the very least the server name to be set for this
+    # to work.
+    if self.config[""SERVER_NAME""] is not None:
+        return self.url_map.bind(
+            self.config[""SERVER_NAME""],
+            script_name=self.config[""APPLICATION_ROOT""],
+            url_scheme=self.config[""PREFERRED_URL_SCHEME""],
+        )
+
+    return None
+"
+S26,"def pager(
+    self, pager: Optional[Pager] = None, styles: bool = False, links: bool = False
+) -> PagerContext:
+    """"""A context manager to display anything printed within a ""pager"". The pager application
+    is defined by the system and will typically support at least pressing a key to scroll.
+
+    Args:
+        pager (Pager, optional): A pager object, or None to use :class:`~rich.pager.SystemPager`. Defaults to None.
+        styles (bool, optional): Show styles in pager. Defaults to False.
+        links (bool, optional): Show links in pager. Defaults to False.
+
+    Example:
+        >>> from rich.console import Console
+        >>> from rich.__main__ import make_test_card
+        >>> console = Console()
+        >>> with console.pager():
+                console.print(make_test_card())
+
+    Returns:
+        PagerContext: A context manager.
+    """"""
+    return PagerContext(self, pager=pager, styles=styles, links=links)
+"
+S27,"@interfaces.legacy_prelu_support
+def __init__(self, alpha_initializer='zeros',
+             alpha_regularizer=None,
+             alpha_constraint=None,
+             shared_axes=None,
+             **kwargs):
+    super(PReLU, self).__init__(**kwargs)
+    self.supports_masking = True
+    self.alpha_initializer = initializers.get(alpha_initializer)
+    self.alpha_regularizer = regularizers.get(alpha_regularizer)
+    self.alpha_constraint = constraints.get(alpha_constraint)
+    if shared_axes is None:
+        self.shared_axes = None
+    elif not isinstance(shared_axes, (list, tuple)):
+        self.shared_axes = [shared_axes]
+    else:
+        self.shared_axes = list(shared_axes)
+"
+S28,"def download(self, download_func, request, spider):
+    @defer.inlineCallbacks
+    def process_request(request):
+        for method in self.methods['process_request']:
+            response = yield method(request=request, spider=spider)
+            assert response is None or isinstance(response, (Response, Request)), \
+                    'Middleware %s.process_request must return None, Response or Request, got %s' % \
+                    (six.get_method_self(method).__class__.__name__, response.__class__.__name__)
+            if response:
+                defer.returnValue(response)
+        defer.returnValue((yield download_func(request=request,spider=spider)))
+
+    @defer.inlineCallbacks
+    def process_response(response):
+        assert response is not None, 'Received None in process_response'
+        if isinstance(response, Request):
+            defer.returnValue(response)
+
+        for method in self.methods['process_response']:
+            response = yield method(request=request, response=response,
+                                    spider=spider)
+            assert isinstance(response, (Response, Request)), \
+                'Middleware %s.process_response must return Response or Request, got %s' % \
+                (six.get_method_self(method).__class__.__name__, type(response))
+            if isinstance(response, Request):
+                defer.returnValue(response)
+        defer.returnValue(response)
+
+    @defer.inlineCallbacks
+    def process_exception(_failure):
+        exception = _failure.value
+        for method in self.methods['process_exception']:
+            response = yield method(request=request, exception=exception,
+                                    spider=spider)
+            assert response is None or isinstance(response, (Response, Request)), \
+                'Middleware %s.process_exception must return None, Response or Request, got %s' % \
+                (six.get_method_self(method).__class__.__name__, type(response))
+            if response:
+                defer.returnValue(response)
+        defer.returnValue(_failure)
+
+    deferred = mustbe_deferred(process_request, request)
+    deferred.addErrback(process_exception)
+    deferred.addCallback(process_response)
+    return deferred
+"
+S29,"@property
+def locale(self):
+    """"""The locale for the current session.
+
+    Determined by either `get_user_locale`, which you can override to
+    set the locale based on, e.g., a user preference stored in a
+    database, or `get_browser_locale`, which uses the ``Accept-Language``
+    header.
+
+    .. versionchanged: 4.1
+       Added a property setter.
+    """"""
+    if not hasattr(self, ""_locale""):
+        self._locale = self.get_user_locale()
+        if not self._locale:
+            self._locale = self.get_browser_locale()
+            assert self._locale
+    return self._locale
+"
+S30,"def update_result(self, instance, result=None):
+    result = super(AnsibleCloudStackInstanceInfo, self).update_result(instance, result)
+    if instance:
+        if 'securitygroup' in instance:
+            security_groups = []
+            for securitygroup in instance['securitygroup']:
+                security_groups.append(securitygroup['name'])
+            result['security_groups'] = security_groups
+        if 'affinitygroup' in instance:
+            affinity_groups = []
+            for affinitygroup in instance['affinitygroup']:
+                affinity_groups.append(affinitygroup['name'])
+            result['affinity_groups'] = affinity_groups
+        if 'nic' in instance:
+            for nic in instance['nic']:
+                if nic['isdefault'] and 'ipaddress' in nic:
+                    result['default_ip'] = nic['ipaddress']
+            result['nic'] = instance['nic']
+        volumes = self.get_volumes(instance)
+        if volumes:
+            result['volumes'] = volumes
+    return result
+"
+S31,"def from_disk(self, path, exclude=tuple(), disable=None):
+    """"""Loads state from a directory. Modifies the object in place and
+    returns it. If the saved `Language` object contains a model, the
+    model will be loaded.
+
+    path (unicode or Path): A path to a directory.
+    exclude (list): Names of components or serialization fields to exclude.
+    RETURNS (Language): The modified `Language` object.
+
+    DOCS: https://spacy.io/api/language#from_disk
+    """"""
+    if disable is not None:
+        deprecation_warning(Warnings.W014)
+        exclude = disable
+    path = util.ensure_path(path)
+    deserializers = OrderedDict()
+    deserializers[""meta.json""] = lambda p: self.meta.update(srsly.read_json(p))
+    deserializers[""vocab""] = lambda p: self.vocab.from_disk(
+        p
+    ) and _fix_pretrained_vectors_name(self)
+    deserializers[""tokenizer""] = lambda p: self.tokenizer.from_disk(
+        p, exclude=[""vocab""]
+    )
+    for name, proc in self.pipeline:
+        if name in exclude:
+            continue
+        if not hasattr(proc, ""from_disk""):
+            continue
+        deserializers[name] = lambda p, proc=proc: proc.from_disk(
+            p, exclude=[""vocab""]
+        )
+    if not (path / ""vocab"").exists() and ""vocab"" not in exclude:
+        # Convert to list here in case exclude is (default) tuple
+        exclude = list(exclude) + [""vocab""]
+    util.from_disk(path, deserializers, exclude)
+    self._path = path
+    return self
+"
+S32,"def __init__(
+    self,
+    vectors=None,
+    max_doc_length=10,
+    multitask_tag=False,
+    multitask_sent=False,
+    multitask_dep=False,
+    multitask_vectors=None,
+    bilstm_depth=0,
+    nr_epoch=30,
+    min_batch_size=100,
+    max_batch_size=1000,
+    batch_by_words=True,
+    dropout=0.2,
+    conv_depth=4,
+    subword_features=True,
+    vectors_dir=None,
+    pretrained_tok2vec=None,
+):
+    if vectors_dir is not None:
+        if vectors is None:
+            vectors = True
+        if multitask_vectors is None:
+            multitask_vectors = True
+    for key, value in locals().items():
+        setattr(self, key, value)
+"
+S33,"@setupmethod
+def after_request(self, f: T_after_request) -> T_after_request:
+    """"""Register a function to run after each request to this object.
+
+    The function is called with the response object, and must return
+    a response object. This allows the functions to modify or
+    replace the response before it is sent.
+
+    If a function raises an exception, any remaining
+    ``after_request`` functions will not be called. Therefore, this
+    should not be used for actions that must execute, such as to
+    close resources. Use :meth:`teardown_request` for that.
+
+    This is available on both app and blueprint objects. When used on an app, this
+    executes after every request. When used on a blueprint, this executes after
+    every request that the blueprint handles. To register with a blueprint and
+    execute after every request, use :meth:`.Blueprint.after_app_request`.
+    """"""
+    self.after_request_funcs.setdefault(None, []).append(f)
+    return f
+"
+S34,"def group(
+    name: str | _AnyCallable | None = None,
+    cls: type[GrpType] | None = None,
+    **attrs: t.Any,
+) -> Group | t.Callable[[_AnyCallable], Group | GrpType]:
+    """"""Creates a new :class:`Group` with a function as callback.  This
+    works otherwise the same as :func:`command` just that the `cls`
+    parameter is set to :class:`Group`.
+
+    .. versionchanged:: 8.1
+        This decorator can be applied without parentheses.
+    """"""
+    if cls is None:
+        cls = t.cast(""type[GrpType]"", Group)
+
+    if callable(name):
+        return command(cls=cls, **attrs)(name)
+
+    return command(name, cls, **attrs)
+"
+S35,"def to_disk(self, path, **kwargs):
+    """"""Save the lookups to a directory as lookups.bin. Expects a path to a
+    directory, which will be created if it doesn't exist.
+
+    path (unicode / Path): The file path.
+
+    DOCS: https://spacy.io/api/lookups#to_disk
+    """"""
+    if len(self._tables):
+        path = ensure_path(path)
+        if not path.exists():
+            path.mkdir()
+        filepath = path / ""lookups.bin""
+        with filepath.open(""wb"") as file_:
+            file_.write(self.to_bytes())
+"
+S36,"def record_exists(self):
+    update = dns.update.Update(self.zone, keyring=self.keyring, keyalgorithm=self.algorithm)
+    try:
+        update.present(self.module.params['record'], self.module.params['type'])
+    except dns.rdatatype.UnknownRdatatype as e:
+        self.module.fail_json(msg='Record error: {0}'.format(to_native(e)))
+
+    response = self.__do_update(update)
+    self.dns_rc = dns.message.Message.rcode(response)
+    if self.dns_rc == 0:
+        if self.module.params['state'] == 'absent':
+            return 1
+        for entry in self.value:
+            try:
+                update.present(self.module.params['record'], self.module.params['type'], entry)
+            except AttributeError:
+                self.module.fail_json(msg='value needed when state=present')
+            except dns.exception.SyntaxError:
+                self.module.fail_json(msg='Invalid/malformed value')
+        response = self.__do_update(update)
+        self.dns_rc = dns.message.Message.rcode(response)
+        if self.dns_rc == 0:
+            if self.ttl_changed():
+                return 2
+            else:
+                return 1
+        else:
+            return 2
+    else:
+        return 0
+"
+S37,"def _consume(self, loc):
+    # Consume loc bytes from the read buffer and return them
+    if loc == 0:
+        return b""""
+    assert loc <= self._read_buffer_size
+    # Slice the bytearray buffer into bytes, without intermediate copying
+    b = (memoryview(self._read_buffer)
+         [self._read_buffer_pos:self._read_buffer_pos + loc]
+         ).tobytes()
+    self._read_buffer_pos += loc
+    self._read_buffer_size -= loc
+    # Amortized O(1) shrink
+    # (this heuristic is implemented natively in Python 3.4+
+    #  but is replicated here for Python 2)
+    if self._read_buffer_pos > self._read_buffer_size:
+        del self._read_buffer[:self._read_buffer_pos]
+        self._read_buffer_pos = 0
+    return b
+"
+S38,"def fontmatrix(array):
+    array = array.lstrip(b'[').rstrip(b']').split()
+    array = [float(x) for x in array]
+    oldmatrix = np.eye(3, 3)
+    oldmatrix[0:3, 0] = array[::2]
+    oldmatrix[0:3, 1] = array[1::2]
+    modifier = np.array([[extend, 0, 0],
+                         [slant, 1, 0],
+                         [0, 0, 1]])
+    newmatrix = np.dot(modifier, oldmatrix)
+    array[::2] = newmatrix[0:3, 0]
+    array[1::2] = newmatrix[0:3, 1]
+    # Not directly using `b'%a' % x for x in array` for now as that
+    # produces longer reprs on numpy<1.14, causing test failures.
+    as_string = '[' + ' '.join(str(x) for x in array) + ']'
+    return as_string.encode('latin-1')
+"
+S39,"def encode_content(
+    content: str | bytes | Iterable[bytes] | AsyncIterable[bytes],
+) -> tuple[dict[str, str], SyncByteStream | AsyncByteStream]:
+    if isinstance(content, (bytes, str)):
+        body = content.encode(""utf-8"") if isinstance(content, str) else content
+        content_length = len(body)
+        headers = {""Content-Length"": str(content_length)} if body else {}
+        return headers, ByteStream(body)
+
+    elif isinstance(content, Iterable) and not isinstance(content, dict):
+        # `not isinstance(content, dict)` is a bit oddly specific, but it
+        # catches a case that's easy for users to make in error, and would
+        # otherwise pass through here, like any other bytes-iterable,
+        # because `dict` happens to be iterable. See issue #2491.
+        content_length_or_none = peek_filelike_length(content)
+
+        if content_length_or_none is None:
+            headers = {""Transfer-Encoding"": ""chunked""}
+        else:
+            headers = {""Content-Length"": str(content_length_or_none)}
+        return headers, IteratorByteStream(content)  # type: ignore
+
+    elif isinstance(content, AsyncIterable):
+        headers = {""Transfer-Encoding"": ""chunked""}
+        return headers, AsyncIteratorByteStream(content)
+
+    raise TypeError(f""Unexpected type for 'content', {type(content)!r}"")
+"
+S40,"def evaluate(self, env, engine: str, parser, term_type, eval_in_python):
+    """"""
+    Evaluate a binary operation *before* being passed to the engine.
+
+    Parameters
+    ----------
+    env : Scope
+    engine : str
+    parser : str
+    term_type : type
+    eval_in_python : list
+
+    Returns
+    -------
+    term_type
+        The ""pre-evaluated"" expression as an instance of ``term_type``
+    """"""
+    if engine == ""python"":
+        res = self(env)
+    else:
+        # recurse over the left/right nodes
+        left = self.lhs.evaluate(
+            env,
+            engine=engine,
+            parser=parser,
+            term_type=term_type,
+            eval_in_python=eval_in_python,
+        )
+        right = self.rhs.evaluate(
+            env,
+            engine=engine,
+            parser=parser,
+            term_type=term_type,
+            eval_in_python=eval_in_python,
+        )
+
+        # base cases
+        if self.op in eval_in_python:
+            res = self.func(left.value, right.value)
+        else:
+            from pandas.core.computation.eval import eval
+
+            res = eval(self, local_dict=env, engine=engine, parser=parser)
+
+    name = env.add_tmp(res)
+    return term_type(name, env=env)
+"
+S41,"def _real_extract(self, url):
+    title = url_basename(url)
+    webpage = self._download_webpage(url, title)
+    try:
+        # the url can be http://media.mtvnservices.com/fb/{mgid}.swf
+        # or http://media.mtvnservices.com/{mgid}
+        og_url = self._og_search_video_url(webpage)
+        mgid = url_basename(og_url)
+        if mgid.endswith('.swf'):
+            mgid = mgid[:-4]
+    except RegexNotFoundError:
+        mgid = None
+
+    if mgid is None or ':' not in mgid:
+        mgid = self._search_regex(
+            [r'data-mgid=""(.*?)""', r'swfobject.embedSWF\("".*?(mgid:.*?)""'],
+            webpage, 'mgid', default=None)
+
+    if not mgid:
+        sm4_embed = self._html_search_meta(
+            'sm4:video:embed', webpage, 'sm4 embed', default='')
+        mgid = self._search_regex(
+            r'embed/(mgid:.+?)[""\'&?/]', sm4_embed, 'mgid')
+
+    videos_info = self._get_videos_info(mgid)
+    return videos_info
+"
+S42,"def patch(
+    url: URLTypes,
+    *,
+    content: RequestContent | None = None,
+    data: RequestData | None = None,
+    files: RequestFiles | None = None,
+    json: typing.Any | None = None,
+    params: QueryParamTypes | None = None,
+    headers: HeaderTypes | None = None,
+    cookies: CookieTypes | None = None,
+    auth: AuthTypes | None = None,
+    proxy: ProxyTypes | None = None,
+    proxies: ProxiesTypes | None = None,
+    follow_redirects: bool = False,
+    cert: CertTypes | None = None,
+    verify: VerifyTypes = True,
+    timeout: TimeoutTypes = DEFAULT_TIMEOUT_CONFIG,
+    trust_env: bool = True,
+) -> Response:
+    """"""
+    Sends a `PATCH` request.
+
+    **Parameters**: See `httpx.request`.
+    """"""
+    return request(
+        ""PATCH"",
+        url,
+        content=content,
+        data=data,
+        files=files,
+        json=json,
+        params=params,
+        headers=headers,
+        cookies=cookies,
+        auth=auth,
+        proxy=proxy,
+        proxies=proxies,
+        follow_redirects=follow_redirects,
+        cert=cert,
+        verify=verify,
+        timeout=timeout,
+        trust_env=trust_env,
+    )
+"
+S43,"@gen.coroutine
+def get_links_from_url(url):
+    """"""Download the page at `url` and parse it for links.
+
+    Returned links have had the fragment after `#` removed, and have been made
+    absolute so, e.g. the URL 'gen.html#tornado.gen.coroutine' becomes
+    'http://www.tornadoweb.org/en/stable/gen.html'.
+    """"""
+    try:
+        response = yield httpclient.AsyncHTTPClient().fetch(url)
+        print('fetched %s' % url)
+
+        html = response.body if isinstance(response.body, str) \
+            else response.body.decode()
+        urls = [urljoin(url, remove_fragment(new_url))
+                for new_url in get_links(html)]
+    except Exception as e:
+        print('Exception: %s %s' % (e, url))
+        raise gen.Return([])
+
+    raise gen.Return(urls)
+"
+S44,"def _get_colors():
+    #  num_colors=3 is required as method maybe_color_bp takes the colors
+    #  in positions 0 and 2.
+    #  if colors not provided, use same defaults as DataFrame.plot.box
+    result = _get_standard_colors(num_colors=3)
+    result = np.take(result, [0, 0, 2])
+    result = np.append(result, ""k"")
+
+    colors = kwds.pop(""color"", None)
+    if colors:
+        if is_dict_like(colors):
+            # replace colors in result array with user-specified colors
+            # taken from the colors dict parameter
+            # ""boxes"" value placed in position 0, ""whiskers"" in 1, etc.
+            valid_keys = [""boxes"", ""whiskers"", ""medians"", ""caps""]
+            key_to_index = dict(zip(valid_keys, range(4)))
+            for key, value in colors.items():
+                if key in valid_keys:
+                    result[key_to_index[key]] = value
+                else:
+                    raise ValueError(
+                        f""color dict contains invalid key '{key}'. ""
+                        f""The key must be either {valid_keys}""
+                    )
+        else:
+            result.fill(colors)
+
+    return result
+"
+S45,"def decode_bytes(src: bytes) -> Tuple[FileContent, Encoding, NewLine]:
+    """"""Return a tuple of (decoded_contents, encoding, newline).
+
+    `newline` is either CRLF or LF but `decoded_contents` is decoded with
+    universal newlines (i.e. only contains LF).
+    """"""
+    srcbuf = io.BytesIO(src)
+    encoding, lines = tokenize.detect_encoding(srcbuf.readline)
+    if not lines:
+        return """", encoding, ""\n""
+
+    newline = ""\r\n"" if b""\r\n"" == lines[0][-2:] else ""\n""
+    srcbuf.seek(0)
+    with io.TextIOWrapper(srcbuf, encoding) as tiow:
+        return tiow.read(), encoding, newline
+"
+S46,"def get(
+    self, uri, host=None, strict_slashes=None, version=None, name=None
+):
+    """"""
+    Add an API URL under the **GET** *HTTP* method
+
+    :param uri: URL to be tagged to **GET** method of *HTTP*
+    :param host: Host IP or FQDN for the service to use
+    :param strict_slashes: Instruct :class:`Sanic` to check if the request
+        URLs need to terminate with a */*
+    :param version: API Version
+    :param name: Unique name that can be used to identify the Route
+    :return: Object decorated with :func:`route` method
+    """"""
+    return self.route(
+        uri,
+        methods=frozenset({""GET""}),
+        host=host,
+        strict_slashes=strict_slashes,
+        version=version,
+        name=name,
+    )
+"
+S47,"def build_tagger_model(nr_class, **cfg):
+    embed_size = util.env_opt(""embed_size"", 2000)
+    if ""token_vector_width"" in cfg:
+        token_vector_width = cfg[""token_vector_width""]
+    else:
+        token_vector_width = util.env_opt(""token_vector_width"", 96)
+    pretrained_vectors = cfg.get(""pretrained_vectors"")
+    subword_features = cfg.get(""subword_features"", True)
+    with Model.define_operators({"">>"": chain, ""+"": add}):
+        if ""tok2vec"" in cfg:
+            tok2vec = cfg[""tok2vec""]
+        else:
+            tok2vec = Tok2Vec(
+                token_vector_width,
+                embed_size,
+                subword_features=subword_features,
+                pretrained_vectors=pretrained_vectors,
+            )
+        softmax = with_flatten(Softmax(nr_class, token_vector_width))
+        model = tok2vec >> softmax
+    model.nI = None
+    model.tok2vec = tok2vec
+    model.softmax = softmax
+    return model
+"
+S48,"def list_commands(self, ctx: click.Context) -> list[str]:
+    self._load_plugin_commands()
+    # Start with the built-in and plugin commands.
+    rv = set(super().list_commands(ctx))
+    info = ctx.ensure_object(ScriptInfo)
+
+    # Add commands provided by the app, showing an error and
+    # continuing if the app couldn't be loaded.
+    try:
+        rv.update(info.load_app().cli.list_commands(ctx))
+    except NoAppException as e:
+        # When an app couldn't be loaded, show the error message
+        # without the traceback.
+        click.secho(f""Error: {e.format_message()}\n"", err=True, fg=""red"")
+    except Exception:
+        # When any other errors occurred during loading, show the
+        # full traceback.
+        click.secho(f""{traceback.format_exc()}\n"", err=True, fg=""red"")
+
+    return sorted(rv)
+"
+S49,"def normalize_path(path: str) -> str:
+    """"""
+    Drop ""."" and "".."" segments from a URL path.
+
+    For example:
+
+        normalize_path(""/path/./to/somewhere/.."") == ""/path/to""
+    """"""
+    # Fast return when no '.' characters in the path.
+    if ""."" not in path:
+        return path
+
+    components = path.split(""/"")
+
+    # Fast return when no '.' or '..' components in the path.
+    if ""."" not in components and "".."" not in components:
+        return path
+
+    # https://datatracker.ietf.org/doc/html/rfc3986#section-5.2.4
+    output: list[str] = []
+    for component in components:
+        if component == ""."":
+            pass
+        elif component == "".."":
+            if output and output != [""""]:
+                output.pop()
+        else:
+            output.append(component)
+    return ""/"".join(output)
+"
+S50,"def tokenize(string):
+    """"""Tokenize `string`. There are only two token types - strings
+    and escaped characters:
+
+    tokenize(r'foo\=bar\\baz')
+    => ['foo', Escaped('='), 'bar', Escaped('\\'), 'baz']
+
+    """"""
+    tokens = ['']
+    characters = iter(string)
+    for char in characters:
+        if char == '\\':
+            char = next(characters, '')
+            if char not in self.special_characters:
+                tokens[-1] += '\\' + char
+            else:
+                tokens.extend([Escaped(char), ''])
+        else:
+            tokens[-1] += char
+    return tokens
+"
+S51,"def convert(value: t.Any) -> t.Any:  # tuple[t.Any, ...]
+    value = tuple(check_iter(value))
+
+    if len(value) != self.nargs:
+        raise BadParameter(
+            ngettext(
+                ""Takes {nargs} values but 1 was given."",
+                ""Takes {nargs} values but {len} were given."",
+                len(value),
+            ).format(nargs=self.nargs, len=len(value)),
+            ctx=ctx,
+            param=self,
+        )
+
+    return tuple(self.type(x, self, ctx) for x in value)
+"
+S52,"def __pub_set_param(self, param, value, check_mode=False):
+    """"""Set an optional publication parameter.
+
+    Args:
+        param (str): Name of the parameter.
+        value (str): Parameter value.
+
+    Kwargs:
+        check_mode (bool): If True, don't actually change anything,
+            just make SQL, add it to ``self.executed_queries`` and return True.
+
+    Returns:
+        True if successful, False otherwise.
+    """"""
+    query = (""ALTER PUBLICATION %s SET (%s = '%s')"" % (pg_quote_identifier(self.name, 'publication'),
+                                                       param, value))
+    return self.__exec_sql(query, check_mode=check_mode)
+"
+S53,"def _copy_single_file(self, local_file, dest, source_rel, task_vars, tmp, backup):
+    if self._play_context.check_mode:
+        module_return = dict(changed=True)
+        return module_return
+
+    # copy the file across to the server
+    tmp_src = self._connection._shell.join_path(tmp, 'source')
+    self._transfer_file(local_file, tmp_src)
+
+    copy_args = self._task.args.copy()
+    copy_args.update(
+        dict(
+            dest=dest,
+            src=tmp_src,
+            _original_basename=source_rel,
+            _copy_mode=""single"",
+            backup=backup,
+        )
+    )
+    copy_args.pop('content', None)
+
+    copy_result = self._execute_module(module_name=""copy"",
+                                       module_args=copy_args,
+                                       task_vars=task_vars)
+
+    return copy_result
+"
+S54,"def get(identifier):
+    """"""Get the `identifier` activation function.
+
+    # Arguments
+        identifier: None or str, name of the function.
+
+    # Returns
+        The activation function, `linear` if `identifier` is None.
+
+    # Raises
+        ValueError if unknown identifier
+    """"""
+    if identifier is None:
+        return linear
+    if isinstance(identifier, six.string_types):
+        identifier = str(identifier)
+        return deserialize(identifier)
+    elif callable(identifier):
+        if isinstance(identifier, Layer):
+            warnings.warn(
+                'Do not pass a layer instance (such as {identifier}) as the '
+                'activation argument of another layer. Instead, advanced '
+                'activation layers should be used just like any other '
+                'layer in a model.'.format(
+                    identifier=identifier.__class__.__name__))
+        return identifier
+    else:
+        raise ValueError('Could not interpret '
+                         'activation function identifier:', identifier)
+"
+S55,"def __getitem__(self, slice: Union[int, slice]) -> ""Text"":
+    def get_text_at(offset: int) -> ""Text"":
+        _Span = Span
+        text = Text(
+            self.plain[offset],
+            spans=[
+                _Span(0, 1, style)
+                for start, end, style in self._spans
+                if end > offset >= start
+            ],
+            end="""",
+        )
+        return text
+
+    if isinstance(slice, int):
+        return get_text_at(slice)
+    else:
+        start, stop, step = slice.indices(len(self.plain))
+        if step == 1:
+            lines = self.divide([start, stop])
+            return lines[1]
+        else:
+            # This would be a bit of work to implement efficiently
+            # For now, its not required
+            raise TypeError(""slices with step!=1 are not supported"")
+"
+S56,"@staticmethod
+def _caller_frame_info(
+    offset: int,
+    currentframe: Callable[[], Optional[FrameType]] = inspect.currentframe,
+) -> Tuple[str, int, Dict[str, Any]]:
+    """"""Get caller frame information.
+
+    Args:
+        offset (int): the caller offset within the current frame stack.
+        currentframe (Callable[[], Optional[FrameType]], optional): the callable to use to
+            retrieve the current frame. Defaults to ``inspect.currentframe``.
+
+    Returns:
+        Tuple[str, int, Dict[str, Any]]: A tuple containing the filename, the line number and
+            the dictionary of local variables associated with the caller frame.
+
+    Raises:
+        RuntimeError: If the stack offset is invalid.
+    """"""
+    # Ignore the frame of this local helper
+    offset += 1
+
+    frame = currentframe()
+    if frame is not None:
+        # Use the faster currentframe where implemented
+        while offset and frame is not None:
+            frame = frame.f_back
+            offset -= 1
+        assert frame is not None
+        return frame.f_code.co_filename, frame.f_lineno, frame.f_locals
+    else:
+        # Fallback to the slower stack
+        frame_info = inspect.stack()[offset]
+        return frame_info.filename, frame_info.lineno, frame_info.frame.f_locals
+"
+S57,"def __init__(
+    self,
+    name: str | None = None,
+    commands: cabc.MutableMapping[str, Command]
+    | cabc.Sequence[Command]
+    | None = None,
+    invoke_without_command: bool = False,
+    no_args_is_help: bool | None = None,
+    subcommand_metavar: str | None = None,
+    chain: bool = False,
+    result_callback: t.Callable[..., t.Any] | None = None,
+    **kwargs: t.Any,
+) -> None:
+    super().__init__(name, **kwargs)
+
+    if commands is None:
+        commands = {}
+    elif isinstance(commands, abc.Sequence):
+        commands = {c.name: c for c in commands if c.name is not None}
+
+    #: The registered subcommands by their exported names.
+    self.commands: cabc.MutableMapping[str, Command] = commands
+
+    if no_args_is_help is None:
+        no_args_is_help = not invoke_without_command
+
+    self.no_args_is_help = no_args_is_help
+    self.invoke_without_command = invoke_without_command
+
+    if subcommand_metavar is None:
+        if chain:
+            subcommand_metavar = ""COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...""
+        else:
+            subcommand_metavar = ""COMMAND [ARGS]...""
+
+    self.subcommand_metavar = subcommand_metavar
+    self.chain = chain
+    # The result callback that is stored. This can be set or
+    # overridden with the :func:`result_callback` decorator.
+    self._result_callback = result_callback
+
+    if self.chain:
+        for param in self.params:
+            if isinstance(param, Argument) and not param.required:
+                raise RuntimeError(
+                    ""A group in chain mode cannot have optional arguments.""
+                )
+"
+S58,"def release_pan(self, event):
+    """"""Callback for mouse button release in pan/zoom mode.""""""
+
+    if self._button_pressed is None:
+        return
+    self.canvas.mpl_disconnect(self._idDrag)
+    self._idDrag = self.canvas.mpl_connect(
+        'motion_notify_event', self.mouse_move)
+    for a, ind in self._xypress:
+        a.end_pan()
+    if not self._xypress:
+        return
+    self._xypress = []
+    self._button_pressed = None
+    self.push_current()
+    self.release(event)
+    self.draw()
+"
+S59,"def _auth_return_future(f):
+    """"""Similar to tornado.concurrent.return_future, but uses the auth
+    module's legacy callback interface.
+
+    Note that when using this decorator the ``callback`` parameter
+    inside the function will actually be a future.
+    """"""
+    replacer = ArgReplacer(f, 'callback')
+
+    @functools.wraps(f)
+    def wrapper(*args, **kwargs):
+        future = TracebackFuture()
+        callback, args, kwargs = replacer.replace(future, args, kwargs)
+        if callback is not None:
+            future.add_done_callback(
+                functools.partial(_auth_future_to_callback, callback))
+
+        def handle_exception(typ, value, tb):
+            if future.done():
+                return False
+            else:
+                future.set_exc_info((typ, value, tb))
+                return True
+        with ExceptionStackContext(handle_exception):
+            f(*args, **kwargs)
+        return future
+    return wrapper
+"
+S60,"def register_named_middleware(
+    self, middleware, route_names, attach_to=""request""
+):
+    if attach_to == ""request"":
+        for _rn in route_names:
+            if _rn not in self.named_request_middleware:
+                self.named_request_middleware[_rn] = deque()
+            if middleware not in self.named_request_middleware[_rn]:
+                self.named_request_middleware[_rn].append(middleware)
+    if attach_to == ""response"":
+        for _rn in route_names:
+            if _rn not in self.named_response_middleware:
+                self.named_response_middleware[_rn] = deque()
+            if middleware not in self.named_response_middleware[_rn]:
+                self.named_response_middleware[_rn].append(middleware)
+"
