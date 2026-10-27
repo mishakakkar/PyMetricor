@@ -51,6 +51,7 @@ BAD: dict[str, str] = {
     "INDENTATION_STABILITY":              "def f(a):\n    if a:\n          b = 2\n    if a:\n      c = 3\n"
                                           "    if a:\n            d = 4\n    for i in a:\n       e = 5\n",
     "IDENTIFIER_STYLE":                   "def BadName():\n    pass\nclass bad_class:\n    pass\nSomeVar = 1\nanotherVar = 2\n",
+    "IDENTIFIER_LENGTH":                  "def f(a, b):\n    c = a + b\n    d = c * 2\n    return d\n",
     "COMMENT_DENSITY":                    "def compute(a, b, c, d):\n" + _Lines("    v{i} = a + b + c + d + {i}\n", 25) + "    return v1\n",
     "NESTING_DEPTH":                      "def f(x):\n" + "".join("    " * (i + 1) + f"if x > {i}:\n" for i in range(10)) + "    " * 11 + "return x\n",
     "BLANK_LINE_RHYTHM":                  _Lines("v{i} = {i}\n" + "\n" * 6, 6),
@@ -115,3 +116,26 @@ def test_empty_docstring_does_not_crash():
     body = "".join(f"    x = x + {i}\n" for i in range(12))   # long enough to require a docstring
     m = Metrics('def f(x):\n    """   """\n' + body + '    return x\n')
     assert m
+
+
+def test_docstrings_count_as_documentation():
+    """A well-documented function must not lose comment-density points for its docstring."""
+    body = "".join(f"    total = total + {i}\n" for i in range(12))
+    documented = ('def accumulate(total):\n    """Add the first twelve integers to total.\n\n'
+                  '    Args:\n        total: starting value.\n\n    Returns:\n        The new total.\n    """\n'
+                  + body + "    return total\n")
+    bare = "def accumulate(total):\n" + body + "    return total\n"
+    assert Metrics(documented)["COMMENT_DENSITY"] > Metrics(bare)["COMMENT_DENSITY"] + 20
+
+
+def test_short_snippet_needs_no_comments():
+    """Code shorter than min_function_size is not penalised for having no comments."""
+    assert Metrics("def area(width, height):\n    return width * height\n")["COMMENT_DENSITY"] == 100.0
+
+
+def test_conventional_short_names_are_allowed():
+    """Loop targets, comprehension targets, lambda parameters and exception names may be short."""
+    src = ("def total_size(sizes):\n    result = 0\n    for i, s in enumerate(sizes):\n        result += s\n"
+           "    squares = [x * x for x in sizes]\n    key = lambda v: -v\n    try:\n        pass\n"
+           "    except ValueError as e:\n        raise\n    return result, squares, key\n")
+    assert Metrics(src)["IDENTIFIER_LENGTH"] == 100.0

@@ -1,7 +1,8 @@
 # My stuff
 from core.interface                import BasePipelineStage, BaseVisitor
 from core.context                  import FileContext, ErrorContext, ErrorKind
-from core.visitors.readability     import NestingVisitor, StyleVisitor, DocstringVisitor, ConsistencyVisitor
+from core.visitors.readability     import NestingVisitor, StyleVisitor, IdentifierLengthVisitor, DocstringVisitor, \
+                                          ConsistencyVisitor
 from core.visitors.efficiency      import ComplexityVisitor, RedundantCodeVisitor, DeadCodeVisitor
 from core.visitors.maintainability import ParameterBloat, MethodReceiverNamingConsistency, \
                                             FunctionLength, InheritanceDepth, ExceptionHygiene, ClassComplexity
@@ -34,6 +35,7 @@ class S1ASTScan(BasePipelineStage):
             # Readability
             NestingVisitor(),
             StyleVisitor(),
+            IdentifierLengthVisitor(),
             DocstringVisitor(),
             ConsistencyVisitor(),
 

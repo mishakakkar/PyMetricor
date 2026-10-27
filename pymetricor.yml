@@ -32,8 +32,9 @@ weights:
     comment_density: 0.15
     nesting_depth: 0.10
     blank_line_rhythm: 0.10
-    annotation_consistency: 0.15
-    string_formatting_consistency: 0.16
+    annotation_consistency: 0.09
+    string_formatting_consistency: 0.10
+    identifier_length: 0.12
 
   efficiency:
     cyclomatic_complexity: 0.4
@@ -63,21 +64,23 @@ tuning:
   # -----------------------------------------
   readability:
     thresholds:
-      preferred_line_length: 140         # Maximum preferred characters per line
+      preferred_line_length: 100         # Maximum preferred characters per line
       ideal_comment_ratio: 0.06          # Target ratio of comments to LOC
       comment_ratio_tolerance: 0.135     # Allowed deviation from ideal comment ratio
       max_blank_lines: 2                 # Max consecutive blank lines
       blank_lines_tolerance: 4           # Max number of violating lines before penalties apply
-      max_feasible_nesting: 7            # Max nesting depth before penalties apply
-      min_function_size: 10              # Minimum lines for a function to be documented
+      max_feasible_nesting: 4            # Max block nesting (def/class/if/for/...) before penalties apply
+      min_function_size: 10              # Minimum lines for a function (or file) to need documentation
+      min_identifier_length: 2           # Names shorter than this count as non-descriptive
 
     sensitivity:
-      line_length: 0.4                    # Penalty scaling for long lines
+      line_length: 0.05                   # Penalty scaling for long lines
       indent_stability: 1.0               # Penalty for inconsistent indentation
       comment_density: 2.2                # Penalty for docstring / comment deficiencies
       blank_rhythm: 0.15                  # Penalty for irregular blank line spacing
       nesting_depth: 1.2                  # Penalty for excessive nesting
       identifier_style: 2.5               # Penalty for style violations (snake_case, PascalCase, etc.)
+      identifier_length: 2.0              # Penalty for the share of non-descriptive (too short) names
       docstring_quality: 0.5              # Penalty for docstring completeness / formatting
       annotation_consistency: 0.8         # Penalty for consistent type annotation usage
       string_format_consistency: 1.8      # Penalty for consistent string formatting

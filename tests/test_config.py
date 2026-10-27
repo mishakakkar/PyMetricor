@@ -20,7 +20,7 @@ def test_loads_tool_config_regardless_of_cwd(tmp_path: Path, monkeypatch: pytest
     Config.Reset()
     cfg: Config = Config()
     assert cfg.config_path == DEFAULT_CONFIG_PATH
-    assert cfg.metrics.tuning.readability.thresholds.preferred_line_length == 140
+    assert cfg.metrics.tuning.readability.thresholds.preferred_line_length == 100
     assert os.listdir(tmp_path) == []  # nothing written to the working directory
 
 def test_explicit_config_overrides_keys(tmp_path: Path):

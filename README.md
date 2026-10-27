@@ -66,11 +66,13 @@ weights:
 tuning:
   readability:
     thresholds:
-      preferred_line_length: 140
+      preferred_line_length: 100
       ideal_comment_ratio: 0.10
+      min_identifier_length: 2
     sensitivity:
-      line_length: 0.4
+      line_length: 0.05
       comment_density: 4.5
+      identifier_length: 2.0
 
   security:
     sensitivity:
@@ -78,6 +80,8 @@ tuning:
       arbitrary_code_execution: 0.5
       unsafe_file_access: 0.5
 ```
+
+Docstring lines count toward `ideal_comment_ratio`, and files shorter than `min_function_size` need no comments. `identifier_length` penalises the share of distinct names shorter than `min_identifier_length`; loop targets, comprehension variables, `_`, `self` and `cls` are exempt.
 
 Higher sensitivity values produce steeper score decay for the same number of violations.
 Security sensitivity constants are the `k` values fed into the exponential decay formula `100 * exp(-weight * k)`.

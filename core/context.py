@@ -446,6 +446,7 @@ class ProjectContext:
             r.blank_line_rhythm,
             r.annotation_consistency,
             r.string_formatting_consistency,
+            r.identifier_length,
         ]
 
     def _GetEfficiencyWeightsFromConfig(self) -> List[float]:

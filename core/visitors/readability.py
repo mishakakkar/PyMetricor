@@ -257,6 +257,101 @@ class StyleVisitor(BaseVisitor):
 
         return GetMatchPercentage(name, target_pattern)
 
+class IdentifierLengthVisitor(BaseVisitor):
+    '''
+    IDENTIFIER_LENGTH: share of distinct names (variables, parameters, functions, classes) shorter
+    than 'min_identifier_length'. Short names are one of the strongest negative readability
+    features in the code-readability literature (Buse & Weimer 2010, Scalabrino et al. 2018).
+    Conventional short names are not counted: loop and comprehension targets (i, k, v),
+    lambda parameters, exception names, and '_'.
+    '''
+    __slots__ = (
+        "_min_length",
+        "_k_length_sensitivity",
+        "_names",
+        "_short",
+    )
+
+    def __init__(self) -> None:
+        # Global Config
+        self._readability_tuning: ConfigNamespace = Config().metrics.tuning.readability
+
+        # vvv Settings vvv
+        self._min_length: int             = self._readability_tuning.thresholds.min_identifier_length
+        self._k_length_sensitivity: float = self._readability_tuning.sensitivity.identifier_length
+
+        # vvv Internals vvv
+        self._names: Set[str]                 = set()
+        self._short: Dict[str, int]           = {}  # name -> first line
+
+    # vvv Main Functions vvv
+    @override
+    def Visit(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
+        name: Optional[str] = None
+        if isinstance(node, nodes.AssignName):
+            if not self._IsConventionalShortName(node):
+                name = node.name
+        elif isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef, nodes.ClassDef)):
+            name = node.name
+
+        if not name or name == "_" or name in ("self", "cls"):
+            return
+
+        self._names.add(name)
+        if len(name.lstrip("_")) < self._min_length and name not in self._short:
+            self._short[name] = node.lineno or 0
+
+    @override
+    def Leave(self, _: nodes.NodeNG, __: int) -> None: # type: ignore
+        pass
+
+    @override
+    def Finalize(self, ctx: FileContext) -> None:
+        penalty: float = 0.0
+        if self._names:
+            penalty = (len(self._short) / len(self._names)) * self._k_length_sensitivity
+
+        ctx.AddReadabilitySignal(
+            ReadabilityMetric.IDENTIFIER_LENGTH,
+            SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
+        )
+
+        if self._short:
+            worst: List[Tuple[str, int]] = sorted(self._short.items(), key=lambda x: x[1])[:3]
+            ctx.SetMetricExplanation("IDENTIFIER_LENGTH", MetricExplanation(
+                summary   = (
+                    f"{len(self._short)} of {len(self._names)} distinct name(s) are shorter than "
+                    f"{self._min_length} characters."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = repr(name),
+                        severity = "medium",
+                    )
+                    for name, line in worst
+                ],
+                fix = "Use descriptive names; keep single letters for loop counters and lambdas.",
+            ))
+
+        # Reset for future use
+        self._names = set()
+        self._short = {}
+
+    # vvv Internal Function vvv
+    @staticmethod
+    def _IsConventionalShortName(node: nodes.AssignName) -> bool:
+        parent: Optional[nodes.NodeNG] = node.parent
+        # Unpack nested tuple targets: for k, v in ...
+        while isinstance(parent, (nodes.Tuple, nodes.List, nodes.Starred)):
+            parent = parent.parent
+        if isinstance(parent, (nodes.For, nodes.AsyncFor, nodes.Comprehension, nodes.ExceptHandler)):
+            return True
+        if isinstance(parent, nodes.Arguments) and isinstance(parent.parent, nodes.Lambda):
+            return True
+        return False
+
 class DocstringVisitor(BaseVisitor):
     __slots__ = (
         "_doc_weights",
@@ -364,6 +459,10 @@ class DocstringVisitor(BaseVisitor):
                         return -1.0
             if (node.tolineno - node.fromlineno) < self._min_func_size:
                 return -1.0
+
+        # Same rule for modules: a file shorter than a documentable function needs no module docstring
+        if is_module and ((node.tolineno or 0) - (node.fromlineno or 0)) < self._min_func_size:
+            return -1.0
 
         doc_node: Any = getattr(node, 'doc_node', None)
         docstring: Optional[str] = doc_node.value if doc_node else None

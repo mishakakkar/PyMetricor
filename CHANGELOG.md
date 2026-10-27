@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 (unreleased)
+
+Readability scoring recalibrated against human ratings (CodeQual, 637 human-rated Python samples). Rules were chosen on a dev half and checked once on a held-out half split by problem: within-source Spearman with mean human readability rose from -0.00 to 0.13 for the readability section and from 0.14 to 0.21 for the composite.
+
+### Changed (affects scores)
+- `comment_density`: docstring lines now count as documentation, and files no longer than `min_function_size` non-blank lines are not penalised for having no comments. Before, any file without `#` comments scored 0 on this metric.
+- Module docstrings are not required for modules shorter than `min_function_size` lines.
+- `preferred_line_length` 140 -> 100, `line_length` sensitivity 0.4 -> 0.05.
+- `max_feasible_nesting` 7 -> 4, so nesting depth separates ordinary code.
+
+### Added
+- `identifier_length` readability metric (weight 0.12): share of distinct names shorter than `min_identifier_length` (2). Weights of `annotation_consistency` (0.15 -> 0.09) and `string_formatting_consistency` (0.16 -> 0.10) reduced to make room.
+
 ## 1.0.1 (unreleased)
 
 ### Fixed

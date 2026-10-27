@@ -27,9 +27,9 @@ class S0TokenScan(BasePipelineStage):
         - Mixed indentation detection (tabs vs spaces)
         - Inconsistent indent width (e.g. 2 vs 4 spaces)
     - COMMENT_DOC_DENSITY
-        - Relative Squared Error against ideal comment ratio
-        - Tolerance for acceptable deviation
-        - Heavy penalty for 'Ghost code' (0% comments) or 'Comment noise' (say > 30%)
+        - Documentation ratio = (hash comment lines + docstring lines) / non-blank lines
+        - Relative Squared Error below the ideal ratio, only for files longer than min_function_size
+        - Hash comments above ideal + tolerance are penalised as 'comment noise'; docstrings never are
     - BLANK_LINE_RHYTHM
         - Quadratic penalty for excessive vertical gaps (e.g: > 2 blank lines)
         - Adaptive mode detection
@@ -61,6 +61,7 @@ class S0TokenScan(BasePipelineStage):
         self._comment_ratio_tolerance: float = self._readability_tuning.thresholds.comment_ratio_tolerance
         self._max_blank_lines: int           = self._readability_tuning.thresholds.max_blank_lines
         self._blank_lines_tolerance: int     = self._readability_tuning.thresholds.blank_lines_tolerance
+        self._min_function_size: int         = self._readability_tuning.thresholds.min_function_size
 
         # vvv Sensitivity Coefficients (Higher the harsher) vvv
         self._k_line_length: float      = self._readability_tuning.sensitivity.line_length
@@ -77,7 +78,7 @@ class S0TokenScan(BasePipelineStage):
 
     # vvv Internal Functions vvv
     def _ScanLines(self, source: str) -> Tuple[
-        int, int, int,
+        int, int, int, int,
         List[Tuple[int, int]],   # (length, line_no)
         List[Tuple[int, int]],   # (gap_size, start_line_no)
         Counter[str],
@@ -88,6 +89,7 @@ class S0TokenScan(BasePipelineStage):
         loc: int           = 0
         blank_lines: int   = 0
         hash_comments: int = 0
+        doc_lines: int     = 0  # lines of triple-quoted strings (docstrings), counted as documentation
 
         line_lengths:    List[Tuple[int, int]] = []  # (length, line_no)
         blank_runs:      List[Tuple[int, int]] = []  # (gap_size, start_line_no)
@@ -128,6 +130,8 @@ class S0TokenScan(BasePipelineStage):
 
             # Docstring state check
             inside_docstring_body: bool = in_docstring
+            if in_docstring or '"""' in s or "'''" in s:
+                doc_lines += 1
             for delim in ["'''", '"""']:
                 if delim in s:
                     # Closing existing docstring
@@ -169,6 +173,7 @@ class S0TokenScan(BasePipelineStage):
             loc,
             blank_lines,
             hash_comments,
+            doc_lines,
             line_lengths,
             blank_runs,
             indent_char_counter,
@@ -235,6 +240,7 @@ class S0TokenScan(BasePipelineStage):
             loc,
             blank_lines,
             hash_comments,
+            doc_lines,
             line_lengths,
             blank_runs,
             indent_char_counter,
@@ -345,20 +351,27 @@ class S0TokenScan(BasePipelineStage):
                 fix = "Use a consistent indent width (4 spaces recommended). Never mix tabs and spaces.",
             ))
 
-        # HASH_COMMENT_DENSITY
-        hcd_penalty: float = 100.0
-        actual_ratio: float = 0.0
-        if hash_comments > 0:
-            total_non_blank: int = loc - blank_lines
-            actual_ratio         = hash_comments / total_non_blank
-            raw_deviation: float = abs(actual_ratio - self._ideal_comment_ratio)
-            eff_dev: float       = max(0.0, raw_deviation - self._comment_ratio_tolerance)
+        # COMMENT_DENSITY (documentation ratio)
+        # Docstrings count as documentation, so well-documented code is not punished for them.
+        # Too little documentation is only penalised once a file is longer than 'min_function_size'
+        # non-blank lines (a short snippet needs none); too much is judged on hash comments alone,
+        # since a long docstring is not comment noise.
+        hcd_penalty: float   = 0.0
+        total_non_blank: int = loc - blank_lines
+        actual_ratio: float  = 0.0
+        too_few: bool        = False
+        if total_non_blank > 0:
+            actual_ratio      = (hash_comments + doc_lines) / total_non_blank
+            hash_ratio: float = hash_comments / total_non_blank
 
-            if eff_dev > 0:
-                relative_miss: float = eff_dev / self._ideal_comment_ratio
-                hcd_penalty          = (relative_miss ** 2) * self._k_comment_density
+            if actual_ratio < self._ideal_comment_ratio and total_non_blank > self._min_function_size:
+                too_few                = True
+                relative_miss: float   = (self._ideal_comment_ratio - actual_ratio) / self._ideal_comment_ratio
+                hcd_penalty            = (relative_miss ** 2) * self._k_comment_density
             else:
-                hcd_penalty = 0.0
+                excess: float = hash_ratio - (self._ideal_comment_ratio + self._comment_ratio_tolerance)
+                if excess > 0:
+                    hcd_penalty = ((excess / self._ideal_comment_ratio) ** 2) * self._k_comment_density
 
         ctx.AddReadabilitySignal(
             ReadabilityMetric.COMMENT_DENSITY,
@@ -368,7 +381,6 @@ class S0TokenScan(BasePipelineStage):
         if hcd_penalty > 0.0:
             ideal_pct:  int = round(self._ideal_comment_ratio * 100)
             actual_pct: int = round(actual_ratio * 100)
-            too_few:   bool = actual_ratio < self._ideal_comment_ratio
 
             ctx.SetMetricExplanation("COMMENT_DENSITY", MetricExplanation(
                 summary   = (

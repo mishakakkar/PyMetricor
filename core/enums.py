@@ -18,6 +18,7 @@ class ReadabilityMetric(IntEnum):
     BLANK_LINE_RHYTHM             = auto()
     ANNOTATION_CONSISTENCY        = auto()
     STRING_FORMATTING_CONSISTENCY = auto()
+    IDENTIFIER_LENGTH             = auto()
     COUNT = auto()
 
 class EfficiencyMetric(IntEnum):

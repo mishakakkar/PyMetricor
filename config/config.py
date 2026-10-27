@@ -27,8 +27,8 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
         "readability": {
             "line_length_distribution": 0.12, "indentation_stability": 0.12,
             "identifier_style": 0.10, "comment_density": 0.15, "nesting_depth": 0.10,
-            "blank_line_rhythm": 0.10, "annotation_consistency": 0.15,
-            "string_formatting_consistency": 0.16,
+            "blank_line_rhythm": 0.10, "annotation_consistency": 0.09,
+            "string_formatting_consistency": 0.10, "identifier_length": 0.12,
         },
         "efficiency": {"cyclomatic_complexity": 0.4, "redundant_code": 0.3, "dead_code": 0.3},
         "maintainability": {
@@ -41,14 +41,14 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
     "tuning": {
         "readability": {
             "thresholds": {
-                "preferred_line_length": 140, "ideal_comment_ratio": 0.06, "comment_ratio_tolerance": 0.135,
-                "max_blank_lines": 2, "blank_lines_tolerance": 4, "max_feasible_nesting": 7,
-                "min_function_size": 10,
+                "preferred_line_length": 100, "ideal_comment_ratio": 0.06, "comment_ratio_tolerance": 0.135,
+                "max_blank_lines": 2, "blank_lines_tolerance": 4, "max_feasible_nesting": 4,
+                "min_function_size": 10, "min_identifier_length": 2,
             },
             "sensitivity": {
-                "line_length": 0.4, "indent_stability": 1.0, "comment_density": 2.2,
+                "line_length": 0.05, "indent_stability": 1.0, "comment_density": 2.2,
                 "blank_rhythm": 0.15, "nesting_depth": 1.2, "identifier_style": 2.5,
-                "docstring_quality": 0.5, "annotation_consistency": 0.8, "string_format_consistency": 1.8,
+                "identifier_length": 2.0, "docstring_quality": 0.5, "annotation_consistency": 0.8, "string_format_consistency": 1.8,
             },
             "identifier_style": {
                 "function_def": "SNAKE_CASE", "async_function_def": "SNAKE_CASE", "class_def": "PASCAL_CASE",
