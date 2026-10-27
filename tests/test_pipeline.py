@@ -31,3 +31,30 @@ def test_non_utf8_file_does_not_abort(tmp_path: Path):
 def test_empty_file_is_skipped_cleanly(tmp_path: Path):
     ctx, has_errors = _Run(tmp_path, {"empty.py": ""})
     assert not has_errors
+
+def test_dict_literal_condition_does_not_crash(tmp_path: Path):
+    # 'if {}:' used to raise AttributeError (Dict has no 'elts') and abort the run
+    ctx, has_errors = _Run(tmp_path, {"d.py": "if {}:\n    x = 1\nif {1: 2}:\n    y = 2\nwhile {}:\n    pass\n"})
+    assert not has_errors
+
+def test_unexpected_exception_in_a_stage_is_a_file_error(tmp_path: Path):
+    class Boom(S0TokenScan):
+        def Run(self, ctx):
+            if ctx.file_path.endswith("bad.py"):
+                raise RuntimeError("rule bug")
+            return super().Run(ctx)
+    (tmp_path / "bad.py").write_text("x = 1\n")
+    (tmp_path / "ok.py").write_text("y = 1\n")
+    ctx, has_errors = Analyser([Boom(), S1ASTScan()]).Run([str(tmp_path)], progress_callback=lambda *_: None)
+    by_name: dict[str, FileContext] = {Path(f.file_path).name: f for f in ctx.GetFileOutputs()}
+    assert has_errors and by_name["bad.py"].HasErrors() and not by_name["ok.py"].HasErrors()
+    assert "RuntimeError" in by_name["bad.py"].GetErrors()[0].message
+
+def test_unparseable_file_does_not_lower_the_project_score(tmp_path: Path):
+    weights = [0.30, 0.25, 0.25, 0.20]
+    src = "def add(a_value, b_value):\n    return a_value + b_value\n"
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    alone, _ = _Run(tmp_path / "a", {"ok.py": src})
+    mixed, _ = _Run(tmp_path / "b", {"ok.py": src, "broken.py": "x = = 1\n"})
+    assert mixed.ComputeFinalScore(weights) == alone.ComputeFinalScore(weights)

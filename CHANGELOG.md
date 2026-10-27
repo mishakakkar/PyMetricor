@@ -10,6 +10,11 @@ Readability scoring recalibrated against human ratings (CodeQual, 637 human-rate
 - `preferred_line_length` 140 -> 100, `line_length` sensitivity 0.4 -> 0.05.
 - `max_feasible_nesting` 7 -> 4, so nesting depth separates ordinary code.
 
+### Fixed
+- `if {}:` / `while {...}:` raised `AttributeError` in the dead-code rule and aborted the whole run (2 of 950 top PyPI packages, found by the RQ5 robustness run).
+- An unexpected exception inside any stage is now recorded as an error on that file and the run continues, instead of aborting the project.
+- Files whose analysis stopped part-way (for example, tokenizable but unparseable code) are left out of the project composite. Before, their missing metrics scored 0 and pulled the project score down.
+
 ### Added
 - `identifier_length` readability metric (weight 0.12): share of distinct names shorter than `min_identifier_length` (2). Weights of `annotation_consistency` (0.15 -> 0.09) and `string_formatting_consistency` (0.16 -> 0.10) reduced to make room.
 

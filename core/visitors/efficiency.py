@@ -892,8 +892,11 @@ class DeadCodeVisitor(BaseVisitor):
             self._AddBlockViolations(node.body, reason="dead branch")
 
         # Empty collections evaluate to False
-        elif isinstance(test, (nodes.List, nodes.Tuple, nodes.Dict, nodes.Set)):
-            if not test.elts and not getattr(test, 'items', None):
+        # (Dict has 'items' and no 'elts'; astroid proxies unknown attributes to the builtin class)
+        elif isinstance(test, (nodes.List, nodes.Tuple, nodes.Set)) and not test.elts:
+            self._AddBlockViolations(node.body, reason="dead branch")
+
+        elif isinstance(test, nodes.Dict) and not test.items:
                 self._AddBlockViolations(node.body, reason="dead branch")
 
     def _CheckShadowedExceptions(self, node: nodes.NodeNG) -> None:

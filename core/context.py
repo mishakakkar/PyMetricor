@@ -340,6 +340,11 @@ class ProjectContext:
 
         # Compute total for each section including all files
         for file_ctx in self._file_outputs:
+            # A file whose analysis stopped part-way has only some of its signals, and
+            # a missing metric scores 0, so it would drag the project down for being unparseable
+            if file_ctx.HasErrors():
+                continue
+
             mass: float = file_ctx.ComputeCompositeMass(
                 self._global_config.metrics.weights.file_composite.loc,
                 self._global_config.metrics.weights.file_composite.tokens,

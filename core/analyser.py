@@ -1,5 +1,6 @@
 # My stuff
 from .context     import ProjectContext
+from .error       import ErrorContext, ErrorKind
 from .interface   import BasePipelineStage
 from utils.logger import logger
 
@@ -96,7 +97,18 @@ class Analyser:
                 return True
 
             for stage in self._stages:
-                if(not stage.Run(file_ctx)):
+                # A bug in one rule must not abort a whole project run, so an unexpected
+                # exception is recorded against the file and the run moves on
+                try:
+                    if(not stage.Run(file_ctx)):
+                        return False
+                except Exception as e:
+                    file_ctx.AddError(ErrorContext(
+                        kind    = ErrorKind.INTERNAL,
+                        message = f"Unexpected {type(e).__name__}: {str(e).replace('\n', ' ')}",
+                        file    = file,
+                        stage   = type(stage).__name__
+                    ))
                     return False
 
             return True
