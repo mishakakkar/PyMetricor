@@ -78,7 +78,7 @@ tuning:
       indent_stability: 1.0               # Penalty for inconsistent indentation
       comment_density: 2.2                # Penalty for docstring / comment deficiencies
       blank_rhythm: 0.15                  # Penalty for irregular blank line spacing
-      nesting_depth: 1.2                  # Penalty for excessive nesting
+      nesting_depth: 0.4                  # Penalty for excessive nesting
       identifier_style: 2.5               # Penalty for style violations (snake_case, PascalCase, etc.)
       identifier_length: 2.0              # Penalty for the share of non-descriptive (too short) names
       docstring_quality: 0.5              # Penalty for docstring completeness / formatting
@@ -120,7 +120,7 @@ tuning:
   # -----------------------------------------
   efficiency:
     thresholds:
-      avg_complexity_base: 10.0           # Base cyclomatic complexity where scoring starts to decay
+      avg_complexity_base: 3.0           # Base cyclomatic complexity where scoring starts to decay
       min_mass_for_duplication: 3         # Minimum number of lines a node must have to check for duplication
 
     sensitivity:
@@ -137,12 +137,12 @@ tuning:
   # -----------------------------------------
   maintainability:
     thresholds:
-      max_parameter_bloat: 8        # Maximum feasible parameters per function/method
-      max_function_length: 200      # Maximum feasible function length (in terms of LOC)
-      max_inheritance_depth: 5      # Maximum feasible inheritance depth for classes
-      max_exception_violations: 2   # Maximum (try-except) exception violations before penalty applies
-      max_class_methods: 18         # Maximum feasible number of methods in a class before complexity penalties apply
-      max_class_attributes: 15      # Maximum feasible number of attributes in a class before complexity penalties apply
+      max_parameter_bloat: 4        # Maximum feasible parameters per function/method
+      max_function_length: 50      # Maximum feasible function length (in terms of LOC)
+      max_inheritance_depth: 2      # Maximum feasible inheritance depth for classes
+      max_exception_violations: 0   # Maximum (try-except) exception violations before penalty applies
+      max_class_methods: 6         # Maximum feasible number of methods in a class before complexity penalties apply
+      max_class_attributes: 5      # Maximum feasible number of attributes in a class before complexity penalties apply
       max_class_bases: 3            # Maximum feasible number of base classes before complexity penalties apply
 
     sensitivity:

@@ -84,9 +84,14 @@ class NestingVisitor(BaseVisitor):
     def Finalize(self, ctx: FileContext) -> None:
         penalty: float = 0.0
         if self._excessive_depths:
+            # One term per source line (its deepest node), not per AST node: a single deep
+            # line with many sub-expressions used to drive the score straight to 0.
+            deepest: Dict[int, int] = {}
+            for d, line in self._excessive_depths:
+                deepest[line] = max(d, deepest.get(line, 0))
             penalty = sum(
-                (d - self._max_feasible_nesting) / self._max_feasible_nesting 
-                for d, _ in self._excessive_depths
+                (d - self._max_feasible_nesting) / self._max_feasible_nesting
+                for d in deepest.values()
             ) * self._k_nesting_sensitivity
 
         ctx.AddReadabilitySignal(

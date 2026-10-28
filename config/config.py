@@ -47,7 +47,7 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
             },
             "sensitivity": {
                 "line_length": 0.05, "indent_stability": 1.0, "comment_density": 2.2,
-                "blank_rhythm": 0.15, "nesting_depth": 1.2, "identifier_style": 2.5,
+                "blank_rhythm": 0.15, "nesting_depth": 0.4, "identifier_style": 2.5,
                 "identifier_length": 2.0, "docstring_quality": 0.5, "annotation_consistency": 0.8, "string_format_consistency": 1.8,
             },
             "identifier_style": {
@@ -56,14 +56,14 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
             },
         },
         "efficiency": {
-            "thresholds": {"avg_complexity_base": 10.0, "min_mass_for_duplication": 3},
+            "thresholds": {"avg_complexity_base": 3.0, "min_mass_for_duplication": 3},
             "sensitivity": {"cyclomatic_complexity": 0.45, "redundant_code": 0.3, "dead_code": 0.35},
             "flags": {"flag_globals": False, "flag_class_public": False},
         },
         "maintainability": {
             "thresholds": {
-                "max_parameter_bloat": 8, "max_function_length": 200, "max_inheritance_depth": 5,
-                "max_exception_violations": 2, "max_class_methods": 18, "max_class_attributes": 15,
+                "max_parameter_bloat": 4, "max_function_length": 50, "max_inheritance_depth": 2,
+                "max_exception_violations": 0, "max_class_methods": 6, "max_class_attributes": 5,
                 "max_class_bases": 3,
             },
             "sensitivity": {
