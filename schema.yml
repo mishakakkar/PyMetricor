@@ -57,6 +57,11 @@ properties:
     kind: refinement
     refines: DYNAMIC
 
+  # Set by abspath/realpath/normpath: the path has no '..' left, so a prefix
+  # check on it is a containment check.
+  NORMALIZED:
+    kind: base
+
   # Set by sanitiser functions (see FUNCTION SPECIFICATIONS). Reporting only;
   # sanitisers work by removing EXTERNAL_ORIGIN / DYNAMIC.
   SANITIZED:
@@ -70,9 +75,45 @@ properties:
 #   globals    : names seeded as external at module start (e.g. Flask/Django `request`)
 # ─────────────────────────────────────────────────────────────────────────────
 sources:
-  attributes: [argv, environ, stdin, query_string, body, data, form, args, json, GET, POST, FILES]
+  attributes: [argv, environ, stdin, query_string, body, data, form, args, json, GET, POST, FILES,
+               files, values, cookies, headers, COOKIES, META, query_params, path_params]
   globals:
     request: object
+  # Handlers registered with @app.route(...), @bp.get(...), @router.post(...) receive
+  # their parameters from the URL or request body.
+  route_decorators: [route, get, post, put, patch, delete, api_route, websocket]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GUARDS  (Control-Flow Narrowing by validation calls)
+# When a guard call is known to hold (`if guard(p):` body, or after
+# `if not guard(p): abort()`), its Name arguments are refined. Patterns match the
+# resolved call name or its last component.
+# ─────────────────────────────────────────────────────────────────────────────
+guards:
+  # p.startswith(base) only contains p once p is normalised (no '..' segments).
+  normalized_prefix:
+    calls: ["startswith"]
+    receiver: true
+    requires: [NORMALIZED]
+    effect:
+      remove: [EXTERNAL_ORIGIN, DYNAMIC]
+      add: [SANITIZED]
+
+  path_containment:
+    calls: ["is_safe*", "*_is_safe*", "*safe_path*", "is_within*", "*_is_within*", "is_subpath*", "*inside_dir*",
+            "is_relative_to"]
+    effect:
+      remove: [EXTERNAL_ORIGIN, DYNAMIC]
+      add: [SANITIZED]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CONTROL FLOW
+# Calls that never return; a branch ending in one does not reach the code after it.
+# ─────────────────────────────────────────────────────────────────────────────
+control:
+  terminators: [abort, exit, _exit, sys.exit, os._exit, flask.abort, fastapi.HTTPException]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -149,6 +190,70 @@ functions:
     produces_capability: MODIFY_FILESYSTEM
     returns:
       adds: [EXTERNAL_ORIGIN, DYNAMIC]
+
+  flask.send_file:
+    match:
+      module: flask
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: MODIFY_FILESYSTEM
+
+  os.remove:
+    match:
+      module: os
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: MODIFY_FILESYSTEM
+
+  os.unlink:
+    match:
+      module: os
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: MODIFY_FILESYSTEM
+
+  os.rmdir:
+    match:
+      module: os
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: MODIFY_FILESYSTEM
+
+  shutil.rmtree:
+    match:
+      module: shutil
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: MODIFY_FILESYSTEM
+
+  shutil.copy:
+    match:
+      module: shutil
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: MODIFY_FILESYSTEM
+
+  shutil.copyfile:
+    match:
+      module: shutil
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: MODIFY_FILESYSTEM
+
+  shutil.move:
+    match:
+      module: shutil
+    args:
+      0:
+        requires: [TEXTUAL]
+    produces_capability: MODIFY_FILESYSTEM
 
   read:
     match:
@@ -283,6 +388,41 @@ functions:
       type: str
       adds: [TEXTUAL, SANITIZED]
       removes: [EXTERNAL_ORIGIN, DYNAMIC, CODE_LIKE]
+      propagate_args: true
+
+  os.path.abspath:
+    match:
+      module: os.path
+    returns:
+      type: str
+      adds: [TEXTUAL, NORMALIZED]
+      propagate_args: true
+
+  os.path.realpath:
+    match:
+      module: os.path
+    returns:
+      type: str
+      adds: [TEXTUAL, NORMALIZED]
+      propagate_args: true
+
+  os.path.normpath:
+    match:
+      module: os.path
+    returns:
+      type: str
+      adds: [TEXTUAL, NORMALIZED]
+      propagate_args: true
+
+  # secure_filename() strips separators and '..': like basename(), it blocks traversal
+  # but the name stays runtime-chosen (DYNAMIC).
+  werkzeug.utils.secure_filename:
+    match:
+      module: werkzeug.utils
+    returns:
+      type: str
+      adds: [TEXTUAL, SANITIZED]
+      removes: [EXTERNAL_ORIGIN, CODE_LIKE]
       propagate_args: true
 
   # basename() blocks path traversal but the file name is still runtime-chosen,

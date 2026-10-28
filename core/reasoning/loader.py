@@ -74,6 +74,18 @@ class QueryCondition:
 class SourcesDef:
     attributes: FrozenSet[str]   # x.<attr> reads that carry EXTERNAL_ORIGIN
     globals:    Dict[str, str]   # name -> type, seeded as external at module start
+    route_decorators: FrozenSet[str] = frozenset()  # @app.<name>(...) handlers: parameters are external
+
+@dataclass
+class GuardDef:
+    patterns: List[str]          # fnmatch patterns over resolved call names
+    effect:   RefinementEffect   # applied to Name arguments when the guard is known to hold
+    receiver: bool = False       # refine the method receiver (p in p.startswith(base)) instead
+    requires: List[str] = None   # receiver must carry these properties (e.g. NORMALIZED)
+
+@dataclass
+class ControlDef:
+    terminators: FrozenSet[str]  # calls that never return (abort, sys.exit ...)
 
 @dataclass
 class QueryDef:
@@ -149,6 +161,8 @@ class SchemaBundle:
     refinements:  Dict[str, RefinementDef]
     queries:      List[QueryDef]
     sources:      SourcesDef
+    guards:       List[GuardDef]
+    control:      ControlDef
 
 # vvv Parser vvv
 def LoadSchema(path: str | Path) -> SchemaBundle:
@@ -239,7 +253,23 @@ def LoadSchema(path: str | Path) -> SchemaBundle:
     sources: SourcesDef = SourcesDef(
         attributes = frozenset(src_raw.get("attributes") or []),  # type: ignore
         globals    = dict(src_raw.get("globals") or {}),           # type: ignore
+        route_decorators = frozenset(src_raw.get("route_decorators") or []),  # type: ignore
     )
+
+    # Guards
+    guard_list: List[GuardDef] = []
+    for spec in (raw.get("guards") or {}).values(): # type: ignore
+        eff_raw = spec.get("effect", {}) # type: ignore
+        guard_list.append(GuardDef(
+            patterns = list(spec.get("calls", [])), # type: ignore
+            receiver = bool(spec.get("receiver", False)), # type: ignore
+            requires = list(spec.get("requires", [])),    # type: ignore
+            effect   = RefinementEffect(remove=eff_raw.get("remove", []), add=eff_raw.get("add", []), narrow_type=False), # type: ignore
+        ))
+
+    # Control flow
+    ctl_raw: Dict[str, Any] = raw.get("control") or {}
+    control: ControlDef = ControlDef(terminators=frozenset(ctl_raw.get("terminators") or []))  # type: ignore
 
     return SchemaBundle(
         version      = version,
@@ -250,4 +280,6 @@ def LoadSchema(path: str | Path) -> SchemaBundle:
         refinements  = ref_defs,
         queries      = query_list,
         sources      = sources,
+        guards       = guard_list,
+        control      = control,
     )

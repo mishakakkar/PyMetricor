@@ -139,3 +139,44 @@ def test_findings_are_deterministic_and_sorted():
     first, second = Findings(src), Findings(src)
     assert [(f.query_name, f.line) for f in first] == [(f.query_name, f.line) for f in second]
     assert [f.line for f in first] == sorted(f.line for f in first)
+
+# vvv Path traversal: web sources, containment guards, early exits vvv
+ROUTE = '''
+    import os
+    from flask import Flask, abort, send_file
+    app = Flask(__name__)
+    BASE = "/srv/files"
+
+    @app.route("/get/<path:name>")
+    def get(name):
+        p = os.path.join(BASE, name)
+        {guard}
+        return send_file(p)
+'''
+
+def test_route_parameter_reaching_file_sink_is_external():
+    assert "filesystem_external_input" in Queries(ROUTE.format(guard=""))
+
+def test_parameter_of_plain_function_stays_dynamic():
+    assert "filesystem_external_input" not in Queries("import os\ndef f(name):\n    open(os.path.join('/x', name))")
+
+@pytest.mark.parametrize("guard", [
+    "p = os.path.abspath(p)\n        if not p.startswith(BASE):\n            abort(403)",
+    "if not is_safe_path(BASE, p):\n            abort(403)",
+    "if not is_safe_path(BASE, p):\n            raise PermissionError(p)",
+])
+def test_containment_guard_with_early_exit_clears_the_path(guard: str):
+    assert not Queries(ROUTE.format(guard=guard)) & {"filesystem_external_input", "filesystem_dynamic_path"}
+
+def test_prefix_check_without_normalisation_is_not_a_guard():
+    guard = "if not p.startswith(BASE):\n            abort(403)"
+    assert "filesystem_external_input" in Queries(ROUTE.format(guard=guard))
+
+def test_guard_without_exit_does_not_clear_the_path():
+    guard = "if not is_safe_path(BASE, p):\n            print('unsafe')"
+    assert "filesystem_external_input" in Queries(ROUTE.format(guard=guard))
+
+def test_secure_filename_removes_external_origin():
+    src = ROUTE.format(guard="").replace("os.path.join(BASE, name)", "os.path.join(BASE, secure_filename(name))")
+    src = src.replace("from flask import", "from werkzeug.utils import secure_filename\n    from flask import")
+    assert "filesystem_external_input" not in Queries(src)

@@ -31,6 +31,7 @@ from .string_analyzer import AnalyzeStringLiteral, StringAnalysisResult
 # Python stuff
 from astroid import nodes  # type: ignore
 from typing  import Callable, List, Optional
+import fnmatch
 
 # vvv Constants vvv
 MAX_LOOP_ITERS: int = 10
@@ -277,7 +278,53 @@ class Interpreter:
         else_env: Environment = self._ApplyTestRefinements(node.test, env.copy(), negate=True)
         then_env              = self._ExecBody(node.body,   then_env)
         else_env              = self._ExecBody(node.orelse, else_env)
+        # A branch that always leaves (raise, return, abort()) does not reach the code
+        # after the if, so `if not safe(p): abort(403)` leaves only the guarded state.
+        then_exits: bool = self._Exits(node.body, env)
+        else_exits: bool = bool(node.orelse) and self._Exits(node.orelse, env)
+        if then_exits and not else_exits:
+            return else_env
+        if else_exits and not then_exits:
+            return then_env
         return then_env.join(else_env)
+
+    def _Exits(self, stmts: List[nodes.NodeNG], env: Environment) -> bool:
+        if not stmts:
+            return False
+        last: nodes.NodeNG = stmts[-1]
+        if isinstance(last, (nodes.Raise, nodes.Return, nodes.Break, nodes.Continue)):
+            return True
+        if isinstance(last, nodes.Expr) and isinstance(last.value, nodes.Call):
+            name: str = ResolveCallName(last.value.func, env)
+            terms     = self._schema.control.terminators
+            return name in terms or name.rsplit(".", 1)[-1] in terms
+        if isinstance(last, nodes.If):
+            return self._Exits(last.body, env) and self._Exits(last.orelse, env)
+        return False
+
+    def _ApplyGuard(self, call: nodes.Call, env: Environment) -> Environment:
+        '''If call is a schema guard (e.g. is_safe_path(base, p)), refine its Name arguments.'''
+        name: str  = ResolveCallName(call.func, env)
+        short: str = name.rsplit(".", 1)[-1]
+        for guard in self._schema.guards:
+            if any(fnmatch.fnmatchcase(name, pat) or fnmatch.fnmatchcase(short, pat) for pat in guard.patterns):
+                lat = self._schema.lattice
+                if guard.receiver:
+                    recv = call.func.expr if isinstance(call.func, nodes.Attribute) else None
+                    targets = [recv] if isinstance(recv, nodes.Name) else []
+                else:
+                    targets = [arg for arg in call.args if isinstance(arg, nodes.Name)]
+                for arg in targets:
+                    if guard.requires and not all(r in env.get(arg.name).property_set for r in guard.requires):
+                        continue
+                    cur: AbstractValue = env.get(arg.name)
+                    props              = cur.property_set
+                    for prop in guard.effect.remove: props = lat.remove(props, prop)
+                    for prop in guard.effect.add:    props = lat.add(props, prop)
+                    env.set(arg.name, AbstractValue(type_set=cur.type_set, property_set=props,
+                                                    origin_set=cur.origin_set, source_line=cur.source_line))
+                break
+        return env
 
     def _ApplyTestRefinements(self, test: nodes.NodeNG, env: Environment, negate: bool) -> Environment:
         # astroid Compare: .left and .ops is list of (op_string, comparator_node)
@@ -291,6 +338,14 @@ class Interpreter:
                     continue
                 if isinstance(test.left, nodes.Name):
                     env = ApplyRefinement(op_def.refinement, test.left.name, env, self._schema, comparator)
+
+        if isinstance(test, nodes.Call) and not negate:
+            env = self._ApplyGuard(test, env)
+
+        # `if not guard(p): ...` -- the else branch (and code after an exiting body) has the guard holding
+        if (isinstance(test, nodes.UnaryOp) and test.op == "not" and negate
+                and isinstance(test.operand, nodes.Call)):
+            env = self._ApplyGuard(test.operand, env)
 
         if isinstance(test, nodes.Call) and not negate:
             fname: str = ExtractCallName(test.func)
@@ -373,8 +428,11 @@ class Interpreter:
             (node.args.posonlyargs or []) +
             (node.args.kwonlyargs  or [])
         )
-        for arg in all_args:
-            inner.set(arg.name, make_unknown(line))
+        # Web handlers (@app.route('/<name>'), @router.get(...)): parameters arrive from the request
+        external: bool = self._IsRouteHandler(node)
+        for k, arg in enumerate(all_args):
+            seeded = external and not (k == 0 and arg.name in ("self", "cls"))
+            inner.set(arg.name, make_external("str", line) if seeded else make_unknown(line))
 
         # vararg / kwarg are plain strings in astroid
         if node.args.vararg: inner.set(node.args.vararg, make_unknown(line))
@@ -382,6 +440,14 @@ class Interpreter:
 
         self._ExecBody(node.body, inner)
         return outer_env
+
+    def _IsRouteHandler(self, node: nodes.FunctionDef | nodes.AsyncFunctionDef) -> bool:
+        names = self._schema.sources.route_decorators
+        for dec in (node.decorators.nodes if node.decorators else []):
+            func = dec.func if isinstance(dec, nodes.Call) else dec
+            if isinstance(func, nodes.Attribute) and func.attrname in names:
+                return True
+        return False
 
     def _ExecClassDef(self, node: nodes.ClassDef, env: Environment) -> Environment:
         self._ExecBody(node.body, env.copy())
