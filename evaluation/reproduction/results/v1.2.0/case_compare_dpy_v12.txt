@@ -1,0 +1,1 @@
+httpx-dpy: files=21 with_smell=19 smells_on_files=347 total_findings=350 rho=0.488 (p=0.025) partial_rho_given_sloc=-0.112 (p=0.63) worst10_overlap=5

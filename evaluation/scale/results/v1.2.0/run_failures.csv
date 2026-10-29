@@ -1,0 +1,7 @@
+tool,package,exit,timeout
+pylint,google-ads,,True
+pylint,moto,,True
+pylint,phonenumbers,,True
+bandit,datasets,1.0,False
+radon,moto,,True
+radon,phonenumbers,,True

@@ -1,6 +1,21 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.2.0
+
+Path-traversal modelling, and size and complexity thresholds calibrated on code. Thresholds were chosen on a 100-package sample of one half of the top-950 PyPI corpus (seed 2026) and checked on the other half: metrics that give more than 90% of held-out files a perfect score fell from 12 to 8. On PySASTBench, file-level F1 rose from .69 to .79.
+
+### Changed (affects scores)
+- `max_function_length` 200 -> 50, `max_parameter_bloat` 8 -> 4, `max_inheritance_depth` 5 -> 2, `max_exception_violations` 2 -> 0, `max_class_methods` 18 -> 6, `max_class_attributes` 15 -> 5, `avg_complexity_base` 10 -> 3.
+- Nesting depth counts each source line once, at its deepest node; its sensitivity is 1.2 -> 0.4.
+
+### Added
+- Schema `guards`: `startswith` on a NORMALIZED path (`normalized_prefix`) and calls named like containment helpers such as `is_safe_path` or `is_relative_to` (`path_containment`) sanitise the tested value.
+- Schema `control`: terminator calls (`abort`, `sys.exit`, ...). A branch that always exits no longer flows into the code after it.
+- Schema `sources.route_decorators`: parameters of `@app.route`, `@router.get` and similar handlers are external input. New request attributes: `files`, `values`, `cookies`, `headers`, `COOKIES`, `META`, `query_params`, `path_params`.
+- File sinks: `flask.send_file`, `os.remove`, `os.unlink`, `os.rmdir`, `shutil.rmtree`, `shutil.copy`, `shutil.copyfile`, `shutil.move`. `os.path.abspath`, `realpath` and `normpath` add NORMALIZED; `werkzeug.utils.secure_filename` is a sanitiser.
+- `CITATION.cff` and `.zenodo.json` for citation and archiving.
+
+## 1.1.0
 
 Readability scoring recalibrated against human ratings (CodeQual, 637 human-rated Python samples). Rules were chosen on a dev half and checked once on a held-out half split by problem: within-source Spearman with mean human readability rose from -0.00 to 0.13 for the readability section and from 0.14 to 0.21 for the composite.
 
@@ -18,13 +33,13 @@ Readability scoring recalibrated against human ratings (CodeQual, 637 human-rate
 ### Added
 - `identifier_length` readability metric (weight 0.12): share of distinct names shorter than `min_identifier_length` (2). Weights of `annotation_consistency` (0.15 -> 0.09) and `string_formatting_consistency` (0.16 -> 0.10) reduced to make room.
 
-## 1.0.1 (unreleased)
+## 1.0.1
 
 ### Fixed
 - Capabilities inside a chained call's receiver were missed: `hashlib.md5(x).hexdigest()`, `os.popen(c).read()`. Found by the security micro-benchmark.
 - An empty or whitespace-only docstring on a function long enough to need one raised `IndexError` in the readability visitor and aborted the whole run. Found while scoring the readability-survey snippets.
 
-## 1.0.0 (unreleased)
+## 1.0.0
 
 First tagged release, intended as the version cited in the paper.
 

@@ -1,0 +1,3802 @@
+{
+"boto3": {
+"files": 40,
+"sloc": 7167
+},
+"packaging": {
+"files": 58,
+"sloc": 31403
+},
+"typing-extensions": {
+"files": 3,
+"sloc": 11747
+},
+"idna": {
+"files": 23,
+"sloc": 40923
+},
+"urllib3": {
+"files": 81,
+"sloc": 28664
+},
+"certifi": {
+"files": 6,
+"sloc": 152
+},
+"requests": {
+"files": 35,
+"sloc": 9447
+},
+"charset-normalizer": {
+"files": 31,
+"sloc": 7104
+},
+"cryptography": {
+"files": 237,
+"sloc": 66441
+},
+"setuptools": {
+"files": 338,
+"sloc": 73734
+},
+"cffi": {
+"files": 131,
+"sloc": 31369
+},
+"pygments": {
+"files": 405,
+"sloc": 125645
+},
+"pyyaml": {
+"files": 47,
+"sloc": 8117
+},
+"python-dateutil": {
+"files": 47,
+"sloc": 20374
+},
+"six": {
+"files": 4,
+"sloc": 1872
+},
+"pluggy": {
+"files": 36,
+"sloc": 5595
+},
+"botocore": {
+"files": 291,
+"sloc": 94752
+},
+"pydantic": {
+"files": 314,
+"sloc": 94409
+},
+"pycparser": {
+"files": 31,
+"sloc": 15864
+},
+"click": {
+"files": 65,
+"sloc": 22509
+},
+"pydantic-core": {
+"files": 130,
+"sloc": 47087
+},
+"anyio": {
+"files": 79,
+"sloc": 25492
+},
+"numpy": {
+"files": 1070,
+"sloc": 337425
+},
+"pytest": {
+"files": 271,
+"sloc": 91897
+},
+"iniconfig": {
+"files": 6,
+"sloc": 733
+},
+"annotated-types": {
+"files": 5,
+"sloc": 560
+},
+"h11": {
+"files": 27,
+"sloc": 5042
+},
+"typing-inspection": {
+"files": 11,
+"sloc": 1445
+},
+"attrs": {
+"files": 54,
+"sloc": 15838
+},
+"s3transfer": {
+"files": 52,
+"sloc": 20370
+},
+"aiobotocore": {
+"files": 105,
+"sloc": 22487
+},
+"protobuf": {
+"files": 61,
+"sloc": 21101
+},
+"httpx": {
+"files": 60,
+"sloc": 14374
+},
+"markupsafe": {
+"files": 11,
+"sloc": 712
+},
+"httpcore": {
+"files": 54,
+"sloc": 11018
+},
+"python-dotenv": {
+"files": 20,
+"sloc": 2889
+},
+"pyjwt": {
+"files": 26,
+"sloc": 7585
+},
+"platformdirs": {
+"files": 23,
+"sloc": 6553
+},
+"fsspec": {
+"files": 59,
+"sloc": 20199
+},
+"pandas": {
+"files": 1449,
+"sloc": 597429
+},
+"jinja2": {
+"files": 52,
+"sloc": 18733
+},
+"jmespath": {
+"files": 16,
+"sloc": 2190
+},
+"pathspec": {
+"files": 88,
+"sloc": 13367
+},
+"filelock": {
+"files": 86,
+"sloc": 36259
+},
+"starlette": {
+"files": 84,
+"sloc": 18174
+},
+"uvicorn": {
+"files": 84,
+"sloc": 13718
+},
+"multidict": {
+"files": 61,
+"sloc": 17682
+},
+"jsonschema": {
+"files": 39,
+"sloc": 9133
+},
+"rpds-py": {
+"files": 8,
+"sloc": 1080
+},
+"yarl": {
+"files": 35,
+"sloc": 9868
+},
+"aiohttp": {
+"files": 170,
+"sloc": 83390
+},
+"rich": {
+"files": 100,
+"sloc": 35180
+},
+"tomlkit": {
+"files": 27,
+"sloc": 9368
+},
+"markdown-it-py": {
+"files": 68,
+"sloc": 5898
+},
+"propcache": {
+"files": 20,
+"sloc": 1878
+},
+"referencing": {
+"files": 17,
+"sloc": 3126
+},
+"jsonschema-specifications": {
+"files": 6,
+"sloc": 242
+},
+"mdurl": {
+"files": 6,
+"sloc": 455
+},
+"pillow": {
+"files": 296,
+"sloc": 64727
+},
+"opentelemetry-api": {
+"files": 71,
+"sloc": 8346
+},
+"frozenlist": {
+"files": 12,
+"sloc": 1262
+},
+"tqdm": {
+"files": 63,
+"sloc": 7258
+},
+"pip": {
+"files": 409,
+"sloc": 116705
+},
+"googleapis-common-protos": {
+"files": 72,
+"sloc": 3866
+},
+"pyasn1": {
+"files": 66,
+"sloc": 17184
+},
+"aiosignal": {
+"files": 5,
+"sloc": 454
+},
+"aiohappyeyeballs": {
+"files": 17,
+"sloc": 3048
+},
+"websockets": {
+"files": 53,
+"sloc": 17469
+},
+"annotated-doc": {
+"files": 7,
+"sloc": 466
+},
+"wrapt": {
+"files": 122,
+"sloc": 20172
+},
+"pytz": {
+"files": 10,
+"sloc": 3371
+},
+"sniffio": {
+"files": 6,
+"sloc": 304
+},
+"tzdata": {
+"files": 25,
+"sloc": 118
+},
+"fastapi": {
+"files": 1219,
+"sloc": 113425
+},
+"google-auth": {
+"files": 148,
+"sloc": 50822
+},
+"zipp": {
+"files": 18,
+"sloc": 1385
+},
+"greenlet": {
+"files": 32,
+"sloc": 5348
+},
+"importlib-metadata": {
+"files": 36,
+"sloc": 3752
+},
+"pydantic-settings": {
+"files": 37,
+"sloc": 18494
+},
+"wheel": {
+"files": 26,
+"sloc": 3572
+},
+"tenacity": {
+"files": 21,
+"sloc": 4762
+},
+"trove-classifiers": {
+"files": 9,
+"sloc": 1128
+},
+"python-multipart": {
+"files": 13,
+"sloc": 3318
+},
+"pyasn1-modules": {
+"files": 272,
+"sloc": 29646
+},
+"grpcio-status": {
+"files": 7,
+"sloc": 260
+},
+"pyarrow": {
+"files": 121,
+"sloc": 67047
+},
+"sqlalchemy": {
+"files": 676,
+"sloc": 533216
+},
+"hatchling": {
+"files": 69,
+"sloc": 6190
+},
+"grpcio": {
+"files": 202,
+"sloc": 37351
+},
+"pyparsing": {
+"files": 152,
+"sloc": 44126
+},
+"lxml": {
+"files": 96,
+"sloc": 35288
+},
+"jiter": {
+"files": 4,
+"sloc": 643
+},
+"regex": {
+"files": 6,
+"sloc": 9628
+},
+"watchfiles": {
+"files": 16,
+"sloc": 2292
+},
+"s3fs": {
+"files": 16,
+"sloc": 8100
+},
+"ruff": {
+"files": 955,
+"sloc": 28587
+},
+"scipy": {
+"files": 1225,
+"sloc": 513359
+},
+"soupsieve": {
+"files": 101,
+"sloc": 11047
+},
+"beautifulsoup4": {
+"files": 38,
+"sloc": 16095
+},
+"openai": {
+"files": 2496,
+"sloc": 303550
+},
+"google-api-core": {
+"files": 134,
+"sloc": 36236
+},
+"opentelemetry-semantic-conventions": {
+"files": 129,
+"sloc": 16043
+},
+"psutil": {
+"files": 72,
+"sloc": 24575
+},
+"coverage": {
+"files": 171,
+"sloc": 41855
+},
+"openpyxl": {
+"files": 191,
+"sloc": 23428
+},
+"et-xmlfile": {
+"files": 4,
+"sloc": 1039
+},
+"tomli": {
+"files": 4,
+"sloc": 797
+},
+"distro": {
+"files": 7,
+"sloc": 3348
+},
+"opentelemetry-sdk": {
+"files": 138,
+"sloc": 29533
+},
+"shellingham": {
+"files": 9,
+"sloc": 434
+},
+"mypy-extensions": {
+"files": 2,
+"sloc": 354
+},
+"colorama": {
+"files": 23,
+"sloc": 1585
+},
+"proto-plus": {
+"files": 67,
+"sloc": 6416
+},
+"typer": {
+"files": 638,
+"sloc": 28244
+},
+"requests-oauthlib": {
+"files": 27,
+"sloc": 2848
+},
+"virtualenv": {
+"files": 182,
+"sloc": 19501
+},
+"ghapi": {
+"files": 15,
+"sloc": 21017
+},
+"wcwidth": {
+"files": 77,
+"sloc": 68189
+},
+"cachetools": {
+"files": 21,
+"sloc": 4472
+},
+"exceptiongroup": {
+"files": 17,
+"sloc": 2698
+},
+"mcp": {
+"files": 859,
+"sloc": 120857
+},
+"huggingface-hub": {
+"files": 264,
+"sloc": 103590
+},
+"sse-starlette": {
+"files": 14,
+"sloc": 2471
+},
+"truststore": {
+"files": 16,
+"sloc": 2403
+},
+"more-itertools": {
+"files": 7,
+"sloc": 13591
+},
+"dnspython": {
+"files": 255,
+"sloc": 50549
+},
+"oauthlib": {
+"files": 153,
+"sloc": 17908
+},
+"pytest-asyncio": {
+"files": 63,
+"sloc": 5281
+},
+"httpx2": {
+"files": 31,
+"sloc": 9830
+},
+"httpcore2": {
+"files": 31,
+"sloc": 6026
+},
+"distlib": {
+"files": 50,
+"sloc": 15742
+},
+"editables": {
+"files": 5,
+"sloc": 426
+},
+"opentelemetry-proto": {
+"files": 31,
+"sloc": 730
+},
+"httptools": {
+"files": 7,
+"sloc": 783
+},
+"sortedcontainers": {
+"files": 5,
+"sloc": 3063
+},
+"uvloop": {
+"files": 34,
+"sloc": 9078
+},
+"docstring-parser": {
+"files": 18,
+"sloc": 5432
+},
+"psycopg2-binary": {
+"files": 51,
+"sloc": 14581
+},
+"pytest-cov": {
+"files": 15,
+"sloc": 2647
+},
+"redis": {
+"files": 267,
+"sloc": 153953
+},
+"networkx": {
+"files": 583,
+"sloc": 165642
+},
+"opentelemetry-exporter-otlp-proto-common": {
+"files": 15,
+"sloc": 2422
+},
+"defusedxml": {
+"files": 17,
+"sloc": 1459
+},
+"requests-toolbelt": {
+"files": 60,
+"sloc": 5156
+},
+"msgpack": {
+"files": 23,
+"sloc": 2772
+},
+"fonttools": {
+"files": 564,
+"sloc": 187787
+},
+"rsa": {
+"files": 14,
+"sloc": 2106
+},
+"hf-xet": {
+"files": 8,
+"sloc": 904
+},
+"werkzeug": {
+"files": 138,
+"sloc": 28497
+},
+"scikit-learn": {
+"files": 962,
+"sloc": 363166
+},
+"prompt-toolkit": {
+"files": 295,
+"sloc": 42941
+},
+"mako": {
+"files": 71,
+"sloc": 17142
+},
+"orjson": {
+"files": 36,
+"sloc": 7977
+},
+"alembic": {
+"files": 119,
+"sloc": 52468
+},
+"tiktoken": {
+"files": 18,
+"sloc": 1501
+},
+"pyopenssl": {
+"files": 18,
+"sloc": 12340
+},
+"opentelemetry-exporter-otlp-proto-http": {
+"files": 13,
+"sloc": 4185
+},
+"nodeenv": {
+"files": 7,
+"sloc": 5155
+},
+"threadpoolctl": {
+"files": 1,
+"sloc": 1427
+},
+"isodate": {
+"files": 17,
+"sloc": 2103
+},
+"langchain": {
+"files": 161,
+"sloc": 45637
+},
+"python-discovery": {
+"files": 34,
+"sloc": 6435
+},
+"cloudpickle": {
+"files": 3,
+"sloc": 1301
+},
+"tokenizers": {
+"files": 46,
+"sloc": 5944
+},
+"pynacl": {
+"files": 55,
+"sloc": 10713
+},
+"chardet": {
+"files": 111,
+"sloc": 27510
+},
+"websocket-client": {
+"files": 37,
+"sloc": 8271
+},
+"joblib": {
+"files": 77,
+"sloc": 20246
+},
+"matplotlib": {
+"files": 911,
+"sloc": 231590
+},
+"tzlocal": {
+"files": 7,
+"sloc": 1486
+},
+"email-validator": {
+"files": 14,
+"sloc": 2306
+},
+"gitpython": {
+"files": 39,
+"sloc": 17250
+},
+"azure-core": {
+"files": 186,
+"sloc": 39008
+},
+"mypy": {
+"files": 427,
+"sloc": 157869
+},
+"itsdangerous": {
+"files": 15,
+"sloc": 1377
+},
+"google-cloud-core": {
+"files": 18,
+"sloc": 3665
+},
+"zstandard": {
+"files": 36,
+"sloc": 9429
+},
+"httpx-sse": {
+"files": 13,
+"sloc": 758
+},
+"kiwisolver": {
+"files": 11,
+"sloc": 1286
+},
+"dill": {
+"files": 49,
+"sloc": 8980
+},
+"ruamel-yaml": {
+"files": 34,
+"sloc": 13920
+},
+"bcrypt": {
+"files": 3,
+"sloc": 514
+},
+"identify": {
+"files": 8,
+"sloc": 6204
+},
+"tabulate": {
+"files": 10,
+"sloc": 7410
+},
+"opentelemetry-instrumentation": {
+"files": 33,
+"sloc": 4624
+},
+"pre-commit": {
+"files": 68,
+"sloc": 5883
+},
+"smmap": {
+"files": 11,
+"sloc": 1326
+},
+"msal": {
+"files": 52,
+"sloc": 15387
+},
+"cfgv": {
+"files": 2,
+"sloc": 348
+},
+"google-cloud-storage": {
+"files": 172,
+"sloc": 87724
+},
+"keyring": {
+"files": 44,
+"sloc": 2485
+},
+"h2": {
+"files": 58,
+"sloc": 16708
+},
+"hpack": {
+"files": 15,
+"sloc": 6817
+},
+"anthropic": {
+"files": 2778,
+"sloc": 236117
+},
+"langchain-core": {
+"files": 359,
+"sloc": 114075
+},
+"gitdb": {
+"files": 38,
+"sloc": 4801
+},
+"decorator": {
+"files": 4,
+"sloc": 2515
+},
+"hyperframe": {
+"files": 9,
+"sloc": 1699
+},
+"jaraco-classes": {
+"files": 5,
+"sloc": 380
+},
+"google-cloud-bigquery": {
+"files": 145,
+"sloc": 76854
+},
+"jaraco-functools": {
+"files": 4,
+"sloc": 867
+},
+"jeepney": {
+"files": 53,
+"sloc": 4154
+},
+"cycler": {
+"files": 1,
+"sloc": 469
+},
+"secretstorage": {
+"files": 16,
+"sloc": 1049
+},
+"toml": {
+"files": 9,
+"sloc": 1581
+},
+"jaraco-context": {
+"files": 4,
+"sloc": 501
+},
+"google-crc32c": {
+"files": 7,
+"sloc": 648
+},
+"contourpy": {
+"files": 67,
+"sloc": 8737
+},
+"google-resumable-media": {
+"files": 34,
+"sloc": 12777
+},
+"docutils": {
+"files": 352,
+"sloc": 83702
+},
+"grpcio-tools": {
+"files": 22,
+"sloc": 2438
+},
+"google-genai": {
+"files": 595,
+"sloc": 141609
+},
+"pytest-xdist": {
+"files": 33,
+"sloc": 7124
+},
+"execnet": {
+"files": 42,
+"sloc": 6259
+},
+"flask": {
+"files": 83,
+"sloc": 13775
+},
+"prometheus-client": {
+"files": 45,
+"sloc": 7893
+},
+"asn1crypto": {
+"files": 24,
+"sloc": 13318
+},
+"backoff": {
+"files": 10,
+"sloc": 743
+},
+"xxhash": {
+"files": 17,
+"sloc": 2421
+},
+"docker": {
+"files": 67,
+"sloc": 11823
+},
+"psycopg": {
+"files": 83,
+"sloc": 17679
+},
+"deprecated": {
+"files": 45,
+"sloc": 3759
+},
+"sympy": {
+"files": 1543,
+"sloc": 611483
+},
+"jsonpointer": {
+"files": 3,
+"sloc": 1117
+},
+"uritemplate": {
+"files": 9,
+"sloc": 1647
+},
+"uv": {
+"files": 14,
+"sloc": 2121
+},
+"blinker": {
+"files": 7,
+"sloc": 907
+},
+"sentry-sdk": {
+"files": 511,
+"sloc": 183820
+},
+"ptyprocess": {
+"files": 12,
+"sloc": 1335
+},
+"mpmath": {
+"files": 149,
+"sloc": 54316
+},
+"psycopg-binary": {
+"files": 3,
+"sloc": 40
+},
+"google-api-python-client": {
+"files": 31,
+"sloc": 10507
+},
+"pypdf": {
+"files": 105,
+"sloc": 72447
+},
+"pexpect": {
+"files": 93,
+"sloc": 10932
+},
+"librt": {
+"files": 3,
+"sloc": 505
+},
+"google-auth-httplib2": {
+"files": 5,
+"sloc": 598
+},
+"pytest-json-ctrf": {
+"files": 6,
+"sloc": 347
+},
+"asgiref": {
+"files": 23,
+"sloc": 4850
+},
+"async-timeout": {
+"files": 3,
+"sloc": 537
+},
+"multiprocess": {
+"files": 520,
+"sloc": 143052
+},
+"aiofiles": {
+"files": 19,
+"sloc": 1941
+},
+"rapidfuzz": {
+"files": 88,
+"sloc": 12071
+},
+"traitlets": {
+"files": 54,
+"sloc": 13544
+},
+"httplib2": {
+"files": 29,
+"sloc": 5546
+},
+"azure-identity": {
+"files": 191,
+"sloc": 29733
+},
+"webencodings": {
+"files": 6,
+"sloc": 846
+},
+"narwhals": {
+"files": 479,
+"sloc": 77092
+},
+"black": {
+"files": 367,
+"sloc": 43687
+},
+"google-auth-oauthlib": {
+"files": 11,
+"sloc": 1861
+},
+"opentelemetry-util-http": {
+"files": 15,
+"sloc": 1009
+},
+"msal-extensions": {
+"files": 15,
+"sloc": 1260
+},
+"sqlparse": {
+"files": 41,
+"sloc": 7215
+},
+"authlib": {
+"files": 216,
+"sloc": 17858
+},
+"fastjsonschema": {
+"files": 40,
+"sloc": 4111
+},
+"opentelemetry-exporter-otlp-proto-grpc": {
+"files": 12,
+"sloc": 3454
+},
+"jsonpatch": {
+"files": 6,
+"sloc": 3700
+},
+"asyncpg": {
+"files": 52,
+"sloc": 18961
+},
+"paramiko": {
+"files": 66,
+"sloc": 23918
+},
+"executing": {
+"files": 200,
+"sloc": 14040
+},
+"babel": {
+"files": 88,
+"sloc": 20112
+},
+"snowflake-connector-python": {
+"files": 93,
+"sloc": 16374
+},
+"tornado": {
+"files": 78,
+"sloc": 42833
+},
+"ipython": {
+"files": 316,
+"sloc": 78523
+},
+"grpc-google-iam-v1": {
+"files": 13,
+"sloc": 548
+},
+"gunicorn": {
+"files": 432,
+"sloc": 66192
+},
+"joserfc": {
+"files": 91,
+"sloc": 9560
+},
+"parso": {
+"files": 77,
+"sloc": 13794
+},
+"jedi": {
+"files": 312,
+"sloc": 37993
+},
+"structlog": {
+"files": 46,
+"sloc": 13409
+},
+"azure-storage-blob": {
+"files": 198,
+"sloc": 110017
+},
+"typedload": {
+"files": 25,
+"sloc": 4282
+},
+"asttokens": {
+"files": 47,
+"sloc": 5572
+},
+"pyproject-hooks": {
+"files": 26,
+"sloc": 1306
+},
+"transformers": {
+"files": 2818,
+"sloc": 1016704
+},
+"playwright": {
+"files": 69,
+"sloc": 53034
+},
+"xmltodict": {
+"files": 4,
+"sloc": 1616
+},
+"python-docx": {
+"files": 206,
+"sloc": 28678
+},
+"matplotlib-inline": {
+"files": 3,
+"sloc": 360
+},
+"markdown": {
+"files": 73,
+"sloc": 20574
+},
+"pure-eval": {
+"files": 10,
+"sloc": 1420
+},
+"build": {
+"files": 35,
+"sloc": 5158
+},
+"isort": {
+"files": 111,
+"sloc": 26296
+},
+"litellm": {
+"files": 2781,
+"sloc": 797221
+},
+"pyzmq": {
+"files": 173,
+"sloc": 19791
+},
+"tinycss2": {
+"files": 14,
+"sloc": 3641
+},
+"xlsxwriter": {
+"files": 149,
+"sloc": 27522
+},
+"pyee": {
+"files": 17,
+"sloc": 1941
+},
+"google-cloud-aiplatform": {
+"files": 2125,
+"sloc": 2947633
+},
+"stack-data": {
+"files": 19,
+"sloc": 2488
+},
+"poetry-core": {
+"files": 336,
+"sloc": 46727
+},
+"python-json-logger": {
+"files": 14,
+"sloc": 1649
+},
+"awscli": {
+"files": 311,
+"sloc": 75737
+},
+"aioitertools": {
+"files": 15,
+"sloc": 2383
+},
+"watchdog": {
+"files": 57,
+"sloc": 8105
+},
+"marshmallow": {
+"files": 34,
+"sloc": 12414
+},
+"awswrangler": {
+"files": 152,
+"sloc": 36467
+},
+"brotli": {
+"files": 10,
+"sloc": 960
+},
+"pytest-mock": {
+"files": 7,
+"sloc": 2462
+},
+"pytest-timeout": {
+"files": 4,
+"sloc": 1046
+},
+"setuptools-scm": {
+"files": 42,
+"sloc": 5496
+},
+"databricks-sdk": {
+"files": 97,
+"sloc": 152393
+},
+"cachecontrol": {
+"files": 12,
+"sloc": 1232
+},
+"nest-asyncio": {
+"files": 4,
+"sloc": 271
+},
+"debugpy": {
+"files": 239,
+"sloc": 110493
+},
+"cython": {
+"files": 473,
+"sloc": 153939
+},
+"langsmith": {
+"files": 532,
+"sloc": 144304
+},
+"flatbuffers": {
+"files": 10,
+"sloc": 2394
+},
+"griffelib": {
+"files": 81,
+"sloc": 24715
+},
+"ast-serialize": {
+"files": 554,
+"sloc": 5078
+},
+"mcp-types": {
+"files": 8,
+"sloc": 8605
+},
+"jupyter-core": {
+"files": 29,
+"sloc": 6768
+},
+"croniter": {
+"files": 10,
+"sloc": 5158
+},
+"vcs-versioning": {
+"files": 86,
+"sloc": 15357
+},
+"nbformat": {
+"files": 74,
+"sloc": 6757
+},
+"slack-sdk": {
+"files": 158,
+"sloc": 39922
+},
+"lz4": {
+"files": 31,
+"sloc": 3546
+},
+"pymysql": {
+"files": 19,
+"sloc": 3788
+},
+"pyperclip": {
+"files": 3,
+"sloc": 672
+},
+"kubernetes": {
+"files": 1935,
+"sloc": 999210
+},
+"opentelemetry-instrumentation-requests": {
+"files": 7,
+"sloc": 1664
+},
+"pytokens": {
+"files": 7,
+"sloc": 2111
+},
+"safetensors": {
+"files": 28,
+"sloc": 4089
+},
+"sqlglot": {
+"files": 250,
+"sloc": 129090
+},
+"jupyter-client": {
+"files": 63,
+"sloc": 12802
+},
+"cbor2": {
+"files": 15,
+"sloc": 3235
+},
+"uuid-utils": {
+"files": 11,
+"sloc": 666
+},
+"jsonref": {
+"files": 2,
+"sloc": 703
+},
+"datasets": {
+"files": 193,
+"sloc": 62480
+},
+"termcolor": {
+"files": 4,
+"sloc": 616
+},
+"beartype": {
+"files": 1027,
+"sloc": 161412
+},
+"onnxruntime": {
+"files": 305,
+"sloc": 81431
+},
+"cyclopts": {
+"files": 79,
+"sloc": 22628
+},
+"pycryptodome": {
+"files": 239,
+"sloc": 61347
+},
+"mccabe": {
+"files": 3,
+"sloc": 553
+},
+"opentelemetry-instrumentation-fastapi": {
+"files": 7,
+"sloc": 2822
+},
+"reportlab": {
+"files": 519,
+"sloc": 115771
+},
+"xlrd": {
+"files": 12,
+"sloc": 8836
+},
+"mdit-py-plugins": {
+"files": 38,
+"sloc": 3731
+},
+"tomli-w": {
+"files": 2,
+"sloc": 196
+},
+"py4j": {
+"files": 34,
+"sloc": 8410
+},
+"fastuuid": {
+"files": 4,
+"sloc": 560
+},
+"pathable": {
+"files": 6,
+"sloc": 978
+},
+"opentelemetry-instrumentation-asgi": {
+"files": 8,
+"sloc": 3230
+},
+"loguru": {
+"files": 19,
+"sloc": 4070
+},
+"faker": {
+"files": 806,
+"sloc": 359803
+},
+"jsonschema-path": {
+"files": 18,
+"sloc": 1053
+},
+"importlib-resources": {
+"files": 31,
+"sloc": 2307
+},
+"text-unidecode": {
+"files": 3,
+"sloc": 79
+},
+"pymongo": {
+"files": 444,
+"sloc": 150683
+},
+"lark": {
+"files": 81,
+"sloc": 13146
+},
+"semver": {
+"files": 31,
+"sloc": 2817
+},
+"linkify-it-py": {
+"files": 11,
+"sloc": 2604
+},
+"python-slugify": {
+"files": 17,
+"sloc": 1836
+},
+"ruamel-yaml-clib": {
+"files": 2,
+"sloc": 886
+},
+"wsproto": {
+"files": 21,
+"sloc": 4349
+},
+"typing-inspect": {
+"files": 3,
+"sloc": 1227
+},
+"rich-rst": {
+"files": 67,
+"sloc": 31411
+},
+"psycopg2": {
+"files": 51,
+"sloc": 14581
+},
+"py-key-value-aio": {
+"files": 119,
+"sloc": 10543
+},
+"argon2-cffi-bindings": {
+"files": 2,
+"sloc": 17
+},
+"requests-file": {
+"files": 2,
+"sloc": 277
+},
+"aiosqlite": {
+"files": 10,
+"sloc": 1173
+},
+"graphql-core": {
+"files": 354,
+"sloc": 99640
+},
+"deprecation": {
+"files": 6,
+"sloc": 698
+},
+"pypdfium2": {
+"files": 83,
+"sloc": 19051
+},
+"invoke": {
+"files": 119,
+"sloc": 21290
+},
+"mistune": {
+"files": 66,
+"sloc": 7432
+},
+"bleach": {
+"files": 55,
+"sloc": 17014
+},
+"scramp": {
+"files": 7,
+"sloc": 2611
+},
+"argon2-cffi": {
+"files": 17,
+"sloc": 1790
+},
+"rfc3339-validator": {
+"files": 4,
+"sloc": 144
+},
+"arrow": {
+"files": 22,
+"sloc": 16349
+},
+"shapely": {
+"files": 157,
+"sloc": 28816
+},
+"grpclib": {
+"files": 65,
+"sloc": 8034
+},
+"pycodestyle": {
+"files": 13,
+"sloc": 3582
+},
+"smart-open": {
+"files": 19,
+"sloc": 4705
+},
+"caio": {
+"files": 19,
+"sloc": 3558
+},
+"argcomplete": {
+"files": 24,
+"sloc": 3251
+},
+"opentelemetry-exporter-otlp": {
+"files": 3,
+"sloc": 28
+},
+"comm": {
+"files": 2,
+"sloc": 308
+},
+"google-cloud-secret-manager": {
+"files": 66,
+"sloc": 72399
+},
+"mmh3": {
+"files": 5,
+"sloc": 1161
+},
+"jsonpath-ng": {
+"files": 64,
+"sloc": 11219
+},
+"ipython-pygments-lexers": {
+"files": 2,
+"sloc": 670
+},
+"uncalled-for": {
+"files": 21,
+"sloc": 1980
+},
+"textual": {
+"files": 967,
+"sloc": 112734
+},
+"markdownify": {
+"files": 2,
+"sloc": 728
+},
+"ipykernel": {
+"files": 83,
+"sloc": 13662
+},
+"python-pptx": {
+"files": 213,
+"sloc": 47056
+},
+"toolz": {
+"files": 33,
+"sloc": 5492
+},
+"duckdb": {
+"files": 78,
+"sloc": 28032
+},
+"types-certifi": {
+"files": 1,
+"sloc": 38
+},
+"aiofile": {
+"files": 8,
+"sloc": 1235
+},
+"fastmcp": {
+"files": 953,
+"sloc": 227446
+},
+"durationpy": {
+"files": 3,
+"sloc": 135
+},
+"deepdiff": {
+"files": 53,
+"sloc": 21707
+},
+"pendulum": {
+"files": 122,
+"sloc": 12333
+},
+"pdfminer-six": {
+"files": 64,
+"sloc": 22207
+},
+"responses": {
+"files": 11,
+"sloc": 5681
+},
+"polars": {
+"files": 219,
+"sloc": 106801
+},
+"hypothesis": {
+"files": 106,
+"sloc": 40562
+},
+"modal": {
+"files": 180,
+"sloc": 75562
+},
+"numba": {
+"files": 749,
+"sloc": 252525
+},
+"llvmlite": {
+"files": 57,
+"sloc": 15811
+},
+"langchain-protocol": {
+"files": 2,
+"sloc": 470
+},
+"openapi-pydantic": {
+"files": 94,
+"sloc": 7323
+},
+"synchronicity": {
+"files": 50,
+"sloc": 5154
+},
+"typeguard": {
+"files": 32,
+"sloc": 8193
+},
+"pydantic-extra-types": {
+"files": 56,
+"sloc": 9766
+},
+"nbclient": {
+"files": 15,
+"sloc": 3654
+},
+"installer": {
+"files": 19,
+"sloc": 3430
+},
+"plotly": {
+"files": 1508,
+"sloc": 433945
+},
+"dulwich": {
+"files": 237,
+"sloc": 161930
+},
+"zope-interface": {
+"files": 55,
+"sloc": 20009
+},
+"requests-aws4auth": {
+"files": 5,
+"sloc": 1015
+},
+"nbconvert": {
+"files": 142,
+"sloc": 12158
+},
+"msrest": {
+"files": 69,
+"sloc": 12094
+},
+"pygithub": {
+"files": 329,
+"sloc": 66586
+},
+"datadog": {
+"files": 130,
+"sloc": 21307
+},
+"backports-zstd": {
+"files": 45,
+"sloc": 23513
+},
+"tree-sitter": {
+"files": 8,
+"sloc": 1550
+},
+"antlr4-python3-runtime": {
+"files": 58,
+"sloc": 10249
+},
+"fastmcp-slim": {
+"files": 269,
+"sloc": 70972
+},
+"pandocfilters": {
+"files": 2,
+"sloc": 286
+},
+"humanize": {
+"files": 14,
+"sloc": 2846
+},
+"jupyterlab-pygments": {
+"files": 5,
+"sloc": 156
+},
+"pyflakes": {
+"files": 24,
+"sloc": 8628
+},
+"pycryptodomex": {
+"files": 224,
+"sloc": 53820
+},
+"opentelemetry-instrumentation-httpx": {
+"files": 6,
+"sloc": 3520
+},
+"pkginfo": {
+"files": 32,
+"sloc": 2514
+},
+"dataclasses-json": {
+"files": 9,
+"sloc": 1471
+},
+"humanfriendly": {
+"files": 18,
+"sloc": 6268
+},
+"cssselect2": {
+"files": 10,
+"sloc": 3134
+},
+"freezegun": {
+"files": 23,
+"sloc": 2386
+},
+"click-plugins": {
+"files": 6,
+"sloc": 302
+},
+"portalocker": {
+"files": 46,
+"sloc": 22932
+},
+"amqp": {
+"files": 36,
+"sloc": 8565
+},
+"langgraph": {
+"files": 162,
+"sloc": 84960
+},
+"kombu": {
+"files": 177,
+"sloc": 34286
+},
+"py": {
+"files": 76,
+"sloc": 13188
+},
+"polars-runtime-32": {
+"files": 1,
+"sloc": 6
+},
+"colorlog": {
+"files": 12,
+"sloc": 795
+},
+"json5": {
+"files": 12,
+"sloc": 3406
+},
+"celery": {
+"files": 412,
+"sloc": 79356
+},
+"pg8000": {
+"files": 69,
+"sloc": 9628
+},
+"thrift": {
+"files": 47,
+"sloc": 8586
+},
+"vine": {
+"files": 14,
+"sloc": 1004
+},
+"billiard": {
+"files": 57,
+"sloc": 11762
+},
+"future": {
+"files": 302,
+"sloc": 63007
+},
+"redshift-connector": {
+"files": 48,
+"sloc": 13553
+},
+"nltk": {
+"files": 701,
+"sloc": 222496
+},
+"langgraph-sdk": {
+"files": 136,
+"sloc": 30286
+},
+"click-repl": {
+"files": 14,
+"sloc": 1112
+},
+"google-cloud-resource-manager": {
+"files": 97,
+"sloc": 93334
+},
+"django": {
+"files": 2908,
+"sloc": 452193
+},
+"simplejson": {
+"files": 49,
+"sloc": 5832
+},
+"click-didyoumean": {
+"files": 1,
+"sloc": 55
+},
+"langgraph-checkpoint": {
+"files": 24,
+"sloc": 8362
+},
+"ormsgpack": {
+"files": 3,
+"sloc": 61
+},
+"google-cloud-pubsub": {
+"files": 109,
+"sloc": 76392
+},
+"confluent-kafka": {
+"files": 134,
+"sloc": 30053
+},
+"orderly-set": {
+"files": 9,
+"sloc": 2294
+},
+"rich-toolkit": {
+"files": 59,
+"sloc": 5673
+},
+"absl-py": {
+"files": 22,
+"sloc": 11342
+},
+"poetry": {
+"files": 451,
+"sloc": 65892
+},
+"flask-cors": {
+"files": 30,
+"sloc": 2580
+},
+"langgraph-prebuilt": {
+"files": 25,
+"sloc": 10832
+},
+"pysocks": {
+"files": 6,
+"sloc": 1206
+},
+"ty": {
+"files": 1262,
+"sloc": 29452
+},
+"backports-tarfile": {
+"files": 14,
+"sloc": 6550
+},
+"pyright": {
+"files": 17,
+"sloc": 1315
+},
+"azure-keyvault-secrets": {
+"files": 77,
+"sloc": 13390
+},
+"ecdsa": {
+"files": 34,
+"sloc": 16317
+},
+"pdfplumber": {
+"files": 37,
+"sloc": 7158
+},
+"semantic-version": {
+"files": 15,
+"sloc": 2964
+},
+"prettytable": {
+"files": 16,
+"sloc": 6976
+},
+"flake8": {
+"files": 34,
+"sloc": 3983
+},
+"ijson": {
+"files": 40,
+"sloc": 3065
+},
+"bracex": {
+"files": 9,
+"sloc": 1449
+},
+"bytecode": {
+"files": 24,
+"sloc": 9707
+},
+"fastapi-cli": {
+"files": 66,
+"sloc": 2588
+},
+"crashtest": {
+"files": 13,
+"sloc": 278
+},
+"ddtrace": {
+"files": 1143,
+"sloc": 163626
+},
+"cleo": {
+"files": 129,
+"sloc": 8893
+},
+"opensearch-py": {
+"files": 144,
+"sloc": 54221
+},
+"posthog": {
+"files": 265,
+"sloc": 94949
+},
+"peewee": {
+"files": 51,
+"sloc": 18434
+},
+"wcmatch": {
+"files": 20,
+"sloc": 9787
+},
+"astroid": {
+"files": 267,
+"sloc": 54406
+},
+"pylint": {
+"files": 2510,
+"sloc": 104915
+},
+"temporalio": {
+"files": 419,
+"sloc": 99065
+},
+"webcolors": {
+"files": 15,
+"sloc": 2429
+},
+"dateparser": {
+"files": 280,
+"sloc": 71792
+},
+"pytest-rerunfailures": {
+"files": 3,
+"sloc": 4217
+},
+"altair": {
+"files": 55,
+"sloc": 71157
+},
+"mypy-boto3-s3": {
+"files": 9,
+"sloc": 8281
+},
+"langchain-text-splitters": {
+"files": 23,
+"sloc": 7470
+},
+"pymssql": {
+"files": 40,
+"sloc": 5173
+},
+"psycopg-pool": {
+"files": 15,
+"sloc": 2730
+},
+"langchain-openai": {
+"files": 100,
+"sloc": 30871
+},
+"databricks-sql-connector": {
+"files": 69,
+"sloc": 68484
+},
+"coloredlogs": {
+"files": 9,
+"sloc": 3058
+},
+"libcst": {
+"files": 336,
+"sloc": 93539
+},
+"imageio": {
+"files": 81,
+"sloc": 36712
+},
+"isoduration": {
+"files": 14,
+"sloc": 481
+},
+"strands-agents": {
+"files": 769,
+"sloc": 181627
+},
+"limits": {
+"files": 57,
+"sloc": 7852
+},
+"envier": {
+"files": 5,
+"sloc": 568
+},
+"stripe": {
+"files": 1536,
+"sloc": 342245
+},
+"moto": {
+"files": 2540,
+"sloc": 730811
+},
+"pyarrow-hotfix": {
+"files": 5,
+"sloc": 239
+},
+"fastcore": {
+"files": 31,
+"sloc": 8456
+},
+"fakeredis": {
+"files": 177,
+"sloc": 34240
+},
+"azure-common": {
+"files": 9,
+"sloc": 852
+},
+"inflection": {
+"files": 4,
+"sloc": 908
+},
+"nexus-rpc": {
+"files": 38,
+"sloc": 4138
+},
+"uc-micro-py": {
+"files": 14,
+"sloc": 41
+},
+"fqdn": {
+"files": 5,
+"sloc": 374
+},
+"trio": {
+"files": 162,
+"sloc": 40989
+},
+"filetype": {
+"files": 28,
+"sloc": 2362
+},
+"async-lru": {
+"files": 19,
+"sloc": 1640
+},
+"uri-template": {
+"files": 6,
+"sloc": 695
+},
+"aiohttp-retry": {
+"files": 7,
+"sloc": 1006
+},
+"phonenumbers": {
+"files": 657,
+"sloc": 341076
+},
+"elasticsearch": {
+"files": 166,
+"sloc": 132137
+},
+"opentelemetry-instrumentation-threading": {
+"files": 5,
+"sloc": 399
+},
+"apscheduler": {
+"files": 70,
+"sloc": 8623
+},
+"tldextract": {
+"files": 20,
+"sloc": 2653
+},
+"nh3": {
+"files": 3,
+"sloc": 409
+},
+"cattrs": {
+"files": 122,
+"sloc": 15314
+},
+"amazon-ion": {
+"files": 35,
+"sloc": 8610
+},
+"pbs-installer": {
+"files": 6,
+"sloc": 419
+},
+"graphviz": {
+"files": 75,
+"sloc": 4866
+},
+"pyphen": {
+"files": 4,
+"sloc": 385
+},
+"license-expression": {
+"files": 19,
+"sloc": 8026
+},
+"boolean-py": {
+"files": 5,
+"sloc": 2759
+},
+"setproctitle": {
+"files": 8,
+"sloc": 869
+},
+"google-cloud-appengine-logging": {
+"files": 15,
+"sloc": 1253
+},
+"cuda-bindings": {
+"files": 15,
+"sloc": 508
+},
+"rfc3986-validator": {
+"files": 4,
+"sloc": 294
+},
+"jupyter-server": {
+"files": 197,
+"sloc": 28889
+},
+"curl-cffi": {
+"files": 67,
+"sloc": 21962
+},
+"passlib": {
+"files": 97,
+"sloc": 40894
+},
+"google-cloud-logging": {
+"files": 95,
+"sloc": 58766
+},
+"google-cloud-audit-log": {
+"files": 6,
+"sloc": 473
+},
+"statsmodels": {
+"files": 1244,
+"sloc": 425056
+},
+"weasyprint": {
+"files": 154,
+"sloc": 71134
+},
+"outcome": {
+"files": 10,
+"sloc": 730
+},
+"send2trash": {
+"files": 17,
+"sloc": 953
+},
+"widgetsnbextension": {
+"files": 3,
+"sloc": 51
+},
+"gspread": {
+"files": 11,
+"sloc": 5758
+},
+"cuda-pathfinder": {
+"files": 33,
+"sloc": 3681
+},
+"pyotp": {
+"files": 10,
+"sloc": 907
+},
+"jupyterlab-widgets": {
+"files": 2,
+"sloc": 16
+},
+"testcontainers": {
+"files": 130,
+"sloc": 8989
+},
+"python-jose": {
+"files": 38,
+"sloc": 5109
+},
+"findpython": {
+"files": 25,
+"sloc": 1721
+},
+"cyclonedx-python-lib": {
+"files": 102,
+"sloc": 19466
+},
+"ipywidgets": {
+"files": 62,
+"sloc": 8341
+},
+"pgvector": {
+"files": 52,
+"sloc": 3423
+},
+"packageurl-python": {
+"files": 19,
+"sloc": 3854
+},
+"jupyterlab": {
+"files": 55,
+"sloc": 9384
+},
+"cramjam": {
+"files": 13,
+"sloc": 1061
+},
+"pycountry": {
+"files": 3,
+"sloc": 794
+},
+"unidiff": {
+"files": 11,
+"sloc": 1843
+},
+"zopfli": {
+"files": 8,
+"sloc": 434
+},
+"google-cloud-firestore": {
+"files": 176,
+"sloc": 122711
+},
+"stevedore": {
+"files": 38,
+"sloc": 3101
+},
+"nest-asyncio2": {
+"files": 15,
+"sloc": 975
+},
+"fastapi-cloud-cli": {
+"files": 137,
+"sloc": 21631
+},
+"py-serializable": {
+"files": 15,
+"sloc": 2912
+},
+"entrypoints": {
+"files": 4,
+"sloc": 525
+},
+"rignore": {
+"files": 5,
+"sloc": 541
+},
+"fastavro": {
+"files": 61,
+"sloc": 15766
+},
+"xgboost": {
+"files": 69,
+"sloc": 23412
+},
+"terminado": {
+"files": 14,
+"sloc": 1182
+},
+"langchain-google-vertexai": {
+"files": 79,
+"sloc": 23437
+},
+"qrcode": {
+"files": 34,
+"sloc": 3156
+},
+"strenum": {
+"files": 6,
+"sloc": 1964
+},
+"opentelemetry-instrumentation-dbapi": {
+"files": 5,
+"sloc": 2388
+},
+"patsy": {
+"files": 36,
+"sloc": 12288
+},
+"zeep": {
+"files": 119,
+"sloc": 24915
+},
+"claude-agent-sdk": {
+"files": 90,
+"sloc": 38102
+},
+"opentelemetry-instrumentation-sqlalchemy": {
+"files": 8,
+"sloc": 2199
+},
+"msgspec": {
+"files": 43,
+"sloc": 22015
+},
+"json-repair": {
+"files": 22,
+"sloc": 3729
+},
+"notebook": {
+"files": 6,
+"sloc": 538
+},
+"fastar": {
+"files": 8,
+"sloc": 1434
+},
+"pydyf": {
+"files": 4,
+"sloc": 1815
+},
+"jupyter-events": {
+"files": 21,
+"sloc": 1770
+},
+"mysql-connector-python": {
+"files": 193,
+"sloc": 78960
+},
+"graphql-relay": {
+"files": 35,
+"sloc": 3367
+},
+"aenum": {
+"files": 10,
+"sloc": 13212
+},
+"jupyter-server-terminals": {
+"files": 13,
+"sloc": 1051
+},
+"lazy-object-proxy": {
+"files": 13,
+"sloc": 3382
+},
+"ujson": {
+"files": 6,
+"sloc": 2259
+},
+"jupyterlab-server": {
+"files": 40,
+"sloc": 4585
+},
+"events": {
+"files": 4,
+"sloc": 238
+},
+"selenium": {
+"files": 326,
+"sloc": 125871
+},
+"av": {
+"files": 112,
+"sloc": 20150
+},
+"overrides": {
+"files": 18,
+"sloc": 1844
+},
+"pip-requirements-parser": {
+"files": 41,
+"sloc": 9578
+},
+"hiredis": {
+"files": 6,
+"sloc": 458
+},
+"graphene": {
+"files": 66,
+"sloc": 3672
+},
+"pytest-split": {
+"files": 5,
+"sloc": 411
+},
+"rfc3987-syntax": {
+"files": 5,
+"sloc": 140
+},
+"opentelemetry-instrumentation-urllib3": {
+"files": 7,
+"sloc": 2007
+},
+"ml-dtypes": {
+"files": 19,
+"sloc": 4471
+},
+"db-dtypes": {
+"files": 20,
+"sloc": 3821
+},
+"notebook-shim": {
+"files": 12,
+"sloc": 675
+},
+"delta-spark": {
+"files": 18,
+"sloc": 3354
+},
+"olefile": {
+"files": 6,
+"sloc": 2851
+},
+"langchain-community": {
+"files": 2033,
+"sloc": 262066
+},
+"opentelemetry-instrumentation-django": {
+"files": 12,
+"sloc": 2583
+},
+"omegaconf": {
+"files": 163,
+"sloc": 53044
+},
+"opentelemetry-instrumentation-wsgi": {
+"files": 6,
+"sloc": 1700
+},
+"pyodbc": {
+"files": 7,
+"sloc": 2778
+},
+"seaborn": {
+"files": 151,
+"sloc": 43255
+},
+"holidays": {
+"files": 336,
+"sloc": 76188
+},
+"tinyhtml5": {
+"files": 11,
+"sloc": 5379
+},
+"clickhouse-connect": {
+"files": 100,
+"sloc": 24303
+},
+"gcsfs": {
+"files": 52,
+"sloc": 14371
+},
+"sentencepiece": {
+"files": 22,
+"sloc": 4983
+},
+"pip-api": {
+"files": 45,
+"sloc": 10223
+},
+"opentelemetry-instrumentation-psycopg2": {
+"files": 6,
+"sloc": 960
+},
+"aioboto3": {
+"files": 27,
+"sloc": 3315
+},
+"jupyter-lsp": {
+"files": 50,
+"sloc": 2875
+},
+"ply": {
+"files": 150,
+"sloc": 13251
+},
+"h5py": {
+"files": 87,
+"sloc": 16180
+},
+"pathvalidate": {
+"files": 32,
+"sloc": 4585
+},
+"python-magic": {
+"files": 4,
+"sloc": 665
+},
+"pyroaring": {
+"files": 1,
+"sloc": 95
+},
+"snowballstemmer": {
+"files": 42,
+"sloc": 22563
+},
+"opentelemetry-instrumentation-logging": {
+"files": 10,
+"sloc": 1617
+},
+"appdirs": {
+"files": 4,
+"sloc": 611
+},
+"unidecode": {
+"files": 198,
+"sloc": 49565
+},
+"pip-audit": {
+"files": 27,
+"sloc": 3219
+},
+"gevent": {
+"files": 417,
+"sloc": 224936
+},
+"mlflow-skinny": {
+"files": 1245,
+"sloc": 314902
+},
+"crc32c": {
+"files": 11,
+"sloc": 542
+},
+"dbt-adapters": {
+"files": 83,
+"sloc": 8483
+},
+"dask": {
+"files": 366,
+"sloc": 150702
+},
+"ordered-set": {
+"files": 3,
+"sloc": 764
+},
+"lazy-loader": {
+"files": 10,
+"sloc": 568
+},
+"diskcache": {
+"files": 15,
+"sloc": 7163
+},
+"flit-core": {
+"files": 48,
+"sloc": 4045
+},
+"pybreaker": {
+"files": 1,
+"sloc": 732
+},
+"opentelemetry-instrumentation-flask": {
+"files": 11,
+"sloc": 2244
+},
+"mock": {
+"files": 19,
+"sloc": 9544
+},
+"html5lib": {
+"files": 53,
+"sloc": 13616
+},
+"pytest-runner": {
+"files": 3,
+"sloc": 386
+},
+"scikit-image": {
+"files": 521,
+"sloc": 97737
+},
+"yamllint": {
+"files": 69,
+"sloc": 14082
+},
+"bandit": {
+"files": 196,
+"sloc": 22741
+},
+"oauth2client": {
+"files": 72,
+"sloc": 15357
+},
+"opentelemetry-instrumentation-urllib": {
+"files": 6,
+"sloc": 1659
+},
+"sqlmodel": {
+"files": 334,
+"sloc": 17825
+},
+"logfire-api": {
+"files": 1,
+"sloc": 248
+},
+"retry": {
+"files": 6,
+"sloc": 251
+},
+"dbt-common": {
+"files": 57,
+"sloc": 5639
+},
+"trio-websocket": {
+"files": 5,
+"sloc": 2796
+},
+"snowflake-sqlalchemy": {
+"files": 134,
+"sloc": 28271
+},
+"djangorestframework": {
+"files": 154,
+"sloc": 34454
+},
+"genai-prices": {
+"files": 12,
+"sloc": 24823
+},
+"cloudpathlib": {
+"files": 29,
+"sloc": 4478
+},
+"diff-cover": {
+"files": 43,
+"sloc": 9763
+},
+"mashumaro": {
+"files": 117,
+"sloc": 20808
+},
+"tblib": {
+"files": 14,
+"sloc": 1230
+},
+"adal": {
+"files": 21,
+"sloc": 3039
+},
+"pydantic-ai-slim": {
+"files": 390,
+"sloc": 149953
+},
+"pydantic-graph": {
+"files": 14,
+"sloc": 3662
+},
+"click-option-group": {
+"files": 8,
+"sloc": 1341
+},
+"pyrsistent": {
+"files": 37,
+"sloc": 6871
+},
+"rfc3986": {
+"files": 27,
+"sloc": 4070
+},
+"zope-event": {
+"files": 5,
+"sloc": 314
+},
+"azure-monitor-opentelemetry-exporter": {
+"files": 206,
+"sloc": 40131
+},
+"partd": {
+"files": 27,
+"sloc": 1687
+},
+"langfuse": {
+"files": 518,
+"sloc": 76088
+},
+"respx": {
+"files": 14,
+"sloc": 2281
+},
+"bidict": {
+"files": 11,
+"sloc": 1435
+},
+"catalogue": {
+"files": 6,
+"sloc": 924
+},
+"locket": {
+"files": 2,
+"sloc": 198
+},
+"eval-type-backport": {
+"files": 5,
+"sloc": 606
+},
+"sentence-transformers": {
+"files": 213,
+"sloc": 46207
+},
+"google-cloud-bigquery-storage": {
+"files": 124,
+"sloc": 48086
+},
+"ninja": {
+"files": 8,
+"sloc": 1220
+},
+"validators": {
+"files": 62,
+"sloc": 4922
+},
+"griffe": {
+"files": 7,
+"sloc": 1162
+},
+"dbt-core": {
+"files": 230,
+"sloc": 47720
+},
+"swebench": {
+"files": 88,
+"sloc": 12127
+},
+"inflect": {
+"files": 20,
+"sloc": 5839
+},
+"azure-mgmt-core": {
+"files": 27,
+"sloc": 3277
+},
+"soundfile": {
+"files": 9,
+"sloc": 2923
+},
+"vcrpy": {
+"files": 76,
+"sloc": 9966
+},
+"pytimeparse": {
+"files": 6,
+"sloc": 704
+},
+"pytest-metadata": {
+"files": 15,
+"sloc": 434
+},
+"boltons": {
+"files": 61,
+"sloc": 19536
+},
+"google-cloud-monitoring": {
+"files": 110,
+"sloc": 73130
+},
+"realtime": {
+"files": 17,
+"sloc": 1609
+},
+"postgrest": {
+"files": 14,
+"sloc": 2073
+},
+"storage3": {
+"files": 20,
+"sloc": 2441
+},
+"supabase": {
+"files": 12,
+"sloc": 1064
+},
+"retrying": {
+"files": 2,
+"sloc": 292
+},
+"strictyaml": {
+"files": 42,
+"sloc": 14831
+},
+"opentelemetry-instrumentation-aiohttp-client": {
+"files": 5,
+"sloc": 1936
+},
+"parsedatetime": {
+"files": 42,
+"sloc": 6251
+},
+"agent-client-protocol": {
+"files": 82,
+"sloc": 15295
+},
+"simple-websocket": {
+"files": 12,
+"sloc": 1884
+},
+"lupa": {
+"files": 6,
+"sloc": 3236
+},
+"python-engineio": {
+"files": 47,
+"sloc": 11809
+},
+"spacy": {
+"files": 871,
+"sloc": 122812
+},
+"python-socketio": {
+"files": 63,
+"sloc": 15307
+},
+"requirements-parser": {
+"files": 8,
+"sloc": 555
+},
+"aws-cdk-asset-awscli-v1": {
+"files": 2,
+"sloc": 76
+},
+"slowapi": {
+"files": 6,
+"sloc": 1124
+},
+"questionary": {
+"files": 19,
+"sloc": 2308
+},
+"docopt": {
+"files": 19,
+"sloc": 878
+},
+"murmurhash": {
+"files": 6,
+"sloc": 136
+},
+"mergedeep": {
+"files": 3,
+"sloc": 113
+},
+"thinc": {
+"files": 162,
+"sloc": 18361
+},
+"grimp": {
+"files": 23,
+"sloc": 1606
+},
+"pytest-django": {
+"files": 44,
+"sloc": 5804
+},
+"glom": {
+"files": 32,
+"sloc": 7547
+},
+"pyproj": {
+"files": 50,
+"sloc": 18412
+},
+"blis": {
+"files": 6,
+"sloc": 550
+},
+"face": {
+"files": 15,
+"sloc": 3778
+},
+"einops": {
+"files": 26,
+"sloc": 4694
+},
+"azure-storage-file-datalake": {
+"files": 116,
+"sloc": 39572
+},
+"srsly": {
+"files": 115,
+"sloc": 27338
+},
+"factory-boy": {
+"files": 61,
+"sloc": 8463
+},
+"mlflow": {
+"files": 1244,
+"sloc": 314881
+},
+"universal-pathlib": {
+"files": 73,
+"sloc": 23045
+},
+"preshed": {
+"files": 10,
+"sloc": 411
+},
+"python-http-client": {
+"files": 4,
+"sloc": 387
+},
+"elastic-transport": {
+"files": 49,
+"sloc": 8402
+},
+"cymem": {
+"files": 5,
+"sloc": 124
+},
+"requests-mock": {
+"files": 21,
+"sloc": 2957
+},
+"wasabi": {
+"files": 15,
+"sloc": 1581
+},
+"dacite": {
+"files": 14,
+"sloc": 870
+},
+"awscrt": {
+"files": 57,
+"sloc": 22267
+},
+"azure-storage-queue": {
+"files": 85,
+"sloc": 26686
+},
+"hvac": {
+"files": 167,
+"sloc": 38421
+},
+"py-spy": {
+"files": 15,
+"sloc": 569
+},
+"hyperlink": {
+"files": 15,
+"sloc": 4692
+},
+"pytest-env": {
+"files": 8,
+"sloc": 1190
+},
+"pybind11": {
+"files": 95,
+"sloc": 15955
+},
+"import-linter": {
+"files": 133,
+"sloc": 11933
+},
+"agate": {
+"files": 145,
+"sloc": 10819
+},
+"sendgrid": {
+"files": 83,
+"sloc": 5243
+},
+"simple-salesforce": {
+"files": 12,
+"sloc": 4487
+},
+"opentelemetry-instrumentation-redis": {
+"files": 7,
+"sloc": 2167
+},
+"supabase-auth": {
+"files": 23,
+"sloc": 4892
+},
+"supabase-functions": {
+"files": 8,
+"sloc": 441
+},
+"cached-property": {
+"files": 6,
+"sloc": 485
+},
+"streamlit": {
+"files": 381,
+"sloc": 102940
+},
+"pyiceberg": {
+"files": 200,
+"sloc": 192615
+},
+"python-utils": {
+"files": 34,
+"sloc": 6758
+},
+"confection": {
+"files": 27,
+"sloc": 4474
+},
+"twilio": {
+"files": 765,
+"sloc": 426243
+},
+"schema": {
+"files": 3,
+"sloc": 2635
+},
+"time-machine": {
+"files": 4,
+"sloc": 2020
+},
+"spacy-legacy": {
+"files": 25,
+"sloc": 1630
+},
+"ua-parser": {
+"files": 19,
+"sloc": 2760
+},
+"spacy-loggers": {
+"files": 16,
+"sloc": 1270
+},
+"imagesize": {
+"files": 9,
+"sloc": 2071
+},
+"cssselect": {
+"files": 7,
+"sloc": 4195
+},
+"pytest-httpx": {
+"files": 12,
+"sloc": 5251
+},
+"sqlalchemy-utils": {
+"files": 175,
+"sloc": 15886
+},
+"progressbar2": {
+"files": 136,
+"sloc": 19684
+},
+"py-partiql-parser": {
+"files": 17,
+"sloc": 1739
+},
+"great-expectations": {
+"files": 1033,
+"sloc": 235329
+},
+"socksio": {
+"files": 17,
+"sloc": 1401
+},
+"leather": {
+"files": 61,
+"sloc": 3102
+},
+"weasel": {
+"files": 39,
+"sloc": 2745
+},
+"django-cors-headers": {
+"files": 7,
+"sloc": 373
+},
+"datadog-api-client": {
+"files": 12231,
+"sloc": 656305
+},
+"grpcio-health-checking": {
+"files": 9,
+"sloc": 624
+},
+"texttable": {
+"files": 3,
+"sloc": 1016
+},
+"dbt-extractor": {
+"files": 1,
+"sloc": 10
+},
+"gql": {
+"files": 125,
+"sloc": 27090
+},
+"semgrep": {
+"files": 154,
+"sloc": 51538
+},
+"lightgbm": {
+"files": 9,
+"sloc": 10434
+},
+"pymdown-extensions": {
+"files": 90,
+"sloc": 66649
+},
+"yfinance": {
+"files": 54,
+"sloc": 15764
+},
+"google-pasta": {
+"files": 25,
+"sloc": 4431
+},
+"tifffile": {
+"files": 16,
+"sloc": 55044
+},
+"google-re2": {
+"files": 2,
+"sloc": 610
+},
+"sphinx": {
+"files": 775,
+"sloc": 125867
+},
+"id": {
+"files": 8,
+"sloc": 1128
+},
+"oracledb": {
+"files": 158,
+"sloc": 63271
+},
+"pydeck": {
+"files": 99,
+"sloc": 3845
+},
+"jupyter-builder": {
+"files": 25,
+"sloc": 4508
+},
+"pandas-gbq": {
+"files": 55,
+"sloc": 9499
+},
+"pydub": {
+"files": 13,
+"sloc": 3710
+},
+"accelerate": {
+"files": 115,
+"sloc": 40904
+},
+"jira": {
+"files": 14,
+"sloc": 7729
+},
+"readme-renderer": {
+"files": 13,
+"sloc": 682
+},
+"langchain-anthropic": {
+"files": 42,
+"sloc": 16855
+},
+"types-urllib3": {
+"files": 1,
+"sloc": 46
+},
+"emoji": {
+"files": 17,
+"sloc": 2726
+},
+"pybase64": {
+"files": 13,
+"sloc": 2183
+},
+"aws-requests-auth": {
+"files": 7,
+"sloc": 506
+},
+"fire": {
+"files": 46,
+"sloc": 8972
+},
+"flask-login": {
+"files": 12,
+"sloc": 2752
+},
+"opentelemetry-exporter-prometheus": {
+"files": 7,
+"sloc": 1661
+},
+"twine": {
+"files": 35,
+"sloc": 5736
+},
+"pillow-heif": {
+"files": 42,
+"sloc": 6800
+},
+"cron-descriptor": {
+"files": 23,
+"sloc": 2560
+},
+"maxminddb": {
+"files": 14,
+"sloc": 2774
+},
+"openapi-schema-validator": {
+"files": 14,
+"sloc": 2559
+},
+"fastspec": {
+"files": 5,
+"sloc": 880
+},
+"jsonconversion": {
+"files": 5,
+"sloc": 407
+},
+"oscrypto": {
+"files": 74,
+"sloc": 22827
+},
+"configargparse": {
+"files": 4,
+"sloc": 5749
+},
+"pbr": {
+"files": 62,
+"sloc": 8057
+},
+"mistralai": {
+"files": 1575,
+"sloc": 164292
+},
+"feedparser": {
+"files": 36,
+"sloc": 6090
+},
+"openapi-spec-validator": {
+"files": 36,
+"sloc": 3985
+},
+"alabaster": {
+"files": 3,
+"sloc": 150
+},
+"tensorboard": {
+"files": 261,
+"sloc": 46112
+},
+"nodejs-wheel-binaries": {
+"files": 5,
+"sloc": 296
+},
+"rich-click": {
+"files": 30,
+"sloc": 7305
+},
+"lxml-html-clean": {
+"files": 6,
+"sloc": 1425
+},
+"kafka-python": {
+"files": 267,
+"sloc": 39922
+},
+"daff": {
+"files": 5,
+"sloc": 20406
+},
+"pytesseract": {
+"files": 3,
+"sloc": 540
+},
+"fpdf2": {
+"files": 36,
+"sloc": 34212
+},
+"frozendict": {
+"files": 20,
+"sloc": 2592
+},
+"magika": {
+"files": 33,
+"sloc": 4792
+},
+"shortuuid": {
+"files": 5,
+"sloc": 358
+},
+"mammoth": {
+"files": 47,
+"sloc": 4199
+},
+"ua-parser-builtins": {
+"files": 4,
+"sloc": 3845
+},
+"sphinxcontrib-serializinghtml": {
+"files": 5,
+"sloc": 186
+},
+"pdf2image": {
+"files": 6,
+"sloc": 764
+},
+"py-cpuinfo": {
+"files": 49,
+"sloc": 11656
+},
+"pydot": {
+"files": 14,
+"sloc": 3482
+},
+"dbt-protos": {
+"files": 90,
+"sloc": 4312
+},
+"service-identity": {
+"files": 15,
+"sloc": 1981
+},
+"groq": {
+"files": 129,
+"sloc": 17282
+},
+"pydata-google-auth": {
+"files": 9,
+"sloc": 2536
+},
+"sphinxcontrib-htmlhelp": {
+"files": 6,
+"sloc": 404
+},
+"sphinxcontrib-applehelp": {
+"files": 4,
+"sloc": 269
+},
+"sphinxcontrib-qthelp": {
+"files": 5,
+"sloc": 340
+},
+"sphinxcontrib-devhelp": {
+"files": 4,
+"sloc": 142
+},
+"cobble": {
+"files": 3,
+"sloc": 195
+},
+"mysqlclient": {
+"files": 27,
+"sloc": 5230
+},
+"prek": {
+"files": 5,
+"sloc": 337
+},
+"jwcrypto": {
+"files": 12,
+"sloc": 8667
+},
+"torchvision": {
+"files": 185,
+"sloc": 50060
+},
+"maturin": {
+"files": 5,
+"sloc": 354
+},
+"azure-keyvault-keys": {
+"files": 122,
+"sloc": 29931
+},
+"sounddevice": {
+"files": 19,
+"sloc": 3975
+},
+"sphinxcontrib-jsmath": {
+"files": 5,
+"sloc": 140
+},
+"snowplow-tracker": {
+"files": 23,
+"sloc": 3202
+},
+"poetry-plugin-export": {
+"files": 19,
+"sloc": 5375
+},
+"google-cloud-spanner": {
+"files": 252,
+"sloc": 180128
+},
+"azure-servicebus": {
+"files": 232,
+"sloc": 65534
+},
+"papermill": {
+"files": 36,
+"sloc": 5638
+},
+"typer-slim": {
+"files": 1,
+"sloc": 34
+},
+"markitdown": {
+"files": 41,
+"sloc": 6424
+},
+"types-redis": {
+"files": 1,
+"sloc": 52
+},
+"opt-einsum": {
+"files": 28,
+"sloc": 5478
+},
+"natsort": {
+"files": 35,
+"sloc": 6437
+},
+"immutabledict": {
+"files": 4,
+"sloc": 492
+},
+"bitarray": {
+"files": 8,
+"sloc": 10297
+},
+"sshtunnel": {
+"files": 7,
+"sloc": 3491
+},
+"levenshtein": {
+"files": 9,
+"sloc": 777
+},
+"tld": {
+"files": 32,
+"sloc": 13488
+},
+"youtube-transcript-api": {
+"files": 15,
+"sloc": 2233
+},
+"multitasking": {
+"files": 2,
+"sloc": 440
+},
+"databricks-labs-blueprint": {
+"files": 18,
+"sloc": 3554
+},
+"watchtower": {
+"files": 4,
+"sloc": 808
+},
+"optuna": {
+"files": 337,
+"sloc": 53741
+},
+"google-cloud-speech": {
+"files": 92,
+"sloc": 91665
+},
+"swifter": {
+"files": 7,
+"sloc": 2041
+},
+"mlflow-tracing": {
+"files": 621,
+"sloc": 156379
+},
+"jsonpath-python": {
+"files": 11,
+"sloc": 1995
+},
+"tree-sitter-languages": {
+"files": 1,
+"sloc": 8
+},
+"pypdf2": {
+"files": 32,
+"sloc": 27604
+},
+"uv-build": {
+"files": 2,
+"sloc": 128
+},
+"gremlinpython": {
+"files": 28,
+"sloc": 6897
+},
+"genson": {
+"files": 24,
+"sloc": 1687
+},
+"rich-argparse": {
+"files": 18,
+"sloc": 2855
+},
+"firebase-admin": {
+"files": 57,
+"sloc": 25319
+},
+"msrestazure": {
+"files": 22,
+"sloc": 5217
+},
+"trino": {
+"files": 18,
+"sloc": 4475
+},
+"lockfile": {
+"files": 10,
+"sloc": 1157
+},
+"pywavelets": {
+"files": 82,
+"sloc": 12420
+},
+"vulture": {
+"files": 43,
+"sloc": 4637
+},
+"grpc-interceptor": {
+"files": 11,
+"sloc": 1274
+},
+"google-cloud-kms": {
+"files": 75,
+"sloc": 114195
+},
+"google-cloud-bigtable": {
+"files": 238,
+"sloc": 183313
+},
+"pyathena": {
+"files": 96,
+"sloc": 33622
+},
+"puremagic": {
+"files": 23,
+"sloc": 3446
+},
+"pytest-randomly": {
+"files": 1,
+"sloc": 232
+},
+"parse": {
+"files": 8,
+"sloc": 2034
+},
+"deptry": {
+"files": 138,
+"sloc": 6016
+},
+"google-cloud-tasks": {
+"files": 77,
+"sloc": 93683
+},
+"opentelemetry-distro": {
+"files": 4,
+"sloc": 55
+},
+"pfzy": {
+"files": 5,
+"sloc": 378
+},
+"ldap3": {
+"files": 161,
+"sloc": 36196
+},
+"blake3": {
+"files": 4,
+"sloc": 701
+},
+"pyspnego": {
+"files": 59,
+"sloc": 18866
+},
+"whitenoise": {
+"files": 20,
+"sloc": 1879
+},
+"langchain-classic": {
+"files": 1581,
+"sloc": 71419
+},
+"jsonpickle": {
+"files": 45,
+"sloc": 8740
+},
+"tox": {
+"files": 266,
+"sloc": 34652
+},
+"imageio-ffmpeg": {
+"files": 12,
+"sloc": 1786
+},
+"hatch-vcs": {
+"files": 14,
+"sloc": 588
+},
+"oss2": {
+"files": 154,
+"sloc": 34846
+},
+"ratelimit": {
+"files": 4,
+"sloc": 163
+},
+"inquirerpy": {
+"files": 30,
+"sloc": 4941
+},
+"ansicolors": {
+"files": 7,
+"sloc": 524
+},
+"dunamai": {
+"files": 7,
+"sloc": 4078
+},
+"wandb": {
+"files": 572,
+"sloc": 93443
+},
+"dask-expr": {
+"files": 2,
+"sloc": 10
+},
+"opentelemetry-semantic-conventions-ai": {
+"files": 9,
+"sloc": 684
+},
+"ipdb": {
+"files": 9,
+"sloc": 841
+},
+"opentelemetry-resourcedetector-gcp": {
+"files": 16,
+"sloc": 1167
+},
+"ftfy": {
+"files": 17,
+"sloc": 3202
+},
+"h3": {
+"files": 32,
+"sloc": 3713
+},
+"pycares": {
+"files": 17,
+"sloc": 3721
+},
+"basedpyright": {
+"files": 1440,
+"sloc": 52678
+},
+"aiodns": {
+"files": 5,
+"sloc": 2433
+},
+"aws-xray-sdk": {
+"files": 105,
+"sloc": 5375
+},
+"django-filter": {
+"files": 39,
+"sloc": 8975
+},
+"aws-lambda-powertools": {
+"files": 336,
+"sloc": 41254
+},
+"datamodel-code-generator": {
+"files": 8220,
+"sloc": 526807
+},
+"pytest-html": {
+"files": 17,
+"sloc": 3153
+},
+"jpype1": {
+"files": 134,
+"sloc": 23514
+},
+"incremental": {
+"files": 18,
+"sloc": 2718
+},
+"nvidia-ml-py": {
+"files": 3,
+"sloc": 7176
+},
+"pathlib-abc": {
+"files": 17,
+"sloc": 3115
+},
+"jsonlines": {
+"files": 5,
+"sloc": 886
+},
+"apache-airflow-providers-common-sql": {
+"files": 74,
+"sloc": 12939
+},
+"types-pyopenssl": {
+"files": 1,
+"sloc": 52
+},
+"pywin32": {
+"files": 453,
+"sloc": 102979
+},
+"resolvelib": {
+"files": 12,
+"sloc": 1422
+},
+"langcodes": {
+"files": 15,
+"sloc": 7409
+},
+"makefun": {
+"files": 25,
+"sloc": 3596
+},
+"google-ads": {
+"files": 7006,
+"sloc": 1579567
+},
+"cchardet": {
+"files": 14,
+"sloc": 1008
+},
+"skops": {
+"files": 64,
+"sloc": 13768
+},
+"azure-cosmos": {
+"files": 373,
+"sloc": 120700
+},
+"twisted": {
+"files": 1101,
+"sloc": 324142
+},
+"langchain-google-genai": {
+"files": 36,
+"sloc": 21270
+},
+"huey": {
+"files": 78,
+"sloc": 11827
+},
+"html2text": {
+"files": 12,
+"sloc": 1904
+},
+"geopandas": {
+"files": 74,
+"sloc": 40477
+},
+"opentelemetry-instrumentation-grpc": {
+"files": 28,
+"sloc": 5373
+}
+}

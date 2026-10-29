@@ -1,0 +1,2 @@
+django: files=703 with_smell=445 smells_on_files=3652 total_findings=3838 rho=0.676 (p=3.3e-95) partial_rho_given_sloc=0.182 (p=1.2e-06) worst10_overlap=8
+httpx: files=21 with_smell=18 smells_on_files=175 total_findings=184 rho=0.599 (p=0.0042) partial_rho_given_sloc=-0.089 (p=0.7) worst10_overlap=7

@@ -1,0 +1,13 @@
+{
+  "title": "PyMetricor: a deterministic composite quality score for Python",
+  "upload_type": "software",
+  "description": "PyMetricor combines 21 file-level metrics of readability, efficiency, maintainability and security into one 0-100 score. Its security metrics come from a schema-driven abstract interpreter. This release (1.2.0) is the version evaluated in the accompanying paper; the evaluation/ folder holds the scripts and derived results.",
+  "creators": [
+    {"name": "Goel, Sujal"},
+    {"name": "Lalith, Pecheti Charan"},
+    {"name": "Kakkar, Misha"},
+    {"name": "Mehrotra, Deepti"}
+  ],
+  "license": "MIT",
+  "keywords": ["static analysis", "Python", "software quality", "taint analysis"]
+}

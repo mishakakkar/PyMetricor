@@ -1,0 +1,27 @@
+{
+ "common_base_packages": 196,
+ "pyexamine": {
+  "packages_run": 200,
+  "completed": 200,
+  "timeouts": [],
+  "failed": [],
+  "overlap_with_common": 196,
+  "speed_on_overlap": {
+   "pyexamine": {
+    "pooled_cpu_s_per_kloc": 0.305,
+    "median_cpu_s_per_kloc": 0.54,
+    "median_wall_s": 2.94,
+    "median_rss_mb": 81.0,
+    "max_rss_mb": 785.5
+   },
+   "pymetricor": {
+    "pooled_cpu_s_per_kloc": 0.282,
+    "median_cpu_s_per_kloc": 0.617,
+    "median_wall_s": 3.7,
+    "median_rss_mb": 80.2,
+    "max_rss_mb": 449.0
+   }
+  },
+  "file_errors": 1230
+ }
+}

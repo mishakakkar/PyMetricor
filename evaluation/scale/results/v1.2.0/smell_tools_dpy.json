@@ -1,0 +1,30 @@
+{
+ "common_base_packages": 196,
+ "dpy": {
+  "packages_run": 200,
+  "completed": 197,
+  "timeouts": [],
+  "failed": [
+   "av",
+   "py",
+   "pymysql"
+  ],
+  "overlap_with_common": 193,
+  "speed_on_overlap": {
+   "dpy": {
+    "pooled_cpu_s_per_kloc": 0.243,
+    "median_cpu_s_per_kloc": 0.384,
+    "median_wall_s": 1.8,
+    "median_rss_mb": 103.1,
+    "max_rss_mb": 695.9
+   },
+   "pymetricor": {
+    "pooled_cpu_s_per_kloc": 0.281,
+    "median_cpu_s_per_kloc": 0.627,
+    "median_wall_s": 3.7,
+    "median_rss_mb": 80.1,
+    "max_rss_mb": 449.0
+   }
+  }
+ }
+}
