@@ -15,7 +15,7 @@ so larger and more complex files contribute proportionally more than trivial one
 Requires Python 3.12+ (the code uses `typing.override`)
 
 ```bash
-git clone https://github.com/Altered-commits/PyMetricor
+git clone https://github.com/mishakakkar/PyMetricor
 cd PyMetricor
 pip install -r requirements.txt
 ```

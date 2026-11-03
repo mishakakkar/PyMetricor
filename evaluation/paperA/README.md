@@ -37,7 +37,7 @@ Datasets, cloned by the scripts:
 ## Setup
 
 ```bash
-git clone https://github.com/Altered-commits/PyMetricor && cd PyMetricor && git checkout v1.7.0
+git clone https://github.com/mishakakkar/PyMetricor && cd PyMetricor && git checkout v1.7.0
 cd evaluation/paperA
 # optional: export PM_WORK=/big/disk/pm-work  (defaults to ./work)
 bash setup.sh

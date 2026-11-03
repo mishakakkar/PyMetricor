@@ -37,7 +37,7 @@ SRC, VENVS, RESULTS = WORK / "src", WORK / "venvs", HERE / "results"
 REPOS = {
     # Default ref = the latest PyMetricor commit as of 2026-10-26; set to the exact
     # commit the students ran if it differs (check their shell history / dates).
-    "pymetricor": {"url": "https://github.com/Altered-commits/PyMetricor", "ref": "91e6867"},
+    "pymetricor": {"url": "https://github.com/mishakakkar/PyMetricor", "ref": "91e6867"},
     # The paper says "Django 4.2" without a patch release; 4.2 = the 4.2.0 tag.
     "django":     {"url": "https://github.com/django/django",            "ref": "4.2"},
     # What the paper's numbers actually match: 703 files and the eval at

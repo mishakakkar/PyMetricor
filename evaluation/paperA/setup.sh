@@ -36,7 +36,7 @@ git -C data/pysastbench checkout -q 3ad04b7
 
 # PyMetricor 1.7.0
 if [ ! -d "$PM_DIR" ]; then
-  git clone -q https://github.com/Altered-commits/PyMetricor "$PM_DIR" && git -C "$PM_DIR" checkout -q v1.7.0
+  git clone -q https://github.com/mishakakkar/PyMetricor "$PM_DIR" && git -C "$PM_DIR" checkout -q v1.7.0
 fi
 # The validator ablation uses a copy of 1.7.0 with the validator name patterns removed (data/pm17_noval.patch)
 rm -rf pm17_noval && cp -r "$PM_DIR" pm17_noval && patch -s -p0 -d pm17_noval < "$PM_EVAL/data/pm17_noval.patch"
