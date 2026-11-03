@@ -1,0 +1,12 @@
+--- schema.yml
++++ schema.yml
+@@ -178,8 +178,7 @@
+ # ─────────────────────────────────────────────────────────────────────────────
+ validators:
+   validation_helpers:
+-    calls: ["validate*", "verify_*", "ensure_*safe*", "ensure_*valid*", "check_*safe*", "check_*valid*",
+-            "assert_*safe*", "assert_*valid*", "raise_if_*", "reject_*", "sanitize*", "sanitise*", "safe_join"]
++    calls: ["__no_validator_pattern__"]
+     effect:
+       remove: [EXTERNAL_ORIGIN, DYNAMIC]
+       add: [SANITIZED]

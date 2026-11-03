@@ -22,3 +22,7 @@ venv.bak/
 .vscode/
 # Evaluation tool environments and scratch output
 .eval-work/
+
+# evaluation/paperA working data and outputs
+evaluation/paperA/work/
+evaluation/paperA/results/

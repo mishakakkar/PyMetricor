@@ -13,6 +13,7 @@ Open `dashboard/index.html` in a browser for a one-page summary.
 | `scale/` | RQ5 speed, robustness and weight sensitivity on the top 950 PyPI packages | `fetch.py`, `run.py`, `analyse.py` | `results/tables.md` and CSVs |
 | `calibration/` | 1.2.0 threshold calibration and held-out saturation | `calibrate.py` (split, grid, report), `sat_heldout.py`, `secbench.py` | `split.json`, `grid_report.json` |
 | `dashboard/` | Summary of all five (1.1.0) | `index.html` | `screenshots/` |
+| `paperA/` | Security paper (1.7.0): synthetic benchmarks, PyVul with repository context (path credit, PyFlow, validator ablation and mutation set), malware with benign control | `setup.sh`, `run/rq1_synthetic.sh`, `run/rq2_pyvul.sh`, `run/rq2_validator_mutation.sh`, `run/rq3_malware.sh` (see its README) | `expected/` |
 
 ## Setup
 

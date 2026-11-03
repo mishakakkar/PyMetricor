@@ -1,0 +1,199 @@
+[
+ {
+  "case": "pv0002_static",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "rdiffweb/controller/dispatch.py",
+    "start": 99,
+    "end": 127,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0010__sanitize",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "openapi_python_client/utils.py",
+    "start": 6,
+    "end": 7,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0013_deserialize_item_raw",
+  "reason": "function not found",
+  "spans": {}
+ },
+ {
+  "case": "pv0014_deserialize_raw",
+  "reason": "function not found",
+  "spans": {}
+ },
+ {
+  "case": "pv0015_deserialize_raw",
+  "reason": "function not found",
+  "spans": {}
+ },
+ {
+  "case": "pv0016__test_setup_modules",
+  "reason": "function not found",
+  "spans": {}
+ },
+ {
+  "case": "pv0017__test_setup_settings",
+  "reason": "function not found",
+  "spans": {}
+ },
+ {
+  "case": "pv0018_local_get_cobbler_xmlrpc_url",
+  "reason": "function not found",
+  "spans": {}
+ },
+ {
+  "case": "pv0019_local_get_cobbler_api_url",
+  "reason": "function not found",
+  "spans": {}
+ },
+ {
+  "case": "pv0038__get_obj_abosolute_path",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "opendiamond/dataretriever/yfcc100m_mysql_store.py",
+    "start": 136,
+    "end": 137,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0057_sanitized_join",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "xhu.py",
+    "start": 42,
+    "end": 46,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0060_sendfile",
+  "reason": "fatal: remote error: upload-pack: not our ref f870c52398a55b9b5189932dd8caa24efb4bc1e1\n"
+ },
+ {
+  "case": "pv0061_sendfile",
+  "reason": "fatal: remote error: upload-pack: not our ref f870c52398a55b9b5189932dd8caa24efb4bc1e1\n"
+ },
+ {
+  "case": "pv0065__from_pickled_value",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "loguru/_recattrs.py",
+    "start": 75,
+    "end": 81,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0070_calc_handleMatch",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "plugins/Math/plugin.py",
+    "start": 200,
+    "end": 219,
+    "match": 0.966
+   }
+  }
+ },
+ {
+  "case": "pv0074_convert_shape_compare_reduce_compare",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "python/paddle/jit/dy2static/convert_operators.py",
+    "start": 725,
+    "end": 737,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0075_convert_shape_compare",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "python/paddle/jit/dy2static/convert_operators.py",
+    "start": 696,
+    "end": 764,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0087_custom_guarded_import",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "src/fides/api/service/connectors/saas/connector_registry_service.py",
+    "start": 502,
+    "end": 526,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0090_register_custom_functions",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "src/fides/api/service/connectors/saas/connector_registry_service.py",
+    "start": 452,
+    "end": 489,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0143__pkcs1_decode",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "lib/Crypto/Cipher/PKCS1_v1_5.py",
+    "start": 42,
+    "end": 52,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0145_MD5",
+  "reason": "function not found",
+  "spans": {
+   "vuln": {
+    "path": "enrocrypt/hashing.py",
+    "start": 69,
+    "end": 72,
+    "match": 1.0
+   }
+  }
+ },
+ {
+  "case": "pv0178_include_is_allowed",
+  "reason": "function not found",
+  "spans": {}
+ },
+ {
+  "case": "pv0185__parse_returned_data",
+  "reason": "function not found",
+  "spans": {}
+ }
+]

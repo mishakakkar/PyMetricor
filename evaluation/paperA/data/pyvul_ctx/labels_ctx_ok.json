@@ -1,0 +1,3242 @@
+[
+ {
+  "case": "pv0001_trigger",
+  "cwe": 22,
+  "repo": "apache/airflow",
+  "commit": "05bd90f563649f2e9c8f0c85cf5838315a665a02",
+  "parent": "2811ba710991d71466afa21c500ee55aeda5d8a1",
+  "tree": "05bd90f56364",
+  "vuln": {
+   "path": "airflow/www/views.py",
+   "start": 1976,
+   "end": 2174,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "airflow/www/views.py",
+   "start": 1976,
+   "end": 2188,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0004__init_",
+  "cwe": 95,
+  "repo": "openapi-generators/openapi-python-client",
+  "commit": "f7a56aae32cba823a77a84a1f10400799b19c19a",
+  "parent": "3e7dfae5d0b3685abf1ede1bc6c086a116ac4746",
+  "tree": "f7a56aae32cb",
+  "vuln": {
+   "path": "openapi_python_client/__init__.py",
+   "start": 90,
+   "end": 102,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "openapi_python_client/__init__.py",
+   "start": 90,
+   "end": 104,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0005_from_data",
+  "cwe": 95,
+  "repo": "openapi-generators/openapi-python-client",
+  "commit": "f7a56aae32cba823a77a84a1f10400799b19c19a",
+  "parent": "3e7dfae5d0b3685abf1ede1bc6c086a116ac4746",
+  "tree": "f7a56aae32cb",
+  "vuln": {
+   "path": "openapi_python_client/parser/openapi.py",
+   "start": 176,
+   "end": 199,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "openapi_python_client/parser/openapi.py",
+   "start": 177,
+   "end": 200,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0006_property_from_data",
+  "cwe": 95,
+  "repo": "openapi-generators/openapi-python-client",
+  "commit": "f7a56aae32cba823a77a84a1f10400799b19c19a",
+  "parent": "3e7dfae5d0b3685abf1ede1bc6c086a116ac4746",
+  "tree": "f7a56aae32cb",
+  "vuln": {
+   "path": "openapi_python_client/parser/properties.py",
+   "start": 384,
+   "end": 425,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "openapi_python_client/parser/properties.py",
+   "start": 494,
+   "end": 500,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0007_values_from_list",
+  "cwe": 95,
+  "repo": "openapi-generators/openapi-python-client",
+  "commit": "f7a56aae32cba823a77a84a1f10400799b19c19a",
+  "parent": "3e7dfae5d0b3685abf1ede1bc6c086a116ac4746",
+  "tree": "f7a56aae32cb",
+  "vuln": {
+   "path": "openapi_python_client/parser/properties.py",
+   "start": 290,
+   "end": 303,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "openapi_python_client/parser/properties.py",
+   "start": 339,
+   "end": 353,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0008__post_init_",
+  "cwe": 95,
+  "repo": "openapi-generators/openapi-python-client",
+  "commit": "f7a56aae32cba823a77a84a1f10400799b19c19a",
+  "parent": "3e7dfae5d0b3685abf1ede1bc6c086a116ac4746",
+  "tree": "f7a56aae32cb",
+  "vuln": {
+   "path": "openapi_python_client/parser/properties.py",
+   "start": 77,
+   "end": 80,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "openapi_python_client/parser/properties.py",
+   "start": 37,
+   "end": 40,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0009_snake_case",
+  "cwe": 95,
+  "repo": "openapi-generators/openapi-python-client",
+  "commit": "f7a56aae32cba823a77a84a1f10400799b19c19a",
+  "parent": "3e7dfae5d0b3685abf1ede1bc6c086a116ac4746",
+  "tree": "f7a56aae32cb",
+  "vuln": {
+   "path": "openapi_python_client/utils.py",
+   "start": 16,
+   "end": 17,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "openapi_python_client/utils.py",
+   "start": 23,
+   "end": 24,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0011_pascal_case",
+  "cwe": 95,
+  "repo": "openapi-generators/openapi-python-client",
+  "commit": "f7a56aae32cba823a77a84a1f10400799b19c19a",
+  "parent": "3e7dfae5d0b3685abf1ede1bc6c086a116ac4746",
+  "tree": "f7a56aae32cb",
+  "vuln": {
+   "path": "openapi_python_client/utils.py",
+   "start": 20,
+   "end": 21,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "openapi_python_client/utils.py",
+   "start": 27,
+   "end": 28,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0012_set_mgmt_parameters",
+  "cwe": 95,
+  "repo": "cobbler/cobbler",
+  "commit": "1b4f9ecf051422eb8512794701900f6199651442",
+  "parent": "08de569c29333e7d45f9f58d83304486b4a63e78",
+  "tree": "1b4f9ecf0514",
+  "vuln": {
+   "path": "cobbler/item.py",
+   "start": 239,
+   "end": 252,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "cobbler/item.py",
+   "start": 239,
+   "end": 252,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0020_application",
+  "cwe": 95,
+  "repo": "cobbler/cobbler",
+  "commit": "1b4f9ecf051422eb8512794701900f6199651442",
+  "parent": "08de569c29333e7d45f9f58d83304486b4a63e78",
+  "tree": "1b4f9ecf0514",
+  "vuln": {
+   "path": "scripts/services.py",
+   "start": 28,
+   "end": 100,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "scripts/services.py",
+   "start": 28,
+   "end": 100,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0021__handle",
+  "cwe": 22,
+  "repo": "aio-libs/aiohttp",
+  "commit": "1c335944d6a8b1298baf179b7c0b3069f10c514b",
+  "parent": "33ccdfb0a12690af5bb49bda2319ec0907fa7827",
+  "tree": "1c335944d6a8",
+  "vuln": {
+   "path": "aiohttp/web_urldispatcher.py",
+   "start": 634,
+   "end": 670,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "aiohttp/web_urldispatcher.py",
+   "start": 639,
+   "end": 680,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0022_url_for",
+  "cwe": 22,
+  "repo": "aio-libs/aiohttp",
+  "commit": "1c335944d6a8b1298baf179b7c0b3069f10c514b",
+  "parent": "33ccdfb0a12690af5bb49bda2319ec0907fa7827",
+  "tree": "1c335944d6a8",
+  "vuln": {
+   "path": "aiohttp/web_urldispatcher.py",
+   "start": 558,
+   "end": 592,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "aiohttp/web_urldispatcher.py",
+   "start": 558,
+   "end": 597,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0023__secure_path",
+  "cwe": 22,
+  "repo": "Pylons/pyramid",
+  "commit": "347d7750da6f45c7436dd0c31468885cc9343c85",
+  "parent": "9cd83a205057d2c4ae06571f369852feac567c49",
+  "tree": "347d7750da6f",
+  "vuln": {
+   "path": "src/pyramid/static.py",
+   "start": 276,
+   "end": 285,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/pyramid/static.py",
+   "start": 276,
+   "end": 285,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0024_handle_get",
+  "cwe": 22,
+  "repo": "9001/copyparty",
+  "commit": "043e3c7dd683113e2b1c15cacb9c8e68f76513ff",
+  "parent": "8f59afb1593a75b8ce8c91ceee304097a07aea6e",
+  "tree": "043e3c7dd683",
+  "vuln": {
+   "path": "copyparty/httpcli.py",
+   "start": 751,
+   "end": 864,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "copyparty/httpcli.py",
+   "start": 752,
+   "end": 872,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0025_lookup_path",
+  "cwe": 22,
+  "repo": "encode/starlette",
+  "commit": "1797de464124b090f10cf570441e8292936d63e3",
+  "parent": "24c1fac62a80bb153c6548145334fc643991e35a",
+  "tree": "1797de464124",
+  "vuln": {
+   "path": "starlette/staticfiles.py",
+   "start": 162,
+   "end": 180,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "starlette/staticfiles.py",
+   "start": 162,
+   "end": 180,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0026_get_artifact_handler",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "ac4b697bb0bb8a331944dca63f4235b4bf602ab8",
+  "parent": "d1c7621940fabb7fd3895699f5d16d0799f5d121",
+  "tree": "ac4b697bb0bb",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 528,
+   "end": 546,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 548,
+   "end": 568,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0027__list_artifacts",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "ac4b697bb0bb8a331944dca63f4235b4bf602ab8",
+  "parent": "d1c7621940fabb7fd3895699f5d16d0799f5d121",
+  "tree": "ac4b697bb0bb",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 887,
+   "end": 916,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 909,
+   "end": 939,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0028_get_model_version_artifact_handler",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "ac4b697bb0bb8a331944dca63f4235b4bf602ab8",
+  "parent": "d1c7621940fabb7fd3895699f5d16d0799f5d121",
+  "tree": "ac4b697bb0bb",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1269,
+   "end": 1288,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1292,
+   "end": 1312,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0029_dump_content",
+  "cwe": 22,
+  "repo": "pretalx/pretalx",
+  "commit": "60722c43cf975f319e94102e6bff320723776890",
+  "parent": "4732e8f5592eeeb3c75233a783985158e3dd12bb",
+  "tree": "60722c43cf97",
+  "vuln": {
+   "path": "src/pretalx/agenda/management/commands/export_schedule_html.py",
+   "start": 112,
+   "end": 123,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/pretalx/agenda/management/commands/export_schedule_html.py",
+   "start": 112,
+   "end": 125,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0030_get_mediastatic_content",
+  "cwe": 22,
+  "repo": "pretalx/pretalx",
+  "commit": "60722c43cf975f319e94102e6bff320723776890",
+  "parent": "4732e8f5592eeeb3c75233a783985158e3dd12bb",
+  "tree": "60722c43cf97",
+  "vuln": {
+   "path": "src/pretalx/agenda/management/commands/export_schedule_html.py",
+   "start": 126,
+   "end": 135,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/pretalx/agenda/management/commands/export_schedule_html.py",
+   "start": 128,
+   "end": 145,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0031_put",
+  "cwe": 22,
+  "repo": "mindsdb/mindsdb",
+  "commit": "4419b0f0019c000db390b54d8b9d06e1d3670039",
+  "parent": "e83cdc52f5ec7cd7def1e20e8973931f9cc98f60",
+  "tree": "4419b0f0019c",
+  "vuln": {
+   "path": "mindsdb/api/http/namespaces/file.py",
+   "start": 30,
+   "end": 153,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mindsdb/api/http/namespaces/file.py",
+   "start": 30,
+   "end": 153,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0032_download_compressed",
+  "cwe": 22,
+  "repo": "DataDog/guarddog",
+  "commit": "37c7d0767ba28f4df46117d478f97652594c491c",
+  "parent": "8e814deb3ae6457ea1a4f7b0d3a0e64db0734f13",
+  "tree": "37c7d0767ba2",
+  "vuln": {
+   "path": "guarddog/scanners/package_scanner.py",
+   "start": 149,
+   "end": 164,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "guarddog/scanners/package_scanner.py",
+   "start": 148,
+   "end": 166,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0033_get",
+  "cwe": 22,
+  "repo": "streamlit/streamlit",
+  "commit": "80d9979d5f4a00217743d607078a1d867fad8acf",
+  "parent": "4a04eefe248b9af28ba5b563e54d665f68e49116",
+  "tree": "80d9979d5f4a",
+  "vuln": {
+   "path": "lib/streamlit/components/v1/components.py",
+   "start": 310,
+   "end": 336,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "lib/streamlit/components/v1/components.py",
+   "start": 310,
+   "end": 344,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0034_job_browse",
+  "cwe": 22,
+  "repo": "ganga-devs/ganga",
+  "commit": "730e7aba192407d35eb37dd7938d49071124be8c",
+  "parent": "0c0f9e33b36ee7ead0855f1464f8d4efad26bdbc",
+  "tree": "730e7aba1924",
+  "vuln": {
+   "path": "ganga/GangaGUI/gui/routes.py",
+   "start": 639,
+   "end": 689,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "ganga/GangaGUI/gui/routes.py",
+   "start": 639,
+   "end": 689,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0035__get_index_absolute_path",
+  "cwe": 22,
+  "repo": "cmusatyalab/opendiamond",
+  "commit": "398049c187ee644beabab44d6fece82251c1ea56",
+  "parent": "d2f20ffff793f88335f2c0244679d7193295abe2",
+  "tree": "398049c187ee",
+  "vuln": {
+   "path": "opendiamond/dataretriever/video_store.py",
+   "start": 128,
+   "end": 129,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "opendiamond/dataretriever/video_store.py",
+   "start": 129,
+   "end": 130,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0036__get_obj_absolute_path",
+  "cwe": 22,
+  "repo": "cmusatyalab/opendiamond",
+  "commit": "398049c187ee644beabab44d6fece82251c1ea56",
+  "parent": "d2f20ffff793f88335f2c0244679d7193295abe2",
+  "tree": "398049c187ee",
+  "vuln": {
+   "path": "opendiamond/dataretriever/video_store.py",
+   "start": 124,
+   "end": 125,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "opendiamond/dataretriever/video_store.py",
+   "start": 125,
+   "end": 126,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0037__get_object_element",
+  "cwe": 22,
+  "repo": "cmusatyalab/opendiamond",
+  "commit": "398049c187ee644beabab44d6fece82251c1ea56",
+  "parent": "d2f20ffff793f88335f2c0244679d7193295abe2",
+  "tree": "398049c187ee",
+  "vuln": {
+   "path": "opendiamond/dataretriever/yfcc100m_mysql_store.py",
+   "start": 140,
+   "end": 173,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "opendiamond/dataretriever/yfcc100m_mysql_store.py",
+   "start": 141,
+   "end": 174,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0039_get_object_src_http",
+  "cwe": 22,
+  "repo": "cmusatyalab/opendiamond",
+  "commit": "398049c187ee644beabab44d6fece82251c1ea56",
+  "parent": "d2f20ffff793f88335f2c0244679d7193295abe2",
+  "tree": "398049c187ee",
+  "vuln": {
+   "path": "opendiamond/dataretriever/yfcc100m_mysql_store.py",
+   "start": 126,
+   "end": 133,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "opendiamond/dataretriever/yfcc100m_mysql_store.py",
+   "start": 127,
+   "end": 134,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0040_file",
+  "cwe": 22,
+  "repo": "gradio-app/gradio",
+  "commit": "41bd3645bdb616e1248b2167ca83636a2653f781",
+  "parent": "0b2c4901a63b2e5a7d7b3964d27b8f82d6d330e1",
+  "tree": "41bd3645bdb6",
+  "vuln": {
+   "path": "gradio/networking.py",
+   "start": 379,
+   "end": 388,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "gradio/networking.py",
+   "start": 379,
+   "end": 387,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0041_save",
+  "cwe": 22,
+  "repo": "django/django",
+  "commit": "4cb35b384ceef52123fc66411a73c36a706825e1",
+  "parent": "c9f648ccfac5ab90fb2829a66da4f77e68c7f93a",
+  "tree": "4cb35b384cee",
+  "vuln": {
+   "path": "django/core/files/storage.py",
+   "start": 40,
+   "end": 54,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/core/files/storage.py",
+   "start": 40,
+   "end": 57,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0042_generate_filename",
+  "cwe": 22,
+  "repo": "django/django",
+  "commit": "4cb35b384ceef52123fc66411a73c36a706825e1",
+  "parent": "c9f648ccfac5ab90fb2829a66da4f77e68c7f93a",
+  "tree": "4cb35b384cee",
+  "vuln": {
+   "path": "django/core/files/storage.py",
+   "start": 99,
+   "end": 108,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/core/files/storage.py",
+   "start": 103,
+   "end": 113,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0043__init_",
+  "cwe": 78,
+  "repo": "tabatkins/bikeshed",
+  "commit": "b2f668fca204260b1cad28d5078e93471cb6b2dd",
+  "parent": "2010cf3f8757d3719e8a8cfcaa99bd8628606ce3",
+  "tree": "b2f668fca204",
+  "vuln": {
+   "path": "bikeshed/Spec.py",
+   "start": 40,
+   "end": 83,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "bikeshed/Spec.py",
+   "start": 40,
+   "end": 83,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0044_retrieveBoilerplateFile",
+  "cwe": 78,
+  "repo": "tabatkins/bikeshed",
+  "commit": "b2f668fca204260b1cad28d5078e93471cb6b2dd",
+  "parent": "2010cf3f8757d3719e8a8cfcaa99bd8628606ce3",
+  "tree": "b2f668fca204",
+  "vuln": {
+   "path": "bikeshed/config/retrieve.py",
+   "start": 66,
+   "end": 131,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "bikeshed/config/retrieve.py",
+   "start": 66,
+   "end": 131,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0045_load",
+  "cwe": 78,
+  "repo": "tabatkins/bikeshed",
+  "commit": "b2f668fca204260b1cad28d5078e93471cb6b2dd",
+  "parent": "2010cf3f8757d3719e8a8cfcaa99bd8628606ce3",
+  "tree": "b2f668fca204",
+  "vuln": {
+   "path": "bikeshed/extensions.py",
+   "start": 6,
+   "end": 8,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "bikeshed/extensions.py",
+   "start": 7,
+   "end": 9,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0046_processTags",
+  "cwe": 78,
+  "repo": "tabatkins/bikeshed",
+  "commit": "b2f668fca204260b1cad28d5078e93471cb6b2dd",
+  "parent": "2010cf3f8757d3719e8a8cfcaa99bd8628606ce3",
+  "tree": "b2f668fca204",
+  "vuln": {
+   "path": "bikeshed/inlineTags/__init__.py",
+   "start": 7,
+   "end": 43,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "bikeshed/inlineTags/__init__.py",
+   "start": 8,
+   "end": 47,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0047_boboAwareZopeTraverse",
+  "cwe": 22,
+  "repo": "zopefoundation/Zope",
+  "commit": "1f8456bf1f908ea46012537d52bd7e752a532c91",
+  "parent": "1746d5affee450a6b95262ce217fd80328e4c62c",
+  "tree": "1f8456bf1f90",
+  "vuln": {
+   "path": "src/Products/PageTemplates/Expressions.py",
+   "start": 64,
+   "end": 82,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/Products/PageTemplates/Expressions.py",
+   "start": 65,
+   "end": 91,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0048_traverse",
+  "cwe": 22,
+  "repo": "zopefoundation/Zope",
+  "commit": "1f8456bf1f908ea46012537d52bd7e752a532c91",
+  "parent": "1746d5affee450a6b95262ce217fd80328e4c62c",
+  "tree": "1f8456bf1f90",
+  "vuln": {
+   "path": "src/Products/PageTemplates/expression.py",
+   "start": 56,
+   "end": 70,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/Products/PageTemplates/expression.py",
+   "start": 57,
+   "end": 79,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0049_get_context_data",
+  "cwe": 22,
+  "repo": "django/django",
+  "commit": "053cc9534d174dc89daba36724ed2dcb36755b90",
+  "parent": "6229d8794ff7d3f471e29811857d72e67f24b608",
+  "tree": "053cc9534d17",
+  "vuln": {
+   "path": "django/contrib/admindocs/views.py",
+   "start": 320,
+   "end": 347,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/contrib/admindocs/views.py",
+   "start": 321,
+   "end": 348,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0050_get_context_data",
+  "cwe": 22,
+  "repo": "django/django",
+  "commit": "20c67a0693c4ede2b09af02574823485e82e4c8f",
+  "parent": "aa8781c0a671610d5327d0a14d45df3b1f29640d",
+  "tree": "20c67a0693c4",
+  "vuln": {
+   "path": "django/contrib/admindocs/views.py",
+   "start": 321,
+   "end": 347,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/contrib/admindocs/views.py",
+   "start": 322,
+   "end": 348,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0051_make_after_request_function",
+  "cwe": 22,
+  "repo": "corydolphin/flask-cors",
+  "commit": "67c4b2cc98ae87cf1fa7df4f97fd81b40c79b895",
+  "parent": "5c6e05e996f10be1df1f2ad178560e54a2f82f1b",
+  "tree": "67c4b2cc98ae",
+  "vuln": {
+   "path": "flask_cors/extension.py",
+   "start": 170,
+   "end": 186,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "flask_cors/extension.py",
+   "start": 174,
+   "end": 190,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0052_make_after_request_function_cors_after_r",
+  "cwe": 22,
+  "repo": "corydolphin/flask-cors",
+  "commit": "67c4b2cc98ae87cf1fa7df4f97fd81b40c79b895",
+  "parent": "5c6e05e996f10be1df1f2ad178560e54a2f82f1b",
+  "tree": "67c4b2cc98ae",
+  "vuln": {
+   "path": "flask_cors/extension.py",
+   "start": 171,
+   "end": 185,
+   "match": 0.98
+  },
+  "safe": {
+   "path": "flask_cors/extension.py",
+   "start": 175,
+   "end": 189,
+   "match": 0.981
+  }
+ },
+ {
+  "case": "pv0053__extract_tar_file",
+  "cwe": 22,
+  "repo": "ansible/ansible",
+  "commit": "b2551bb6943eec078066aa3a923e0bb3ed85abe8",
+  "parent": "cef6296735a0baebcd2f25d967c7bdb770ed6b08",
+  "tree": "b2551bb6943e",
+  "vuln": {
+   "path": "lib/ansible/galaxy/collection.py",
+   "start": 903,
+   "end": 942,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "lib/ansible/galaxy/collection.py",
+   "start": 913,
+   "end": 956,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0054_extract",
+  "cwe": 22,
+  "repo": "django/django",
+  "commit": "05413afa8c18cdb978fcdf470e09f7a12b234a23",
+  "parent": "6822aa5c6c3fbec7c5393a05e990865ba59fe167",
+  "tree": "05413afa8c18",
+  "vuln": {
+   "path": "django/utils/archive.py",
+   "start": 151,
+   "end": 179,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/utils/archive.py",
+   "start": 160,
+   "end": 188,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0055_extract",
+  "cwe": 22,
+  "repo": "django/django",
+  "commit": "21e7622dec1f8612c85c2fc37fe8efbfd3311e37",
+  "parent": "ee9d623831681b7130565e4d58933861a660a82f",
+  "tree": "21e7622dec1f",
+  "vuln": {
+   "path": "django/utils/archive.py",
+   "start": 151,
+   "end": 179,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/utils/archive.py",
+   "start": 160,
+   "end": 188,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0056_get_paths",
+  "cwe": 22,
+  "repo": "horazont/xmpp-http-upload",
+  "commit": "82056540191e89f0cd697c81f57714c00962ed75",
+  "parent": "f0fc7443c06a0e8aecb5696fc2bd513a2cc8b611",
+  "tree": "82056540191e",
+  "vuln": {
+   "path": "xhu.py",
+   "start": 49,
+   "end": 53,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "xhu.py",
+   "start": 43,
+   "end": 49,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0058_put_file",
+  "cwe": 22,
+  "repo": "horazont/xmpp-http-upload",
+  "commit": "82056540191e89f0cd697c81f57714c00962ed75",
+  "parent": "f0fc7443c06a0e8aecb5696fc2bd513a2cc8b611",
+  "tree": "82056540191e",
+  "vuln": {
+   "path": "xhu.py",
+   "start": 105,
+   "end": 170,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "xhu.py",
+   "start": 96,
+   "end": 157,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0059__build_api",
+  "cwe": 22,
+  "repo": "triaxtec/openapi-python-client",
+  "commit": "3e7dfae5d0b3685abf1ede1bc6c086a116ac4746",
+  "parent": "d6970d6a56f5f98dd9337310aadcca547041db60",
+  "tree": "3e7dfae5d0b3",
+  "vuln": {
+   "path": "openapi_python_client/__init__.py",
+   "start": 210,
+   "end": 237,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "openapi_python_client/__init__.py",
+   "start": 210,
+   "end": 238,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0062__unzip_iter",
+  "cwe": 22,
+  "repo": "nltk/nltk",
+  "commit": "f59d7ed8df2e0e957f7f247fe218032abdbe9a10",
+  "parent": "2554ff48feed878ba7e830ada9825196f3eaa86a",
+  "tree": "f59d7ed8df2e",
+  "vuln": {
+   "path": "nltk/downloader.py",
+   "start": 2249,
+   "end": 2300,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "nltk/downloader.py",
+   "start": 2249,
+   "end": 2266,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0063_get_base_command",
+  "cwe": 78,
+  "repo": "jaspernbrouwer/powerline-gitstatus",
+  "commit": "fe8e963b3489e4cceaa2c1f26f2bcc2ef405364c",
+  "parent": "8000c7f41305ddb421528dd00b6292ffd121c2c2",
+  "tree": "fe8e963b3489",
+  "vuln": {
+   "path": "powerline_gitstatus/segments.py",
+   "start": 28,
+   "end": 40,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "powerline_gitstatus/segments.py",
+   "start": 28,
+   "end": 40,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0064_preprocess_input_exprs_arg_string",
+  "cwe": 78,
+  "repo": "tensorflow/tensorflow",
+  "commit": "8b202f08d52e8206af2bdb2112a62fafbc546ec7",
+  "parent": "349172cf0ac29ba1346d244a40dc4761b4600f2e",
+  "tree": "8b202f08d52e",
+  "vuln": {
+   "path": "tensorflow/python/tools/saved_model_cli.py",
+   "start": 524,
+   "end": 550,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "tensorflow/python/tools/saved_model_cli.py",
+   "start": 525,
+   "end": 560,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0066_ebp_v1tov2",
+  "cwe": 78,
+  "repo": "google/slo-generator",
+  "commit": "36318beab1b85d14bb860e45bea186b184690d5d",
+  "parent": "50ce1bf81d7c6a97da52cf167b1d3ee8100ddd90",
+  "tree": "36318beab1b8",
+  "vuln": {
+   "path": "slo_generator/migrations/migrator.py",
+   "start": 250,
+   "end": 285,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "slo_generator/migrations/migrator.py",
+   "start": 250,
+   "end": 285,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0067_exporters_v1tov2",
+  "cwe": 78,
+  "repo": "google/slo-generator",
+  "commit": "36318beab1b85d14bb860e45bea186b184690d5d",
+  "parent": "50ce1bf81d7c6a97da52cf167b1d3ee8100ddd90",
+  "tree": "36318beab1b8",
+  "vuln": {
+   "path": "slo_generator/migrations/migrator.py",
+   "start": 215,
+   "end": 247,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "slo_generator/migrations/migrator.py",
+   "start": 215,
+   "end": 247,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0068_get_resolved_ref",
+  "cwe": 78,
+  "repo": "jupyterhub/binderhub",
+  "commit": "195caac172690456dcdc8cc7a6ca50e05abf8182",
+  "parent": "034430adc8ed379135f3ef46ee6ca650781ef67c",
+  "tree": "195caac17269",
+  "vuln": {
+   "path": "binderhub/repoproviders.py",
+   "start": 478,
+   "end": 500,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "binderhub/repoproviders.py",
+   "start": 478,
+   "end": 500,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0069_rpn",
+  "cwe": 95,
+  "repo": "ProgVal/Limnoria",
+  "commit": "3848ae78de45b35c029cc333963d436b9d2f0a35",
+  "parent": "5e2343f717d9f78bd57930ccd73491d79a0b39d7",
+  "tree": "3848ae78de45",
+  "vuln": {
+   "path": "plugins/Math/plugin.py",
+   "start": 276,
+   "end": 322,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "plugins/Math/plugin.py",
+   "start": 183,
+   "end": 229,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0071_calc",
+  "cwe": 95,
+  "repo": "ProgVal/Limnoria",
+  "commit": "3848ae78de45b35c029cc333963d436b9d2f0a35",
+  "parent": "5e2343f717d9f78bd57930ccd73491d79a0b39d7",
+  "tree": "3848ae78de45",
+  "vuln": {
+   "path": "plugins/Math/plugin.py",
+   "start": 172,
+   "end": 233,
+   "match": 0.994
+  },
+  "safe": {
+   "path": "plugins/Math/plugin.py",
+   "start": 132,
+   "end": 153,
+   "match": 0.986
+  }
+ },
+ {
+  "case": "pv0072_icalc",
+  "cwe": 95,
+  "repo": "ProgVal/Limnoria",
+  "commit": "3848ae78de45b35c029cc333963d436b9d2f0a35",
+  "parent": "5e2343f717d9f78bd57930ccd73491d79a0b39d7",
+  "tree": "3848ae78de45",
+  "vuln": {
+   "path": "plugins/Math/plugin.py",
+   "start": 237,
+   "end": 269,
+   "match": 0.979
+  },
+  "safe": {
+   "path": "plugins/Math/plugin.py",
+   "start": 157,
+   "end": 176,
+   "match": 0.962
+  }
+ },
+ {
+  "case": "pv0073__wget_download",
+  "cwe": 78,
+  "repo": "PaddlePaddle/Paddle",
+  "commit": "c5f6862d118d7d69210f0e73bea1b055f5f21f2b",
+  "parent": "e64a054ff6b3964070fb2eb24c9aace2db5965eb",
+  "tree": "c5f6862d118d",
+  "vuln": {
+   "path": "python/paddle/utils/download.py",
+   "start": 199,
+   "end": 216,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "python/paddle/utils/download.py",
+   "start": 200,
+   "end": 226,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0076_run",
+  "cwe": 78,
+  "repo": "yt-dlp/yt-dlp",
+  "commit": "de015e930747165dbb8fcd360f8775fd973b7d6e",
+  "parent": "61bdf15fc7400601c3da1aa7a43917310a5bf391",
+  "tree": "de015e930747",
+  "vuln": {
+   "path": "yt_dlp/postprocessor/exec.py",
+   "start": 27,
+   "end": 34,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "yt_dlp/postprocessor/exec.py",
+   "start": 25,
+   "end": 32,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0077__init_",
+  "cwe": 78,
+  "repo": "yt-dlp/yt-dlp",
+  "commit": "de015e930747165dbb8fcd360f8775fd973b7d6e",
+  "parent": "61bdf15fc7400601c3da1aa7a43917310a5bf391",
+  "tree": "de015e930747",
+  "vuln": {
+   "path": "yt_dlp/utils/_utils.py",
+   "start": 828,
+   "end": 838,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "yt_dlp/utils/_utils.py",
+   "start": 828,
+   "end": 845,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0078_other",
+  "cwe": 78,
+  "repo": "langchain-ai/langchain",
+  "commit": "a2f191a32229256dd41deadf97786fe41ce04cbb",
+  "parent": "61938a02a1e76fa6c6e8203c98a9344a179c810d",
+  "tree": "a2f191a32229",
+  "vuln": {
+   "path": "langchain/utilities/jira.py",
+   "start": 190,
+   "end": 194,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "langchain/utilities/jira.py",
+   "start": 190,
+   "end": 199,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0079_decompile",
+  "cwe": 78,
+  "repo": "dwisiswant0/apkleaks",
+  "commit": "a966e781499ff6fd4eea66876d7532301b13a382",
+  "parent": "8577b7af6224bf0a5455b552963c46721308d2ff",
+  "tree": "a966e781499f",
+  "vuln": {
+   "path": "apkleaks/apkleaks.py",
+   "start": 78,
+   "end": 89,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "apkleaks/apkleaks.py",
+   "start": 79,
+   "end": 91,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0080_exception_to_python",
+  "cwe": 78,
+  "repo": "celery/celery",
+  "commit": "1f7ad7e6df1e02039b6ab9eec617d283598cad6b",
+  "parent": "2d8dbc2a8087bbb60590465031ebd5138b8eb359",
+  "tree": "1f7ad7e6df1e",
+  "vuln": {
+   "path": "celery/backends/base.py",
+   "start": 339,
+   "end": 369,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "celery/backends/base.py",
+   "start": 340,
+   "end": 409,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0081_get_base_rev_args",
+  "cwe": 78,
+  "repo": "pypa/pip",
+  "commit": "389cb799d0da9a840749fcd14878928467ed49b4",
+  "parent": "71df02c412998aa07c358ad04388e1573b3c5348",
+  "tree": "389cb799d0da",
+  "vuln": {
+   "path": "src/pip/_internal/vcs/mercurial.py",
+   "start": 33,
+   "end": 34,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/pip/_internal/vcs/mercurial.py",
+   "start": 33,
+   "end": 34,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0082_fetch_docker_image",
+  "cwe": 78,
+  "repo": "nexB/scancode.io",
+  "commit": "07ec0de1964b14bf085a1c9a27ece2b61ab6105c",
+  "parent": "2f5a6cce23058684633326fc27b0f052a218b64e",
+  "tree": "07ec0de1964b",
+  "vuln": {
+   "path": "scanpipe/pipes/fetch.py",
+   "start": 185,
+   "end": 232,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "scanpipe/pipes/fetch.py",
+   "start": 186,
+   "end": 238,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0083_parse_type_line",
+  "cwe": 78,
+  "repo": "pytorch/pytorch",
+  "commit": "767f6aa49fe20a2766b9843d01e3b7f7793df6a3",
+  "parent": "fbbf3687453aed1b732eee6f6e9050258ce29561",
+  "tree": "767f6aa49fe2",
+  "vuln": {
+   "path": "torch/jit/annotations.py",
+   "start": 147,
+   "end": 170,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "torch/jit/annotations.py",
+   "start": 157,
+   "end": 180,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0084__init_",
+  "cwe": 78,
+  "repo": "savon-noir/python-libnmap",
+  "commit": "c36fecde90017befeb4853396d0e2aac93c95b64",
+  "parent": "28060b437e800d9bc9840cca8f171ce7a3fb34dd",
+  "tree": "c36fecde9001",
+  "vuln": {
+   "path": "libnmap/process.py",
+   "start": 58,
+   "end": 152,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "libnmap/process.py",
+   "start": 59,
+   "end": 156,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0085_is_local_uri",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "4bd7f27c810ba7487d53ed5ef1038fca0f8dc28c",
+  "parent": "369fde468e4231eda4e7fb8e91a74d673226e497",
+  "tree": "4bd7f27c810b",
+  "vuln": {
+   "path": "mlflow/utils/uri.py",
+   "start": 27,
+   "end": 58,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/utils/uri.py",
+   "start": 27,
+   "end": 61,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0086__validate_source",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "f73147496e05c09a8b83d95fb4f1bf86696c6342",
+  "parent": "9ac64942f19e85d126e5bfe46497e33aae20bd6e",
+  "tree": "f73147496e05",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1326,
+   "end": 1353,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1356,
+   "end": 1387,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0088__register_template",
+  "cwe": 95,
+  "repo": "ethyca/fides",
+  "commit": "5989b5fa744c8d8c340963b895a054883549358a",
+  "parent": "993bf883acf9d1261a2eee3d1fe3871089bd4b5f",
+  "tree": "5989b5fa744c",
+  "vuln": {
+   "path": "src/fides/api/service/connectors/saas/connector_registry_service.py",
+   "start": 149,
+   "end": 175,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/fides/api/service/connectors/saas/connector_registry_service.py",
+   "start": 142,
+   "end": 160,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0089_save_template",
+  "cwe": 95,
+  "repo": "ethyca/fides",
+  "commit": "5989b5fa744c8d8c340963b895a054883549358a",
+  "parent": "993bf883acf9d1261a2eee3d1fe3871089bd4b5f",
+  "tree": "5989b5fa744c",
+  "vuln": {
+   "path": "src/fides/api/service/connectors/saas/connector_registry_service.py",
+   "start": 179,
+   "end": 288,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/fides/api/service/connectors/saas/connector_registry_service.py",
+   "start": 164,
+   "end": 265,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0091_parse_env_variables",
+  "cwe": 95,
+  "repo": "pytorchlightning/pytorch-lightning",
+  "commit": "8b7a12c52e52a06408e9231647839ddb4665e8ae",
+  "parent": "91052dc6d54c0a9292704440bc6bc1892f8dd4b2",
+  "tree": "8b7a12c52e52",
+  "vuln": {
+   "path": "pytorch_lightning/utilities/argparse.py",
+   "start": 99,
+   "end": 126,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "pytorch_lightning/utilities/argparse.py",
+   "start": 100,
+   "end": 127,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0092_window",
+  "cwe": 22,
+  "repo": "benbusby/whoogle-search",
+  "commit": "3a2e0b262e4a076a20416b45e6b6f23fd265aeda",
+  "parent": "8830615abcf17e0cd3991fbf963debfb161784cd",
+  "tree": "3a2e0b262e4a",
+  "vuln": {
+   "path": "app/routes.py",
+   "start": 496,
+   "end": 557,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "app/routes.py",
+   "start": 508,
+   "end": 576,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0093_element",
+  "cwe": 22,
+  "repo": "benbusby/whoogle-search",
+  "commit": "3a2e0b262e4a076a20416b45e6b6f23fd265aeda",
+  "parent": "8830615abcf17e0cd3991fbf963debfb161784cd",
+  "tree": "3a2e0b262e4a",
+  "vuln": {
+   "path": "app/routes.py",
+   "start": 465,
+   "end": 490,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "app/routes.py",
+   "start": 472,
+   "end": 502,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0094_config",
+  "cwe": 22,
+  "repo": "benbusby/whoogle-search",
+  "commit": "3a2e0b262e4a076a20416b45e6b6f23fd265aeda",
+  "parent": "8830615abcf17e0cd3991fbf963debfb161784cd",
+  "tree": "3a2e0b262e4a",
+  "vuln": {
+   "path": "app/routes.py",
+   "start": 419,
+   "end": 452,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "app/routes.py",
+   "start": 421,
+   "end": 459,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0095_run",
+  "cwe": 78,
+  "repo": "abilian/abilian-devtools",
+  "commit": "9d71b0d3b6b467589d58aacc932ca3dc7e524ce2",
+  "parent": "ea3a13a532dee1760bfea21bd50bed5467a5c25c",
+  "tree": "9d71b0d3b6b4",
+  "vuln": {
+   "path": "src/abilian/devtools/main.py",
+   "start": 14,
+   "end": 18,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/abilian/devtools/main.py",
+   "start": 15,
+   "end": 20,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0096_check",
+  "cwe": 78,
+  "repo": "abilian/abilian-devtools",
+  "commit": "9d71b0d3b6b467589d58aacc932ca3dc7e524ce2",
+  "parent": "ea3a13a532dee1760bfea21bd50bed5467a5c25c",
+  "tree": "9d71b0d3b6b4",
+  "vuln": {
+   "path": "src/abilian/devtools/main.py",
+   "start": 22,
+   "end": 38,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/abilian/devtools/main.py",
+   "start": 24,
+   "end": 40,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0097_main",
+  "cwe": 78,
+  "repo": "cyanomiko/dcnnt-py",
+  "commit": "b4021d784a97e25151a5353aa763a741e9a148f5",
+  "parent": "4084ea18f96d9a953315f5555fca45f26639b8be",
+  "tree": "b4021d784a97",
+  "vuln": {
+   "path": "dcnnt/plugins/notifications.py",
+   "start": 31,
+   "end": 58,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "dcnnt/plugins/notifications.py",
+   "start": 32,
+   "end": 59,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0098_render_and_merge_yaml",
+  "cwe": 78,
+  "repo": "mlflow/mlflow",
+  "commit": "8029113817175cc9b9bed5c1bebe2f9afea2835b",
+  "parent": "81deca5725b31a931d85f9dfa7eec0e65750bbb9",
+  "tree": "802911381717",
+  "vuln": {
+   "path": "mlflow/utils/file_utils.py",
+   "start": 322,
+   "end": 360,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/utils/file_utils.py",
+   "start": 322,
+   "end": 361,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0099_do_template",
+  "cwe": 78,
+  "repo": "ansible/ansible",
+  "commit": "03aff644cc1c00e1f7551195c68fbd0d13a39e6e",
+  "parent": "578fa17af58ae665cc652c530f1de6562659665c",
+  "tree": "03aff644cc1c",
+  "vuln": {
+   "path": "lib/ansible/template/__init__.py",
+   "start": 1040,
+   "end": 1131,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "lib/ansible/template/__init__.py",
+   "start": 1040,
+   "end": 1134,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0100_do_template",
+  "cwe": 78,
+  "repo": "ansible/ansible",
+  "commit": "8aa850e3573e48c9a2f12aef84e8a3a6f5ba4847",
+  "parent": "67d2d139975eed0b0c38ce3e0255d5ad06716d47",
+  "tree": "8aa850e3573e",
+  "vuln": {
+   "path": "lib/ansible/template/__init__.py",
+   "start": 1008,
+   "end": 1103,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "lib/ansible/template/__init__.py",
+   "start": 1008,
+   "end": 1106,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0101_do_template",
+  "cwe": 78,
+  "repo": "ansible/ansible",
+  "commit": "8b17e5b9229ffaecfe10a4881bc3f87dd2c184e1",
+  "parent": "c49092fd2929e85276bfe60fc63d3f47f8aa4646",
+  "tree": "8b17e5b9229f",
+  "vuln": {
+   "path": "lib/ansible/template/__init__.py",
+   "start": 812,
+   "end": 914,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "lib/ansible/template/__init__.py",
+   "start": 812,
+   "end": 917,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0102_validate_binary_path",
+  "cwe": 78,
+  "repo": "pgadmin-org/pgadmin4",
+  "commit": "35f05e49b3632a0a674b9b36535a7fe2d93dd0c2",
+  "parent": "61fa8b16c90590b59c624e440187441349020e1a",
+  "tree": "35f05e49b363",
+  "vuln": {
+   "path": "web/pgadmin/misc/__init__.py",
+   "start": 243,
+   "end": 291,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "web/pgadmin/misc/__init__.py",
+   "start": 244,
+   "end": 268,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0103_validate_absolute_path",
+  "cwe": 22,
+  "repo": "streamlit/streamlit",
+  "commit": "bd0a8996c4c7ec55b9c6557e7b168b0c13a25b90",
+  "parent": "ee41c844fbc2577973eebb98689ea2c3340e9400",
+  "tree": "bd0a8996c4c7",
+  "vuln": {
+   "path": "lib/streamlit/web/server/app_static_file_handler.py",
+   "start": 41,
+   "end": 66,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "lib/streamlit/web/server/app_static_file_handler.py",
+   "start": 41,
+   "end": 66,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0104_get",
+  "cwe": 22,
+  "repo": "streamlit/streamlit",
+  "commit": "bd0a8996c4c7ec55b9c6557e7b168b0c13a25b90",
+  "parent": "ee41c844fbc2577973eebb98689ea2c3340e9400",
+  "tree": "bd0a8996c4c7",
+  "vuln": {
+   "path": "lib/streamlit/web/server/component_request_handler.py",
+   "start": 31,
+   "end": 68,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "lib/streamlit/web/server/component_request_handler.py",
+   "start": 31,
+   "end": 64,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0105__call_",
+  "cwe": 22,
+  "repo": "dfetch-org/dfetch",
+  "commit": "02a4f2500821e980a1605effed219cc7952a37a6",
+  "parent": "81020d5460c48516f5e548e8d1a07c4ef9a10277",
+  "tree": "02a4f2500821",
+  "vuln": {
+   "path": "dfetch/commands/update.py",
+   "start": 65,
+   "end": 80,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "dfetch/commands/update.py",
+   "start": 65,
+   "end": 86,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0106_handle_html_static",
+  "cwe": 22,
+  "repo": "pymodbus-dev/pymodbus",
+  "commit": "ba906c1c5a6b87a0d659c3a0c5fcba373ee0ed4e",
+  "parent": "927fa4d4d9ddf1ffaa9a6d83616bc4a279f74555",
+  "tree": "ba906c1c5a6b",
+  "vuln": {
+   "path": "pymodbus/server/simulator/http_server.py",
+   "start": 258,
+   "end": 267,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "pymodbus/server/simulator/http_server.py",
+   "start": 258,
+   "end": 269,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0107_validate_path_is_safe",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "2b8b6619456396df2bd51df951ce56968e125b0d",
+  "parent": "51da1b23f790a8540a6a1b29550920cb9c01393e",
+  "tree": "2b8b66194563",
+  "vuln": {
+   "path": "mlflow/utils/uri.py",
+   "start": 419,
+   "end": 443,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/utils/uri.py",
+   "start": 419,
+   "end": 446,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0108_setup_shadow_filesystem",
+  "cwe": 22,
+  "repo": "jupyter-lsp/jupyterlab-lsp",
+  "commit": "4ad12f204ad0b85580fc32137c647baaff044e95",
+  "parent": "1f1ddca8192a37754d33618de8a37f61ae1e007a",
+  "tree": "4ad12f204ad0",
+  "vuln": {
+   "path": "python_packages/jupyter_lsp/jupyter_lsp/virtual_documents_shadow.py",
+   "start": 106,
+   "end": 206,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "python_packages/jupyter_lsp/jupyter_lsp/virtual_documents_shadow.py",
+   "start": 106,
+   "end": 211,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0109_install",
+  "cwe": 22,
+  "repo": "ansible/ansible",
+  "commit": "1e930684bc0a76ec3d094cd326738ad26416541c",
+  "parent": "f87ed972e88e0d3feaf98ba4517199172a5c33d8",
+  "tree": "1e930684bc0a",
+  "vuln": {
+   "path": "lib/ansible/galaxy/role.py",
+   "start": 272,
+   "end": 433,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "lib/ansible/galaxy/role.py",
+   "start": 272,
+   "end": 451,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0110_is_in_or_equal",
+  "cwe": 22,
+  "repo": "gradio-app/gradio",
+  "commit": "1b9d4234d6c25ef250d882c7b90e1f4039ed2d76",
+  "parent": "992d540c3df23bf23b897eb99da8c2c39eb59d50",
+  "tree": "1b9d4234d6c2",
+  "vuln": {
+   "path": "gradio/utils.py",
+   "start": 925,
+   "end": 939,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "gradio/utils.py",
+   "start": 925,
+   "end": 939,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0111_load",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "1c6309f884798fbf56017a3cc808016869ee8de4",
+  "parent": "f01767aefd44a76cc5c3a9852ca50f6757672946",
+  "tree": "1c6309f88479",
+  "vuln": {
+   "path": "mlflow/data/http_dataset_source.py",
+   "start": 44,
+   "end": 87,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/data/http_dataset_source.py",
+   "start": 60,
+   "end": 91,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0112_add_package",
+  "cwe": 22,
+  "repo": "pyload/pyload",
+  "commit": "695bb70cd88608dc4fee18a6a7ecb66722ebfd8f",
+  "parent": "14a9f112b6f35e2b6032f2ccfc929cf2b96a21c6",
+  "tree": "695bb70cd886",
+  "vuln": {
+   "path": "src/pyload/core/api/__init__.py",
+   "start": 418,
+   "end": 452,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/pyload/core/api/__init__.py",
+   "start": 418,
+   "end": 454,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0113_edit_package",
+  "cwe": 22,
+  "repo": "pyload/pyload",
+  "commit": "695bb70cd88608dc4fee18a6a7ecb66722ebfd8f",
+  "parent": "14a9f112b6f35e2b6032f2ccfc929cf2b96a21c6",
+  "tree": "695bb70cd886",
+  "vuln": {
+   "path": "src/pyload/webui/app/blueprints/json_blueprint.py",
+   "start": 190,
+   "end": 204,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/pyload/webui/app/blueprints/json_blueprint.py",
+   "start": 190,
+   "end": 205,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0114_serve_protected_file",
+  "cwe": 22,
+  "repo": "coderedcorp/coderedcms",
+  "commit": "06006cec23a723bc7d76df75ce2c2d795a447902",
+  "parent": "acc37d2c1002b6242718c467da73caeaf2826709",
+  "tree": "06006cec23a7",
+  "vuln": {
+   "path": "coderedcms/views.py",
+   "start": 110,
+   "end": 123,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "coderedcms/views.py",
+   "start": 110,
+   "end": 127,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0115__save",
+  "cwe": 22,
+  "repo": "django/django",
+  "commit": "4cb35b384ceef52123fc66411a73c36a706825e1",
+  "parent": "c9f648ccfac5ab90fb2829a66da4f77e68c7f93a",
+  "tree": "4cb35b384cee",
+  "vuln": {
+   "path": "django/core/files/storage.py",
+   "start": 233,
+   "end": 300,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/core/files/storage.py",
+   "start": 238,
+   "end": 307,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0116_get_available_name",
+  "cwe": 22,
+  "repo": "django/django",
+  "commit": "4cb35b384ceef52123fc66411a73c36a706825e1",
+  "parent": "c9f648ccfac5ab90fb2829a66da4f77e68c7f93a",
+  "tree": "4cb35b384cee",
+  "vuln": {
+   "path": "django/core/files/storage.py",
+   "start": 65,
+   "end": 97,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/core/files/storage.py",
+   "start": 68,
+   "end": 101,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0117_get_available_name",
+  "cwe": 22,
+  "repo": "django/django",
+  "commit": "8d2f7cff76200cbd2337b2cf1707e383eb1fb54b",
+  "parent": "c7fe895bca06daf12cc1670b56eaf72a1ef27a16",
+  "tree": "8d2f7cff7620",
+  "vuln": {
+   "path": "django/core/files/storage.py",
+   "start": 73,
+   "end": 104,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/core/files/storage.py",
+   "start": 76,
+   "end": 108,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0118__save",
+  "cwe": 22,
+  "repo": "django/django",
+  "commit": "8d2f7cff76200cbd2337b2cf1707e383eb1fb54b",
+  "parent": "c7fe895bca06daf12cc1670b56eaf72a1ef27a16",
+  "tree": "8d2f7cff7620",
+  "vuln": {
+   "path": "django/core/files/storage.py",
+   "start": 240,
+   "end": 301,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/core/files/storage.py",
+   "start": 245,
+   "end": 308,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0119_unpack_model",
+  "cwe": 22,
+  "repo": "RasaHQ/rasa",
+  "commit": "1b6b502f52d73b4f8cd1959ce724b8ad0eb33989",
+  "parent": "09787ecc843e70c1840581904688830e4bde0918",
+  "tree": "1b6b502f52d7",
+  "vuln": {
+   "path": "rasa/model.py",
+   "start": 210,
+   "end": 238,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "rasa/model.py",
+   "start": 210,
+   "end": 239,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0120__decompress",
+  "cwe": 22,
+  "repo": "RasaHQ/rasa",
+  "commit": "1b6b502f52d73b4f8cd1959ce724b8ad0eb33989",
+  "parent": "09787ecc843e70c1840581904688830e4bde0918",
+  "tree": "1b6b502f52d7",
+  "vuln": {
+   "path": "rasa/nlu/persistor.py",
+   "start": 104,
+   "end": 107,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "rasa/nlu/persistor.py",
+   "start": 104,
+   "end": 107,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0121_unarchive",
+  "cwe": 22,
+  "repo": "RasaHQ/rasa",
+  "commit": "1b6b502f52d73b4f8cd1959ce724b8ad0eb33989",
+  "parent": "09787ecc843e70c1840581904688830e4bde0918",
+  "tree": "1b6b502f52d7",
+  "vuln": {
+   "path": "rasa/utils/io.py",
+   "start": 84,
+   "end": 98,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "rasa/utils/io.py",
+   "start": 85,
+   "end": 99,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0122_relative",
+  "cwe": 78,
+  "repo": "tabatkins/bikeshed",
+  "commit": "b2f668fca204260b1cad28d5078e93471cb6b2dd",
+  "parent": "2010cf3f8757d3719e8a8cfcaa99bd8628606ce3",
+  "tree": "b2f668fca204",
+  "vuln": {
+   "path": "bikeshed/InputSource.py",
+   "start": 181,
+   "end": 182,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "bikeshed/InputSource.py",
+   "start": 188,
+   "end": 189,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0123__init_",
+  "cwe": 78,
+  "repo": "tabatkins/bikeshed",
+  "commit": "b2f668fca204260b1cad28d5078e93471cb6b2dd",
+  "parent": "2010cf3f8757d3719e8a8cfcaa99bd8628606ce3",
+  "tree": "b2f668fca204",
+  "vuln": {
+   "path": "bikeshed/InputSource.py",
+   "start": 160,
+   "end": 163,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "bikeshed/InputSource.py",
+   "start": 161,
+   "end": 170,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0124__load_prompt",
+  "cwe": 95,
+  "repo": "langchain-ai/langchain",
+  "commit": "22abeb9f6cc555591bf8e92b5e328e43aa07ff6c",
+  "parent": "b642d00f9f625969ca1621676990af7db4271a2e",
+  "tree": "22abeb9f6cc5",
+  "vuln": {
+   "path": "libs/langchain/langchain/prompts/loading.py",
+   "start": 111,
+   "end": 116,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "libs/langchain/langchain/prompts/loading.py",
+   "start": 111,
+   "end": 127,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0125__clean_code",
+  "cwe": 95,
+  "repo": "gventuri/pandas-ai",
+  "commit": "3aac79be8fc1d18b53d66a566adddbbdd2b38ad5",
+  "parent": "b452b3b878ec1f5552472a857a7a6e11c61381b1",
+  "tree": "3aac79be8fc1",
+  "vuln": {
+   "path": "pandasai/__init__.py",
+   "start": 589,
+   "end": 616,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "pandasai/__init__.py",
+   "start": 607,
+   "end": 634,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0126_get_window",
+  "cwe": 95,
+  "repo": "PaddlePaddle/Paddle",
+  "commit": "26c419ca386aeae3c461faf2b828d00b48e908eb",
+  "parent": "0f649b32397dcd043e51b414904ccfa730b52603",
+  "tree": "26c419ca386a",
+  "vuln": {
+   "path": "python/paddle/audio/functional/window.py",
+   "start": 302,
+   "end": 357,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "python/paddle/audio/functional/window.py",
+   "start": 340,
+   "end": 395,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0127_predict",
+  "cwe": 78,
+  "repo": "mlflow/mlflow",
+  "commit": "6dde93758d42455cb90ef324407919ed67668b9b",
+  "parent": "330bf0b38b07d4adf3fae99af1b44c8e857f514a",
+  "tree": "6dde93758d42",
+  "vuln": {
+   "path": "mlflow/pyfunc/backend.py",
+   "start": 134,
+   "end": 161,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/pyfunc/backend.py",
+   "start": 136,
+   "end": 162,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0128_get_cmd",
+  "cwe": 78,
+  "repo": "mlflow/mlflow",
+  "commit": "6dde93758d42455cb90ef324407919ed67668b9b",
+  "parent": "330bf0b38b07d4adf3fae99af1b44c8e857f514a",
+  "tree": "6dde93758d42",
+  "vuln": {
+   "path": "mlflow/pyfunc/scoring_server/__init__.py",
+   "start": 326,
+   "end": 363,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/pyfunc/scoring_server/__init__.py",
+   "start": 328,
+   "end": 367,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0129_run_command",
+  "cwe": 78,
+  "repo": "nexB/scancode.io",
+  "commit": "07ec0de1964b14bf085a1c9a27ece2b61ab6105c",
+  "parent": "2f5a6cce23058684633326fc27b0f052a218b64e",
+  "tree": "07ec0de1964b",
+  "vuln": {
+   "path": "scanpipe/pipes/__init__.py",
+   "start": 264,
+   "end": 291,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "scanpipe/pipes/__init__.py",
+   "start": 264,
+   "end": 291,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0130_prepare",
+  "cwe": 78,
+  "repo": "snowflakedb/snowflake-connector-python",
+  "commit": "1cdbd3b1403c5ef520d7f4d9614fe35165e101ac",
+  "parent": "4b1d4741eb6e902dd415ad7cd91fc04c231bcca4",
+  "tree": "1cdbd3b1403c",
+  "vuln": {
+   "path": "src/snowflake/connector/auth/webbrowser.py",
+   "start": 100,
+   "end": 174,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/snowflake/connector/auth/webbrowser.py",
+   "start": 102,
+   "end": 187,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0131_configure_branch",
+  "cwe": 78,
+  "repo": "WeblateOrg/weblate",
+  "commit": "35d59f1f040541c358cece0a8d4a63183ca919b8",
+  "parent": "d83672a3e7415da1490334e2c9431e5da1966842",
+  "tree": "35d59f1f0405",
+  "vuln": {
+   "path": "weblate/vcs/mercurial.py",
+   "start": 323,
+   "end": 327,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "weblate/vcs/mercurial.py",
+   "start": 323,
+   "end": 327,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0132__clone",
+  "cwe": 78,
+  "repo": "WeblateOrg/weblate",
+  "commit": "35d59f1f040541c358cece0a8d4a63183ca919b8",
+  "parent": "d83672a3e7415da1490334e2c9431e5da1966842",
+  "tree": "35d59f1f0405",
+  "vuln": {
+   "path": "weblate/vcs/mercurial.py",
+   "start": 71,
+   "end": 73,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "weblate/vcs/mercurial.py",
+   "start": 71,
+   "end": 73,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0133_update_remote",
+  "cwe": 78,
+  "repo": "WeblateOrg/weblate",
+  "commit": "35d59f1f040541c358cece0a8d4a63183ca919b8",
+  "parent": "d83672a3e7415da1490334e2c9431e5da1966842",
+  "tree": "35d59f1f0405",
+  "vuln": {
+   "path": "weblate/vcs/mercurial.py",
+   "start": 364,
+   "end": 367,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "weblate/vcs/mercurial.py",
+   "start": 364,
+   "end": 367,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0134_push",
+  "cwe": 78,
+  "repo": "WeblateOrg/weblate",
+  "commit": "35d59f1f040541c358cece0a8d4a63183ca919b8",
+  "parent": "d83672a3e7415da1490334e2c9431e5da1966842",
+  "tree": "35d59f1f0405",
+  "vuln": {
+   "path": "weblate/vcs/mercurial.py",
+   "start": 343,
+   "end": 351,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "weblate/vcs/mercurial.py",
+   "start": 343,
+   "end": 351,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0135_get_remote_branch",
+  "cwe": 78,
+  "repo": "WeblateOrg/weblate",
+  "commit": "d83672a3e7415da1490334e2c9431e5da1966842",
+  "parent": "9a5a09781e5a19ab9a24878afb08c9fcafb21ca7",
+  "tree": "d83672a3e741",
+  "vuln": {
+   "path": "weblate/vcs/git.py",
+   "start": 84,
+   "end": 98,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "weblate/vcs/git.py",
+   "start": 84,
+   "end": 98,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0136__clone",
+  "cwe": 78,
+  "repo": "WeblateOrg/weblate",
+  "commit": "d83672a3e7415da1490334e2c9431e5da1966842",
+  "parent": "9a5a09781e5a19ab9a24878afb08c9fcafb21ca7",
+  "tree": "d83672a3e741",
+  "vuln": {
+   "path": "weblate/vcs/git.py",
+   "start": 150,
+   "end": 152,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "weblate/vcs/git.py",
+   "start": 150,
+   "end": 154,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0137_get_remote_args",
+  "cwe": 78,
+  "repo": "WeblateOrg/weblate",
+  "commit": "d83672a3e7415da1490334e2c9431e5da1966842",
+  "parent": "9a5a09781e5a19ab9a24878afb08c9fcafb21ca7",
+  "tree": "d83672a3e741",
+  "vuln": {
+   "path": "weblate/vcs/git.py",
+   "start": 574,
+   "end": 584,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "weblate/vcs/git.py",
+   "start": 576,
+   "end": 586,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0138_parse_config",
+  "cwe": 78,
+  "repo": "tankywoo/simiki",
+  "commit": "45da0ab7c1e94b368cac22867e7ac9a42dbb9390",
+  "parent": "085bb77ca3b493eb28c9ea0930e2e39c5a7bb72d",
+  "tree": "45da0ab7c1e9",
+  "vuln": {
+   "path": "simiki/config.py",
+   "start": 57,
+   "end": 69,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "simiki/config.py",
+   "start": 57,
+   "end": 69,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0139_list_artifacts",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/store/artifact/http_artifact_repo.py",
+   "start": 82,
+   "end": 100,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/store/artifact/http_artifact_repo.py",
+   "start": 82,
+   "end": 100,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0140_validate_path_is_safe",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/utils/uri.py",
+   "start": 427,
+   "end": 454,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/utils/uri.py",
+   "start": 427,
+   "end": 456,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0141_driver",
+  "cwe": 78,
+  "repo": "apache/airflow",
+  "commit": "2844dad1c762f5c7dd1271866d3661bf66657300",
+  "parent": "8dc895cbb64e991893705b04e03a6655c35888fe",
+  "tree": "2844dad1c762",
+  "vuln": {
+   "path": "airflow/providers/odbc/hooks/odbc.py",
+   "start": 102,
+   "end": 108,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "airflow/providers/odbc/hooks/odbc.py",
+   "start": 112,
+   "end": 126,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0142_decrypt",
+  "cwe": 327,
+  "repo": "Legrandin/pycryptodome",
+  "commit": "0deea1bfe1489e8c80d2053bbb06a1aa0b181ebd",
+  "parent": "519e7aea6de4e8f03b62c6e1dba724aca738882e",
+  "tree": "0deea1bfe148",
+  "vuln": {
+   "path": "lib/Crypto/Cipher/PKCS1_OAEP.py",
+   "start": 142,
+   "end": 200,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "lib/Crypto/Cipher/PKCS1_OAEP.py",
+   "start": 144,
+   "end": 193,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0144_decrypt",
+  "cwe": 327,
+  "repo": "Legrandin/pycryptodome",
+  "commit": "0deea1bfe1489e8c80d2053bbb06a1aa0b181ebd",
+  "parent": "519e7aea6de4e8f03b62c6e1dba724aca738882e",
+  "tree": "0deea1bfe148",
+  "vuln": {
+   "path": "lib/Crypto/Cipher/PKCS1_v1_5.py",
+   "start": 127,
+   "end": 193,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "lib/Crypto/Cipher/PKCS1_v1_5.py",
+   "start": 102,
+   "end": 168,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0146_prepare_key",
+  "cwe": 327,
+  "repo": "jpadilla/pyjwt",
+  "commit": "9c528670c455b8d948aff95ed50e22940d1ad3fc",
+  "parent": "24b29adfebcb4f057a3cef5aaf35653bc0c1c8cc",
+  "tree": "9c528670c455",
+  "vuln": {
+   "path": "jwt/algorithms.py",
+   "start": 183,
+   "end": 199,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "jwt/algorithms.py",
+   "start": 185,
+   "end": 194,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0147_decode",
+  "cwe": 95,
+  "repo": "nltk/nltk",
+  "commit": "50be0b8d91625afc6c3d8ae12ac80d518eb7b684",
+  "parent": "a199b8e900529d248cde5589385fe64e0d84bcb2",
+  "tree": "50be0b8d9162",
+  "vuln": {
+   "path": "nltk/app/wordnet_app.py",
+   "start": 692,
+   "end": 698,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "nltk/app/wordnet_app.py",
+   "start": 696,
+   "end": 702,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0148_trace_dump",
+  "cwe": 78,
+  "repo": "ray-project/ray",
+  "commit": "193ff8c80067aed4037755cc10f15eb6986dfe95",
+  "parent": "79a5643238f890f0b163c3a886aa51d1abc6e4f7",
+  "tree": "193ff8c80067",
+  "vuln": {
+   "path": "dashboard/modules/reporter/profile_manager.py",
+   "start": 67,
+   "end": 84,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "dashboard/modules/reporter/profile_manager.py",
+   "start": 69,
+   "end": 89,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0149_cpu_profile",
+  "cwe": 78,
+  "repo": "ray-project/ray",
+  "commit": "193ff8c80067aed4037755cc10f15eb6986dfe95",
+  "parent": "79a5643238f890f0b163c3a886aa51d1abc6e4f7",
+  "tree": "193ff8c80067",
+  "vuln": {
+   "path": "dashboard/modules/reporter/profile_manager.py",
+   "start": 86,
+   "end": 114,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "dashboard/modules/reporter/profile_manager.py",
+   "start": 91,
+   "end": 136,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0150__can_passwordless_sudo",
+  "cwe": 78,
+  "repo": "ray-project/ray",
+  "commit": "193ff8c80067aed4037755cc10f15eb6986dfe95",
+  "parent": "79a5643238f890f0b163c3a886aa51d1abc6e4f7",
+  "tree": "193ff8c80067",
+  "vuln": {
+   "path": "dashboard/modules/reporter/profile_manager.py",
+   "start": 51,
+   "end": 59,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "dashboard/modules/reporter/profile_manager.py",
+   "start": 52,
+   "end": 61,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0151_validate_path_is_safe",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "0f2ad0236e355b0816a06670eccf69f57551fa2d",
+  "parent": "83c149f0b7f3e75b50df9ddcb93e92786e0122bd",
+  "tree": "0f2ad0236e35",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 525,
+   "end": 535,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 525,
+   "end": 542,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0152_export_with_optimum",
+  "cwe": 78,
+  "repo": "huggingface/transformers",
+  "commit": "2272ab57a99bcac972b5252b87c31e24d0b25538",
+  "parent": "87a6cf41d0faa2df5bd464273534e928c6ac6e99",
+  "tree": "2272ab57a99b",
+  "vuln": {
+   "path": "src/transformers/onnx/__main__.py",
+   "start": 35,
+   "end": 66,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/transformers/onnx/__main__.py",
+   "start": 35,
+   "end": 66,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0153__top_k_average",
+  "cwe": 78,
+  "repo": "autogluon/autogluon",
+  "commit": "23a37e74e58d03055c84a1b89c5af6c3db296b5e",
+  "parent": "1a62b445e4fd797fcb5e3fac26d532fecfec74c6",
+  "tree": "23a37e74e58d",
+  "vuln": {
+   "path": "multimodal/src/autogluon/multimodal/predictor.py",
+   "start": 1110,
+   "end": 1224,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "multimodal/src/autogluon/multimodal/predictor.py",
+   "start": 1110,
+   "end": 1225,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0154_create_dagrun",
+  "cwe": 22,
+  "repo": "apache/airflow",
+  "commit": "05bd90f563649f2e9c8f0c85cf5838315a665a02",
+  "parent": "2811ba710991d71466afa21c500ee55aeda5d8a1",
+  "tree": "05bd90f56364",
+  "vuln": {
+   "path": "airflow/models/dag.py",
+   "start": 2754,
+   "end": 2864,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "airflow/models/dag.py",
+   "start": 2754,
+   "end": 2865,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0155_create_app_file",
+  "cwe": 22,
+  "repo": "gradio-app/gradio",
+  "commit": "7ba8c5da45b004edd12c0460be9222f5b5f5f055",
+  "parent": "dc131b64f05062447643217819ca630e483a11df",
+  "tree": "7ba8c5da45b0",
+  "vuln": {
+   "path": "gradio/routes.py",
+   "start": 434,
+   "end": 484,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "gradio/routes.py",
+   "start": 434,
+   "end": 484,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0156_writef",
+  "cwe": 22,
+  "repo": "miurahr/py7zr",
+  "commit": "1bb43f17515c7f69673a1c88ab9cc72a7bbef406",
+  "parent": "04e3af5ae5092137ee7b015b85efac1c7fd8974e",
+  "tree": "1bb43f17515c",
+  "vuln": {
+   "path": "py7zr/py7zr.py",
+   "start": 1042,
+   "end": 1069,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "py7zr/py7zr.py",
+   "start": 1021,
+   "end": 1024,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0157__extract_single",
+  "cwe": 22,
+  "repo": "miurahr/py7zr",
+  "commit": "1bb43f17515c7f69673a1c88ab9cc72a7bbef406",
+  "parent": "04e3af5ae5092137ee7b015b85efac1c7fd8974e",
+  "tree": "1bb43f17515c",
+  "vuln": {
+   "path": "py7zr/py7zr.py",
+   "start": 1298,
+   "end": 1365,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "py7zr/py7zr.py",
+   "start": 1293,
+   "end": 1369,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0158__extract",
+  "cwe": 22,
+  "repo": "miurahr/py7zr",
+  "commit": "1bb43f17515c7f69673a1c88ab9cc72a7bbef406",
+  "parent": "04e3af5ae5092137ee7b015b85efac1c7fd8974e",
+  "tree": "1bb43f17515c",
+  "vuln": {
+   "path": "py7zr/py7zr.py",
+   "start": 524,
+   "end": 669,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "py7zr/py7zr.py",
+   "start": 525,
+   "end": 648,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0159_extract",
+  "cwe": 22,
+  "repo": "miurahr/py7zr",
+  "commit": "1bb43f17515c7f69673a1c88ab9cc72a7bbef406",
+  "parent": "04e3af5ae5092137ee7b015b85efac1c7fd8974e",
+  "tree": "1bb43f17515c",
+  "vuln": {
+   "path": "py7zr/py7zr.py",
+   "start": 1203,
+   "end": 1269,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "py7zr/py7zr.py",
+   "start": 1194,
+   "end": 1263,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0160_writestr",
+  "cwe": 22,
+  "repo": "miurahr/py7zr",
+  "commit": "1bb43f17515c7f69673a1c88ab9cc72a7bbef406",
+  "parent": "04e3af5ae5092137ee7b015b85efac1c7fd8974e",
+  "tree": "1bb43f17515c",
+  "vuln": {
+   "path": "py7zr/py7zr.py",
+   "start": 1071,
+   "end": 1079,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "py7zr/py7zr.py",
+   "start": 1055,
+   "end": 1058,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0161_upload_artifact_handler",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1225,
+   "end": 1285,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1225,
+   "end": 1285,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0162__delete_artifact_mlflow_artifacts",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1960,
+   "end": 1972,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1956,
+   "end": 1968,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0163__complete_multipart_upload_artifact",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 2015,
+   "end": 2043,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 2011,
+   "end": 2039,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0164_get_model_version_artifact_handler",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1655,
+   "end": 1675,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1655,
+   "end": 1675,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0165__create_multipart_upload_artifact",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1982,
+   "end": 2010,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1978,
+   "end": 2006,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0166_get_artifact_handler",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 544,
+   "end": 564,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 544,
+   "end": 564,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0167__download_artifact",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1884,
+   "end": 1904,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1884,
+   "end": 1904,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0168__abort_multipart_upload_artifact",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 2048,
+   "end": 2073,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 2044,
+   "end": 2069,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0169__list_artifacts",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 932,
+   "end": 962,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 932,
+   "end": 962,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0170__list_artifacts_mlflow_artifacts",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1934,
+   "end": 1955,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1934,
+   "end": 1951,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0171__upload_artifact",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "5044878da0c1851ccfdd5c0a867157ed9a502fbc",
+  "parent": "a98a341a7222f894b7735db575ad9311ecaba4e3",
+  "tree": "5044878da0c1",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1909,
+   "end": 1929,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 1909,
+   "end": 1929,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0172_start_httpd_login",
+  "cwe": 78,
+  "repo": "stamparm/maltrail",
+  "commit": "a299967318cc226c18a6a07d1be708e3f21edd39",
+  "parent": "bb4d24b0f689ffb4fd7216b90a0dd1b75ea97cb0",
+  "tree": "a299967318cc",
+  "vuln": {
+   "path": "core/httpd.py",
+   "start": 317,
+   "end": 404,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "core/httpd.py",
+   "start": 317,
+   "end": 404,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0173__call_",
+  "cwe": 78,
+  "repo": "django/django",
+  "commit": "e1e81aa1c4427411e3c68facdd761229ffea6f6f",
+  "parent": "a708f39ce67af174df90c5b5e50ad1976cec7cb8",
+  "tree": "e1e81aa1c442",
+  "vuln": {
+   "path": "django/core/validators.py",
+   "start": 101,
+   "end": 142,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/core/validators.py",
+   "start": 102,
+   "end": 145,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0174_clone_from",
+  "cwe": 95,
+  "repo": "gitpython-developers/GitPython",
+  "commit": "2625ed9fc074091c531c27ffcba7902771130261",
+  "parent": "787359d80d80225095567340aa5e7ec01847fa9a",
+  "tree": "2625ed9fc074",
+  "vuln": {
+   "path": "git/repo/base.py",
+   "start": 1250,
+   "end": 1276,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "git/repo/base.py",
+   "start": 1275,
+   "end": 1305,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0175_clone",
+  "cwe": 95,
+  "repo": "gitpython-developers/GitPython",
+  "commit": "2625ed9fc074091c531c27ffcba7902771130261",
+  "parent": "787359d80d80225095567340aa5e7ec01847fa9a",
+  "tree": "2625ed9fc074",
+  "vuln": {
+   "path": "git/repo/base.py",
+   "start": 1218,
+   "end": 1247,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "git/repo/base.py",
+   "start": 1239,
+   "end": 1272,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0176_validate_path_is_safe",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "cf83dad4df26dd4a850622fe8a51ccab1471a5e7",
+  "parent": "e8c003aff4d9abbdfb169c49b779fe55bfc3d500",
+  "tree": "cf83dad4df26",
+  "vuln": {
+   "path": "mlflow/server/handlers.py",
+   "start": 539,
+   "end": 556,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/server/handlers.py",
+   "start": 540,
+   "end": 558,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0177_read_other_paths",
+  "cwe": 22,
+  "repo": "ethyca/fides",
+  "commit": "f526d9ffb176006d701493c9d0eff6b4884e811f",
+  "parent": "1212eadf972fa9beed2908d377a3ee39e1f3d6f7",
+  "tree": "f526d9ffb176",
+  "vuln": {
+   "path": "src/fides/api/main.py",
+   "start": 155,
+   "end": 197,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/fides/api/main.py",
+   "start": 169,
+   "end": 217,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0179_side_effect",
+  "cwe": 22,
+  "repo": "nvbn/thefuck",
+  "commit": "e343c577cd7da4d304b837d4a07ab4df1e023092",
+  "parent": "6da0bc557f0fd94ea1397d3a7f508be896cc98d8",
+  "tree": "e343c577cd7d",
+  "vuln": {
+   "path": "thefuck/rules/dirty_untar.py",
+   "start": 41,
+   "end": 49,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "thefuck/rules/dirty_untar.py",
+   "start": 41,
+   "end": 53,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0180_side_effect",
+  "cwe": 22,
+  "repo": "nvbn/thefuck",
+  "commit": "e343c577cd7da4d304b837d4a07ab4df1e023092",
+  "parent": "6da0bc557f0fd94ea1397d3a7f508be896cc98d8",
+  "tree": "e343c577cd7d",
+  "vuln": {
+   "path": "thefuck/rules/dirty_unzip.py",
+   "start": 45,
+   "end": 53,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "thefuck/rules/dirty_unzip.py",
+   "start": 45,
+   "end": 57,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0181_eval",
+  "cwe": 95,
+  "repo": "python-pillow/Pillow",
+  "commit": "45c726fd4daa63236a8f3653530f297dc87b160a",
+  "parent": "c3af2643ddddfc80a509a1060db253e7930c2adc",
+  "tree": "45c726fd4daa",
+  "vuln": {
+   "path": "src/PIL/ImageMath.py",
+   "start": 222,
+   "end": 260,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/PIL/ImageMath.py",
+   "start": 222,
+   "end": 264,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0182_get_online_pass_interval",
+  "cwe": 78,
+  "repo": "PaddlePaddle/Paddle",
+  "commit": "49bec176053595975c1941cff9749c55f7203ea9",
+  "parent": "5252c5d358807edcb5b61b06e4853b894478c0bf",
+  "tree": "49bec1760535",
+  "vuln": {
+   "path": "python/paddle/incubate/distributed/fleet/fleet_util.py",
+   "start": 1290,
+   "end": 1353,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "python/paddle/incubate/distributed/fleet/fleet_util.py",
+   "start": 1290,
+   "end": 1369,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0183__base_get_object",
+  "cwe": 78,
+  "repo": "dgilland/pydash",
+  "commit": "6ff0831ad285fff937cafd2a853f20cc9ae92021",
+  "parent": "1947d2ad210129d1c2925f0c8837323d7fd420db",
+  "tree": "6ff0831ad285",
+  "vuln": {
+   "path": "src/pydash/helpers.py",
+   "start": 178,
+   "end": 186,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/pydash/helpers.py",
+   "start": 178,
+   "end": 187,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0184_base_set",
+  "cwe": 78,
+  "repo": "dgilland/pydash",
+  "commit": "6ff0831ad285fff937cafd2a853f20cc9ae92021",
+  "parent": "1947d2ad210129d1c2925f0c8837323d7fd420db",
+  "tree": "6ff0831ad285",
+  "vuln": {
+   "path": "src/pydash/helpers.py",
+   "start": 189,
+   "end": 218,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/pydash/helpers.py",
+   "start": 197,
+   "end": 227,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pv0186_load",
+  "cwe": 22,
+  "repo": "mlflow/mlflow",
+  "commit": "400c226953b4568f4361bc0a0c223511652c2b9d",
+  "parent": "d10f342899f2677a57e92e6380ea2ba883c3adf3",
+  "tree": "400c226953b4",
+  "vuln": {
+   "path": "mlflow/data/http_dataset_source.py",
+   "start": 36,
+   "end": 74,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/data/http_dataset_source.py",
+   "start": 44,
+   "end": 87,
+   "match": 1.0
+  }
+ }
+]
