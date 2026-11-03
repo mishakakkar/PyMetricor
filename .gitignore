@@ -19,5 +19,6 @@ venv.bak/
 
 # VSCode config
 .vscode/
+.vscode/
 # Evaluation tool environments and scratch output
 .eval-work/

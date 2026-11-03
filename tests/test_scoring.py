@@ -31,10 +31,12 @@ def test_section_scores_use_configured_weights():
     ctx: FileContext = Analyse("import hashlib\nhashlib.md5(b'x')\n")
     w = Config().metrics.weights.security
     scores: dict[str, float] = dict(ctx.GetAllMetricScores())
-    ctx.ComputeSectionScores([0.0] * 8, [0.0] * 3, [w.broken_cryptography, w.arbitrary_code_execution, w.unsafe_file_access], [0.0] * 6)
+    ctx.ComputeSectionScores([0.0] * 8, [0.0] * 3, [w.broken_cryptography, w.arbitrary_code_execution, w.unsafe_file_access,
+                                                     w.injection_and_request_forgery], [0.0] * 6)
     expected: float = (scores["BROKEN_CRYPTOGRAPHY"] * w.broken_cryptography
                        + scores["ARBITRARY_CODE_EXECUTION"] * w.arbitrary_code_execution
-                       + scores["UNSAFE_FILE_ACCESS"] * w.unsafe_file_access)
+                       + scores["UNSAFE_FILE_ACCESS"] * w.unsafe_file_access
+                       + scores["INJECTION_AND_REQUEST_FORGERY"] * w.injection_and_request_forgery)
     assert isclose(ctx.GetSectionScore(Section.SECURITY), expected)
 
 def _Run(tmp_path: Path, files: dict[str, str]):

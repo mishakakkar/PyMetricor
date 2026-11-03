@@ -2,10 +2,10 @@
 from core.interface                import BasePipelineStage, BaseVisitor
 from core.context                  import FileContext, ErrorContext, ErrorKind
 from core.visitors.readability     import NestingVisitor, StyleVisitor, IdentifierLengthVisitor, DocstringVisitor, \
-                                          ConsistencyVisitor
+                                          ConsistencyVisitor, CognitiveComplexityVisitor, IdentifierQualityVisitor
 from core.visitors.efficiency      import ComplexityVisitor, RedundantCodeVisitor, DeadCodeVisitor
 from core.visitors.maintainability import ParameterBloat, MethodReceiverNamingConsistency, \
-                                            FunctionLength, InheritanceDepth, ExceptionHygiene, ClassComplexity
+                                            FunctionLength, InheritanceDepth, ExceptionHygiene, ClassComplexity, ModuleCoupling
 from core.visitors.security        import SecurityRiskVisitor
 
 # Python stuff
@@ -38,6 +38,8 @@ class S1ASTScan(BasePipelineStage):
             IdentifierLengthVisitor(),
             DocstringVisitor(),
             ConsistencyVisitor(),
+            CognitiveComplexityVisitor(),
+            IdentifierQualityVisitor(),
 
             # Efficiency
             ComplexityVisitor(),
@@ -54,6 +56,7 @@ class S1ASTScan(BasePipelineStage):
             InheritanceDepth(),
             ExceptionHygiene(),
             ClassComplexity(),
+            ModuleCoupling(),
         ]
 
     # vvv Main Function vvv

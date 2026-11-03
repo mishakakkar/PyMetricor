@@ -4,6 +4,8 @@ from .enums       import Section, ReadabilityMetric, EfficiencyMetric, Maintaina
 from utils.logger import logger
 from utils.math   import FLOAT_EPSILON
 from config       import Config, ConfigNamespace
+from .modules     import ModuleGraph
+from .reasoning.project import ProjectIndex
 
 # Python stuff
 from dataclasses  import dataclass
@@ -46,13 +48,25 @@ class FileContext:
         "_ast_nodes",
         "_errors",
         "_explanations",
+        "project_index",
+        "module_graph",
     )
 
-    def __init__(self, file_path: str = "") -> None:
+    def __init__(
+        self,
+        file_path:     str                    = "",
+        project_index: Optional[ProjectIndex] = None,
+        module_graph:  Optional[ModuleGraph]  = None,
+    ) -> None:
         # Open file handle for per-stage processing
         self.file_path: str                = file_path
         self.file_handle: Optional[TextIO] = None
         self.file_data: Optional[str]      = None
+
+        # The rest of the project: lets the security engine follow calls into other
+        # files and the module coupling metric see the import graph (None for a lone file)
+        self.project_index: Optional[ProjectIndex] = project_index
+        self.module_graph:  Optional[ModuleGraph]  = module_graph
 
         # Parent section scores: 'Readability', 'Efficiency', 'Maintainability' and 'Security'
         self._section_scores: List[float] = [0.0] * Section.COUNT
@@ -296,13 +310,24 @@ class ProjectContext:
         "aborted_analysis",
         "files_have_errors",
         "_global_config",
+        "project_index",
+        "module_graph",
     )
 
-    def __init__(self, source_files: List[str], aborted_analysis: bool = False) -> None:
+    def __init__(
+        self,
+        source_files:     List[str],
+        aborted_analysis: bool                   = False,
+        project_index:    Optional[ProjectIndex] = None,
+    ) -> None:
         # Input files, per-file analysis results, and final aggregated score
         self._source_files: List[str]         = source_files
         self._file_outputs: List[FileContext] = []
         self._final_score: float              = 0.0
+
+        # Project-wide structure shared by every file
+        self.project_index: Optional[ProjectIndex] = project_index
+        self.module_graph:  Optional[ModuleGraph]  = ModuleGraph(project_index) if project_index else None
 
         # Error handling
         self.aborted_analysis: bool  = aborted_analysis
@@ -409,7 +434,7 @@ class ProjectContext:
 
     @contextmanager
     def ProcessFile(self, file: str) -> Iterator[Optional[FileContext]]:
-        file_ctx: FileContext = FileContext(file)
+        file_ctx: FileContext = FileContext(file, self.project_index, self.module_graph)
         self._file_outputs.append(file_ctx)
 
         # Could not open file, yield 'None' so caller can skip it
@@ -452,6 +477,10 @@ class ProjectContext:
             r.annotation_consistency,
             r.string_formatting_consistency,
             r.identifier_length,
+            r.cognitive_complexity,
+            r.line_density,
+            r.identifier_quality,
+            r.formatting_consistency,
         ]
 
     def _GetEfficiencyWeightsFromConfig(self) -> List[float]:
@@ -471,6 +500,7 @@ class ProjectContext:
             m.exception_hygiene,
             m.function_length,
             m.class_complexity,
+            m.module_coupling,
         ]
 
     def _GetSecurityWeightsFromConfig(self) -> List[float]:
@@ -479,4 +509,5 @@ class ProjectContext:
             s.broken_cryptography,
             s.arbitrary_code_execution,
             s.unsafe_file_access,
+            s.injection_and_request_forgery,
         ]

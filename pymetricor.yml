@@ -26,15 +26,19 @@ weights:
   # How much each signal contributes to its parent section
   # -----------------------------------------
   readability:
-    line_length_distribution: 0.12
-    indentation_stability: 0.12
-    identifier_style: 0.10
-    comment_density: 0.15
-    nesting_depth: 0.10
-    blank_line_rhythm: 0.10
-    annotation_consistency: 0.09
-    string_formatting_consistency: 0.10
-    identifier_length: 0.12
+    line_length_distribution: 0.036
+    indentation_stability: 0.036
+    identifier_style: 0.03
+    comment_density: 0.045
+    nesting_depth: 0.03
+    blank_line_rhythm: 0.03
+    annotation_consistency: 0.027
+    string_formatting_consistency: 0.03
+    identifier_length: 0.036
+    cognitive_complexity: 0.30
+    line_density: 0.30
+    identifier_quality: 0.05
+    formatting_consistency: 0.05
 
   efficiency:
     cyclomatic_complexity: 0.4
@@ -42,17 +46,19 @@ weights:
     dead_code: 0.3
 
   maintainability:
-    inheritance_depth: 0.10
-    method_receiver_naming_consistency: 0.10
-    parameter_bloat: 0.20
-    exception_hygiene: 0.15
-    function_length: 0.15
-    class_complexity: 0.30
+    inheritance_depth: 0.085
+    method_receiver_naming_consistency: 0.085
+    parameter_bloat: 0.17
+    exception_hygiene: 0.13
+    function_length: 0.13
+    class_complexity: 0.25
+    module_coupling: 0.15
 
   security:
-    broken_cryptography: 0.25
-    arbitrary_code_execution: 0.50
-    unsafe_file_access: 0.25
+    broken_cryptography: 0.20
+    arbitrary_code_execution: 0.40
+    unsafe_file_access: 0.20
+    injection_and_request_forgery: 0.20
 
 # -----------------------------------------
 # Internal Metric Tuning
@@ -72,6 +78,8 @@ tuning:
       max_feasible_nesting: 4            # Max block nesting (def/class/if/for/...) before penalties apply
       min_function_size: 10              # Minimum lines for a function (or file) to need documentation
       min_identifier_length: 2           # Names shorter than this count as non-descriptive
+      max_cognitive_complexity: 5        # Cognitive complexity of the worst function before penalties apply
+      max_tokens_per_line: 15            # Tokens on one line before it counts as dense (string literals excluded)
 
     sensitivity:
       line_length: 0.05                   # Penalty scaling for long lines
@@ -81,6 +89,10 @@ tuning:
       nesting_depth: 0.4                  # Penalty for excessive nesting
       identifier_style: 2.5               # Penalty for style violations (snake_case, PascalCase, etc.)
       identifier_length: 2.0              # Penalty for the share of non-descriptive (too short) names
+      cognitive_complexity: 0.05          # Penalty per point of cognitive complexity above the threshold
+      line_density: 0.25                  # Penalty for the mean token excess per line
+      identifier_quality: 2.0             # Penalty for the share of names that are not words or known abbreviations
+      formatting_consistency: 2.0         # Penalty for mixed operator spacing, comma spacing and quote style
       docstring_quality: 0.5              # Penalty for docstring completeness / formatting
       annotation_consistency: 0.8         # Penalty for consistent type annotation usage
       string_format_consistency: 1.8      # Penalty for consistent string formatting
@@ -144,6 +156,8 @@ tuning:
       max_class_methods: 6         # Maximum feasible number of methods in a class before complexity penalties apply
       max_class_attributes: 5      # Maximum feasible number of attributes in a class before complexity penalties apply
       max_class_bases: 3            # Maximum feasible number of base classes before complexity penalties apply
+      max_fan_out: 4                # Project modules a module may import before coupling penalties apply (p75, PyPI calibration half)
+      max_fan_in: 12                # Project modules that may import a module before coupling penalties apply (p95)
 
     sensitivity:
       parameter_bloat: 0.4           # Penalty scaling for exceeding max_parameter_bloat
@@ -152,6 +166,9 @@ tuning:
       inheritance_depth: 1.2         # Penalty scaling for exceeding max_inheritance_depth
       exception_violations: 0.5      # Penalty scaling for exceeding max_exception_violations
       class_complexity: 0.5          # Penalty scaling for excessive class complexity (methods, attributes, inheritance)
+      fan_out: 0.03                  # Penalty per project import above max_fan_out (p99 scores 50)
+      fan_in: 0.013                  # Penalty per importing module above max_fan_in (p99 scores 50)
+      import_cycle: 0.2              # Penalty scaling for being in a load-time import cycle (times log2 of cycle size, capped at 16)
 
   # -----------------------------------------
   # Security Metrics Fine-Tuning
@@ -161,3 +178,4 @@ tuning:
       broken_cryptography: 0.5       # Penalty scaling for using deprecated/unsafe crypto functions/methods
       arbitrary_code_execution: 0.5  # Penalty scaling for using exec/eval functions
       unsafe_file_access: 0.5        # Penalty scaling for tainted/dynamic paths reaching open()
+      injection_and_request_forgery: 0.5  # Penalty scaling for tainted SQL statements and request URLs

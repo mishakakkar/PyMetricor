@@ -1,0 +1,1889 @@
+tool,package,exit,wall,cpu,maxrss_mb,stderr_tail,timeout,output_ok,file_failures,files_reported,run_failed
+pymetricor,absl-py,0.0,5.0185674500007735,4.848341,109.265625,,False,True,0,18,False
+pymetricor,accelerate,0.0,27.433837107000727,26.719234,239.67578125,,False,True,0,107,False
+pymetricor,adal,0.0,0.6275211220017809,0.623238,46.39453125,,False,True,18,20,False
+pymetricor,aenum,0.0,5.574178151000524,5.4490940000000005,105.8515625,,False,True,1,9,False
+pymetricor,agate,0.0,5.344539064999481,5.190462,91.015625,,False,True,0,135,False
+pymetricor,agent-client-protocol,0.0,9.046191501000067,8.767456999999999,148.09375,,False,True,0,73,False
+pymetricor,aioboto3,0.0,3.3293092809981317,3.190321,87.3515625,,False,True,0,21,False
+pymetricor,aiobotocore,0.0,10.615356594000332,10.186497999999998,162.69140625,,False,True,0,98,False
+pymetricor,aiodns,0.0,2.4127718079980696,2.3490130000000002,77.54296875,,False,True,0,4,False
+pymetricor,aiofile,0.0,3.14775994899901,3.063236,90.82421875,,False,True,0,6,False
+pymetricor,aiofiles,0.0,2.1553245340001013,2.023624,68.9609375,,False,True,0,16,False
+pymetricor,aiohappyeyeballs,0.0,2.1019512219972967,2.049608,73.890625,,False,True,0,14,False
+pymetricor,aiohttp-retry,0.0,1.3396337929989386,1.3243349999999998,62.46875,,False,True,0,6,False
+pymetricor,aiohttp,0.0,43.73592217499936,42.803971000000004,359.19140625,,False,True,0,167,False
+pymetricor,aioitertools,0.0,2.055417027997464,1.9814939999999999,71.76171875,,False,True,0,13,False
+pymetricor,aiosignal,0.0,0.6095748999978241,0.593128,45.59375,,False,True,0,4,False
+pymetricor,aiosqlite,0.0,1.7403875419986434,1.6745729999999999,66.66796875,,False,True,0,8,False
+pymetricor,alabaster,0.0,0.5162579970019578,0.513249,44.97265625,,False,True,0,2,False
+pymetricor,alembic,0.0,17.708367114000794,17.438807,175.359375,,False,True,0,106,False
+pymetricor,altair,0.0,10.799280279999948,10.600931,174.4375,,False,True,0,46,False
+pymetricor,amazon-ion,0.0,4.688594227000067,4.600714,100.7421875,,False,True,0,32,False
+pymetricor,amqp,0.0,6.6575430699995195,6.271585,119.2890625,,False,True,0,32,False
+pymetricor,annotated-doc,0.0,0.891170669998246,0.8660869999999999,52.51171875,,False,True,0,5,False
+pymetricor,annotated-types,0.0,1.8555726139966282,1.754008,67.48046875,,False,True,0,3,False
+pymetricor,ansicolors,0.0,1.0913818879998871,1.01627,53.8203125,,False,True,0,6,False
+pymetricor,anthropic,0.0,75.19514892299958,74.07625,392.71875,,False,True,0,2640,False
+pymetricor,antlr4-python3-runtime,0.0,4.310541599999851,4.2147630000000005,78.1484375,,False,True,0,52,False
+pymetricor,anyio,0.0,13.489539032998437,13.104287000000001,178.70703125,,False,True,0,72,False
+pymetricor,apache-airflow-providers-common-sql,0.0,7.106902536999769,6.77063,118.3671875,,False,True,0,49,False
+pymetricor,appdirs,0.0,0.9933736269995279,0.977102,55.94921875,,False,True,0,3,False
+pymetricor,apscheduler,0.0,5.905376853999769,5.6590419999999995,109.375,,False,True,0,63,False
+pymetricor,argcomplete,0.0,3.1079979259993706,2.9898029999999998,79.70703125,,False,True,0,18,False
+pymetricor,argon2-cffi-bindings,0.0,0.5896254059989587,0.574159,44.75,,False,True,0,1,False
+pymetricor,argon2-cffi,0.0,1.0880030750013248,0.995053,53.515625,,False,True,0,15,False
+pymetricor,arrow,0.0,6.779615440998896,6.553965,125.890625,,False,True,0,20,False
+pymetricor,asgiref,0.0,3.9365059240008122,3.8350039999999996,74.14453125,,False,True,0,22,False
+pymetricor,asn1crypto,0.0,3.7611095600004774,3.625611,80.05859375,,False,True,0,23,False
+pymetricor,ast-serialize,0.0,1.6914433929996449,1.6516559999999998,65.12109375,,False,True,330,554,False
+pymetricor,astroid,0.0,20.979935461999048,20.393648,209.203125,,False,True,0,223,False
+pymetricor,asttokens,0.0,2.4565585420004936,2.392664,75.1796875,,False,True,6,43,False
+pymetricor,async-lru,0.0,1.9179400620014349,1.874617,71.12890625,,False,True,0,18,False
+pymetricor,async-timeout,0.0,0.7008119590027491,0.661662,45.9609375,,False,True,0,2,False
+pymetricor,asyncpg,0.0,9.908616489999986,9.613816,153.02734375,,False,True,0,45,False
+pymetricor,attrs,0.0,7.223832608999146,6.971786,116.0390625,,False,True,0,51,False
+pymetricor,authlib,0.0,5.556061430999762,5.383884,96.2421875,,False,True,0,168,False
+pymetricor,av,0.0,9.518143233000956,9.206584,127.01953125,,False,True,0,103,False
+pymetricor,aws-cdk-asset-awscli-v1,0.0,0.6080662899985327,0.5775199999999999,44.83984375,,False,True,0,1,False
+pymetricor,aws-lambda-powertools,0.0,11.837105149999843,11.483091,165.79296875,,False,True,0,285,False
+pymetricor,aws-requests-auth,0.0,0.9978196390002267,0.987117,56.60546875,,False,True,0,5,False
+pymetricor,aws-xray-sdk,0.0,4.589858290999473,4.402927,105.4296875,,False,True,0,73,False
+pymetricor,awscli,0.0,24.04118627400021,23.340287,247.66015625,,False,True,0,279,False
+pymetricor,awscrt,0.0,10.42446783700143,10.194856999999999,159.22265625,,False,True,0,53,False
+pymetricor,awswrangler,0.0,9.718356784000207,9.435326,132.765625,,False,True,0,131,False
+pymetricor,azure-common,0.0,0.9059367170011683,0.869346,53.41015625,,False,True,0,7,False
+pymetricor,azure-core,0.0,18.010496382999918,17.553828,202.9765625,,False,True,1,170,False
+pymetricor,azure-cosmos,0.0,57.41061600300054,56.551002000000004,420.30859375,,False,True,11,362,False
+pymetricor,azure-identity,0.0,13.816233829000339,13.344104,180.92578125,,False,True,0,181,False
+pymetricor,azure-keyvault-keys,0.0,14.82083225399947,14.353924,181.9453125,,False,True,0,104,False
+pymetricor,azure-keyvault-secrets,0.0,7.923481202999028,7.630684,125.953125,,False,True,0,64,False
+pymetricor,azure-mgmt-core,0.0,2.015545910999208,1.9589690000000002,71.8515625,,False,True,3,22,False
+pymetricor,azure-monitor-opentelemetry-exporter,0.0,15.985198980999485,15.598406,167.3515625,,False,True,0,167,False
+pymetricor,azure-servicebus,0.0,29.745722772999216,29.109166000000002,260.7109375,,False,True,0,215,False
+pymetricor,azure-storage-blob,0.0,40.79951741300101,39.756631999999996,334.875,,False,True,0,182,False
+pymetricor,azure-storage-file-datalake,0.0,13.545182354000644,13.236045,157.48046875,,False,True,0,103,False
+pymetricor,azure-storage-queue,0.0,11.713126194999859,11.347436,155.83984375,,False,True,0,73,False
+pymetricor,babel,0.0,9.916236803999709,9.716653999999998,153.6484375,,False,True,0,80,False
+pymetricor,backoff,0.0,1.0919768950006983,1.052119,60.24609375,,False,True,0,9,False
+pymetricor,backports-tarfile,0.0,4.44266261499979,4.300305,95.59765625,,False,True,0,9,False
+pymetricor,backports-zstd,0.0,11.163319940998917,10.863087,159.5859375,,False,True,1,36,False
+pymetricor,bandit,0.0,6.3770296270013205,6.161584,103.78515625,,False,True,3,182,False
+pymetricor,basedpyright,0.0,20.20866286799901,19.951975,165.703125,"om pylint, try: --init-hook='import sys; sys.setrecursionlimit(2000)' or higher.
+  warnings.warn(
+/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pymetricor/lib/python3.13/site-packages/astroid/transforms.py:118: UserWarning: Astroid was unable to transform Call(func=<Call l.35 at 0x7fdb9b2356d0>,
+     args=[],
+     keywords=[]).
+Some functionality will be missing unless the system recursion limit is lifted.
+From pylint, try: --init-hook='import sys; sys.setrecursionlimit(2000)' or higher.
+  warnings.warn(
+/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pymetricor/lib/python3.13/site-packages/astroid/transforms.py:118: UserWarning: Astroid was unable to transform Call(func=<Call l.35 at 0x7fdb9b235630>,
+     args=[],
+     keywords=[]).
+Some functionality will be missing unless the system recursion limit is lifted.
+From pylint, try: --init-hook='import sys; sys.setrecursionlimit(2000)' or higher.
+  warnings.warn(
+/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pymetricor/lib/python3.13/site-packages/astroid/transforms.py:118: UserWarning: Astroid was unable to transform BinOp(op='+',
+      left=<BinOp l.8 at 0x7fdb9af57890>,
+      right=<Name.x l.12 at 0x7fdb9af0b250>).
+Some functionality will be missing unless the system recursion limit is lifted.
+From pylint, try: --init-hook='import sys; sys.setrecursionlimit(2000)' or higher.
+  warnings.warn(
+",False,True,48,1427,False
+pymetricor,bcrypt,0.0,0.7276718480025011,0.7138049999999999,45.8828125,,False,True,0,2,False
+pymetricor,beartype,0.0,20.49598832599986,19.982954,187.953125,,False,True,0,712,False
+pymetricor,beautifulsoup4,0.0,7.061431811000148,6.846297,128.9921875,,False,True,0,35,False
+pymetricor,bidict,0.0,1.6633120020014758,1.621422,64.015625,,False,True,0,10,False
+pymetricor,billiard,0.0,7.287979287999406,7.0385349999999995,128.84375,,False,True,6,50,False
+pymetricor,bitarray,0.0,6.23619841099935,6.111045,111.421875,,False,True,0,7,False
+pymetricor,black,0.0,14.134913219999362,13.773520999999999,169.37890625,,False,True,13,360,False
+pymetricor,blake3,0.0,0.9317280479990586,0.8855219999999999,51.7265625,,False,True,0,4,False
+pymetricor,bleach,0.0,9.36752568799966,9.122031999999999,137.76171875,,False,True,0,47,False
+pymetricor,blinker,0.0,1.498981613000069,1.4533589999999998,63.70703125,,False,True,0,6,False
+pymetricor,blis,0.0,0.8091958100012562,0.7914119999999999,50.8359375,,False,True,0,5,False
+pymetricor,boltons,0.0,8.035269308000352,7.788558,131.875,,False,True,0,59,False
+pymetricor,boolean-py,0.0,2.1500785460011684,2.103544,66.37109375,,False,True,0,4,False
+pymetricor,boto3,0.0,2.556764162998661,2.4858960000000003,75.14453125,,False,True,0,34,False
+pymetricor,botocore,0.0,32.558410593999724,31.631107,315.546875,,False,True,0,264,False
+pymetricor,bracex,0.0,1.698124602000462,1.644121,64.3046875,,False,True,0,7,False
+pymetricor,brotli,0.0,1.3281984040004318,1.308805,60.34765625,,False,True,0,9,False
+pymetricor,build,0.0,5.200684285999159,4.998217,112.50390625,,False,True,0,31,False
+pymetricor,bytecode,0.0,6.681772201000058,6.477391,105.1640625,,False,True,0,22,False
+pymetricor,cachecontrol,0.0,0.9666798090001976,0.920917,55.30859375,,False,True,0,10,False
+pymetricor,cached-property,0.0,1.066476148997026,1.023898,56.6796875,,False,True,0,5,False
+pymetricor,cachetools,0.0,2.445788083001389,2.408121,79.5703125,,False,True,0,19,False
+pymetricor,caio,0.0,2.8347977829998854,2.796734,76.93359375,,False,True,0,18,False
+pymetricor,catalogue,0.0,1.4712497889995575,1.398432,64.92578125,,False,True,0,3,False
+pymetricor,cattrs,0.0,8.05456223300098,7.764532,124.48046875,,False,True,0,112,False
+pymetricor,cbor2,0.0,3.399343201999727,3.2772840000000003,91.59375,,False,True,0,13,False
+pymetricor,cchardet,0.0,1.535777703000349,1.508105,65.58203125,,False,True,0,11,False
+pymetricor,celery,0.0,38.537686327999836,37.592923,306.08984375,,False,True,0,361,False
+pymetricor,certifi,0.0,0.9373596420009562,0.920935,55.21484375,,False,True,0,4,False
+pymetricor,cffi,0.0,16.994937797000603,16.631933,180.01171875,,False,True,0,118,False
+pymetricor,cfgv,0.0,0.8772194049997779,0.870312,51.89453125,,False,True,0,2,False
+pymetricor,chardet,0.0,10.728459332000057,10.365961,140.8671875,,False,True,0,107,False
+pymetricor,charset-normalizer,0.0,3.804217686998527,3.685963,89.5546875,,False,True,0,27,False
+pymetricor,claude-agent-sdk,0.0,18.1865806170008,17.713637,198.171875,,False,True,0,85,False
+pymetricor,cleo,0.0,6.148883976999059,5.915083,110.390625,,False,True,0,102,False
+pymetricor,click-didyoumean,0.0,0.3140587760026392,0.296328,32.44140625,"[INFO] 02-11-2026 11:59:14 - [Pipeline]: No Python files found to process
+",False,True,0,0,False
+pymetricor,click-option-group,0.0,1.5902059829968493,1.574496,63.19921875,,False,True,0,7,False
+pymetricor,click-plugins,0.0,0.573025454999879,0.560027,45.3984375,,False,True,0,4,False
+pymetricor,click-repl,0.0,0.9245241399985389,0.863456,48.01953125,,False,True,0,13,False
+pymetricor,click,0.0,11.158385581999028,10.833457999999998,155.484375,,False,True,0,63,False
+pymetricor,clickhouse-connect,0.0,15.311867267000707,14.860744,173.19921875,,False,True,0,88,False
+pymetricor,cloudpathlib,0.0,3.4068291509993287,3.3886019999999997,92.015625,,False,True,0,22,False
+pymetricor,cloudpickle,0.0,0.9683304079990194,0.941834,54.62890625,,False,True,0,2,False
+pymetricor,cobble,0.0,0.5082860920010717,0.505377,44.92578125,,False,True,0,2,False
+pymetricor,colorama,0.0,1.7880258690020128,1.761811,71.62109375,,False,True,0,21,False
+pymetricor,coloredlogs,0.0,2.1773367030000372,2.069781,76.21484375,,False,True,0,7,False
+pymetricor,colorlog,0.0,2.320810203997098,2.235605,75.6796875,,False,True,0,11,False
+pymetricor,comm,0.0,0.6249996890001057,0.608551,45.80078125,,False,True,0,1,False
+pymetricor,confection,0.0,3.8134674100001575,3.7330470000000004,87.56640625,,False,True,0,26,False
+pymetricor,configargparse,0.0,4.373340090998681,4.224552999999999,101.28125,,False,True,0,3,False
+pymetricor,confluent-kafka,0.0,9.88105538399941,9.603317,126.42578125,,False,True,0,104,False
+pymetricor,contourpy,0.0,4.9161605019999115,4.799454,82.796875,,False,True,0,63,False
+pymetricor,coverage,0.0,24.27227271599986,23.545585,253.0703125,,False,True,0,154,False
+pymetricor,cramjam,0.0,2.7182360349979717,2.668722,85.98046875,,False,True,0,10,False
+pymetricor,crashtest,0.0,1.0611959449997812,0.996798,60.65234375,,False,True,0,10,False
+pymetricor,crc32c,0.0,1.369721284001571,1.33226,62.1484375,,False,True,0,10,False
+pymetricor,cron-descriptor,0.0,2.181208453999716,2.073822,72.9375,,False,True,0,22,False
+pymetricor,croniter,0.0,5.821470475000751,5.6030429999999996,84.65234375,,False,True,0,8,False
+pymetricor,cryptography,0.0,18.799721235000106,18.353642,188.12890625,,False,True,0,208,False
+pymetricor,cssselect,0.0,2.575044576999062,2.490447,73.43359375,,False,True,0,5,False
+pymetricor,cssselect2,0.0,0.9814836430014111,0.9726090000000001,51.19921875,,False,True,0,8,False
+pymetricor,cuda-bindings,0.0,0.7317976440026541,0.727521,50.2890625,,False,True,0,9,False
+pymetricor,cuda-pathfinder,0.0,2.3471126060012466,2.233941,72.86328125,,False,True,0,32,False
+pymetricor,curl-cffi,0.0,13.006181482000102,12.706235,177.21875,,False,True,0,64,False
+pymetricor,cycler,0.0,0.28557571500277845,0.279951,32.40234375,"[INFO] 02-11-2026 11:58:57 - [Pipeline]: No Python files found to process
+",False,True,0,0,False
+pymetricor,cyclonedx-python-lib,0.0,8.355923426001027,8.057162,132.8671875,,False,True,0,80,False
+pymetricor,cyclopts,0.0,9.751700201000858,9.548231000000001,112.515625,,False,True,0,69,False
+pymetricor,cymem,0.0,0.7209414300014032,0.6994349999999999,45.1796875,,False,True,0,3,False
+pymetricor,cython,0.0,64.89935769099975,63.607963000000005,469.59375,"<unknown>:282: SyntaxWarning: invalid decimal literal
+<unknown>:283: SyntaxWarning: invalid decimal literal
+<unknown>:282: SyntaxWarning: invalid decimal literal
+<unknown>:283: SyntaxWarning: invalid decimal literal
+",False,True,8,457,False
+pymetricor,dacite,0.0,1.8862109980000241,1.812002,69.3203125,,False,True,0,13,False
+pymetricor,daff,0.0,5.14034109900058,5.068252,99.4375,,False,True,0,4,False
+pymetricor,dask-expr,0.0,0.5370676249985991,0.5214399999999999,44.80078125,,False,True,0,1,False
+pymetricor,dask,0.0,89.9273050519987,88.369822,451.62890625,,False,True,0,339,False
+pymetricor,databricks-labs-blueprint,0.0,4.508679210000992,4.36595,96.61328125,,False,True,0,15,False
+pymetricor,databricks-sdk,0.0,58.20457971199903,57.415179,422.0625,,False,True,0,87,False
+pymetricor,databricks-sql-connector,0.0,15.7740157799999,15.348737999999999,259.62109375,,False,True,0,59,False
+pymetricor,dataclasses-json,0.0,1.712634405001154,1.653529,64.9453125,,False,True,0,8,False
+pymetricor,datadog-api-client,0.0,119.58528873999967,117.95847599999999,576.20703125,,False,True,0,12217,False
+pymetricor,datadog,0.0,12.11577177000072,11.645028,163.4375,,False,True,0,112,False
+pymetricor,datamodel-code-generator,0.0,236.81042356599937,231.783739,942.08203125,,False,True,9,7508,False
+pymetricor,datasets,0.0,33.883081853000476,32.957833,285.24609375,,False,True,0,150,False
+pymetricor,dateparser,0.0,12.28675032999854,12.049846,135.390625,,False,True,0,267,False
+pymetricor,db-dtypes,0.0,2.6709336359999725,2.5940339999999997,73.85546875,,False,True,0,19,False
+pymetricor,dbt-adapters,0.0,5.6408807480002,5.469213,113.37109375,,False,True,0,66,False
+pymetricor,dbt-common,0.0,5.439160507999986,5.1821459999999995,109.1640625,,False,True,0,50,False
+pymetricor,dbt-core,0.0,26.25603815499926,25.663492,224.984375,,False,True,0,195,False
+pymetricor,dbt-extractor,0.0,0.5244376619994,0.51635,44.77734375,,False,True,0,1,False
+pymetricor,dbt-protos,0.0,1.314481015999263,1.297302,55.578125,,False,True,0,90,False
+pymetricor,ddtrace,0.0,75.66226658699998,73.655897,439.734375,,False,True,0,905,False
+pymetricor,debugpy,0.0,36.495602590999624,35.587116,313.97265625,,False,True,0,217,False
+pymetricor,decorator,0.0,1.9557384250001633,1.893535,72.9921875,,False,True,0,3,False
+pymetricor,deepdiff,0.0,29.3044592440001,28.656198000000003,291.59375,,False,True,0,51,False
+pymetricor,defusedxml,0.0,4.445562103999691,4.240800999999999,98.59375,,False,True,0,16,False
+pymetricor,delta-spark,0.0,1.337882184998307,1.3002740000000002,54.05078125,,False,True,0,14,False
+pymetricor,deprecated,0.0,3.382061718000841,3.222251,85.6015625,,False,True,0,42,False
+pymetricor,deprecation,0.0,1.679630200000247,1.6120309999999998,67.203125,,False,True,0,5,False
+pymetricor,deptry,0.0,3.49980966899966,3.3829949999999998,83.12890625,,False,True,0,109,False
+pymetricor,diff-cover,0.0,5.995715695000399,5.711029,109.5,,False,True,3,40,False
+pymetricor,dill,0.0,7.606949365999753,7.324776,116.27734375,,False,True,0,47,False
+pymetricor,diskcache,0.0,2.533532917001139,2.4716679999999998,71.35546875,,False,True,0,14,False
+pymetricor,distlib,0.0,10.132533627000157,9.713258,142.30078125,,False,True,0,43,False
+pymetricor,distro,0.0,2.1201536359985766,2.048428,71.26953125,,False,True,0,5,False
+pymetricor,django-cors-headers,0.0,0.7595784939985606,0.747861,53.3984375,,False,True,0,6,False
+pymetricor,django-filter,0.0,5.287016795000454,5.023015,96.578125,,False,True,0,35,False
+pymetricor,django,0.0,199.36235486699843,195.316507,799.43359375,,False,True,1,2254,False
+pymetricor,djangorestframework,0.0,16.03376201500032,15.530648,174.78125,,False,True,0,136,False
+pymetricor,dnspython,0.0,21.10142726400045,20.540369,200.2265625,,False,True,0,247,False
+pymetricor,docker,0.0,3.6952263439998205,3.6278159999999997,85.39453125,,False,True,0,59,False
+pymetricor,docopt,0.0,0.8075626829995599,0.7809969999999999,47.10546875,,False,True,0,19,False
+pymetricor,docstring-parser,0.0,2.2537247220006975,2.207752,68.67578125,,False,True,0,16,False
+pymetricor,docutils,0.0,22.736822911998388,22.436648,207.79296875,,False,True,0,322,False
+pymetricor,duckdb,0.0,13.13617659800002,12.753579,170.140625,,False,True,0,64,False
+pymetricor,dulwich,0.0,62.73170584699983,61.792748,406.4140625,,False,True,0,227,False
+pymetricor,dunamai,0.0,2.0607964179998817,2.024188,70.33984375,,False,True,0,4,False
+pymetricor,durationpy,0.0,0.8758707099987078,0.85689,53.33984375,,False,True,0,2,False
+pymetricor,ecdsa,0.0,5.47931825500018,5.276212,105.3125,,False,True,0,33,False
+pymetricor,editables,0.0,0.9202440840017516,0.884257,54.0546875,,False,True,0,4,False
+pymetricor,einops,0.0,4.818216558000131,4.705032,92.0859375,,False,True,0,22,False
+pymetricor,elastic-transport,0.0,6.617564656999093,6.396782,124.234375,,False,True,0,44,False
+pymetricor,elasticsearch,0.0,19.86090396599866,19.646107,208.44140625,,False,True,0,152,False
+pymetricor,email-validator,0.0,3.4733741100026236,3.365681,88.26171875,,False,True,0,13,False
+pymetricor,emoji,0.0,1.734658738001599,1.6860620000000002,62.20703125,,False,True,0,15,False
+pymetricor,entrypoints,0.0,0.9007013050031674,0.893442,53.8359375,,False,True,0,3,False
+pymetricor,envier,0.0,1.1359455829988292,1.121569,60.20703125,,False,True,0,4,False
+pymetricor,et-xmlfile,0.0,1.644295415997476,1.586006,61.63671875,,False,True,0,3,False
+pymetricor,eval-type-backport,0.0,2.8338070219979272,2.626951,88.1953125,,False,True,0,4,False
+pymetricor,events,0.0,1.1185478629995487,1.096873,56.25,,False,True,0,2,False
+pymetricor,exceptiongroup,0.0,4.42065458900106,4.296916,94.6640625,,False,True,0,15,False
+pymetricor,execnet,0.0,5.630991097999868,5.328506999999999,104.6328125,,False,True,0,39,False
+pymetricor,executing,0.0,6.520687087000624,6.230301,115.54296875,,False,True,2,198,False
+pymetricor,face,0.0,2.344089341000654,2.291461,67.5078125,,False,True,0,14,False
+pymetricor,factory-boy,0.0,4.8159804019996955,4.673077,102.671875,,False,True,0,52,False
+pymetricor,faker,0.0,16.77796733299874,16.224391,222.35546875,,False,True,0,73,False
+pymetricor,fakeredis,0.0,19.25936842200099,18.699392,184.8671875,,False,True,0,157,False
+pymetricor,fastapi-cli,0.0,3.5707045320014004,3.4725870000000003,99.640625,,False,True,0,51,False
+pymetricor,fastapi-cloud-cli,0.0,7.794776147000448,7.595428,128.57421875,,False,True,0,117,False
+pymetricor,fastapi,0.0,37.15871934400093,36.500397,240.8515625,,False,True,0,1029,False
+pymetricor,fastar,0.0,2.029907562999142,1.955237,71.99609375,,False,True,0,8,False
+pymetricor,fastavro,0.0,5.812229866000052,5.671178,117.06640625,,False,True,0,57,False
+pymetricor,fastcore,0.0,7.075163915998928,6.839148,134.2890625,,False,True,0,30,False
+pymetricor,fastjsonschema,0.0,3.5185275889998593,3.331538,93.16015625,,False,True,0,38,False
+pymetricor,fastmcp-slim,0.0,24.127758246000667,23.367091,233.3828125,,False,True,0,229,False
+pymetricor,fastmcp,0.0,101.21315161600069,99.10606,561.5390625,,False,True,0,862,False
+pymetricor,fastspec,0.0,1.1544338759995298,1.1242699999999999,50.65625,,False,True,0,4,False
+pymetricor,fastuuid,0.0,1.8004596450009558,1.732935,68.984375,,False,True,0,3,False
+pymetricor,feedparser,0.0,4.220136851999996,4.044921,92.05859375,,False,True,0,32,False
+pymetricor,filelock,0.0,22.078535880000345,21.285704,242.20703125,,False,True,0,84,False
+pymetricor,filetype,0.0,1.5119646649982315,1.479803,59.015625,,False,True,0,24,False
+pymetricor,findpython,0.0,4.104334065999865,3.980031,100.3203125,,False,True,0,21,False
+pymetricor,fire,0.0,6.566636669000218,6.333697000000001,116.3828125,,False,True,0,44,False
+pymetricor,firebase-admin,0.0,10.92868780400022,10.64582,142.5,,False,True,0,56,False
+pymetricor,flake8,0.0,2.8484331849995215,2.709638,79.12109375,,False,True,0,28,False
+pymetricor,flask-cors,0.0,2.2526362129974586,2.235255,82.3125,,False,True,0,24,False
+pymetricor,flask-login,0.0,1.9861286230006954,1.913419,70.29296875,,False,True,0,11,False
+pymetricor,flask,0.0,6.20885812799861,5.998248,123.3125,,False,True,0,70,False
+pymetricor,flatbuffers,0.0,1.1743230160027451,1.1583709999999998,54.75,,False,True,0,9,False
+pymetricor,flit-core,0.0,5.5530929879987525,5.319871,115.0625,,False,True,0,38,False
+pymetricor,fonttools,0.0,83.29681289600012,81.436268,465.71484375,,False,True,0,526,False
+pymetricor,fpdf2,0.0,15.846617369999876,15.549940000000001,176.75,,False,True,0,33,False
+pymetricor,fqdn,0.0,0.7122717800011742,0.656763,46.203125,,False,True,0,3,False
+pymetricor,freezegun,0.0,2.899743034999119,2.781055,82.8359375,,False,True,0,21,False
+pymetricor,frozendict,0.0,3.8677863579978293,3.722311,96.55859375,,False,True,0,18,False
+pymetricor,frozenlist,0.0,1.6139273900007538,1.573775,64.3515625,,False,True,0,10,False
+pymetricor,fsspec,0.0,11.829556077000234,11.274343,159.55859375,,False,True,0,56,False
+pymetricor,ftfy,0.0,1.781936143997882,1.71172,65.52734375,,False,True,0,14,False
+pymetricor,future,0.0,23.642723639000906,22.965759000000002,240.37109375,,False,True,1,255,False
+pymetricor,gcsfs,0.0,6.215443138999035,6.108857,117.484375,,False,True,0,47,False
+pymetricor,genai-prices,0.0,8.599737376000121,8.51578,155.38671875,,False,True,0,11,False
+pymetricor,genson,0.0,1.4642028150010447,1.399859,61.0703125,,False,True,0,20,False
+pymetricor,geopandas,0.0,17.080111015999137,16.575082000000002,177.76953125,,False,True,0,67,False
+pymetricor,gevent,0.0,84.46493162800107,83.166705,519.93359375,,False,True,0,406,False
+pymetricor,ghapi,0.0,10.930998747999183,10.660941000000001,179.70703125,,False,True,0,14,False
+pymetricor,gitdb,0.0,3.3871541839998827,3.3160089999999998,66.8203125,,False,True,0,32,False
+pymetricor,gitpython,0.0,7.40243787899999,7.0888990000000005,121.97265625,,False,True,0,33,False
+pymetricor,glom,0.0,9.283437731000959,8.928555999999999,109.11328125,,False,True,0,30,False
+pymetricor,google-ads,0.0,145.1304509269994,142.53639800000002,429.546875,,False,True,0,6025,False
+pymetricor,google-api-core,0.0,13.838381694999043,13.479446,171.53125,,False,True,0,118,False
+pymetricor,google-api-python-client,0.0,6.392024961000061,6.048084,114.484375,,False,True,0,27,False
+pymetricor,google-auth-httplib2,0.0,0.597930253999948,0.593571,45.98046875,,False,True,0,4,False
+pymetricor,google-auth-oauthlib,0.0,3.611640268998599,3.537692,96.359375,,False,True,0,9,False
+pymetricor,google-auth,0.0,16.231651395999506,15.822674,170.69921875,,False,True,0,136,False
+pymetricor,google-cloud-aiplatform,0.0,820.8459013709999,805.583221,2229.94921875,,False,True,0,1840,False
+pymetricor,google-cloud-appengine-logging,0.0,2.8727322630002163,2.8020419999999997,86.1796875,,False,True,0,7,False
+pymetricor,google-cloud-audit-log,0.0,1.2195214580024185,1.159345,60.82421875,,False,True,0,5,False
+pymetricor,google-cloud-bigquery-storage,0.0,12.672171562000585,12.357796,154.35546875,,False,True,0,90,False
+pymetricor,google-cloud-bigquery,0.0,25.239862894000908,24.5987,220.76171875,,False,True,0,129,False
+pymetricor,google-cloud-bigtable,0.0,51.749814804999914,50.897176,313.00390625,,False,True,0,195,False
+pymetricor,google-cloud-core,0.0,1.6597479419997399,1.6264859999999999,63.89453125,,False,True,0,8,False
+pymetricor,google-cloud-firestore,0.0,34.590572006,34.077435,259.76171875,,False,True,0,154,False
+pymetricor,google-cloud-kms,0.0,30.00865338100084,29.452825,215.203125,,False,True,0,56,False
+pymetricor,google-cloud-logging,0.0,17.736642953999763,17.291991,174.31640625,,False,True,0,73,False
+pymetricor,google-cloud-monitoring,0.0,18.11786819899862,17.826104,164.65234375,,False,True,0,85,False
+pymetricor,google-cloud-pubsub,0.0,24.138732159999563,23.531375,201.93359375,,False,True,0,87,False
+pymetricor,google-cloud-resource-manager,0.0,26.292018088999612,25.795657000000002,193.5703125,,False,True,0,75,False
+pymetricor,google-cloud-secret-manager,0.0,21.472716192000007,21.089099,175.12109375,,False,True,0,44,False
+pymetricor,google-cloud-spanner,0.0,54.65033669799959,53.862353,331.75,,False,True,0,219,False
+pymetricor,google-cloud-speech,0.0,26.616387750000285,26.141939,189.0,,False,True,0,65,False
+pymetricor,google-cloud-storage,0.0,30.100262129999464,29.270648,240.33984375,,False,True,0,148,False
+pymetricor,google-cloud-tasks,0.0,26.773839860001317,26.166994000000003,199.96875,,False,True,0,54,False
+pymetricor,google-crc32c,0.0,1.475996983001096,1.445885,69.44921875,,False,True,0,6,False
+pymetricor,google-genai,0.0,40.68951474900132,39.856202,320.5703125,,False,True,0,512,False
+pymetricor,google-pasta,0.0,2.694124847999774,2.568918,77.3203125,,False,True,0,22,False
+pymetricor,google-re2,0.0,0.565161482001713,0.542507,45.0546875,,False,True,0,1,False
+pymetricor,google-resumable-media,0.0,4.992013005999979,4.827736,99.65625,,False,True,0,25,False
+pymetricor,googleapis-common-protos,0.0,1.8067887970009906,1.743569,60.71875,,False,True,0,72,False
+pymetricor,gql,0.0,10.86039167600029,10.600362,148.82421875,,False,True,0,114,False
+pymetricor,graphene,0.0,3.9166787220001424,3.682276,96.453125,,False,True,0,58,False
+pymetricor,graphql-core,0.0,29.315612886000963,28.832776000000003,249.9921875,,False,True,0,331,False
+pymetricor,graphql-relay,0.0,3.182518680998328,3.087472,84.1875,,False,True,0,25,False
+pymetricor,graphviz,0.0,6.624807733000125,6.443274,111.3828125,,False,True,0,72,False
+pymetricor,great-expectations,0.0,75.36385652299941,73.793842,393.921875,,False,True,0,910,False
+pymetricor,greenlet,0.0,1.9377021299987973,1.8759080000000001,66.0,,False,True,0,29,False
+pymetricor,gremlinpython,0.0,4.724498773999585,4.54723,103.98046875,,False,True,0,22,False
+pymetricor,griffe,0.0,1.8050889920014015,1.734379,70.70703125,,False,True,0,7,False
+pymetricor,griffelib,0.0,11.00953796399881,10.730706,137.19140625,,False,True,0,70,False
+pymetricor,grimp,0.0,1.7882575669973448,1.7279019999999998,67.07421875,,False,True,0,18,False
+pymetricor,groq,0.0,7.027251773999524,6.865151,109.6875,,False,True,0,115,False
+pymetricor,grpc-google-iam-v1,0.0,0.8319911819999106,0.7918339999999999,51.57421875,,False,True,0,11,False
+pymetricor,grpc-interceptor,0.0,1.539351349001663,1.466891,63.00390625,,False,True,0,8,False
+pymetricor,grpcio-health-checking,0.0,0.5771277979984006,0.572256,45.73828125,,False,True,0,7,False
+pymetricor,grpcio-status,0.0,0.7734885500030941,0.745367,51.20703125,,False,True,0,6,False
+pymetricor,grpcio-tools,0.0,1.8461977389997628,1.8061859999999998,72.08203125,,False,True,0,20,False
+pymetricor,grpcio,0.0,9.723345096999765,9.561499,127.3515625,,False,True,2,187,False
+pymetricor,grpclib,0.0,6.02424269400035,5.770528,117.3828125,,False,True,0,55,False
+pymetricor,gspread,0.0,2.255539890000364,2.213209,76.0078125,,False,True,0,10,False
+pymetricor,gunicorn,0.0,28.848459376000392,27.806736,268.7578125,,False,True,0,400,False
+pymetricor,h11,0.0,4.720286674000818,4.569456,95.828125,,False,True,0,25,False
+pymetricor,h2,0.0,8.48631248699894,8.196607,141.98828125,,False,True,0,56,False
+pymetricor,h3,0.0,1.0807860280001478,1.043826,50.1640625,,False,True,0,24,False
+pymetricor,h5py,0.0,7.814429165999172,7.668863,118.59375,,False,True,0,81,False
+pymetricor,hatch-vcs,0.0,0.8254809149984794,0.8042309999999999,49.93359375,,False,True,0,12,False
+pymetricor,hatchling,0.0,5.768137565999496,5.536179,106.0390625,,False,True,0,46,False
+pymetricor,hf-xet,0.0,3.0028698989990517,2.924077,84.7734375,,False,True,0,8,False
+pymetricor,hiredis,0.0,0.6451230340026086,0.6414,46.796875,,False,True,0,5,False
+pymetricor,holidays,0.0,17.985899192000943,17.606786,177.41796875,,False,True,0,330,False
+pymetricor,hpack,0.0,4.081578673998592,3.961926,90.515625,,False,True,0,14,False
+pymetricor,html2text,0.0,1.8169346840004437,1.7480049999999998,66.546875,,False,True,0,10,False
+pymetricor,html5lib,0.0,6.2126797910004825,6.0230619999999995,95.9921875,,False,True,0,46,False
+pymetricor,httpcore,0.0,5.6181349939997745,5.42635,107.28515625,,False,True,0,47,False
+pymetricor,httpcore2,0.0,2.4590133749989036,2.301799,63.81640625,,False,True,0,27,False
+pymetricor,httplib2,0.0,6.165987749000124,6.0054099999999995,109.171875,,False,True,0,26,False
+pymetricor,httptools,0.0,1.937181009001506,1.8662779999999999,69.93359375,,False,True,0,5,False
+pymetricor,httpx-sse,0.0,0.767943793998711,0.7605649999999999,47.17578125,,False,True,0,11,False
+pymetricor,httpx,0.0,6.9886588159988605,6.777305,126.80859375,,False,True,0,55,False
+pymetricor,httpx2,0.0,5.7930673789996945,5.620861,113.8046875,,False,True,0,28,False
+pymetricor,huey,0.0,8.681499730000724,8.420396,121.1953125,,False,True,0,63,False
+pymetricor,huggingface-hub,0.0,41.42286821300149,40.54329,336.30078125,,False,True,0,254,False
+pymetricor,humanfriendly,0.0,2.4502541549991292,2.411825,70.19921875,,False,True,0,16,False
+pymetricor,humanize,0.0,1.5238869120003073,1.490564,62.5,,False,True,0,12,False
+pymetricor,hvac,0.0,10.427511371999572,10.043851,147.87890625,,False,True,0,143,False
+pymetricor,hyperframe,0.0,2.802137604001473,2.6835409999999995,85.41015625,,False,True,0,7,False
+pymetricor,hyperlink,0.0,2.490959135000594,2.450566,75.22265625,,False,True,0,13,False
+pymetricor,hypothesis,0.0,19.215974405000452,18.775874,199.23828125,,False,True,0,95,False
+pymetricor,id,0.0,0.7181780649989378,0.711862,47.62109375,,False,True,0,3,False
+pymetricor,identify,0.0,0.712422582999352,0.7009029999999999,50.11328125,,False,True,0,6,False
+pymetricor,idna,0.0,21.618711652001366,21.281701,257.125,,False,True,0,21,False
+pymetricor,ijson,0.0,2.268968952997966,2.218412,78.9296875,,False,True,0,36,False
+pymetricor,imageio-ffmpeg,0.0,4.502195343000494,4.326989,104.4921875,,False,True,0,10,False
+pymetricor,imageio,0.0,16.958899548999398,16.452155,184.7265625,,False,True,0,77,False
+pymetricor,imagesize,0.0,5.0696056529995985,4.960947,102.6875,,False,True,0,7,False
+pymetricor,immutabledict,0.0,0.6428101169985894,0.6288860000000001,46.37890625,,False,True,0,2,False
+pymetricor,import-linter,0.0,4.181712840998443,4.051239,82.78515625,,False,True,0,94,False
+pymetricor,importlib-metadata,0.0,3.4319194969993987,3.323615,91.7890625,,False,True,0,27,False
+pymetricor,importlib-resources,0.0,2.707675838999421,2.653689,78.578125,,False,True,0,26,False
+pymetricor,incremental,0.0,2.837793981998402,2.784642,81.82421875,,False,True,0,12,False
+pymetricor,inflect,0.0,2.0490004619987303,1.964926,58.4765625,,False,True,0,19,False
+pymetricor,inflection,0.0,0.8341800509988389,0.798482,46.125,,False,True,0,3,False
+pymetricor,iniconfig,0.0,2.612379124002473,2.476914,82.765625,,False,True,0,5,False
+pymetricor,inquirerpy,0.0,2.377077986999211,2.3171280000000003,69.0859375,,False,True,0,26,False
+pymetricor,installer,0.0,4.663647106999633,4.4653149999999995,103.66796875,,False,True,0,17,False
+pymetricor,invoke,0.0,11.685638124999969,11.427392999999999,156.4609375,,False,True,0,107,False
+pymetricor,ipdb,0.0,2.2815864990006958,2.223074,73.71484375,,False,True,0,7,False
+pymetricor,ipykernel,0.0,9.100612886999443,8.682640000000001,142.11328125,,False,True,0,76,False
+pymetricor,ipython-pygments-lexers,0.0,0.7455759109980136,0.6779649999999999,46.21875,,False,True,0,2,False
+pymetricor,ipython,0.0,31.72183140999914,30.713987999999997,268.71875,,False,True,0,299,False
+pymetricor,ipywidgets,0.0,3.5416540629994415,3.416278,85.5,,False,True,0,58,False
+pymetricor,isodate,0.0,1.7591637370023818,1.721084,66.2265625,,False,True,0,16,False
+pymetricor,isoduration,0.0,1.2589142950018868,1.1606859999999999,65.3359375,,False,True,0,10,False
+pymetricor,isort,0.0,9.689895741999862,9.441067,131.49609375,,False,True,0,95,False
+pymetricor,itsdangerous,0.0,3.130411851001554,2.9956899999999997,84.12890625,,False,True,0,13,False
+pymetricor,jaraco-classes,0.0,0.9075219330006803,0.903225,59.34765625,,False,True,0,4,False
+pymetricor,jaraco-context,0.0,0.9620370400007232,0.952224,56.54296875,,False,True,0,3,False
+pymetricor,jaraco-functools,0.0,2.5042657459998736,2.484124,81.8359375,,False,True,0,3,False
+pymetricor,jedi,0.0,15.345680887001436,14.937999,170.96875,,False,True,35,267,False
+pymetricor,jeepney,0.0,2.5863152309993893,2.429095,64.6953125,,False,True,0,49,False
+pymetricor,jinja2,0.0,9.02758394600096,8.830081,136.0390625,,False,True,0,50,False
+pymetricor,jira,0.0,4.1826916959998925,4.048302,89.32421875,,False,True,0,12,False
+pymetricor,jiter,0.0,0.8710969720013964,0.839336,52.3359375,,False,True,0,4,False
+pymetricor,jmespath,0.0,1.7216100900004676,1.6770829999999999,64.28515625,,False,True,0,15,False
+pymetricor,joblib,0.0,10.016987500999676,9.704701,151.55859375,,False,True,0,69,False
+pymetricor,joserfc,0.0,4.276616723000188,4.034186,84.22265625,,False,True,0,71,False
+pymetricor,jpype1,0.0,9.622853310998835,9.41072,141.43359375,,False,True,0,132,False
+pymetricor,json-repair,0.0,2.4312526040012017,2.384173,65.16015625,,False,True,0,19,False
+pymetricor,json5,0.0,2.2432129940007144,2.135137,74.796875,,False,True,0,10,False
+pymetricor,jsonconversion,0.0,0.9223491650009237,0.909671,46.91796875,,False,True,0,4,False
+pymetricor,jsonlines,0.0,2.819297835998441,2.723798,85.34765625,,False,True,0,4,False
+pymetricor,jsonpatch,0.0,3.0476433080002607,2.966609,79.140625,,False,True,0,6,False
+pymetricor,jsonpath-ng,0.0,6.171552130999771,5.949515,102.6953125,,False,True,0,55,False
+pymetricor,jsonpath-python,0.0,3.0320521440007724,2.905757,72.1796875,,False,True,0,9,False
+pymetricor,jsonpickle,0.0,4.403554704000271,4.2665239999999995,94.22265625,,False,True,0,43,False
+pymetricor,jsonpointer,0.0,1.6580203589983284,1.6046079999999998,64.859375,,False,True,0,3,False
+pymetricor,jsonref,0.0,1.055965194998862,1.03908,57.4609375,,False,True,0,2,False
+pymetricor,jsonschema-path,0.0,1.5030442479983321,1.467257,63.2109375,,False,True,0,16,False
+pymetricor,jsonschema-specifications,0.0,0.812324227001227,0.7544759999999999,51.1875,,False,True,0,4,False
+pymetricor,jsonschema,0.0,5.2897423659997,5.1071539999999995,104.5390625,,False,True,0,35,False
+pymetricor,jupyter-builder,0.0,6.267191302000356,6.026521000000001,119.16796875,,False,True,0,22,False
+pymetricor,jupyter-client,0.0,7.318241697001213,7.039193,123.8203125,,False,True,0,56,False
+pymetricor,jupyter-core,0.0,4.605991575999724,4.425193,102.9140625,,False,True,0,26,False
+pymetricor,jupyter-events,0.0,3.5467226130022027,3.474014,98.5390625,,False,True,0,19,False
+pymetricor,jupyter-lsp,0.0,3.984395471001335,3.811033,101.19921875,,False,True,0,45,False
+pymetricor,jupyter-server-terminals,0.0,2.8748050770009286,2.728319,84.17578125,,False,True,0,11,False
+pymetricor,jupyter-server,0.0,14.42995138599872,14.008293,173.53515625,,False,True,0,154,False
+pymetricor,jupyterlab-pygments,0.0,0.5941042369995557,0.5790779999999999,45.0703125,,False,True,0,4,False
+pymetricor,jupyterlab-server,0.0,4.967676671998561,4.712686,99.47265625,,False,True,0,36,False
+pymetricor,jupyterlab-widgets,0.0,0.5205066079979588,0.516452,44.765625,,False,True,0,1,False
+pymetricor,jupyterlab,0.0,8.984193148000486,8.507014,136.671875,,False,True,0,47,False
+pymetricor,jwcrypto,0.0,4.287213839999822,4.172539,85.6953125,,False,True,0,11,False
+pymetricor,kafka-python,0.0,22.08249882400014,21.522425,222.5625,,False,True,0,227,False
+pymetricor,keyring,0.0,2.7798199050012045,2.71948,89.37109375,,False,True,0,38,False
+pymetricor,kiwisolver,0.0,0.7306343620002735,0.726893,47.44921875,,False,True,0,10,False
+pymetricor,kombu,0.0,16.46738452700083,15.990988,192.2109375,,False,True,0,157,False
+pymetricor,kubernetes,0.0,212.96332459699988,209.528822,815.01171875,,False,True,0,1911,False
+pymetricor,langchain-anthropic,0.0,9.441543098000693,9.130507,123.1953125,,False,True,0,35,False
+pymetricor,langchain-classic,0.0,17.42693421900003,16.772356000000002,173.01953125,,False,True,0,1322,False
+pymetricor,langchain-community,0.0,84.43199264699979,82.37256900000001,418.12109375,,False,True,0,1807,False
+pymetricor,langchain-core,0.0,40.17141364000054,39.129037000000004,274.12890625,,False,True,0,308,False
+pymetricor,langchain-google-genai,0.0,10.108383540999057,9.812949999999999,130.9140625,,False,True,0,31,False
+pymetricor,langchain-google-vertexai,0.0,9.610610081999766,9.337844,126.75390625,,False,True,0,71,False
+pymetricor,langchain-openai,0.0,13.779765587998554,13.359202,168.33203125,,False,True,0,77,False
+pymetricor,langchain-protocol,0.0,0.6797335880000901,0.6473099999999999,46.8984375,,False,True,0,1,False
+pymetricor,langchain-text-splitters,0.0,4.379018581999844,4.289658,93.109375,,False,True,0,19,False
+pymetricor,langchain,0.0,19.046006962998945,18.579151999999997,185.8359375,,False,True,0,133,False
+pymetricor,langcodes,0.0,1.9339840059983544,1.8747550000000002,68.5703125,,False,True,0,14,False
+pymetricor,langfuse,0.0,14.363547946000836,13.984589,154.45703125,,False,True,0,442,False
+pymetricor,langgraph-checkpoint,0.0,4.244839405999301,4.085847,96.56640625,,False,True,0,15,False
+pymetricor,langgraph-prebuilt,0.0,6.098489111000163,5.8843119999999995,108.34375,,False,True,0,23,False
+pymetricor,langgraph-sdk,0.0,13.411479804000919,13.025993,170.953125,,False,True,0,124,False
+pymetricor,langgraph,0.0,36.81300246899991,35.92094,276.9296875,,False,True,0,152,False
+pymetricor,langsmith,0.0,56.1173959129992,55.039361,402.9609375,,False,True,0,479,False
+pymetricor,lark,0.0,8.052418114999455,7.837467,118.1796875,,False,True,0,73,False
+pymetricor,lazy-loader,0.0,0.8464925260013842,0.802626,53.8671875,,False,True,0,5,False
+pymetricor,lazy-object-proxy,0.0,4.6663576339997235,4.4733089999999995,105.3203125,,False,True,0,12,False
+pymetricor,ldap3,0.0,17.489266365999356,17.293346999999997,188.25390625,,False,True,0,147,False
+pymetricor,leather,0.0,2.4714980059980007,2.3478969999999997,71.09765625,,False,True,0,55,False
+pymetricor,levenshtein,0.0,0.7586913900013315,0.729884,45.92578125,,False,True,0,8,False
+pymetricor,libcst,0.0,22.858327567000742,22.492577999999998,208.6328125,"<unknown>:47: SyntaxWarning: invalid decimal literal
+<unknown>:47: SyntaxWarning: invalid decimal literal
+",False,True,6,306,False
+pymetricor,librt,0.0,0.6660996669997985,0.650373,46.7265625,,False,True,0,3,False
+pymetricor,license-expression,0.0,3.703480991000106,3.581584,84.9453125,,False,True,0,18,False
+pymetricor,lightgbm,0.0,3.8919667990012385,3.635339,88.7578125,,False,True,0,8,False
+pymetricor,limits,0.0,4.994566278999628,4.829492,106.1015625,,False,True,0,46,False
+pymetricor,linkify-it-py,0.0,1.037944718998915,0.999226,49.27734375,,False,True,0,9,False
+pymetricor,litellm,0.0,478.2367899130004,467.29414699999995,1642.5078125,,False,True,0,2333,False
+pymetricor,llvmlite,0.0,5.958122694000849,5.700001,102.41796875,,False,True,0,53,False
+pymetricor,locket,0.0,0.6595236860011937,0.6296970000000001,44.86328125,,False,True,0,1,False
+pymetricor,lockfile,0.0,0.7811134260009567,0.77381,52.28125,,False,True,0,9,False
+pymetricor,logfire-api,0.0,0.3770200479993946,0.365555,32.41015625,"[INFO] 02-11-2026 11:59:09 - [Pipeline]: No Python files found to process
+",False,True,0,0,False
+pymetricor,loguru,0.0,3.1210950940003386,3.023644,89.28125,,False,True,0,18,False
+pymetricor,lupa,0.0,2.212975432998064,2.14803,66.03515625,,False,True,0,4,False
+pymetricor,lxml-html-clean,0.0,2.1856752700005018,2.0050060000000003,73.08984375,,False,True,0,4,False
+pymetricor,lxml,0.0,16.381632984001044,15.944669000000001,173.83203125,,False,True,0,90,False
+pymetricor,lz4,0.0,1.3375609619997704,1.321307,48.9453125,,False,True,0,26,False
+pymetricor,magika,0.0,2.6043235060005827,2.539397,76.2109375,,False,True,0,30,False
+pymetricor,makefun,0.0,2.892383341000823,2.740103,73.3125,,False,True,0,23,False
+pymetricor,mako,0.0,7.024049604999163,6.79807,132.64453125,,False,True,0,65,False
+pymetricor,mammoth,0.0,2.1998944240003766,2.099271,67.78515625,,False,True,0,41,False
+pymetricor,markdown-it-py,0.0,2.9276373150005384,2.829536,79.1796875,,False,True,0,60,False
+pymetricor,markdown,0.0,7.071810749999713,6.728903,121.46875,,False,True,0,65,False
+pymetricor,markdownify,0.0,0.6304087650023575,0.616578,47.42578125,,False,True,0,1,False
+pymetricor,markitdown,0.0,3.2405440069996985,3.1662269999999997,81.33984375,,False,True,0,36,False
+pymetricor,markupsafe,0.0,1.2304248990003543,1.0989740000000001,61.484375,,False,True,0,9,False
+pymetricor,marshmallow,0.0,9.402691568999217,8.978525999999999,131.7890625,,False,True,0,31,False
+pymetricor,mashumaro,0.0,12.31131657900005,11.900167,152.3359375,,False,True,0,103,False
+pymetricor,matplotlib-inline,0.0,0.6878676669984998,0.659567,45.55859375,,False,True,0,2,False
+pymetricor,matplotlib,0.0,103.65734683099981,101.8543,622.94921875,,False,True,0,892,False
+pymetricor,maturin,0.0,0.9012192090012832,0.848311,49.859375,,False,True,0,4,False
+pymetricor,maxminddb,0.0,2.2433470510004554,2.1909229999999997,77.296875,,False,True,0,12,False
+pymetricor,mccabe,0.0,1.1722970200025884,1.156197,56.96484375,,False,True,0,3,False
+pymetricor,mcp-types,0.0,1.434347897000407,1.396747,63.875,,False,True,0,5,False
+pymetricor,mcp,0.0,44.4677821460009,43.521697999999994,315.67578125,,False,True,0,715,False
+pymetricor,mdit-py-plugins,0.0,1.9666152759982651,1.9401529999999998,65.2265625,,False,True,0,18,False
+pymetricor,mdurl,0.0,1.293233242999122,1.240256,61.42578125,,False,True,0,5,False
+pymetricor,mergedeep,0.0,0.7052786130007007,0.6750809999999999,51.3046875,,False,True,0,2,False
+pymetricor,mistralai,0.0,44.482889103999696,43.768043,245.85546875,,False,True,0,1544,False
+pymetricor,mistune,0.0,4.537692011999752,4.403175,90.23828125,,False,True,0,59,False
+pymetricor,ml-dtypes,0.0,2.564274979999027,2.48588,79.58984375,,False,True,0,17,False
+pymetricor,mlflow-skinny,0.0,115.68372829200052,112.88933,590.30859375,,False,True,0,1052,False
+pymetricor,mlflow-tracing,0.0,54.887471490999815,53.523246,348.32421875,,False,True,0,546,False
+pymetricor,mlflow,0.0,111.68261696199988,109.184994,589.88671875,,False,True,0,1051,False
+pymetricor,mmh3,0.0,0.8238692939994507,0.780829,48.21875,,False,True,0,5,False
+pymetricor,mock,0.0,4.394419059999564,4.2587969999999995,84.91015625,,False,True,0,17,False
+pymetricor,modal,0.0,28.277019197999834,27.792489,261.046875,,False,True,0,168,False
+pymetricor,more-itertools,0.0,5.318373788000827,5.198118999999999,99.75,,False,True,0,5,False
+pymetricor,moto,0.0,158.3640464129985,154.75804399999998,549.8671875,,False,True,0,2094,False
+pymetricor,mpmath,0.0,24.76027853800042,24.212169000000003,201.296875,,False,True,0,144,False
+pymetricor,msal-extensions,0.0,1.3317687530034164,1.3073169999999998,55.453125,,False,True,0,14,False
+pymetricor,msal,0.0,9.476622951000536,9.15737,149.38671875,,False,True,4,50,False
+pymetricor,msgpack,0.0,3.269049544000154,3.2101900000000003,69.9140625,,False,True,0,22,False
+pymetricor,msgspec,0.0,12.142694984000627,11.748398,160.36328125,,False,True,0,38,False
+pymetricor,msrest,0.0,5.608373658000346,5.3935200000000005,104.08984375,,False,True,14,63,False
+pymetricor,msrestazure,0.0,2.0302017070007423,1.949168,68.08984375,,False,True,9,19,False
+pymetricor,multidict,0.0,9.564801305999936,9.349739000000001,123.9453125,,False,True,0,60,False
+pymetricor,multiprocess,0.0,26.1015007670012,25.743065,234.0078125,,False,True,3,437,False
+pymetricor,multitasking,0.0,0.6140900729988061,0.589303,44.9453125,,False,True,0,1,False
+pymetricor,murmurhash,0.0,0.6282396819988207,0.5915079999999999,45.23828125,,False,True,0,4,False
+pymetricor,mypy-boto3-s3,0.0,2.483327484000256,2.450749,72.3828125,,False,True,0,8,False
+pymetricor,mypy-extensions,0.0,1.1511297529978037,1.0911710000000001,55.5703125,,False,True,0,2,False
+pymetricor,mypy,0.0,91.1026074270012,89.543461,546.03125,,False,True,0,387,False
+pymetricor,mysql-connector-python,0.0,29.407435182998597,28.746506,287.546875,,False,True,0,168,False
+pymetricor,mysqlclient,0.0,2.290971817999889,2.247642,70.765625,,False,True,0,25,False
+pymetricor,narwhals,0.0,30.744408684999144,30.019171999999998,208.13671875,,False,True,0,447,False
+pymetricor,natsort,0.0,3.3657698040005926,3.178579,82.23046875,,False,True,0,33,False
+pymetricor,nbclient,0.0,4.480649566001375,4.35112,97.64453125,,False,True,0,13,False
+pymetricor,nbconvert,0.0,6.1608091550006066,5.806687,104.20703125,,False,True,0,127,False
+pymetricor,nbformat,0.0,5.695134592000613,5.453609999999999,105.05859375,,False,True,0,62,False
+pymetricor,nest-asyncio,0.0,2.4245029949997843,2.334001,89.3671875,,False,True,0,3,False
+pymetricor,nest-asyncio2,0.0,3.1226616210005886,3.031056,88.91796875,,False,True,0,14,False
+pymetricor,networkx,0.0,49.22684697499972,48.449982000000006,271.0703125,,False,True,0,534,False
+pymetricor,nexus-rpc,0.0,3.262520049000159,3.2051299999999996,88.1640625,,False,True,0,34,False
+pymetricor,nh3,0.0,0.5926892190000217,0.584402,45.87890625,,False,True,0,3,False
+pymetricor,ninja,0.0,1.2294554149993928,1.151262,55.8828125,,False,True,0,6,False
+pymetricor,nltk,0.0,102.96246504800001,100.999807,561.75,,False,True,0,671,False
+pymetricor,nodeenv,0.0,4.907279516999552,4.8207629999999995,118.41796875,,False,True,0,6,False
+pymetricor,nodejs-wheel-binaries,0.0,0.6927446730005613,0.681719,45.515625,,False,True,0,4,False
+pymetricor,notebook-shim,0.0,0.705588032000378,0.686489,45.92578125,,False,True,0,10,False
+pymetricor,notebook,0.0,2.9158891560000484,2.824429,84.38671875,,False,True,0,5,False
+pymetricor,numba,0.0,127.83639536699957,125.998047,535.75390625,,False,True,1,698,False
+pymetricor,numpy,0.0,172.39028168200093,169.32241399999998,690.4375,,False,True,0,1005,False
+pymetricor,nvidia-ml-py,0.0,2.2119058770003903,2.182309,75.23046875,,False,True,0,3,False
+pymetricor,oauth2client,0.0,5.794020348999766,5.476966999999999,112.28515625,,False,True,0,65,False
+pymetricor,oauthlib,0.0,8.421895270001187,8.176065999999999,120.203125,,False,True,0,116,False
+pymetricor,olefile,0.0,2.214255240000057,2.150596,67.33203125,,False,True,0,4,False
+pymetricor,omegaconf,0.0,25.536247915000786,24.985814,219.08984375,,False,True,0,144,False
+pymetricor,onnxruntime,0.0,39.41069490100017,38.455465,291.828125,,False,True,0,278,False
+pymetricor,openai,0.0,125.39130252900031,123.407338,547.23046875,,False,True,0,2333,False
+pymetricor,openapi-pydantic,0.0,2.1604547040005855,2.079733,67.11328125,,False,True,0,85,False
+pymetricor,openapi-schema-validator,0.0,2.8305729330022587,2.703068,83.6640625,,False,True,0,13,False
+pymetricor,openapi-spec-validator,0.0,2.276363709999714,2.1620809999999997,70.1015625,,False,True,0,31,False
+pymetricor,openpyxl,0.0,7.3228952569988905,7.165536,109.25390625,,False,True,0,171,False
+pymetricor,opensearch-py,0.0,8.640280640000128,8.422277,133.453125,,False,True,0,133,False
+pymetricor,opentelemetry-api,0.0,3.6453707800010307,3.469309,95.8125,,False,True,0,52,False
+pymetricor,opentelemetry-distro,0.0,0.9330620520013326,0.911778,56.23828125,,False,True,0,2,False
+pymetricor,opentelemetry-exporter-otlp-proto-common,0.0,1.1932851589990605,1.140578,57.37890625,,False,True,0,8,False
+pymetricor,opentelemetry-exporter-otlp-proto-grpc,0.0,2.112329411000246,2.061181,71.59765625,,False,True,0,5,False
+pymetricor,opentelemetry-exporter-otlp-proto-http,0.0,1.9526670409995859,1.86877,64.64453125,,False,True,0,4,False
+pymetricor,opentelemetry-exporter-otlp,0.0,0.587089657998149,0.5681729999999999,44.9296875,,False,True,0,1,False
+pymetricor,opentelemetry-exporter-prometheus,0.0,1.3137342510017334,1.212742,57.7578125,,False,True,0,4,False
+pymetricor,opentelemetry-instrumentation-aiohttp-client,0.0,1.9914512479990663,1.9556259999999999,75.984375,,False,True,0,3,False
+pymetricor,opentelemetry-instrumentation-asgi,0.0,1.9161216749998857,1.8461889999999999,64.47265625,,False,True,0,6,False
+pymetricor,opentelemetry-instrumentation-dbapi,0.0,1.8371484039998904,1.8041989999999999,71.30859375,,False,True,0,3,False
+pymetricor,opentelemetry-instrumentation-django,0.0,2.1492883099999744,2.019682,71.79296875,,False,True,0,9,False
+pymetricor,opentelemetry-instrumentation-fastapi,0.0,4.285668544001965,4.019609,95.265625,,False,True,0,5,False
+pymetricor,opentelemetry-instrumentation-flask,0.0,1.4311459889977414,1.411411,58.0,,False,True,0,9,False
+pymetricor,opentelemetry-instrumentation-grpc,0.0,1.8119779019998532,1.7519170000000002,62.37890625,,False,True,0,24,False
+pymetricor,opentelemetry-instrumentation-httpx,0.0,2.7884166409985482,2.622631,83.0703125,,False,True,0,4,False
+pymetricor,opentelemetry-instrumentation-logging,0.0,4.52802868100116,4.350154,108.94921875,,False,True,0,8,False
+pymetricor,opentelemetry-instrumentation-psycopg2,0.0,1.3633642839995446,1.2888899999999999,61.33203125,,False,True,0,4,False
+pymetricor,opentelemetry-instrumentation-redis,0.0,1.4806728940020548,1.4466059999999998,62.9296875,,False,True,0,5,False
+pymetricor,opentelemetry-instrumentation-requests,0.0,1.047970945997804,1.030098,57.56640625,,False,True,0,5,False
+pymetricor,opentelemetry-instrumentation-sqlalchemy,0.0,2.8830554019987176,2.8051049999999997,92.6171875,,False,True,0,6,False
+pymetricor,opentelemetry-instrumentation-threading,0.0,1.1901461999987077,1.173646,63.2734375,,False,True,0,3,False
+pymetricor,opentelemetry-instrumentation-urllib,0.0,2.234018290997483,2.190925,77.6953125,,False,True,0,4,False
+pymetricor,opentelemetry-instrumentation-urllib3,0.0,1.6602378150018922,1.584617,62.84375,,False,True,0,5,False
+pymetricor,opentelemetry-instrumentation-wsgi,0.0,1.4758826090001094,1.4179929999999998,61.515625,,False,True,0,4,False
+pymetricor,opentelemetry-instrumentation,0.0,2.728696135000064,2.6771200000000004,69.7890625,,False,True,0,29,False
+pymetricor,opentelemetry-proto,0.0,1.0317174240008171,1.023072,56.9375,,False,True,0,15,False
+pymetricor,opentelemetry-resourcedetector-gcp,0.0,2.4899312289999216,2.3956839999999997,84.9921875,,False,True,0,15,False
+pymetricor,opentelemetry-sdk,0.0,11.834894396999516,11.461895,156.41796875,,False,True,0,106,False
+pymetricor,opentelemetry-semantic-conventions-ai,0.0,0.640205939002044,0.6361519999999999,45.85546875,,False,True,0,7,False
+pymetricor,opentelemetry-semantic-conventions,0.0,2.439727385999504,2.358399,81.66796875,,False,True,0,122,False
+pymetricor,opentelemetry-util-http,0.0,1.608325788001821,1.503711,68.6171875,,False,True,0,13,False
+pymetricor,opt-einsum,0.0,4.760223031000351,4.626055,95.19140625,,False,True,0,25,False
+pymetricor,optuna,0.0,25.17731688999993,24.443706,242.296875,,False,True,0,292,False
+pymetricor,oracledb,0.0,14.32849773000089,14.089001,166.40625,,False,True,2,157,False
+pymetricor,ordered-set,0.0,0.7787072899991472,0.74538,46.53515625,,False,True,0,2,False
+pymetricor,orderly-set,0.0,2.2189127569981792,2.171717,70.5,,False,True,0,7,False
+pymetricor,orjson,0.0,4.894068613000854,4.71252,106.8828125,,False,True,0,34,False
+pymetricor,ormsgpack,0.0,0.5855010859995673,0.572433,44.77734375,,False,True,0,1,False
+pymetricor,oscrypto,0.0,5.470753357998547,5.371867,99.5390625,,False,True,0,69,False
+pymetricor,oss2,0.0,13.384545806999085,13.147135,146.74609375,,False,True,0,151,False
+pymetricor,outcome,0.0,1.2278780939996068,1.1634760000000002,61.18359375,,False,True,0,8,False
+pymetricor,overrides,0.0,1.7201311700009683,1.6695740000000001,67.20703125,,False,True,0,17,False
+pymetricor,packageurl-python,0.0,2.153282475999731,2.1199,75.5625,,False,True,0,16,False
+pymetricor,packaging,0.0,13.775516456998957,13.320969999999999,164.87890625,,False,True,0,54,False
+pymetricor,pandas-gbq,0.0,6.114226124998822,6.0099350000000005,111.953125,,False,True,0,47,False
+pymetricor,pandas,0.0,460.82893403100024,452.964024,1519.21484375,,False,True,0,1293,False
+pymetricor,pandocfilters,0.0,0.7575961809998262,0.6965279999999999,45.7421875,,False,True,0,2,False
+pymetricor,papermill,0.0,4.6896818059994985,4.466718,95.6484375,,False,True,0,34,False
+pymetricor,paramiko,0.0,9.775113241999861,9.604325,142.12890625,,False,True,0,64,False
+pymetricor,parse,0.0,1.0996393370005535,1.0791510000000002,54.12109375,,False,True,0,7,False
+pymetricor,parsedatetime,0.0,3.43055906599875,3.370407,82.17578125,,False,True,0,39,False
+pymetricor,parso,0.0,6.73257872800059,6.6128089999999995,112.71484375,,False,True,6,73,False
+pymetricor,partd,0.0,1.2830991810005798,1.246963,55.765625,,False,True,0,26,False
+pymetricor,passlib,0.0,10.585389629999554,10.298694,138.33203125,,False,True,0,86,False
+pymetricor,pathable,0.0,1.5857414710008015,1.562247,64.95703125,,False,True,0,5,False
+pymetricor,pathlib-abc,0.0,2.749843608999072,2.6478080000000004,79.81640625,,False,True,0,14,False
+pymetricor,pathspec,0.0,4.218076761999328,4.091899000000001,86.19921875,,False,True,0,79,False
+pymetricor,pathvalidate,0.0,4.259040708999237,4.157835,95.59375,,False,True,0,30,False
+pymetricor,patsy,0.0,5.474353211999187,5.356628,78.22265625,,False,True,0,35,False
+pymetricor,pbr,0.0,3.9802712760010763,3.8209779999999998,94.87109375,,False,True,0,54,False
+pymetricor,pbs-installer,0.0,1.3613377369983937,1.353632,69.25,,False,True,0,4,False
+pymetricor,pdf2image,0.0,0.9885780250006064,0.941248,57.5703125,,False,True,0,5,False
+pymetricor,pdfminer-six,0.0,8.269443095001407,8.019924,120.1796875,,False,True,0,60,False
+pymetricor,pdfplumber,0.0,3.9721474129983108,3.831159,85.59375,,False,True,0,35,False
+pymetricor,peewee,0.0,9.264943698000934,9.037465000000001,129.5234375,,False,True,0,50,False
+pymetricor,pendulum,0.0,4.085887929999444,3.920677,87.37890625,,False,True,0,82,False
+pymetricor,pexpect,0.0,7.016938099000981,6.745273,125.98046875,,False,True,7,91,False
+pymetricor,pfzy,0.0,0.6313045360002434,0.604823,45.69921875,,False,True,0,4,False
+pymetricor,pg8000,0.0,5.910783706000075,5.659122,108.7265625,,False,True,0,61,False
+pymetricor,pgvector,0.0,4.259758284999407,4.115835,94.2890625,,False,True,0,44,False
+pymetricor,phonenumbers,0.0,149.7360504119988,148.468007,854.16796875,,False,True,0,644,False
+pymetricor,pillow-heif,0.0,4.811934893999933,4.720544,92.9375,,False,True,0,41,False
+pymetricor,pillow,0.0,33.23339661800128,32.721768999999995,263.96875,,False,True,0,294,False
+pymetricor,pip-api,0.0,6.965473068999927,6.752044,123.94921875,,False,True,0,39,False
+pymetricor,pip-audit,0.0,3.3156149269998423,3.209292,87.2421875,,False,True,0,23,False
+pymetricor,pip-requirements-parser,0.0,5.919677374000457,5.767772,114.90234375,,False,True,0,38,False
+pymetricor,pip,0.0,44.42534353500014,42.444254,364.859375,,False,True,0,356,False
+pymetricor,pkginfo,0.0,3.8582012920014677,3.679567,100.39453125,,False,True,0,25,False
+pymetricor,platformdirs,0.0,5.669283083001574,5.568918999999999,111.734375,,False,True,0,22,False
+pymetricor,playwright,0.0,10.36871407200124,10.023995,174.0078125,,False,True,0,64,False
+pymetricor,plotly,0.0,41.486261632000605,40.94802,249.10546875,,False,True,0,1105,False
+pymetricor,pluggy,0.0,5.088423977000275,4.93054,111.953125,,False,True,0,34,False
+pymetricor,ply,0.0,5.3246116250011255,5.1694569999999995,83.3125,,False,True,3,136,False
+pymetricor,poetry-core,0.0,21.79113048599902,21.101682,219.96484375,,False,True,0,224,False
+pymetricor,poetry-plugin-export,0.0,3.6448845680006343,3.546719,94.52734375,,False,True,0,14,False
+pymetricor,poetry,0.0,28.07696375500018,27.439397,256.53125,,False,True,0,328,False
+pymetricor,polars-runtime-32,0.0,0.3024994590014103,0.29452199999999995,32.46875,"[INFO] 02-11-2026 11:59:17 - [Pipeline]: No Python files found to process
+",False,True,0,0,False
+pymetricor,polars,0.0,22.322804226001608,21.613539,231.22265625,,False,True,0,179,False
+pymetricor,portalocker,0.0,8.846384362999743,8.654131999999999,144.1953125,,False,True,0,43,False
+pymetricor,postgrest,0.0,1.9842760909996287,1.9642220000000001,65.4375,,False,True,0,11,False
+pymetricor,posthog,0.0,47.75191226900097,46.613742,372.76171875,,False,True,0,245,False
+pymetricor,pre-commit,0.0,4.192694155999561,4.014277,96.02734375,,False,True,0,63,False
+pymetricor,prek,0.0,1.1360318369988818,1.119544,53.96875,,False,True,0,4,False
+pymetricor,preshed,0.0,0.7465031700012332,0.7323399999999999,48.796875,,False,True,0,8,False
+pymetricor,prettytable,0.0,7.177672892001283,6.924313,124.76171875,,False,True,0,15,False
+pymetricor,progressbar2,0.0,12.966782168999998,12.643804000000001,194.5703125,,False,True,0,125,False
+pymetricor,prometheus-client,0.0,6.624806842000908,6.463013,115.37890625,,False,True,0,39,False
+pymetricor,prompt-toolkit,0.0,22.704614104999564,22.245796000000002,241.52734375,,False,True,0,273,False
+pymetricor,propcache,0.0,1.9402820739996969,1.886135,69.5390625,,False,True,0,18,False
+pymetricor,proto-plus,0.0,4.717436927001472,4.510332999999999,94.9453125,,False,True,0,63,False
+pymetricor,protobuf,0.0,7.866957383001136,7.613555,113.28125,,False,True,0,54,False
+pymetricor,psutil,0.0,9.891372023999793,9.553753,146.8984375,,False,True,0,70,False
+pymetricor,psycopg-binary,0.0,0.8803714620007668,0.8753019999999999,51.72265625,,False,True,0,2,False
+pymetricor,psycopg-pool,0.0,3.547285324999393,3.36387,91.69140625,,False,True,0,14,False
+pymetricor,psycopg,0.0,8.873171783001453,8.607657000000001,137.8125,,False,True,0,79,False
+pymetricor,psycopg2-binary,0.0,6.157356665000407,6.027234,105.390625,,False,True,0,48,False
+pymetricor,psycopg2,0.0,6.233502303000932,5.9182,105.3984375,,False,True,0,48,False
+pymetricor,ptyprocess,0.0,1.3718750699990778,1.331197,60.796875,,False,True,0,10,False
+pymetricor,pure-eval,0.0,1.7835040650024894,1.74931,61.4140625,,False,True,0,8,False
+pymetricor,puremagic,0.0,1.8897406449996197,1.85728,59.4453125,,False,True,0,20,False
+pymetricor,py-cpuinfo,0.0,3.057794919999651,3.003733,77.31640625,,False,True,0,48,False
+pymetricor,py-key-value-aio,0.0,3.8258151000009093,3.678954,84.49609375,,False,True,0,67,False
+pymetricor,py-partiql-parser,0.0,2.185152982998261,2.15388,81.859375,,False,True,0,13,False
+pymetricor,py-serializable,0.0,2.0645061260001967,1.9876209999999999,81.53515625,,False,True,0,13,False
+pymetricor,py-spy,0.0,1.411766950001038,1.382152,65.58203125,,False,True,0,15,False
+pymetricor,py,0.0,7.647763844999645,7.281058,126.87109375,,False,True,0,62,False
+pymetricor,py4j,0.0,5.512490598001023,5.353369,120.91015625,,False,True,0,32,False
+pymetricor,pyarrow-hotfix,0.0,0.602278964001016,0.5819949999999999,45.171875,,False,True,0,3,False
+pymetricor,pyarrow,0.0,28.469331215999773,27.899191000000002,236.98828125,,False,True,0,113,False
+pymetricor,pyasn1-modules,0.0,7.634786025000722,7.488748,94.53125,,False,True,0,270,False
+pymetricor,pyasn1,0.0,6.234765454000808,6.048187,101.625,,False,True,0,51,False
+pymetricor,pyathena,0.0,9.364627758999632,9.083511,135.03125,,False,True,0,81,False
+pymetricor,pybase64,0.0,2.9546759279983235,2.907969,92.46875,,False,True,0,12,False
+pymetricor,pybind11,0.0,8.078895503998865,7.653728,126.55859375,,False,True,0,94,False
+pymetricor,pybreaker,0.0,0.37079398799687624,0.346176,32.4296875,"[INFO] 02-11-2026 11:58:42 - [Pipeline]: No Python files found to process
+",False,True,0,0,False
+pymetricor,pycares,0.0,2.5398043339992,2.3949130000000003,77.05859375,,False,True,0,15,False
+pymetricor,pycodestyle,0.0,2.936738349000734,2.872129,74.9453125,,False,True,0,13,False
+pymetricor,pycountry,0.0,1.6944904119991406,1.626233,64.0703125,,False,True,0,2,False
+pymetricor,pycparser,0.0,5.490448646000004,5.407006,106.02734375,,False,True,0,29,False
+pymetricor,pycryptodome,0.0,21.72117500100103,21.217768000000003,203.05859375,,False,True,0,219,False
+pymetricor,pycryptodomex,0.0,17.495742769999197,17.215024,152.69140625,,False,True,0,203,False
+pymetricor,pydantic-ai-slim,0.0,56.451257049999185,55.2873,421.4140625,,False,True,0,367,False
+pymetricor,pydantic-core,0.0,17.3219274589992,17.019968000000002,181.46875,,False,True,0,124,False
+pymetricor,pydantic-extra-types,0.0,7.876220400999955,7.670624999999999,126.2421875,,False,True,0,54,False
+pymetricor,pydantic-graph,0.0,2.3684895369988226,2.302451,72.39453125,,False,True,0,13,False
+pymetricor,pydantic-settings,0.0,11.462175242999365,11.096479,152.015625,,False,True,0,34,False
+pymetricor,pydantic,0.0,38.85827914799847,38.107729,301.41015625,,False,True,0,303,False
+pymetricor,pydata-google-auth,0.0,0.9791218159989512,0.924835,54.4921875,,False,True,0,8,False
+pymetricor,pydeck,0.0,3.254319609999584,3.137872,87.78515625,,False,True,0,85,False
+pymetricor,pydot,0.0,4.200036423999336,4.071212,96.78515625,,False,True,0,11,False
+pymetricor,pydub,0.0,2.7411204559994076,2.57034,74.5546875,,False,True,0,12,False
+pymetricor,pydyf,0.0,0.6872071030011284,0.681634,48.14453125,,False,True,0,2,False
+pymetricor,pyee,0.0,2.0363601310018566,1.983105,65.51171875,,False,True,0,16,False
+pymetricor,pyflakes,0.0,2.6658659420008917,2.63385,77.83203125,,False,True,0,21,False
+pymetricor,pygithub,0.0,24.038103270000647,23.647143,239.015625,,False,True,0,326,False
+pymetricor,pygments,0.0,24.36908932699953,23.714007,202.7734375,,False,True,1,399,False
+pymetricor,pyiceberg,0.0,72.53148028399846,71.15968099999999,541.38671875,,False,True,0,186,False
+pymetricor,pyjwt,0.0,6.579759580999962,6.397013,121.50390625,,False,True,0,23,False
+pymetricor,pylint,0.0,44.325796023000294,42.651297,325.171875,,False,True,40,2392,False
+pymetricor,pymdown-extensions,0.0,12.417517650999798,12.181362,157.74609375,,False,True,0,84,False
+pymetricor,pymongo,0.0,76.46082262199889,74.892967,574.30859375,,False,True,0,432,False
+pymetricor,pymssql,0.0,4.525652137999714,4.264914999999999,101.64453125,,False,True,0,37,False
+pymetricor,pymysql,0.0,3.028388125001584,2.936321,82.16796875,,False,True,0,17,False
+pymetricor,pynacl,0.0,4.704815798999334,4.496767,90.8984375,,False,True,0,51,False
+pymetricor,pyodbc,0.0,1.571689222000714,1.554125,56.1015625,,False,True,0,6,False
+pymetricor,pyopenssl,0.0,6.307230663000155,6.123639,121.95703125,,False,True,0,16,False
+pymetricor,pyotp,0.0,1.763139005000994,1.696947,65.52734375,,False,True,0,8,False
+pymetricor,pyparsing,0.0,12.492156402999171,12.27735,164.90625,,False,True,0,145,False
+pymetricor,pypdf,0.0,42.85548580700015,41.911013,356.18359375,,False,True,0,93,False
+pymetricor,pypdf2,0.0,7.600372242999583,7.422765,127.60546875,,False,True,0,29,False
+pymetricor,pypdfium2,0.0,10.622615235999547,10.163976,134.65234375,,False,True,0,72,False
+pymetricor,pyperclip,0.0,1.1309877690000576,1.06529,59.02734375,,False,True,0,2,False
+pymetricor,pyphen,0.0,0.8327800719998777,0.744198,49.609375,,False,True,0,2,False
+pymetricor,pyproj,0.0,5.9428372160000436,5.755711,105.71484375,,False,True,0,47,False
+pymetricor,pyproject-hooks,0.0,4.246510209999542,4.072006,92.66796875,,False,True,0,23,False
+pymetricor,pyright,0.0,3.3438095299970882,3.203038,81.2265625,,False,True,0,16,False
+pymetricor,pyroaring,0.0,0.6269058370016865,0.6165419999999999,45.0546875,,False,True,0,1,False
+pymetricor,pyrsistent,0.0,4.659851371001423,4.518675,95.56640625,,False,True,0,36,False
+pymetricor,pysocks,0.0,2.2907611090013233,2.218886,79.25390625,,False,True,0,5,False
+pymetricor,pyspnego,0.0,9.581467831998452,9.296606,127.5625,,False,True,0,54,False
+pymetricor,pytesseract,0.0,0.8424426960009441,0.7775,49.5,,False,True,0,2,False
+pymetricor,pytest-asyncio,0.0,4.849878476001322,4.624048,110.0546875,,False,True,0,57,False
+pymetricor,pytest-cov,0.0,3.8036834749982518,3.6692,88.37109375,,False,True,0,12,False
+pymetricor,pytest-django,0.0,4.231971532000898,4.067557,95.0625,,False,True,0,39,False
+pymetricor,pytest-env,0.0,2.8468874089994642,2.744484,84.76953125,,False,True,0,7,False
+pymetricor,pytest-html,0.0,3.738050680000015,3.509239,90.8828125,,False,True,0,16,False
+pymetricor,pytest-httpx,0.0,3.5030114769997454,3.3987119999999997,91.41796875,,False,True,0,10,False
+pymetricor,pytest-json-ctrf,0.0,1.1875562640016142,1.157465,57.68359375,,False,True,0,5,False
+pymetricor,pytest-metadata,0.0,0.6854012379990309,0.6345069999999999,45.4453125,,False,True,0,12,False
+pymetricor,pytest-mock,0.0,3.2097926560018095,3.030337,90.62109375,,False,True,0,6,False
+pymetricor,pytest-randomly,0.0,0.291510451999784,0.286477,32.44140625,"[INFO] 02-11-2026 11:59:10 - [Pipeline]: No Python files found to process
+",False,True,0,0,False
+pymetricor,pytest-rerunfailures,0.0,4.621840849998989,4.416579,106.85546875,,False,True,0,3,False
+pymetricor,pytest-runner,0.0,2.5716005399990536,2.526163,90.05859375,,False,True,0,2,False
+pymetricor,pytest-split,0.0,1.4056458119994204,1.3779430000000001,64.84375,,False,True,0,4,False
+pymetricor,pytest-timeout,0.0,2.631928580998647,2.508071,82.94921875,,False,True,0,4,False
+pymetricor,pytest-xdist,0.0,4.513198357999499,4.311725,97.37109375,,False,True,0,30,False
+pymetricor,pytest,0.0,30.08599069199954,29.391534,283.640625,,False,True,0,254,False
+pymetricor,python-dateutil,0.0,13.42646561499896,13.106545,170.41796875,,False,True,0,40,False
+pymetricor,python-discovery,0.0,7.113794691998919,6.858187,115.86328125,,False,True,0,32,False
+pymetricor,python-docx,0.0,9.424022993000108,9.117740999999999,132.2265625,,False,True,0,179,False
+pymetricor,python-dotenv,0.0,1.8638045619991317,1.8240480000000001,72.578125,,False,True,0,18,False
+pymetricor,python-engineio,0.0,6.765211062000162,6.625382,120.015625,,False,True,0,43,False
+pymetricor,python-http-client,0.0,1.6278767679978046,1.546494,69.7578125,,False,True,0,3,False
+pymetricor,python-jose,0.0,4.06818823300091,3.876362,101.47265625,,False,True,0,33,False
+pymetricor,python-json-logger,0.0,2.4884126580000157,2.428906,85.3515625,,False,True,0,12,False
+pymetricor,python-magic,0.0,0.7239198560018849,0.712627,49.1484375,,False,True,0,3,False
+pymetricor,python-multipart,0.0,2.889988511997217,2.757822,79.78515625,,False,True,0,10,False
+pymetricor,python-pptx,0.0,14.954571495998607,14.470102,159.26171875,,False,True,0,189,False
+pymetricor,python-slugify,0.0,2.3533012509979017,2.225066,72.09765625,,False,True,0,15,False
+pymetricor,python-socketio,0.0,5.348515694999151,5.14356,97.671875,,False,True,0,59,False
+pymetricor,python-utils,0.0,5.403059693000614,5.226281,109.12890625,,False,True,0,32,False
+pymetricor,pytimeparse,0.0,1.4693500740031595,1.414013,60.3515625,,False,True,0,4,False
+pymetricor,pytokens,0.0,2.341297688999475,2.266749,72.36328125,,False,True,0,6,False
+pymetricor,pytz,0.0,1.6392947419990378,1.545298,64.43359375,,False,True,0,9,False
+pymetricor,pywavelets,0.0,5.526124640000489,5.390713,93.72265625,,False,True,0,78,False
+pymetricor,pywin32,0.0,34.370518870000524,33.268859000000006,278.31640625,,False,True,0,417,False
+pymetricor,pyyaml,0.0,4.808088626999961,4.643574,99.78125,,False,True,0,45,False
+pymetricor,pyzmq,0.0,11.253966242000388,10.749335,173.16015625,,False,True,0,159,False
+pymetricor,qrcode,0.0,2.7656791240005987,2.692239,76.76953125,,False,True,0,28,False
+pymetricor,questionary,0.0,2.196435570000176,2.0532320000000004,77.89453125,,False,True,0,17,False
+pymetricor,rapidfuzz,0.0,4.25215183399996,4.130023,85.24609375,,False,True,2,80,False
+pymetricor,ratelimit,0.0,0.6112876439983665,0.581373,45.04296875,,False,True,0,3,False
+pymetricor,readme-renderer,0.0,1.4107919340021908,1.36236,64.19921875,,False,True,0,11,False
+pymetricor,realtime,0.0,1.7658135130004666,1.733747,67.578125,,False,True,0,14,False
+pymetricor,redis,0.0,59.510516929000005,58.455441,438.30078125,,False,True,0,241,False
+pymetricor,redshift-connector,0.0,5.707468123999206,5.4722480000000004,114.0625,,False,True,0,44,False
+pymetricor,referencing,0.0,3.7051600630002213,3.482936,87.25390625,,False,True,0,15,False
+pymetricor,regex,0.0,5.366915139000412,5.264433,100.46484375,,False,True,0,5,False
+pymetricor,reportlab,0.0,85.71732438000072,84.128573,486.171875,,False,True,10,504,False
+pymetricor,requests-aws4auth,0.0,0.7454610009990574,0.740487,53.44140625,,False,True,0,4,False
+pymetricor,requests-file,0.0,1.1387238339993928,1.107394,58.46875,,False,True,0,1,False
+pymetricor,requests-mock,0.0,1.8824766319994524,1.80525,67.06640625,,False,True,0,17,False
+pymetricor,requests-oauthlib,0.0,1.880262827999104,1.849418,64.046875,,False,True,0,23,False
+pymetricor,requests-toolbelt,0.0,4.424098160001449,4.277057,105.44140625,,False,True,0,50,False
+pymetricor,requests,0.0,6.982919247000609,6.758052999999999,121.16796875,,False,True,0,32,False
+pymetricor,requirements-parser,0.0,1.6225266139990708,1.5706220000000002,65.78515625,,False,True,0,6,False
+pymetricor,resolvelib,0.0,3.610794304000592,3.503505,83.6484375,,False,True,0,10,False
+pymetricor,responses,0.0,3.9655124439996143,3.8072299999999997,92.0078125,,False,True,0,9,False
+pymetricor,respx,0.0,2.4484782260005886,2.35692,72.51171875,,False,True,0,13,False
+pymetricor,retry,0.0,0.6178619479978806,0.6010169999999999,45.5234375,,False,True,0,4,False
+pymetricor,retrying,0.0,1.8292769389991008,1.7830869999999999,69.22265625,,False,True,0,2,False
+pymetricor,rfc3339-validator,0.0,0.7121674379995966,0.706895,45.078125,,False,True,0,3,False
+pymetricor,rfc3986-validator,0.0,0.6638512909994461,0.6537229999999999,45.23046875,,False,True,0,3,False
+pymetricor,rfc3986,0.0,1.548122461001185,1.523213,61.37109375,,False,True,0,25,False
+pymetricor,rfc3987-syntax,0.0,0.5908570930005226,0.573152,45.1640625,,False,True,0,3,False
+pymetricor,rich-argparse,0.0,3.0572867170012614,3.0057989999999997,87.54296875,,False,True,0,16,False
+pymetricor,rich-click,0.0,3.9791953429994464,3.811188,81.37109375,,False,True,0,29,False
+pymetricor,rich-rst,0.0,10.838253329000509,10.580926999999999,143.796875,,False,True,0,56,False
+pymetricor,rich-toolkit,0.0,5.392864075000034,5.239839,103.23046875,,False,True,0,55,False
+pymetricor,rich,0.0,13.459211741999752,13.133801,156.54296875,,False,True,0,98,False
+pymetricor,rignore,0.0,0.7198973760023364,0.711465,46.66015625,,False,True,0,3,False
+pymetricor,rpds-py,0.0,2.9572832789999666,2.8168189999999997,84.0234375,,False,True,0,7,False
+pymetricor,rsa,0.0,1.02087098300035,1.00843,51.34765625,,False,True,0,13,False
+pymetricor,ruamel-yaml-clib,0.0,0.8833153949999542,0.845489,47.69140625,,False,True,0,1,False
+pymetricor,ruamel-yaml,0.0,4.760099208999236,4.614267,93.3984375,,False,True,0,32,False
+pymetricor,ruff,0.0,4.936033240999677,4.793221,93.453125,,False,True,367,946,False
+pymetricor,s3fs,0.0,4.479290133000177,4.271090999999999,92.7578125,,False,True,0,13,False
+pymetricor,s3transfer,0.0,6.739096751000034,6.519093,117.91015625,,False,True,0,47,False
+pymetricor,safetensors,0.0,2.3273279090008145,2.220208,63.44140625,,False,True,0,26,False
+pymetricor,schema,0.0,0.9213907589983137,0.8840859999999999,53.859375,,False,True,0,2,False
+pymetricor,scikit-image,0.0,32.19994031999886,31.57227,216.75390625,,False,True,0,495,False
+pymetricor,scikit-learn,0.0,193.36705138099933,190.457645,919.12890625,,False,True,0,850,False
+pymetricor,scipy,0.0,234.28767649600013,229.519316,879.890625,,False,True,0,1108,False
+pymetricor,scramp,0.0,3.0030248099974415,2.8716839999999997,87.27734375,,False,True,0,6,False
+pymetricor,seaborn,0.0,29.357684878001237,28.552716,227.73828125,,False,True,0,141,False
+pymetricor,secretstorage,0.0,1.165757050999673,1.079598,57.7421875,,False,True,0,14,False
+pymetricor,selenium,0.0,40.001245227000254,39.08223,348.8125,,False,True,0,304,False
+pymetricor,semantic-version,0.0,2.133298366999952,2.071651,68.2578125,,False,True,0,12,False
+pymetricor,semgrep,0.0,22.8264189370002,22.072288999999998,236.1171875,,False,True,0,137,False
+pymetricor,semver,0.0,2.7451650069997413,2.700358,85.66796875,,False,True,0,30,False
+pymetricor,send2trash,0.0,3.3645832480033278,3.265078,93.4453125,,False,True,0,14,False
+pymetricor,sendgrid,0.0,1.740748194999469,1.682215,57.86328125,,False,True,0,75,False
+pymetricor,sentence-transformers,0.0,15.360687136000706,14.862197,174.94140625,,False,True,0,185,False
+pymetricor,sentencepiece,0.0,2.6826967710003373,2.6184439999999998,73.09375,,False,True,0,20,False
+pymetricor,sentry-sdk,0.0,57.160141805999956,55.406407,385.76953125,,False,True,0,397,False
+pymetricor,service-identity,0.0,3.216672621001635,3.055227,86.29296875,,False,True,0,13,False
+pymetricor,setproctitle,0.0,2.77638761200069,2.689027,84.13671875,,False,True,0,6,False
+pymetricor,setuptools-scm,0.0,5.030956041000536,4.778707,104.9765625,,False,True,0,39,False
+pymetricor,setuptools,0.0,29.972641061000104,29.157342,261.44921875,,False,True,0,304,False
+pymetricor,shapely,0.0,10.580186814999252,10.332002999999998,139.3984375,,False,True,0,150,False
+pymetricor,shellingham,0.0,1.0244714010004827,0.9399949999999999,55.40234375,,False,True,0,7,False
+pymetricor,shortuuid,0.0,1.132738086002064,1.016105,56.90625,,False,True,0,4,False
+pymetricor,simple-salesforce,0.0,2.308001905999845,2.2376709999999997,73.640625,,False,True,0,11,False
+pymetricor,simple-websocket,0.0,3.6893974310005433,3.551364,92.84765625,,False,True,0,10,False
+pymetricor,simplejson,0.0,3.5960146010002063,3.343046,86.46875,,False,True,0,47,False
+pymetricor,six,0.0,1.8520918569993228,1.7383840000000002,69.40234375,,False,True,0,4,False
+pymetricor,skops,0.0,7.245815668000432,6.983516999999999,127.18359375,,False,True,0,58,False
+pymetricor,slack-sdk,0.0,9.68944433499928,9.367291,130.99609375,,False,True,0,108,False
+pymetricor,slowapi,0.0,1.8559616279999318,1.785077,72.296875,,False,True,0,5,False
+pymetricor,smart-open,0.0,2.862770570000066,2.697097,76.6796875,,False,True,0,18,False
+pymetricor,smmap,0.0,1.433746290000272,1.3897089999999999,57.32421875,,False,True,0,9,False
+pymetricor,sniffio,0.0,0.724905648999993,0.705757,48.96484375,,False,True,0,4,False
+pymetricor,snowballstemmer,0.0,8.269016300000658,8.157035,90.0703125,,False,True,0,41,False
+pymetricor,snowflake-connector-python,0.0,6.886305964000712,6.644776,128.703125,,False,True,0,79,False
+pymetricor,snowflake-sqlalchemy,0.0,11.203926278998551,10.810514000000001,145.0859375,,False,True,0,125,False
+pymetricor,snowplow-tracker,0.0,1.5065883190000022,1.399302,59.28515625,,False,True,0,20,False
+pymetricor,socksio,0.0,1.7195752640000137,1.6413,66.75,,False,True,0,16,False
+pymetricor,sortedcontainers,0.0,1.4238644739998563,1.396462,59.98828125,,False,True,0,4,False
+pymetricor,sounddevice,0.0,1.3767062469996745,1.3485679999999998,58.55078125,,False,True,0,18,False
+pymetricor,soundfile,0.0,3.6688288179975643,3.487173,97.19921875,,False,True,0,9,False
+pymetricor,soupsieve,0.0,4.288375457999791,4.230589999999999,93.0703125,,False,True,0,93,False
+pymetricor,spacy-legacy,0.0,0.9974175200004538,0.9307989999999999,48.05078125,,False,True,0,18,False
+pymetricor,spacy-loggers,0.0,0.7352731510000012,0.7288479999999999,47.3203125,,False,True,0,14,False
+pymetricor,spacy,0.0,27.834266470999864,27.247715,231.2421875,,False,True,0,694,False
+pymetricor,sphinx,0.0,47.436571403000926,46.159932,349.53515625,,False,True,0,684,False
+pymetricor,sphinxcontrib-applehelp,0.0,0.6065136510005686,0.57004,44.9375,,False,True,0,3,False
+pymetricor,sphinxcontrib-devhelp,0.0,1.240179463999084,1.171584,62.06640625,,False,True,0,3,False
+pymetricor,sphinxcontrib-htmlhelp,0.0,0.7439674900015234,0.7245729999999999,53.3125,,False,True,0,5,False
+pymetricor,sphinxcontrib-jsmath,0.0,0.6733195050001086,0.657194,44.93359375,,False,True,0,4,False
+pymetricor,sphinxcontrib-qthelp,0.0,1.2710613649978768,1.240976,62.98046875,,False,True,0,4,False
+pymetricor,sphinxcontrib-serializinghtml,0.0,0.5715770019996853,0.5582429999999999,46.19921875,,False,True,0,4,False
+pymetricor,sqlalchemy-utils,0.0,7.591649955000321,7.297899999999999,124.9921875,,False,True,0,160,False
+pymetricor,sqlalchemy,0.0,183.41915427999993,179.753602,817.1484375,,False,True,2,615,False
+pymetricor,sqlglot,0.0,52.30404353400081,50.980736,345.328125,,False,True,0,239,False
+pymetricor,sqlmodel,0.0,7.718327557000521,7.556251,115.2421875,,False,True,0,240,False
+pymetricor,sqlparse,0.0,2.7473063659999752,2.5930760000000004,64.84375,,False,True,0,37,False
+pymetricor,srsly,0.0,12.116986798999278,11.745970999999999,154.859375,,False,True,0,105,False
+pymetricor,sse-starlette,0.0,3.1864208449987927,3.0622999999999996,92.390625,,False,True,0,13,False
+pymetricor,sshtunnel,0.0,3.086694761999752,2.9710579999999998,84.00390625,,False,True,0,6,False
+pymetricor,stack-data,0.0,2.0428286629976355,1.96778,71.984375,,False,True,0,16,False
+pymetricor,starlette,0.0,12.351282338000601,12.034505,156.1640625,,False,True,0,79,False
+pymetricor,statsmodels,0.0,162.20968086599896,158.850966,849.6875,,False,True,0,1072,False
+pymetricor,stevedore,0.0,2.784463235999283,2.6849060000000002,85.359375,,False,True,0,34,False
+pymetricor,storage3,0.0,1.5822648550019949,1.5390479999999997,66.0703125,,False,True,0,17,False
+pymetricor,strands-agents,0.0,105.44340492899937,103.32925,552.8515625,,False,True,0,599,False
+pymetricor,streamlit,0.0,26.501867988999948,25.720264,229.13671875,,False,True,0,351,False
+pymetricor,strenum,0.0,1.1887296720015001,1.175934,54.34375,,False,True,0,5,False
+pymetricor,strictyaml,0.0,6.580811579999136,6.3102800000000006,102.828125,,False,True,0,40,False
+pymetricor,stripe,0.0,46.393619516999024,45.54253,328.09765625,,False,True,0,1466,False
+pymetricor,structlog,0.0,5.588346796999758,5.372858,105.26171875,,False,True,0,43,False
+pymetricor,supabase-auth,0.0,3.4388902110003983,3.350886,69.8046875,,False,True,0,20,False
+pymetricor,supabase-functions,0.0,1.5810014449998562,1.504083,62.77734375,,False,True,0,5,False
+pymetricor,supabase,0.0,1.342832760001329,1.277177,63.1875,,False,True,0,8,False
+pymetricor,swebench,0.0,6.667260637999789,6.437341999999999,113.32421875,,False,True,0,74,False
+pymetricor,swifter,0.0,1.524311351000506,1.472889,60.09765625,,False,True,0,6,False
+pymetricor,sympy,0.0,563.0192252739998,552.3969099999999,1390.5390625,,False,True,1,1382,False
+pymetricor,synchronicity,0.0,3.582003863000864,3.441964,87.9296875,,False,True,0,47,False
+pymetricor,tabulate,0.0,1.95186204699894,1.9050509999999998,76.56640625,,False,True,0,9,False
+pymetricor,tblib,0.0,3.2768309410021175,3.1558819999999996,84.75390625,,False,True,1,13,False
+pymetricor,temporalio,0.0,28.78393417499865,28.060492,252.71484375,,False,True,0,271,False
+pymetricor,tenacity,0.0,4.401332134000768,4.319143,97.87890625,,False,True,0,18,False
+pymetricor,tensorboard,0.0,13.760895397999775,13.391865,159.0859375,,False,True,0,217,False
+pymetricor,termcolor,0.0,0.6423107379996509,0.6249039999999999,46.6875,,False,True,0,3,False
+pymetricor,terminado,0.0,1.009992228999181,0.958856,54.97265625,,False,True,0,12,False
+pymetricor,testcontainers,0.0,4.119908050999584,4.0704720000000005,96.96875,,False,True,0,79,False
+pymetricor,text-unidecode,0.0,0.5788935230011703,0.554511,44.94921875,,False,True,0,2,False
+pymetricor,texttable,0.0,1.8624152740012505,1.8422759999999998,56.23828125,,False,True,0,3,False
+pymetricor,textual,0.0,47.886431237999204,46.600435999999995,349.109375,,False,True,0,955,False
+pymetricor,thinc,0.0,9.499556975000814,9.267841,138.91015625,,False,True,0,148,False
+pymetricor,threadpoolctl,0.0,1.5713155689991254,1.556863,65.09375,,False,True,0,1,False
+pymetricor,thrift,0.0,4.363629765999576,4.192151,96.86328125,,False,True,0,43,False
+pymetricor,tifffile,0.0,25.170502482000302,24.718252000000003,274.4375,,False,True,0,15,False
+pymetricor,tiktoken,0.0,2.1822818250002456,2.061295,74.56640625,,False,True,0,16,False
+pymetricor,time-machine,0.0,1.5477014099997177,1.531355,61.26171875,,False,True,0,3,False
+pymetricor,tinycss2,0.0,2.425025109001581,2.3050810000000004,65.6640625,,False,True,0,13,False
+pymetricor,tinyhtml5,0.0,2.323025224999583,2.278926,72.9765625,,False,True,0,9,False
+pymetricor,tld,0.0,1.5202902279997943,1.490936,62.73828125,,False,True,0,26,False
+pymetricor,tldextract,0.0,2.8272813570001745,2.724787,78.83984375,,False,True,0,18,False
+pymetricor,tokenizers,0.0,4.333841474001019,4.158148,92.22265625,,False,True,0,33,False
+pymetricor,toml,0.0,1.4016988619987387,1.37444,57.9140625,,False,True,0,7,False
+pymetricor,tomli-w,0.0,0.5636492379999254,0.557551,45.671875,,False,True,0,1,False
+pymetricor,tomli,0.0,1.0634881320002023,1.0562610000000001,50.9765625,,False,True,0,3,False
+pymetricor,tomlkit,0.0,7.0428220110006805,6.910531000000001,112.25,,False,True,0,25,False
+pymetricor,toolz,0.0,3.3185384039989003,3.1845689999999998,80.875,,False,True,0,27,False
+pymetricor,torchvision,0.0,18.12833746999968,17.838831000000003,169.9921875,,False,True,0,170,False
+pymetricor,tornado,0.0,17.205670667999584,16.865441,214.625,,False,True,0,75,False
+pymetricor,tox,0.0,17.377096347001498,17.015174,195.6640625,,False,True,0,224,False
+pymetricor,tqdm,0.0,6.686633757999516,6.491772999999999,125.62109375,,False,True,0,60,False
+pymetricor,traitlets,0.0,7.852254497000104,7.689497,126.7265625,,False,True,0,47,False
+pymetricor,transformers,0.0,403.4399553109997,395.866133,1656.15234375,,False,True,0,2260,False
+pymetricor,tree-sitter-languages,0.0,0.31116910299897427,0.307688,32.38671875,"[INFO] 02-11-2026 11:59:17 - [Pipeline]: No Python files found to process
+",False,True,0,0,False
+pymetricor,tree-sitter,0.0,1.417252932998963,1.4007910000000001,57.84375,,False,True,0,7,False
+pymetricor,trino,0.0,3.690023203000237,3.471181,91.5078125,,False,True,0,16,False
+pymetricor,trio-websocket,0.0,2.250203766001505,2.149355,80.796875,,False,True,0,4,False
+pymetricor,trio,0.0,13.373389950000274,12.938754,164.73046875,,False,True,0,154,False
+pymetricor,trove-classifiers,0.0,0.6092848789994605,0.577324,45.46875,,False,True,0,6,False
+pymetricor,truststore,0.0,4.283068660002755,4.104458,104.30078125,,False,True,0,14,False
+pymetricor,twilio,0.0,49.98156611200102,49.454513999999996,301.07421875,,False,True,0,536,False
+pymetricor,twine,0.0,4.820421361000626,4.603699,96.23046875,,False,True,0,32,False
+pymetricor,twisted,0.0,114.62082155500138,112.116678,632.5546875,,False,True,0,1033,False
+pymetricor,ty,0.0,5.307442987999821,5.153618,104.1015625,,False,True,375,1261,False
+pymetricor,typedload,0.0,2.75369249600044,2.58554,77.68359375,,False,True,0,24,False
+pymetricor,typeguard,0.0,4.580517823000264,4.430388,102.28125,,False,True,0,30,False
+pymetricor,typer-slim,0.0,0.558307868999691,0.542861,44.953125,,False,True,0,1,False
+pymetricor,typer,0.0,11.527286127999105,11.141662,160.22265625,,False,True,0,520,False
+pymetricor,types-certifi,0.0,0.7312355249996472,0.7251679999999999,44.94921875,,False,True,0,1,False
+pymetricor,types-pyopenssl,0.0,0.6384435620020668,0.570464,44.95703125,,False,True,0,1,False
+pymetricor,types-redis,0.0,0.6994608319982945,0.581518,44.92578125,,False,True,0,1,False
+pymetricor,types-urllib3,0.0,0.7466724189980596,0.725842,44.9140625,,False,True,0,1,False
+pymetricor,typing-extensions,0.0,6.664066756000466,6.560789,113.69140625,,False,True,0,3,False
+pymetricor,typing-inspect,0.0,1.8169019050001225,1.762283,65.5625,,False,True,0,3,False
+pymetricor,typing-inspection,0.0,2.362764015997527,2.312753,71.00390625,,False,True,0,8,False
+pymetricor,tzdata,0.0,0.6750593130018387,0.6369929999999999,44.9921875,,False,True,0,3,False
+pymetricor,tzlocal,0.0,1.92047130300125,1.843284,67.9609375,,False,True,0,6,False
+pymetricor,ua-parser-builtins,0.0,1.4529147349985578,1.422577,59.27734375,,False,True,0,3,False
+pymetricor,ua-parser,0.0,2.2553901899991615,2.212294,72.74609375,,False,True,0,18,False
+pymetricor,uc-micro-py,0.0,0.5949249099976441,0.580023,45.046875,,False,True,0,6,False
+pymetricor,ujson,0.0,3.0138854350007023,2.8706880000000004,85.71875,,False,True,1,6,False
+pymetricor,uncalled-for,0.0,3.2616275690015755,3.0856269999999997,84.1171875,,False,True,0,20,False
+pymetricor,unidecode,0.0,3.6724189429987746,3.598462,86.375,,False,True,0,196,False
+pymetricor,unidiff,0.0,1.7046101009982522,1.6164819999999998,60.3359375,,False,True,0,9,False
+pymetricor,universal-pathlib,0.0,12.722076293999635,12.32438,165.40234375,,False,True,0,66,False
+pymetricor,uri-template,0.0,1.4198601960015367,1.362053,61.3203125,,False,True,0,5,False
+pymetricor,uritemplate,0.0,1.8120785239989345,1.768408,70.17578125,,False,True,0,8,False
+pymetricor,urllib3,0.0,14.507316240000364,14.098715,188.25,,False,True,0,71,False
+pymetricor,uuid-utils,0.0,0.6721245489970897,0.651237,46.421875,,False,True,0,7,False
+pymetricor,uv-build,0.0,0.5130820839985972,0.510423,44.78515625,,False,True,0,1,False
+pymetricor,uv,0.0,2.978876532000868,2.784716,76.65234375,,False,True,0,11,False
+pymetricor,uvicorn,0.0,12.763383236999289,12.385128,195.51953125,,False,True,0,70,False
+pymetricor,uvloop,0.0,8.040263715000037,7.766629,142.87109375,,False,True,0,31,False
+pymetricor,validators,0.0,1.775091778999922,1.6688159999999999,58.140625,,False,True,0,59,False
+pymetricor,vcrpy,0.0,10.77628313400055,10.316764,156.74609375,,False,True,0,70,False
+pymetricor,vcs-versioning,0.0,9.143925293999928,8.830554,141.0234375,,False,True,0,80,False
+pymetricor,vine,0.0,1.2504256530010025,1.20461,60.5234375,,False,True,0,11,False
+pymetricor,virtualenv,0.0,11.62132655500136,11.314811,161.92578125,,False,True,0,148,False
+pymetricor,vulture,0.0,2.0729936010011443,1.9919059999999997,69.1640625,,False,True,0,41,False
+pymetricor,wandb,0.0,34.96872174799864,34.08105,291.5625,,False,True,0,493,False
+pymetricor,wasabi,0.0,3.2000581459979003,3.0513060000000003,87.578125,,False,True,0,13,False
+pymetricor,watchdog,0.0,4.71954991200073,4.475235,100.31640625,,False,True,0,50,False
+pymetricor,watchfiles,0.0,4.581347984003514,4.268888,105.6328125,,False,True,0,14,False
+pymetricor,watchtower,0.0,2.79357345599783,2.681616,79.3359375,,False,True,0,3,False
+pymetricor,wcmatch,0.0,6.373509442000795,6.256722000000001,99.41796875,,False,True,0,18,False
+pymetricor,wcwidth,0.0,16.271669910000128,15.949488,147.23046875,,False,True,0,74,False
+pymetricor,weasel,0.0,4.45559795400186,4.181254,96.921875,,False,True,0,34,False
+pymetricor,weasyprint,0.0,45.33840344199962,44.582785,211.98828125,,False,True,0,142,False
+pymetricor,webcolors,0.0,1.676853676999599,1.631589,70.06640625,,False,True,0,13,False
+pymetricor,webencodings,0.0,0.7434770140025648,0.738376,48.49609375,,False,True,0,5,False
+pymetricor,websocket-client,0.0,5.497507780000888,5.169072000000001,104.71484375,,False,True,0,35,False
+pymetricor,websockets,0.0,7.032407847000286,6.8251669999999995,119.12890625,,False,True,0,47,False
+pymetricor,werkzeug,0.0,15.787068534000355,15.398258,188.16015625,,False,True,0,122,False
+pymetricor,wheel,0.0,5.381014020998919,5.1475159999999995,111.671875,,False,True,0,23,False
+pymetricor,whitenoise,0.0,1.9411757820016646,1.87184,66.9140625,,False,True,0,16,False
+pymetricor,widgetsnbextension,0.0,0.559302376001142,0.556766,44.87890625,,False,True,0,2,False
+pymetricor,wrapt,0.0,7.577085283999622,7.48212,137.18359375,,False,True,0,121,False
+pymetricor,wsproto,0.0,4.517267527000513,4.321307999999999,94.23046875,,False,True,0,19,False
+pymetricor,xgboost,0.0,10.514614322999478,10.146423,134.5859375,,False,True,0,64,False
+pymetricor,xlrd,0.0,4.7173467760003405,4.672558,75.83984375,,False,True,0,11,False
+pymetricor,xlsxwriter,0.0,10.921700576000148,10.73862,145.68359375,,False,True,0,148,False
+pymetricor,xmltodict,0.0,1.6242248569978983,1.547599,53.6953125,,False,True,0,3,False
+pymetricor,xxhash,0.0,1.7101791759996559,1.6232090000000001,63.59375,,False,True,0,15,False
+pymetricor,yamllint,0.0,3.6954827800000203,3.566732,86.21875,,False,True,0,65,False
+pymetricor,yarl,0.0,5.448527614998966,5.347558,107.20703125,,False,True,0,33,False
+pymetricor,yfinance,0.0,12.30045233599958,12.071216,132.1171875,,False,True,0,50,False
+pymetricor,youtube-transcript-api,0.0,1.9718754710011126,1.910628,74.0546875,,False,True,0,12,False
+pymetricor,zeep,0.0,8.051312726000106,7.834839,113.39453125,,False,True,0,110,False
+pymetricor,zipp,0.0,1.624716526002885,1.5619919999999998,62.45703125,,False,True,0,14,False
+pymetricor,zope-event,0.0,1.0034446829995431,0.972472,55.9453125,,False,True,0,4,False
+pymetricor,zope-interface,0.0,5.472630157000822,5.378134999999999,93.015625,,False,True,0,51,False
+pymetricor,zopfli,0.0,1.5065147320019605,1.4314149999999999,66.9765625,,False,True,0,6,False
+pymetricor,zstandard,0.0,3.481622792000053,3.441398,77.921875,,False,True,0,34,False
+pylint,absl-py,31.0,13.603151901999809,13.303095,183.265625,"    for owner in node.expr.infer(context):
+                 ~~~~~~~~~~~~~~~^^^^^^^^^
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/nodes/node_ng.py"", line 147, in infer
+    for result in self._explicit_inference(
+                  ~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,  # type: ignore[arg-type]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        context,
+        ^^^^^^^^
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/inference_tip.py"", line 70, in inner
+    raise e from None
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/inference_tip.py"", line 66, in inner
+    func(node, context, **kwargs)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/brain/brain_builtin_inference.py"", line 215, in _transform_wrapper
+    result = transform(node, context=context)
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/brain/brain_builtin_inference.py"", line 484, in infer_super
+    assert cls is not None
+           ^^^^^^^^^^^^^^^
+AssertionError
+",False,True,1,19,False
+pylint,aiohttp,30.0,115.95290448800006,114.340576,494.65625,,False,True,0,165,False
+pylint,aiosignal,30.0,2.466683781000029,2.4314329999999997,77.125,,False,True,0,4,False
+pylint,alabaster,30.0,1.1872154640004737,1.1664999999999999,57.2890625,,False,True,0,3,False
+pylint,alembic,30.0,46.28804404699986,45.656107,295.8671875,,False,True,0,109,False
+pylint,amazon-ion,30.0,11.961752806000732,11.832906999999999,154.26953125,,False,True,0,33,False
+pylint,annotated-types,30.0,2.776516359001107,2.7272229999999995,79.87890625,,False,True,0,4,False
+pylint,ansicolors,30.0,1.783286099000179,1.730978,63.19140625,,False,True,0,7,False
+pylint,antlr4-python3-runtime,30.0,8.747371626999666,8.592271,110.12890625,,False,True,0,57,False
+pylint,argcomplete,30.0,6.6676682789984625,6.544671999999999,113.0703125,,False,True,0,20,False
+pylint,av,30.0,44.88561382300031,43.908609,301.30859375,,False,True,0,109,False
+pylint,azure-common,30.0,2.752841827999873,2.6917679999999997,77.39453125,,False,True,0,9,False
+pylint,azure-cosmos,30.0,583.5047071340014,575.593329,754.234375,,False,True,0,364,False
+pylint,azure-storage-file-datalake,30.0,41.96385336700041,41.233374000000005,627.8203125,,False,True,0,113,False
+pylint,azure-storage-queue,30.0,29.560394848000215,29.124741,261.9609375,,False,True,0,83,False
+pylint,backports-tarfile,30.0,11.714220608999312,11.530236,155.6953125,,False,True,0,11,False
+pylint,bandit,30.0,27.064429119000124,26.487405,229.4296875,,False,True,3,181,False
+pylint,beautifulsoup4,30.0,16.323415821998424,16.167341,167.03125,,False,True,0,38,False
+pylint,bidict,28.0,3.7284671180004807,3.665742,71.76171875,,False,True,0,10,False
+pylint,boolean-py,30.0,4.495997736999925,4.466585,89.43359375,,False,True,0,4,False
+pylint,boto3,30.0,5.981481265000184,5.911014000000001,109.77734375,,False,True,0,36,False
+pylint,cachecontrol,30.0,5.437997486998938,5.338969,122.67578125,,False,True,0,12,False
+pylint,cbor2,30.0,8.034982533001312,7.933203000000001,148.296875,,False,True,0,13,False
+pylint,celery,30.0,142.16900918300053,139.850988,515.57421875,,False,True,0,361,False
+pylint,click-option-group,30.0,3.6608726300000853,3.585162,91.26171875,,False,True,0,7,False
+pylint,cloudpathlib,30.0,8.701379252001061,8.582748,140.765625,,False,True,0,27,False
+pylint,coloredlogs,30.0,4.3807140340013575,4.320164,99.4453125,,False,True,0,8,False
+pylint,comm,30.0,2.3895528520006337,2.366695,77.54296875,,False,True,0,2,False
+pylint,confluent-kafka,30.0,30.88940086200091,30.343926999999997,254.66796875,,False,True,0,110,False
+pylint,contourpy,30.0,13.34305134799979,13.210531999999999,161.6953125,,False,True,0,65,False
+pylint,crashtest,30.0,2.58132769400072,2.528342,75.1484375,,False,True,0,11,False
+pylint,cssselect,30.0,5.383374543000173,5.302516,105.90625,,False,True,0,5,False
+pylint,cssselect2,30.0,4.801394531999904,4.734032,112.3046875,,False,True,0,9,False
+pylint,daff,30.0,27.996772080001392,27.437887999999997,251.59375,,False,True,0,5,False
+pylint,dask-expr,18.0,1.926796050998746,1.904841,65.85546875,,False,True,0,2,False
+pylint,dask,30.0,274.2610415099989,270.016162,706.171875,,False,True,0,351,False
+pylint,dataclasses-json,30.0,4.308109194000281,4.228468,100.5703125,,False,True,0,8,False
+pylint,datasets,30.0,108.11508869200043,106.381877,554.0234375,,False,True,0,159,False
+pylint,dbt-protos,30.0,6.610657408999032,6.519375999999999,97.08984375,,False,True,0,90,False
+pylint,djangorestframework,30.0,44.61635305899836,43.903667,277.7109375,,False,True,0,138,False
+pylint,ecdsa,30.0,15.900872999000057,15.574475999999999,148.3515625,,False,True,0,34,False
+pylint,elastic-transport,30.0,12.765238168998621,12.491293,169.87109375,,False,True,0,46,False
+pylint,elasticsearch,30.0,228.6233703020007,225.51753399999998,427.81640625,,False,True,0,160,False
+pylint,entrypoints,30.0,3.114786385998741,3.093803,90.56640625,,False,True,0,3,False
+pylint,et-xmlfile,30.0,2.252773153999442,2.21013,66.59765625,,False,True,0,4,False
+pylint,exceptiongroup,30.0,5.39426721000018,5.312811,108.609375,,False,True,0,16,False
+pylint,fastapi-cli,30.0,5.400384565000422,5.373879,121.21875,,False,True,0,22,False
+pylint,fastapi-cloud-cli,30.0,20.978412631000538,20.553918,175.66796875,,False,True,0,130,False
+pylint,fastavro,30.0,13.51061427500099,13.262259,166.65625,,False,True,0,58,False
+pylint,fastjsonschema,30.0,7.739406901000621,7.626882,128.40625,,False,True,0,39,False
+pylint,fire,30.0,11.952187611001136,11.782466,164.12890625,,False,True,0,44,False
+pylint,fonttools,30.0,378.4054011400003,373.37002700000005,811.85546875,,False,True,0,551,False
+pylint,fpdf2,30.0,36.737004705999425,36.089112,306.55078125,,False,True,0,35,False
+pylint,future,30.0,77.37268923599913,76.206805,406.96484375,,False,True,1,289,False
+pylint,gevent,31.0,471.14081002200146,464.351378,1533.92578125,"s/_base_nodes.py"", line 235, in _assign_nodes_in_scope
+    return list(itertools.chain.from_iterable(children_assign_nodes))
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/nodes/_base_nodes.py"", line 231, in <genexpr>
+    child_node._assign_nodes_in_scope
+  File ""/usr/lib/python3.13/functools.py"", line 1025, in __get__
+    val = self.func(instance)
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/nodes/_base_nodes.py"", line 235, in _assign_nodes_in_scope
+    return list(itertools.chain.from_iterable(children_assign_nodes))
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/nodes/_base_nodes.py"", line 231, in <genexpr>
+    child_node._assign_nodes_in_scope
+  File ""/usr/lib/python3.13/functools.py"", line 1025, in __get__
+    val = self.func(instance)
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/nodes/node_classes.py"", line 1268, in _assign_nodes_in_scope
+    return [self, *self.value._assign_nodes_in_scope]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3.13/functools.py"", line 1025, in __get__
+    val = self.func(instance)
+RecursionError: maximum recursion depth exceeded
+",False,True,3,407,False
+pylint,google-ads,,1800.0,,,,True,False,0,0,True
+pylint,google-api-core,30.0,34.42461072900005,33.695524,238.62890625,,False,True,0,111,False
+pylint,google-cloud-appengine-logging,30.0,3.0431352369996603,3.01803,85.90625,,False,True,0,10,False
+pylint,google-cloud-bigquery-storage,30.0,36.516396303000874,35.81403400000001,259.6171875,,False,True,0,70,False
+pylint,google-cloud-bigquery,30.0,87.27661568499934,85.96698099999999,452.375,,False,True,0,127,False
+pylint,google-pasta,30.0,6.624970912000208,6.558814,115.7265625,,False,True,0,23,False
+pylint,google-re2,30.0,2.359521873999256,2.308805,74.6484375,,False,True,0,2,False
+pylint,graphql-relay,30.0,5.585985882999012,5.437424,99.11328125,,False,True,0,25,False
+pylint,gremlinpython,30.0,10.585787432999496,10.466776,149.26953125,,False,True,0,28,False
+pylint,grimp,30.0,4.133887926998796,4.07666,93.3984375,,False,True,0,19,False
+pylint,grpc-interceptor,30.0,4.546754359000261,4.47531,101.30078125,,False,True,0,9,False
+pylint,gspread,30.0,6.3888283830001455,6.3006649999999995,119.7265625,,False,True,0,10,False
+pylint,gunicorn,30.0,91.09253720000015,89.658901,366.3515625,,False,True,0,378,False
+pylint,h5py,30.0,38.132050041000184,37.541011000000005,254.5859375,,False,True,0,84,False
+pylint,httpcore,30.0,10.182572750998588,10.042721,118.328125,,False,True,0,48,False
+pylint,huggingface-hub,30.0,126.90537245900123,124.595665,526.96875,,False,True,0,254,False
+pylint,ijson,30.0,7.837770362000811,7.6956809999999995,152.265625,,False,True,0,38,False
+pylint,inflect,30.0,7.699421213999813,7.5959639999999995,115.70703125,,False,True,0,20,False
+pylint,inflection,30.0,2.307598923000114,2.274956,72.0703125,,False,True,0,4,False
+pylint,invoke,30.0,23.733391368999946,23.326387999999998,192.3828125,,False,True,0,115,False
+pylint,ipywidgets,30.0,11.60376201500003,11.416939000000001,149.58203125,,False,True,0,60,False
+pylint,jira,30.0,9.99289750599928,9.863475999999999,146.52734375,,False,True,0,13,False
+pylint,jiter,30.0,3.086509209999349,3.0621750000000003,90.9375,,False,True,0,4,False
+pylint,joserfc,30.0,11.646521398999539,11.478091000000001,124.9296875,,False,True,0,77,False
+pylint,jsonpickle,30.0,13.484411894000004,13.265928,167.26953125,,False,True,0,41,False
+pylint,jupyter-builder,30.0,9.097848063000129,8.991393,152.31640625,,False,True,0,19,False
+pylint,jupyter-events,30.0,6.205923355999403,6.099221999999999,130.18359375,,False,True,0,19,False
+pylint,jupyterlab,30.0,17.371097029999873,17.132206,208.84765625,,False,True,0,47,False
+pylint,langchain-google-genai,30.0,18.853730654000174,18.637572000000002,221.78515625,,False,True,0,31,False
+pylint,langgraph-sdk,30.0,27.71377344600114,27.187956999999997,215.0625,,False,True,0,127,False
+pylint,lazy-object-proxy,30.0,8.265043756999148,8.154507,141.94921875,,False,True,0,13,False
+pylint,libcst,30.0,122.76572899500025,121.031708,371.6875,"native.libcst.tests.fixtures.expr:47: SyntaxWarning: invalid decimal literal
+<unknown>:47: SyntaxWarning: invalid decimal literal
+",False,True,6,309,False
+pylint,librt,30.0,2.033532577999722,1.994402,70.1484375,,False,True,0,3,False
+pylint,lxml-html-clean,30.0,3.2402257150006335,3.189978,84.05078125,,False,True,0,5,False
+pylint,lz4,30.0,16.99076121700091,16.784122,4193.29296875,,False,True,0,30,False
+pylint,markupsafe,30.0,3.6323971020010504,3.574015,91.43359375,,False,True,0,10,False
+pylint,marshmallow,30.0,18.38931704999959,18.061205,164.109375,,False,True,0,28,False
+pylint,more-itertools,30.0,16.9667413520001,16.736554,191.58203125,,False,True,0,5,False
+pylint,moto,,1800.0,,,,True,False,0,0,True
+pylint,mpmath,30.0,41.686711475000266,40.948375999999996,193.4765625,,False,True,0,111,False
+pylint,msal,30.0,21.374373073998868,20.982908,213.77734375,,False,True,0,51,False
+pylint,msgpack,30.0,4.103101577999041,4.0223249999999995,81.17578125,,False,True,0,23,False
+pylint,multitasking,22.0,2.2677542399997037,2.238325,71.29296875,,False,True,0,2,False
+pylint,murmurhash,30.0,1.446496106000268,1.414898,57.1640625,,False,True,0,5,False
+pylint,natsort,30.0,7.155542812999556,7.036150999999999,122.8125,,False,True,0,33,False
+pylint,ninja,30.0,4.710837816999629,4.654237,112.53515625,,False,True,0,8,False
+pylint,notebook,30.0,2.952632298000026,2.940345,87.06640625,,False,True,0,5,False
+pylint,olefile,30.0,4.630293494001307,4.5767489999999995,101.8515625,,False,True,0,5,False
+pylint,omegaconf,30.0,70.54665382499843,69.625162,304.6796875,,False,True,0,153,False
+pylint,opentelemetry-instrumentation-psycopg2,30.0,4.594643441001608,4.526778,104.2421875,,False,True,0,5,False
+pylint,opentelemetry-instrumentation-threading,30.0,2.20489077899947,2.192109,74.8125,,False,True,0,4,False
+pylint,opentelemetry-instrumentation-wsgi,30.0,3.462906421000298,3.405449,90.5859375,,False,True,0,5,False
+pylint,opentelemetry-proto,30.0,2.370118722999905,2.347826,73.58984375,,False,True,0,10,False
+pylint,opentelemetry-resourcedetector-gcp,30.0,4.086621397000272,4.056202,104.359375,,False,True,0,16,False
+pylint,opentelemetry-semantic-conventions-ai,30.0,2.3887770469991665,2.320615,72.6171875,,False,True,0,7,False
+pylint,overrides,30.0,4.411173845001031,4.357084,96.25390625,,False,True,0,18,False
+pylint,packageurl-python,30.0,7.683852926000327,7.539905,118.5390625,,False,True,0,16,False
+pylint,paramiko,30.0,23.82374755699857,23.376519000000002,207.57421875,,False,True,0,66,False
+pylint,parsedatetime,30.0,9.45782321399929,9.29762,115.6796875,,False,True,0,40,False
+pylint,parso,30.0,12.493738090999614,12.341712,140.7109375,,False,True,0,45,False
+pylint,pfzy,26.0,2.7375544529986655,2.697718,87.09375,,False,True,0,5,False
+pylint,pg8000,30.0,10.523499658998844,10.380315000000001,154.4765625,,False,True,0,62,False
+pylint,pgvector,30.0,6.21182978700017,6.169585,95.828125,,False,True,0,52,False
+pylint,phonenumbers,,1800.0,,,,True,False,0,0,True
+pylint,pip-audit,30.0,6.577036798000336,6.465825000000001,123.8359375,,False,True,0,20,False
+pylint,playwright,30.0,30.336980841000695,29.811197999999997,255.265625,,False,True,0,67,False
+pylint,plotly,30.0,560.390287921,553.497739,643.21875,,False,True,0,1502,False
+pylint,portalocker,30.0,24.29908833599984,24.012731,217.4375,,False,True,0,43,False
+pylint,prek,30.0,2.155291129000034,2.152247,73.21484375,,False,True,0,4,False
+pylint,progressbar2,30.0,27.546973718999652,27.009489,199.37109375,,False,True,0,123,False
+pylint,prometheus-client,30.0,15.28187825600071,15.023283,187.3671875,,False,True,0,43,False
+pylint,ptyprocess,30.0,3.0329915760012227,2.9801539999999997,82.42578125,,False,True,0,8,False
+pylint,py-cpuinfo,30.0,10.46199917299964,10.395192999999999,148.56640625,,False,True,0,49,False
+pylint,py-partiql-parser,28.0,3.3636657989991363,3.308993,83.546875,,False,True,0,14,False
+pylint,py-serializable,30.0,5.803397358999064,5.7624759999999995,115.51171875,,False,True,0,13,False
+pylint,py,30.0,17.749150344001464,17.410745,172.9921875,,False,True,0,67,False
+pylint,pyarrow-hotfix,30.0,1.6171085130008578,1.612045,63.09765625,,False,True,0,4,False
+pylint,pyarrow,30.0,77.86795859400081,76.722667,547.15625,,False,True,0,116,False
+pylint,pybind11,30.0,19.213419345998773,18.815242,192.69140625,,False,True,0,95,False
+pylint,pydantic-extra-types,30.0,14.706520440999157,14.576121,178.87109375,,False,True,0,55,False
+pylint,pydantic-settings,30.0,23.627980690000186,23.034381,237.82421875,,False,True,0,35,False
+pylint,pygments,30.0,207.63801622400024,204.716725,335.25390625,,False,True,0,301,False
+pylint,pymongo,30.0,236.83856686900072,233.615532,630.27734375,,False,True,0,389,False
+pylint,pymssql,30.0,9.781056579999131,9.664385000000001,216.76171875,,False,True,0,39,False
+pylint,pymysql,30.0,5.854317773999355,5.801559,117.875,,False,True,0,18,False
+pylint,pyproject-hooks,30.0,5.479949950000446,5.395913,119.6015625,,False,True,0,9,False
+pylint,pysocks,30.0,4.808277433001422,4.757766,109.53125,,False,True,0,5,False
+pylint,pyspnego,30.0,25.876798902998416,25.448421,193.66015625,"Exception ignored in: <generator object raise_if_nothing_inferred.<locals>.inner at 0x7f08db434340>
+Traceback (most recent call last):
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/decorators.py"", line 99, in inner
+    yield from generator
+ValueError: generator already executing
+Exception ignored in: <generator object raise_if_nothing_inferred.<locals>.inner at 0x7f08dbf47140>
+Traceback (most recent call last):
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/decorators.py"", line 99, in inner
+    yield from generator
+ValueError: generator already executing
+",False,True,0,56,False
+pylint,pytest-django,30.0,7.640505112000028,7.500003,137.33203125,,False,True,0,28,False
+pylint,pytest-html,30.0,5.66087618200072,5.5658970000000005,116.21875,,False,True,0,17,False
+pylint,pytest-metadata,30.0,1.9738486199985346,1.936234,70.0,,False,True,0,12,False
+pylint,pytest-mock,30.0,4.896126423000169,4.840279,114.8515625,,False,True,0,7,False
+pylint,pytest-rerunfailures,30.0,5.565955493999354,5.518844,129.0234375,,False,True,0,3,False
+pylint,pytest-runner,30.0,2.8616576950007584,2.840347,86.3046875,,False,True,0,3,False
+pylint,python-engineio,30.0,21.341929191001327,21.035067,179.35546875,,False,True,0,44,False
+pylint,python-http-client,30.0,3.343050465999113,3.3006759999999997,95.83984375,,False,True,0,4,False
+pylint,python-multipart,30.0,8.570457599000292,8.445142,270.58203125,,False,True,0,12,False
+pylint,pywin32,30.0,128.77468332600074,126.64599,409.12109375,,False,True,0,306,False
+pylint,qrcode,30.0,6.259969339000236,6.1185410000000005,116.28515625,,False,True,0,30,False
+pylint,questionary,30.0,3.5044838710000477,3.457448,85.80859375,,False,True,0,19,False
+pylint,ratelimit,30.0,1.0545381499996438,1.053238,53.734375,,False,True,0,4,False
+pylint,regex,30.0,7.056985559000168,6.932457,131.0078125,,False,True,0,5,False
+pylint,rich-argparse,30.0,5.3607560050004395,5.300934000000001,115.0234375,,False,True,0,16,False
+pylint,rich-click,30.0,8.15851772500173,8.097453999999999,129.90234375,,False,True,0,30,False
+pylint,rich-rst,30.0,14.356589316999816,14.158782,186.93359375,,False,True,0,25,False
+pylint,rich-toolkit,30.0,9.441493536000053,9.305036999999999,132.16015625,,False,True,0,56,False
+pylint,s3fs,30.0,11.167906127999231,11.006359,255.65234375,,False,True,0,14,False
+pylint,safetensors,30.0,8.149379696000324,8.022691,127.2890625,,False,True,0,28,False
+pylint,scikit-learn,30.0,1281.955793979001,1265.221732,1058.8203125,,False,True,0,858,False
+pylint,scramp,30.0,4.332369702999131,4.284289,108.2890625,,False,True,0,7,False
+pylint,secretstorage,30.0,3.132659513999897,3.069374,83.5234375,,False,True,0,14,False
+pylint,sendgrid,30.0,4.38014174700038,4.295729,80.8984375,,False,True,0,78,False
+pylint,service-identity,30.0,4.486402243999692,4.4096079999999995,101.265625,,False,True,0,12,False
+pylint,setuptools-scm,30.0,8.21113072099979,8.133878,140.55078125,,False,True,0,39,False
+pylint,setuptools,30.0,45.81047722999938,45.178475,309.6640625,,False,True,0,218,False
+pylint,shapely,30.0,38.038818433000415,37.320397,257.71875,,False,True,0,148,False
+pylint,six,30.0,5.675880573999166,5.591971,125.33203125,,False,True,0,4,False
+pylint,skops,30.0,10.253995365001174,10.118103,149.81640625,,False,True,0,43,False
+pylint,spacy-legacy,30.0,3.617589321000196,3.572483,87.38671875,,False,True,0,18,False
+pylint,spacy-loggers,30.0,2.530653693000204,2.477912,72.5078125,,False,True,0,14,False
+pylint,stevedore,30.0,6.201835245001348,6.12766,124.66015625,,False,True,0,34,False
+pylint,supabase,30.0,3.475992010000482,3.409456,91.8671875,,False,True,0,12,False
+pylint,synchronicity,30.0,10.367283325000244,10.126723,155.3671875,,False,True,0,40,False
+pylint,temporalio,30.0,137.59478765600034,135.481792,415.87890625,,False,True,0,331,False
+pylint,textual,30.0,251.5988237929996,247.988898,480.65234375,,False,True,0,831,False
+pylint,tifffile,30.0,148.43104127900006,146.329514,601.2109375,,False,True,0,15,False
+pylint,tldextract,30.0,5.795517381999161,5.7162679999999995,128.3046875,,False,True,0,14,False
+pylint,toml,30.0,4.479303254000115,4.4173919999999995,99.9453125,,False,True,0,8,False
+pylint,trino,30.0,8.352811007000128,8.252972,140.45703125,,False,True,0,18,False
+pylint,trio-websocket,30.0,5.879704621000201,5.824041,134.0625,,False,True,0,5,False
+pylint,trio,30.0,40.68462586499845,39.840596000000005,268.90234375,,False,True,0,150,False
+pylint,truststore,30.0,7.744825101999595,7.568417,145.6640625,,False,True,0,16,False
+pylint,ty,30.0,48.127355980001084,47.377417,209.23046875,,False,True,377,1253,False
+pylint,typeguard,30.0,10.360732000999633,10.115707,149.2109375,,False,True,0,29,False
+pylint,typer-slim,18.0,1.5521345610013668,1.523922,60.42578125,,False,True,0,1,False
+pylint,typer,30.0,49.80243678200168,48.940607,221.12109375,,False,True,0,502,False
+pylint,typing-extensions,31.0,19.914659534000748,19.450767,219.51953125,"ork/venvs/pylint/lib/python3.13/site-packages/astroid/nodes/scoped_nodes/scoped_nodes.py"", line 328, in scope_lookup
+    return self._scope_lookup(node, name, offset)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/nodes/scoped_nodes/mixin.py"", line 80, in _scope_lookup
+    stmts = _filter_stmts(node, self.locals[name], self, offset)
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/filter_statements.py"", line 193, in _filter_stmts
+    if not (optional_assign or nodes.are_exclusive(_stmts[pindex], node)):
+                               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/nodes/node_classes.py"", line 149, in are_exclusive
+    c2attr, c2node = node.locate_child(previous)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/pylint/lib/python3.13/site-packages/astroid/nodes/node_ng.py"", line 391, in locate_child
+    raise AstroidError(msg % (repr(child), repr(self)))
+astroid.exceptions.AstroidError: Could not find <ClassDef.TypedDict l.1446 at 0x7fea3a7124e0> in <If l.1137 at 0x7fea3c5c58b0>'s children
+",False,True,1,3,False
+pylint,unidecode,30.0,441.72901845699926,434.545032,155.49609375,,False,True,0,197,False
+pylint,universal-pathlib,30.0,44.05182738300027,43.450464,263.05078125,,False,True,0,68,False
+pylint,uvicorn,30.0,21.460582564001015,21.118849,210.78125,,False,True,0,71,False
+pylint,validators,30.0,5.829111224000371,5.751997,112.75,,False,True,0,45,False
+pylint,watchtower,30.0,5.101523552000799,4.9812780000000005,112.33203125,,False,True,0,4,False
+pylint,webencodings,28.0,2.4917022740009998,2.429226,78.62109375,,False,True,0,6,False
+pylint,xmltodict,30.0,3.3743130679995375,3.313352,87.9296875,,False,True,0,3,False
+pylint,youtube-transcript-api,30.0,5.980511928999476,5.894406999999999,122.71484375,,False,True,0,15,False
+bandit,absl-py,1.0,0.8863260829994033,0.8794919999999999,41.3515625,,False,True,0,22,False
+bandit,aiohttp,1.0,9.66099617799955,9.489587,142.29296875,,False,True,0,170,False
+bandit,aiosignal,1.0,0.1849999839996599,0.184352,27.63671875,,False,True,0,5,False
+bandit,alabaster,0.0,0.17188960400017095,0.170078,27.171875,,False,True,0,3,False
+bandit,alembic,1.0,4.860173132999989,4.77124,81.33203125,,False,True,0,119,False
+bandit,amazon-ion,1.0,0.9460797049996472,0.9314009999999999,39.93359375,,False,True,0,35,False
+bandit,annotated-types,1.0,0.25246676999995543,0.24495299999999998,28.3515625,,False,True,0,5,False
+bandit,ansicolors,1.0,0.22915512100007618,0.22600299999999998,28.2265625,,False,True,0,7,False
+bandit,antlr4-python3-runtime,1.0,1.0465441110000029,1.020225,37.765625,,False,True,0,58,False
+bandit,argcomplete,1.0,0.6061272500000996,0.6014839999999999,36.14453125,,False,True,0,24,False
+bandit,av,1.0,2.198817799000608,2.186655,57.26953125,,False,True,0,112,False
+bandit,azure-common,0.0,0.2249927579996438,0.219966,27.91796875,,False,True,0,9,False
+bandit,azure-cosmos,1.0,17.119281080999826,14.915786,271.94140625,,False,True,0,373,False
+bandit,azure-storage-file-datalake,1.0,3.33302674999959,3.31983,66.6328125,,False,True,0,116,False
+bandit,azure-storage-queue,1.0,2.5790551260006396,2.519698,56.09765625,,False,True,0,85,False
+bandit,backports-tarfile,1.0,1.0967016149998017,1.0874190000000001,47.8515625,,False,True,0,14,False
+bandit,bandit,1.0,11.458115874000214,11.323743,41.25,"id, ignoring
+[manager]	WARNING	Test in comment: kwarg is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: line is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: on is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: the is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: line is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B607), but no failed test on line 11
+[tester]	WARNING	nosec encountered (B607), but no failed test on line 15
+[manager]	WARNING	Test in comment: is is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: not is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: recognized is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: for is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: the is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: 4 is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: below is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: cases is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: in is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: python is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: 3 is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: 7 is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B608), but no failed test on line 144
+",False,True,3,196,False
+bandit,beautifulsoup4,1.0,1.3014185869997164,1.286015,51.1015625,,False,True,0,38,False
+bandit,bidict,1.0,0.2570512020001843,0.25623599999999996,29.17578125,,False,True,0,11,False
+bandit,boolean-py,1.0,0.43603375099974073,0.434864,33.99609375,,False,True,0,5,False
+bandit,boto3,0.0,0.6052697420000186,0.597741,33.25390625,,False,True,0,40,False
+bandit,cachecontrol,1.0,0.3085812649997024,0.30741799999999997,28.77734375,,False,True,0,12,False
+bandit,cbor2,1.0,0.607301388000451,0.584382,34.19140625,,False,True,0,15,False
+bandit,celery,1.0,9.390677026000048,9.246313,101.2421875,,False,True,0,412,False
+bandit,click-option-group,1.0,0.3183024950003528,0.314084,30.61328125,,False,True,0,8,False
+bandit,cloudpathlib,1.0,0.597280151000632,0.575633,34.6796875,,False,True,0,29,False
+bandit,coloredlogs,1.0,0.44413390299996536,0.434507,30.84375,,False,True,0,9,False
+bandit,comm,0.0,0.18098340000051394,0.17961599999999997,27.74609375,,False,True,0,2,False
+bandit,confluent-kafka,1.0,2.711200531999566,2.649246,54.0234375,,False,True,0,134,False
+bandit,contourpy,1.0,1.414841695999712,1.394503,42.859375,,False,True,0,67,False
+bandit,crashtest,1.0,0.18720091700015473,0.18434499999999998,27.42578125,,False,True,0,13,False
+bandit,cssselect,1.0,0.5536540660004903,0.5520129999999999,37.859375,,False,True,0,7,False
+bandit,cssselect2,1.0,0.3747383499994612,0.36343899999999996,32.36328125,,False,True,0,10,False
+bandit,daff,1.0,3.171749840999837,3.119993,105.5234375,,False,True,0,5,False
+bandit,dask-expr,0.0,0.1667797910004083,0.163107,26.92578125,,False,True,0,2,False
+bandit,dask,1.0,26.766002798000045,20.615406,201.3515625,,False,True,0,366,False
+bandit,dataclasses-json,0.0,0.30674138300037157,0.30585399999999996,29.3671875,,False,True,0,9,False
+bandit,datasets,1.0,7.869764572000349,7.7681070000000005,124.8046875,"ers
+    members = get_members_value(context)
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/bandit/lib/python3.13/site-packages/bandit/plugins/tarfile_unsafe_members.py"", line 91, in get_members_value
+    return {""Function"": arg.func.id}
+                        ^^^^^^^^^^^
+AttributeError: 'Attribute' object has no attribute 'id'
+
+[tester]	ERROR	Bandit internal error running: tarfile_unsafe_members on file /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/rq5/corpus/pkgs/datasets/datasets-5.1.0/src/datasets/utils/extract.py at line 299: 'Attribute' object has no attribute 'id'Traceback (most recent call last):
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/bandit/lib/python3.13/site-packages/bandit/core/tester.py"", line 53, in run_tests
+    result = test(context)
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/bandit/lib/python3.13/site-packages/bandit/plugins/tarfile_unsafe_members.py"", line 116, in tarfile_unsafe_members
+    members = get_members_value(context)
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/bandit/lib/python3.13/site-packages/bandit/plugins/tarfile_unsafe_members.py"", line 91, in get_members_value
+    return {""Function"": arg.func.id}
+                        ^^^^^^^^^^^
+AttributeError: 'Attribute' object has no attribute 'id'
+
+",False,True,0,193,True
+bandit,dbt-protos,1.0,0.5446152860004077,0.5355119999999999,35.2578125,,False,True,0,90,False
+bandit,djangorestframework,1.0,4.126729577000333,4.051617,71.52734375,,False,True,0,154,False
+bandit,ecdsa,1.0,1.5192354589999013,1.5128709999999999,48.8515625,,False,True,0,34,False
+bandit,elastic-transport,1.0,0.8399407560000327,0.8379719999999999,37.54296875,,False,True,0,49,False
+bandit,elasticsearch,1.0,10.70178412200039,8.828691,100.81640625,,False,True,0,166,False
+bandit,entrypoints,1.0,0.1961634260005667,0.19556600000000002,27.70703125,,False,True,0,4,False
+bandit,et-xmlfile,1.0,0.22747433800032013,0.22303699999999999,28.796875,,False,True,0,4,False
+bandit,exceptiongroup,1.0,0.5019519939996826,0.49327,32.74609375,,False,True,0,17,False
+bandit,fastapi-cli,1.0,0.4555565349992321,0.43708699999999995,32.05859375,,False,True,0,66,False
+bandit,fastapi-cloud-cli,1.0,2.1784245879998707,2.169184,52.98828125,,False,True,0,137,False
+bandit,fastavro,1.0,1.3073676550002347,1.303628,45.63671875,,False,True,0,61,False
+bandit,fastjsonschema,1.0,0.5926671099996383,0.59004,32.16796875,,False,True,0,40,False
+bandit,fire,1.0,0.9447269680003956,0.910697,37.1875,,False,True,0,46,False
+bandit,fonttools,1.0,23.520551292000164,18.800653999999998,129.4296875,"[warnings]	WARNING	invalid escape sequence '\|'
+
+",False,True,0,564,False
+bandit,fpdf2,1.0,3.1880016170007366,3.133176,67.71875,"[tester]	WARNING	nosec encountered (B324), but no failed test on line 6256
+[tester]	WARNING	nosec encountered (B324), but no failed test on line 435
+[tester]	WARNING	nosec encountered (B324), but no failed test on line 441
+",False,True,0,36,False
+bandit,future,1.0,7.977918351999506,7.821317,95.41796875,"[warnings]	WARNING	invalid escape sequence '\('
+
+[warnings]	WARNING	invalid escape sequence '\)'
+
+[warnings]	WARNING	invalid escape sequence '\]'
+
+[warnings]	WARNING	invalid escape sequence '\]'
+
+[warnings]	WARNING	invalid escape sequence '\]'
+
+[warnings]	WARNING	invalid escape sequence '\]'
+
+[warnings]	WARNING	invalid escape sequence '\ '
+
+[warnings]	WARNING	invalid escape sequence '\ '
+
+[warnings]	WARNING	invalid escape sequence '\Z'
+
+[warnings]	WARNING	invalid escape sequence '\A'
+
+[warnings]	WARNING	invalid escape sequence '\s'
+
+[warnings]	WARNING	invalid escape sequence '\s'
+
+[warnings]	WARNING	invalid escape sequence '\_'
+
+[warnings]	WARNING	invalid escape sequence '\d'
+
+[warnings]	WARNING	invalid escape sequence '\d'
+
+[warnings]	WARNING	invalid escape sequence '\s'
+
+[warnings]	WARNING	invalid escape sequence '\d'
+
+[warnings]	WARNING	invalid escape sequence '\?'
+
+[warnings]	WARNING	invalid escape sequence '\u'
+
+[warnings]	WARNING	invalid escape sequence '\u'
+
+[warnings]	WARNING	invalid escape sequence '\='
+
+[warnings]	WARNING	invalid escape sequence '\$'
+
+[warnings]	WARNING	invalid escape sequence '\s'
+
+[warnings]	WARNING	invalid escape sequence '\s'
+
+[warnings]	WARNING	invalid escape sequence '\^'
+
+[warnings]	WARNING	invalid escape sequence '\^'
+
+[warnings]	WARNING	invalid escape sequence '\^'
+
+[warnings]	WARNING	invalid escape sequence '\^'
+
+",False,True,1,302,False
+bandit,gevent,1.0,33.92132451299949,26.972367,299.5,,False,True,0,417,False
+bandit,google-ads,1.0,88.63648305800052,69.233169,107.9375,,False,True,0,7006,False
+bandit,google-api-core,1.0,3.285784106000392,3.27605,62.40625,,False,True,0,134,False
+bandit,google-cloud-appengine-logging,1.0,0.24073399000008067,0.23552099999999998,28.2890625,,False,True,0,15,False
+bandit,google-cloud-bigquery-storage,1.0,3.3079683340001793,3.295826,64.03515625,,False,True,0,124,False
+bandit,google-cloud-bigquery,1.0,7.866084788999615,7.831155,133.22265625,,False,True,0,145,False
+bandit,google-pasta,1.0,0.672174405000078,0.658896,36.4453125,,False,True,0,25,False
+bandit,google-re2,0.0,0.2592655170001308,0.25718399999999997,29.01953125,,False,True,0,2,False
+bandit,graphql-relay,1.0,0.38720716500029084,0.38500999999999996,30.81640625,,False,True,0,35,False
+bandit,gremlinpython,1.0,0.9834212940004363,0.9540869999999999,40.93359375,,False,True,0,28,False
+bandit,grimp,1.0,0.27532110399988596,0.274502,28.875,,False,True,0,23,False
+bandit,grpc-interceptor,0.0,0.27750476199980767,0.274613,28.3125,,False,True,0,11,False
+bandit,gspread,1.0,0.46978817700073705,0.462686,35.3203125,,False,True,0,11,False
+bandit,gunicorn,1.0,6.48012258899962,6.408615,79.30859375,,False,True,0,432,False
+bandit,h5py,1.0,1.989516294999703,1.9781779999999998,51.5703125,"[warnings]	WARNING	invalid escape sequence '\W'
+
+[warnings]	WARNING	invalid escape sequence '\*'
+
+[warnings]	WARNING	invalid escape sequence '\*'
+
+",False,True,0,87,False
+bandit,httpcore,1.0,1.1507754449994536,1.1377,39.4296875,,False,True,0,54,False
+bandit,huggingface-hub,1.0,9.72456953299934,9.575306,125.56640625,,False,True,0,264,False
+bandit,ijson,1.0,0.5326102420003735,0.515199,32.1015625,,False,True,0,40,False
+bandit,inflect,1.0,0.7761330590001307,0.763028,39.33984375,,False,True,0,20,False
+bandit,inflection,1.0,0.24716694899962022,0.23677299999999998,28.57421875,,False,True,0,4,False
+bandit,invoke,1.0,2.059243358999993,2.012432,53.95703125,,False,True,0,119,False
+bandit,ipywidgets,1.0,1.1378726109996933,1.071366,39.98046875,"[warnings]	WARNING	invalid escape sequence '\.'
+
+",False,True,0,62,False
+bandit,jira,1.0,0.8252377119997618,0.818103,40.7109375,,False,True,0,14,False
+bandit,jiter,1.0,0.25877053100066405,0.255418,28.80078125,,False,True,0,4,False
+bandit,joserfc,1.0,1.1419863699993584,1.136161,35.22265625,,False,True,0,91,False
+bandit,jsonpickle,1.0,1.0222549000000072,1.011512,43.36328125,,False,True,0,45,False
+bandit,jupyter-builder,1.0,0.6566301299999395,0.638863,35.58984375,,False,True,0,25,False
+bandit,jupyter-events,1.0,0.3851867429993945,0.377963,29.51171875,,False,True,0,21,False
+bandit,jupyterlab,1.0,1.1622040949996517,1.129078,42.0234375,,False,True,0,55,False
+bandit,langchain-google-genai,1.0,2.1849753830001646,2.1590450000000003,64.9296875,,False,True,0,36,False
+bandit,langgraph-sdk,1.0,2.7976129720000245,2.7123790000000003,56.38671875,,False,True,0,136,False
+bandit,lazy-object-proxy,1.0,0.5543214600002102,0.548158,36.8203125,,False,True,0,13,False
+bandit,libcst,1.0,7.200877544999457,7.126534,106.04296875,"[warnings]	WARNING	invalid decimal literal
+
+[warnings]	WARNING	invalid escape sequence '\{'
+
+[warnings]	WARNING	invalid escape sequence '\}'
+
+[warnings]	WARNING	invalid escape sequence '\{'
+
+[warnings]	WARNING	invalid escape sequence '\{'
+
+[warnings]	WARNING	invalid escape sequence '\}'
+
+[warnings]	WARNING	invalid escape sequence '\{'
+
+[warnings]	WARNING	invalid escape sequence '\l'
+
+",False,True,6,336,False
+bandit,librt,1.0,0.23588545199982036,0.234833,28.546875,,False,True,0,3,False
+bandit,lxml-html-clean,1.0,0.28459411500080023,0.283342,30.05078125,,False,True,0,6,False
+bandit,lz4,1.0,0.4444702999999208,0.442607,32.1484375,,False,True,0,31,False
+bandit,markupsafe,1.0,0.2505051899997852,0.245369,28.34765625,,False,True,0,11,False
+bandit,marshmallow,1.0,1.8237376229999427,1.793054,56.6875,,False,True,0,34,False
+bandit,more-itertools,1.0,1.9451414650002334,1.915594,67.390625,,False,True,0,7,False
+bandit,moto,1.0,72.1907540559996,57.725856,304.70703125,,False,True,0,2540,False
+bandit,mpmath,1.0,6.657997536000039,6.525276999999999,111.65234375,,False,True,0,149,False
+bandit,msal,1.0,1.5836550060002992,1.58077,51.08984375,,False,True,0,52,False
+bandit,msgpack,1.0,0.5159819399996195,0.5144299999999999,32.9140625,,False,True,0,23,False
+bandit,multitasking,1.0,0.18848102700030722,0.187331,27.546875,,False,True,0,2,False
+bandit,murmurhash,1.0,0.17876699999942502,0.175763,27.296875,,False,True,0,6,False
+bandit,natsort,1.0,0.6941658910000115,0.6745289999999999,34.234375,,False,True,0,35,False
+bandit,ninja,1.0,0.29395325099994807,0.291498,29.671875,,False,True,0,8,False
+bandit,notebook,1.0,0.21876759600036166,0.217773,28.17578125,,False,True,0,6,False
+bandit,olefile,1.0,0.3562338189994989,0.35468,33.890625,,False,True,0,6,False
+bandit,omegaconf,1.0,6.181371646999651,6.067596,92.484375,,False,True,0,163,False
+bandit,opentelemetry-instrumentation-psycopg2,0.0,0.29242934200010495,0.291283,29.296875,,False,True,0,6,False
+bandit,opentelemetry-instrumentation-threading,0.0,0.20122384099977353,0.20060899999999998,28.16796875,,False,True,0,5,False
+bandit,opentelemetry-instrumentation-wsgi,1.0,0.34049985999990895,0.319652,31.30859375,,False,True,0,6,False
+bandit,opentelemetry-proto,0.0,0.23563673099943117,0.232804,27.80859375,,False,True,0,31,False
+bandit,opentelemetry-resourcedetector-gcp,1.0,0.2458187430001999,0.244474,28.1484375,,False,True,0,16,False
+bandit,opentelemetry-semantic-conventions-ai,1.0,0.30239551400063647,0.298152,28.36328125,,False,True,0,9,False
+bandit,overrides,1.0,0.3213724219995129,0.317324,29.65234375,,False,True,0,18,False
+bandit,packageurl-python,1.0,0.44052315000044473,0.43931,32.1015625,,False,True,0,19,False
+bandit,paramiko,1.0,2.035904097999264,2.013864,53.16796875,,False,True,0,66,False
+bandit,parsedatetime,1.0,0.9975027780001255,0.9888429999999999,39.15625,,False,True,0,42,False
+bandit,parso,1.0,1.2767008930004522,1.2701289999999998,40.3359375,"[warnings]	WARNING	invalid escape sequence '\.'
+
+[warnings]	WARNING	invalid escape sequence '\.'
+
+[warnings]	WARNING	invalid escape sequence '\.'
+
+",False,True,5,77,False
+bandit,pfzy,0.0,0.1831070060006823,0.18248899999999998,27.53515625,,False,True,0,5,False
+bandit,pg8000,1.0,1.029562014999101,1.016087,42.21484375,,False,True,0,69,False
+bandit,pgvector,1.0,0.7399440549997962,0.7377489999999999,36.58203125,,False,True,0,52,False
+bandit,phonenumbers,1.0,674.0300370559999,646.97461,537.390625,,False,True,0,657,False
+bandit,pip-audit,1.0,0.37528005199965264,0.373152,30.5546875,,False,True,0,27,False
+bandit,playwright,1.0,3.222740540999439,3.196045,88.8046875,,False,True,0,69,False
+bandit,plotly,1.0,17.430073819000427,14.060297,78.55859375,,False,True,0,1508,False
+bandit,portalocker,1.0,2.085818797000684,2.079136,60.1875,,False,True,0,46,False
+bandit,prek,1.0,0.20091189999948256,0.199515,27.66796875,,False,True,0,5,False
+bandit,progressbar2,1.0,1.7831336430008378,1.738449,44.67578125,,False,True,0,136,False
+bandit,prometheus-client,1.0,1.3297483300002568,1.311933,40.81640625,,False,True,0,45,False
+bandit,ptyprocess,1.0,0.2533493210003144,0.25077099999999997,29.046875,,False,True,0,12,False
+bandit,py-cpuinfo,1.0,1.2512987469999644,1.230522,38.33203125,,False,True,0,49,False
+bandit,py-partiql-parser,1.0,0.41586373100017227,0.38986099999999996,29.80078125,,False,True,0,17,False
+bandit,py-serializable,1.0,0.5313153329998386,0.517072,32.859375,,False,True,0,15,False
+bandit,py,1.0,1.7443775459996687,1.705874,47.53125,,False,True,0,76,False
+bandit,pyarrow-hotfix,1.0,0.24787731200012786,0.246747,27.4296875,,False,True,0,5,False
+bandit,pyarrow,1.0,9.859822989999884,9.708976999999999,163.6875,,False,True,0,121,False
+bandit,pybind11,1.0,2.080719671999759,2.054833,58.2265625,,False,True,0,95,False
+bandit,pydantic-extra-types,1.0,0.9147720299997673,0.902399,38.57421875,,False,True,0,56,False
+bandit,pydantic-settings,1.0,2.371840529999645,2.360546,61.5,,False,True,0,37,False
+bandit,pygments,1.0,20.160812686999634,17.469054,76.2421875,,False,True,1,405,False
+bandit,pymongo,1.0,20.17376517899993,16.613006000000002,144.40625,,False,True,0,444,False
+bandit,pymssql,1.0,0.744201270999838,0.739344,35.8671875,,False,True,0,40,False
+bandit,pymysql,1.0,0.4534197070006485,0.45198499999999997,33.1953125,,False,True,0,19,False
+bandit,pyproject-hooks,1.0,0.30991059899952234,0.308671,29.1484375,,False,True,0,26,False
+bandit,pysocks,1.0,0.27019435800048086,0.269084,29.6796875,,False,True,0,6,False
+bandit,pyspnego,1.0,1.955270797000594,1.9240819999999998,57.75390625,,False,True,0,59,False
+bandit,pytest-django,1.0,0.5913624909999271,0.569851,34.453125,,False,True,0,44,False
+bandit,pytest-html,1.0,0.5161875540006804,0.505309,32.75390625,,False,True,0,17,False
+bandit,pytest-metadata,1.0,0.1871058599999742,0.18556499999999998,27.3515625,,False,True,0,15,False
+bandit,pytest-mock,1.0,0.4199178500002745,0.41498199999999996,34.4296875,,False,True,0,7,False
+bandit,pytest-rerunfailures,1.0,0.5310083029999078,0.5258280000000001,35.93359375,,False,True,0,3,False
+bandit,pytest-runner,0.0,0.19346995100022468,0.19166999999999998,27.5,,False,True,0,3,False
+bandit,python-engineio,1.0,1.4692130530002032,1.447857,46.5859375,,False,True,0,47,False
+bandit,python-http-client,0.0,0.19377898499988078,0.19196,27.671875,,False,True,0,4,False
+bandit,python-multipart,1.0,0.48645570700045937,0.484431,35.21875,,False,True,0,13,False
+bandit,pywin32,1.0,8.277860717000294,8.059861,95.40625,,False,True,0,453,False
+bandit,qrcode,1.0,0.4744385300000431,0.47144199999999997,33.23828125,,False,True,0,34,False
+bandit,questionary,0.0,0.37625186999957805,0.365004,29.7109375,,False,True,0,19,False
+bandit,ratelimit,0.0,0.1809121900005266,0.177277,27.0390625,,False,True,0,4,False
+bandit,regex,1.0,1.8591035609997562,1.824873,61.3828125,,False,True,0,6,False
+bandit,rich-argparse,1.0,0.5243937340001139,0.519975,32.9296875,,False,True,0,18,False
+bandit,rich-click,1.0,0.850956299000245,0.836268,37.875,,False,True,0,30,False
+bandit,rich-rst,1.0,2.9004537079999864,2.8741909999999997,62.8359375,,False,True,0,67,False
+bandit,rich-toolkit,1.0,0.7963162440000815,0.781261,34.3203125,,False,True,0,59,False
+bandit,s3fs,1.0,1.0002111720004905,0.9985069999999999,44.2578125,,False,True,0,16,False
+bandit,safetensors,1.0,0.7010791349994179,0.688552,34.6875,,False,True,0,28,False
+bandit,scikit-learn,1.0,42.148619093999514,32.611193,173.6015625,,False,True,0,962,False
+bandit,scramp,1.0,0.4134212640001351,0.403479,32.04296875,,False,True,0,7,False
+bandit,secretstorage,1.0,0.271567910000158,0.270943,28.53125,,False,True,0,16,False
+bandit,sendgrid,1.0,0.3838172109999505,0.379629,31.08203125,,False,True,0,83,False
+bandit,service-identity,1.0,0.3380691290003597,0.33028399999999997,29.4453125,,False,True,0,15,False
+bandit,setuptools-scm,1.0,0.5935412619992348,0.5897729999999999,35.8203125,,False,True,0,42,False
+bandit,setuptools,1.0,7.321587939999517,7.2779169999999995,94.1171875,,False,True,0,338,False
+bandit,shapely,1.0,3.3568709399996806,3.2609380000000003,65.00390625,,False,True,0,157,False
+bandit,six,1.0,0.40231211300033465,0.39320099999999997,31.9453125,,False,True,0,4,False
+bandit,skops,1.0,1.258506970999406,1.242763,43.33203125,,False,True,0,64,False
+bandit,spacy-legacy,1.0,0.3727473070002816,0.370004,29.921875,,False,True,0,25,False
+bandit,spacy-loggers,1.0,0.3028528989998449,0.288265,28.94921875,,False,True,0,16,False
+bandit,stevedore,1.0,0.49761197799944057,0.490821,30.3125,,False,True,0,38,False
+bandit,supabase,0.0,0.22676991500065924,0.225768,28.26171875,,False,True,0,12,False
+bandit,synchronicity,1.0,0.714101457999277,0.707347,37.47265625,,False,True,0,50,False
+bandit,temporalio,1.0,6.359485699999823,6.232901,64.34765625,,False,True,0,419,False
+bandit,textual,1.0,11.117274602999714,10.083605,98.84765625,,False,True,0,967,False
+bandit,tifffile,1.0,6.928687900000114,6.848822,189.1328125,,False,True,0,16,False
+bandit,tldextract,1.0,0.45640154300053837,0.4463,30.78125,,False,True,0,20,False
+bandit,toml,1.0,0.342265191999104,0.341406,31.6796875,,False,True,0,9,False
+bandit,trino,1.0,0.6311101949995646,0.614588,36.078125,,False,True,0,18,False
+bandit,trio-websocket,1.0,0.3779448039995259,0.37630600000000003,33.109375,,False,True,0,5,False
+bandit,trio,1.0,3.394426829000622,3.385109,70.8828125,,False,True,0,162,False
+bandit,truststore,1.0,0.3870135710003524,0.386227,30.078125,,False,True,0,16,False
+bandit,ty,1.0,1.78864721500031,1.7448529999999998,43.07421875," in start_process_with_partial_path
+    if config and len(context.call_args):
+                      ^^^^^^^^^^^^^^^^^
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/bandit/lib/python3.13/site-packages/bandit/core/context.py"", line 51, in call_args
+    args.append(self._get_literal_value(arg))
+                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File ""/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/bandit/lib/python3.13/site-packages/bandit/core/context.py"", line 202, in _get_literal_value
+    return_set.add(self._get_literal_value(si))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'set'
+
+[warnings]	WARNING	invalid escape sequence '\ '
+
+[warnings]	WARNING	invalid escape sequence '\ '
+
+[warnings]	WARNING	invalid escape sequence '\ '
+
+[warnings]	WARNING	invalid escape sequence '\ '
+
+[warnings]	WARNING	invalid escape sequence '\ '
+
+[warnings]	WARNING	invalid escape sequence '\ '
+
+[warnings]	WARNING	invalid escape sequence '\ '
+
+[warnings]	WARNING	invalid escape sequence '\ '
+
+[warnings]	WARNING	invalid escape sequence '\N'
+
+[warnings]	WARNING	invalid escape sequence '\_'
+
+[warnings]	WARNING	invalid escape sequence '\{'
+
+[warnings]	WARNING	invalid escape sequence '\{'
+
+[warnings]	WARNING	invalid escape sequence '\}'
+
+[warnings]	WARNING	invalid escape sequence '\{'
+
+[warnings]	WARNING	invalid escape sequence '\{'
+
+[warnings]	WARNING	invalid escape sequence '\}'
+
+",False,True,375,1262,False
+bandit,typeguard,1.0,0.8709137530004227,0.866026,39.453125,,False,True,0,32,False
+bandit,typer-slim,0.0,0.16068294999968202,0.15991,26.921875,,False,True,0,1,False
+bandit,typer,1.0,2.9016850640000484,2.8790389999999997,60.44140625,,False,True,0,638,False
+bandit,typing-extensions,1.0,2.0247186599999623,2.0024230000000003,63.7734375,,False,True,0,3,False
+bandit,unidecode,1.0,3.611420457999884,3.5480739999999997,33.16015625,,False,True,0,198,False
+bandit,universal-pathlib,1.0,3.969983184000739,3.914802,72.3515625,,False,True,0,73,False
+bandit,uvicorn,1.0,1.7108168320000914,1.699122,52.7890625,,False,True,0,84,False
+bandit,validators,1.0,0.5285732709999138,0.51608,31.4375,,False,True,0,62,False
+bandit,watchtower,1.0,0.25753362999967067,0.24791,28.98828125,,False,True,0,4,False
+bandit,webencodings,1.0,0.258062976000474,0.257244,28.52734375,,False,True,0,6,False
+bandit,xmltodict,1.0,0.35245489200042357,0.338298,30.81640625,,False,True,0,4,False
+bandit,youtube-transcript-api,1.0,0.4359454369996456,0.43008799999999997,29.68359375,,False,True,0,15,False
+radon,absl-py,0.0,0.3976398029999473,0.395794,27.03515625,,False,True,0,22,False
+radon,aiohttp,0.0,3.8990153830000054,3.805382,44.99609375,,False,True,0,170,False
+radon,aiosignal,0.0,0.09357483200074057,0.09295300000000001,20.5390625,,False,True,0,5,False
+radon,alabaster,0.0,0.09107787100037967,0.090663,20.20703125,,False,True,0,3,False
+radon,alembic,0.0,2.3364928010005315,2.321079,30.23046875,,False,True,0,119,False
+radon,amazon-ion,0.0,0.38549884599979123,0.38049,27.6484375,,False,True,0,35,False
+radon,annotated-types,0.0,0.10597766299997602,0.105499,21.3828125,,False,True,0,5,False
+radon,ansicolors,0.0,0.2884108210000704,0.28643799999999997,21.44921875,,False,True,0,7,False
+radon,antlr4-python3-runtime,0.0,0.4566431390003345,0.44972199999999996,24.2421875,,False,True,0,58,False
+radon,argcomplete,0.0,0.219710479999776,0.218603,27.0703125,,False,True,0,24,False
+radon,av,0.0,0.9361098609997498,0.922986,28.13671875,,False,True,0,112,False
+radon,azure-common,0.0,0.10968890300046041,0.10903499999999999,20.8203125,,False,True,1,9,False
+radon,azure-cosmos,0.0,8.018388051999864,7.926437,279.4140625,,False,True,11,373,False
+radon,azure-storage-file-datalake,0.0,1.5429897889998756,1.536597,30.01171875,,False,True,0,116,False
+radon,azure-storage-queue,0.0,1.0461979330002578,1.0393519999999998,26.71875,,False,True,0,85,False
+radon,backports-tarfile,0.0,0.4104916050000611,0.408126,36.07421875,,False,True,0,14,False
+radon,bandit,0.0,64.00865957499991,63.313114000000006,32.44140625,,False,True,4,196,False
+radon,beautifulsoup4,0.0,0.6266433850005342,0.620703,27.16015625,,False,True,0,38,False
+radon,bidict,0.0,0.1289792009993107,0.127583,21.796875,,False,True,0,11,False
+radon,boolean-py,0.0,0.1896737530005339,0.187796,25.28125,,False,True,0,5,False
+radon,boto3,0.0,0.31587716800004273,0.31407499999999994,21.515625,,False,True,0,40,False
+radon,cachecontrol,0.0,0.16162936799992167,0.15612099999999998,21.296875,,False,True,0,12,False
+radon,cbor2,0.0,0.23841724999965663,0.237902,25.7578125,,False,True,0,15,False
+radon,celery,0.0,3.6829784440005824,3.652291,34.55859375,,False,True,0,412,False
+radon,click-option-group,0.0,0.1331825099996422,0.132069,22.91796875,,False,True,0,8,False
+radon,cloudpathlib,0.0,0.24156159100039076,0.240284,25.4609375,,False,True,0,29,False
+radon,coloredlogs,0.0,0.23144305599998916,0.22515799999999997,22.40625,,False,True,0,9,False
+radon,comm,0.0,0.09982851799941272,0.09822099999999999,20.9453125,,False,True,0,2,False
+radon,confluent-kafka,0.0,1.1730128509998394,1.162023,25.32421875,,False,True,0,134,False
+radon,contourpy,0.0,0.5228974709998511,0.515778,24.86328125,,False,True,0,67,False
+radon,crashtest,0.0,0.09003066900004342,0.08961599999999999,20.26171875,,False,True,0,13,False
+radon,cssselect,0.0,0.22970338499999343,0.22694099999999998,27.0625,,False,True,0,7,False
+radon,cssselect2,0.0,3.487279628999204,3.446621,24.3203125,,False,True,0,10,False
+radon,daff,0.0,1.1450960219999615,1.135919,74.11328125,,False,True,0,5,False
+radon,dask-expr,0.0,0.07600251500025479,0.07553599999999999,19.94921875,,False,True,0,2,False
+radon,dask,0.0,8.801162628999919,8.703452,53.09765625,,False,True,0,366,False
+radon,dataclasses-json,0.0,0.13576115400064737,0.133592,21.66015625,,False,True,0,9,False
+radon,datasets,0.0,2.972455089000505,2.94334,50.20703125,,False,True,0,193,False
+radon,dbt-protos,0.0,0.290685091999876,0.28807299999999997,25.296875,,False,True,0,90,False
+radon,djangorestframework,0.0,1.5909435309995388,1.5524529999999999,29.6171875,,False,True,0,154,False
+radon,ecdsa,0.0,0.8998229759999958,0.89361,27.86328125,,False,True,0,34,False
+radon,elastic-transport,0.0,0.3723943609993512,0.37114299999999995,22.58984375,,False,True,0,49,False
+radon,elasticsearch,0.0,6.536156791999929,6.442351,39.9921875,,False,True,0,166,False
+radon,entrypoints,0.0,0.09446948599997995,0.09366999999999999,20.68359375,,False,True,0,4,False
+radon,et-xmlfile,0.0,0.10652597900025285,0.10577399999999999,21.9375,,False,True,0,4,False
+radon,exceptiongroup,0.0,0.1926305990000401,0.191717,23.703125,,False,True,0,17,False
+radon,fastapi-cli,0.0,0.20518341700062592,0.196943,22.44140625,,False,True,0,66,False
+radon,fastapi-cloud-cli,0.0,1.0166632950003986,0.9910089999999999,29.84765625,,False,True,0,137,False
+radon,fastavro,0.0,2.450426890000017,2.403441,30.01171875,,False,True,0,61,False
+radon,fastjsonschema,0.0,0.26331349199972465,0.262714,22.69921875,,False,True,0,40,False
+radon,fire,0.0,0.41642352500002744,0.393561,23.6953125,,False,True,0,46,False
+radon,fonttools,0.0,87.0059080989995,85.930756,44.2421875,"<unknown>:47: SyntaxWarning: invalid escape sequence '\|'
+",False,True,0,564,False
+radon,fpdf2,0.0,5.659653126999729,5.617582,39.375,,False,True,0,36,False
+radon,future,0.0,12.963572190999912,12.767842,31.3046875,"pe sequence '\_'
+<unknown>:212: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:294: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:429: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:1945: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:957: SyntaxWarning: invalid escape sequence '\?'
+<unknown>:662: SyntaxWarning: invalid escape sequence '\('
+<unknown>:663: SyntaxWarning: invalid escape sequence '\)'
+<unknown>:1349: SyntaxWarning: invalid escape sequence '\]'
+<unknown>:1352: SyntaxWarning: invalid escape sequence '\]'
+<unknown>:1354: SyntaxWarning: invalid escape sequence '\]'
+<unknown>:1357: SyntaxWarning: invalid escape sequence '\]'
+<unknown>:1541: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:1876: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:37: SyntaxWarning: invalid escape sequence '\Z'
+<unknown>:68: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:266: SyntaxWarning: invalid escape sequence '\u'
+<unknown>:288: SyntaxWarning: invalid escape sequence '\u'
+<unknown>:571: SyntaxWarning: invalid escape sequence '\^'
+<unknown>:626: SyntaxWarning: invalid escape sequence '\^'
+<unknown>:556: SyntaxWarning: invalid escape sequence '\^'
+<unknown>:611: SyntaxWarning: invalid escape sequence '\^'
+<unknown>:1034: SyntaxWarning: invalid escape sequence '\$'
+<unknown>:1373: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:1375: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:685: SyntaxWarning: invalid escape sequence '\='
+",False,True,1,302,False
+radon,gevent,0.0,9.956170534000194,9.815851,49.03515625,,False,True,0,417,False
+radon,google-ads,0.0,55.62652882100065,54.990357,35.53125,,False,True,0,7006,False
+radon,google-api-core,0.0,1.3435269440005868,1.335503,27.53515625,,False,True,0,134,False
+radon,google-cloud-appengine-logging,0.0,0.12138164600037271,0.120485,21.0703125,,False,True,0,15,False
+radon,google-cloud-bigquery-storage,0.0,1.7471088359998248,1.731566,30.09765625,,False,True,0,124,False
+radon,google-cloud-bigquery,0.0,3.6959750810001424,3.673607,50.7578125,,False,True,0,145,False
+radon,google-pasta,0.0,0.3321786360002079,0.326235,26.765625,,False,True,0,25,False
+radon,google-re2,0.0,0.10408101599932706,0.103097,22.15625,,False,True,0,2,False
+radon,graphql-relay,0.0,0.18301107899969793,0.18194699999999997,22.3046875,,False,True,0,35,False
+radon,gremlinpython,0.0,0.36384792599983484,0.35569,28.16796875,,False,True,0,28,False
+radon,grimp,0.0,0.17172228500021447,0.170023,21.21484375,,False,True,0,23,False
+radon,grpc-interceptor,0.0,0.11625543599984667,0.11538799999999999,21.0703125,,False,True,0,11,False
+radon,gspread,0.0,0.2672627599995394,0.262559,25.50390625,,False,True,0,11,False
+radon,gunicorn,0.0,2.5028218899997228,2.463295,26.0625,,False,True,0,432,False
+radon,h5py,0.0,0.759215764000146,0.7569539999999999,31.25390625,"<unknown>:71: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:214: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:214: SyntaxWarning: invalid escape sequence '\*'
+",False,True,0,87,False
+radon,httpcore,0.0,0.5680698629994367,0.549125,22.21875,,False,True,0,54,False
+radon,huggingface-hub,0.0,5.113388515000224,5.064655,52.4296875,,False,True,0,264,False
+radon,ijson,0.0,0.23744228200030193,0.23460999999999999,21.38671875,,False,True,0,40,False
+radon,inflect,0.0,0.6221776980000868,0.605481,29.80859375,,False,True,0,20,False
+radon,inflection,0.0,0.132113462000234,0.130829,21.32421875,,False,True,0,4,False
+radon,invoke,0.0,0.8660035180000705,0.85717,26.421875,,False,True,0,119,False
+radon,ipywidgets,0.0,0.42268594699999085,0.413443,22.984375,"<unknown>:61: SyntaxWarning: invalid escape sequence '\.'
+",False,True,0,62,False
+radon,jira,0.0,0.3289905190003992,0.32730299999999996,33.96875,,False,True,0,14,False
+radon,jiter,0.0,0.10660754499986069,0.106061,21.8125,,False,True,0,4,False
+radon,joserfc,0.0,0.5777417059998697,0.57346,21.99609375,,False,True,0,91,False
+radon,jsonpickle,0.0,0.4119847349993506,0.406281,26.80859375,,False,True,0,45,False
+radon,jupyter-builder,0.0,0.257619641999554,0.256932,24.06640625,,False,True,0,25,False
+radon,jupyter-events,0.0,0.146305534000021,0.142787,21.4296875,,False,True,0,21,False
+radon,jupyterlab,0.0,0.4916144629996779,0.485598,29.1015625,,False,True,0,55,False
+radon,langchain-google-genai,0.0,3.0803421539994815,3.065515,43.91015625,,False,True,0,36,False
+radon,langgraph-sdk,0.0,1.251117539999541,1.243137,27.14453125,,False,True,0,136,False
+radon,lazy-object-proxy,0.0,0.24204012799964403,0.24122699999999997,26.37890625,,False,True,0,13,False
+radon,libcst,0.0,21.204486226999506,20.954134,53.0078125,"<unknown>:47: SyntaxWarning: invalid decimal literal
+<unknown>:40: SyntaxWarning: invalid escape sequence '\{'
+<unknown>:40: SyntaxWarning: invalid escape sequence '\}'
+<unknown>:41: SyntaxWarning: invalid escape sequence '\{'
+<unknown>:42: SyntaxWarning: invalid escape sequence '\l'
+",False,True,6,336,False
+radon,librt,0.0,0.1053575149999233,0.104669,21.3828125,,False,True,0,3,False
+radon,lxml-html-clean,0.0,0.13517102199966757,0.13428199999999998,22.453125,,False,True,0,6,False
+radon,lz4,0.0,0.19714951799960545,0.196602,22.2578125,,False,True,0,31,False
+radon,markupsafe,0.0,0.10485345500001131,0.104342,21.29296875,,False,True,0,11,False
+radon,marshmallow,0.0,0.6354905700000018,0.619309,30.87890625,,False,True,0,34,False
+radon,more-itertools,0.0,0.8269419969992668,0.820913,55.46484375,,False,True,0,7,False
+radon,moto,,1800.0,,,,True,False,0,0,True
+radon,mpmath,0.0,3.194283945999814,3.110779,35.3359375,,False,True,0,149,False
+radon,msal,0.0,0.6271629700004269,0.625691,29.25,,False,True,4,52,False
+radon,msgpack,0.0,0.19581242300046142,0.19507999999999998,23.421875,,False,True,0,23,False
+radon,multitasking,0.0,0.09833418899961544,0.09630499999999999,20.765625,,False,True,0,2,False
+radon,murmurhash,0.0,0.08358835400031239,0.082355,20.44921875,,False,True,0,6,False
+radon,natsort,0.0,3.9393556119994173,3.901332,24.35546875,,False,True,0,35,False
+radon,ninja,0.0,0.13961739300066256,0.132651,22.80859375,,False,True,0,8,False
+radon,notebook,0.0,0.11124864700013859,0.10657399999999999,21.31640625,,False,True,0,6,False
+radon,olefile,0.0,0.18778705899967463,0.18652899999999997,26.71875,,False,True,0,6,False
+radon,omegaconf,0.0,9.930251223000596,9.839671,31.44140625,,False,True,0,163,False
+radon,opentelemetry-instrumentation-psycopg2,0.0,0.11259266399974877,0.11209299999999998,22.0,,False,True,0,6,False
+radon,opentelemetry-instrumentation-threading,0.0,0.0993858640003964,0.09722499999999999,21.15625,,False,True,0,5,False
+radon,opentelemetry-instrumentation-wsgi,0.0,0.14443613899948105,0.142966,23.78515625,,False,True,0,6,False
+radon,opentelemetry-proto,0.0,0.10653322800044407,0.105702,20.4453125,,False,True,0,31,False
+radon,opentelemetry-resourcedetector-gcp,0.0,0.17548870900009206,0.17440799999999998,20.91796875,,False,True,0,16,False
+radon,opentelemetry-semantic-conventions-ai,0.0,0.10246525200000178,0.101913,20.8671875,,False,True,0,9,False
+radon,overrides,0.0,0.1523595150001711,0.150087,21.53125,,False,True,0,18,False
+radon,packageurl-python,0.0,0.2069690250000349,0.205506,22.17578125,,False,True,0,19,False
+radon,paramiko,0.0,0.8187034600005063,0.815484,27.66015625,,False,True,0,66,False
+radon,parsedatetime,0.0,0.37810684099986247,0.374031,27.77734375,,False,True,0,42,False
+radon,parso,0.0,0.6049268799997662,0.6042249999999999,24.91796875,"<unknown>:13: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:15: SyntaxWarning: invalid escape sequence '\.'
+",False,True,7,77,False
+radon,pfzy,0.0,0.09198503400057234,0.091565,20.6796875,,False,True,0,5,False
+radon,pg8000,0.0,0.5565262720001556,0.5508109999999999,23.33984375,,False,True,0,69,False
+radon,pgvector,0.0,0.2700602490003803,0.266107,23.91015625,,False,True,0,52,False
+radon,phonenumbers,,1800.0,,,,True,False,0,0,True
+radon,pip-audit,0.0,0.19395561999954225,0.18725999999999998,21.63671875,,False,True,0,27,False
+radon,playwright,0.0,1.7067708289996517,1.696751,54.4140625,,False,True,0,69,False
+radon,plotly,0.0,12.76276279800004,12.617023,36.5390625,,False,True,0,1508,False
+radon,portalocker,0.0,0.8564688699998442,0.8407789999999999,38.28125,,False,True,0,46,False
+radon,prek,0.0,0.09209638700031064,0.09142600000000001,20.70703125,,False,True,0,5,False
+radon,progressbar2,0.0,0.750557000000299,0.748945,25.5703125,,False,True,0,136,False
+radon,prometheus-client,0.0,0.49288451699976576,0.486687,26.5,,False,True,0,45,False
+radon,ptyprocess,0.0,0.12399897700015572,0.12067199999999999,22.15234375,,False,True,0,12,False
+radon,py-cpuinfo,0.0,0.7288417479994678,0.7224219999999999,29.2265625,,False,True,0,49,False
+radon,py-partiql-parser,0.0,0.1511622839998381,0.14981899999999998,21.20703125,,False,True,0,17,False
+radon,py-serializable,0.0,0.22154613499969855,0.20607499999999998,25.18359375,,False,True,0,15,False
+radon,py,0.0,0.6654003399999056,0.6573509999999999,25.32421875,,False,True,0,76,False
+radon,pyarrow-hotfix,0.0,0.09724096700028895,0.09416999999999999,20.44921875,,False,True,0,5,False
+radon,pyarrow,0.0,3.596784502000446,3.521022,45.54296875,,False,True,0,121,False
+radon,pybind11,0.0,0.7545743680002488,0.750772,25.453125,,False,True,0,95,False
+radon,pydantic-extra-types,0.0,0.8949255480001739,0.8809079999999999,27.2890625,,False,True,0,56,False
+radon,pydantic-settings,0.0,0.9485533400002168,0.9356629999999999,39.59375,,False,True,0,37,False
+radon,pygments,0.0,120.40026374799982,119.021924,34.94140625,,False,True,1,405,False
+radon,pymongo,0.0,6.690327070000421,6.624286000000001,34.0859375,,False,True,0,430,False
+radon,pymssql,0.0,0.2798026629998276,0.277352,23.31640625,,False,True,0,40,False
+radon,pymysql,0.0,0.20690800200009107,0.206295,24.3515625,,False,True,0,19,False
+radon,pyproject-hooks,0.0,0.12550423400080035,0.12503999999999998,21.19921875,,False,True,0,26,False
+radon,pysocks,0.0,0.12834211499921366,0.127901,22.38671875,,False,True,0,6,False
+radon,pyspnego,0.0,1.0945418589999463,1.0914199999999998,26.4296875,,False,True,0,59,False
+radon,pytest-django,0.0,0.29169483199984825,0.290384,22.390625,,False,True,0,44,False
+radon,pytest-html,0.0,0.19681029099956504,0.19596399999999997,23.58984375,,False,True,0,17,False
+radon,pytest-metadata,0.0,0.09140058399952977,0.09083699999999999,20.37890625,,False,True,0,15,False
+radon,pytest-mock,0.0,0.17846074699991732,0.175183,26.390625,,False,True,0,7,False
+radon,pytest-rerunfailures,0.0,0.2313152770002489,0.23051599999999997,27.1640625,,False,True,0,3,False
+radon,pytest-runner,0.0,0.08848573999966902,0.08785499999999999,20.53125,,False,True,0,3,False
+radon,python-engineio,0.0,0.7316519089999929,0.724768,26.7578125,,False,True,0,47,False
+radon,python-http-client,0.0,0.09436691500013694,0.089087,20.69140625,,False,True,0,4,False
+radon,python-multipart,0.0,0.20167190699976345,0.19924999999999998,25.93359375,,False,True,0,13,False
+radon,pywin32,0.0,3.916819810000561,3.86518,44.3046875,,False,True,0,453,False
+radon,qrcode,0.0,0.4278586840000571,0.42523999999999995,22.39453125,,False,True,0,34,False
+radon,questionary,0.0,0.17602859399994486,0.16613299999999998,22.05859375,,False,True,0,19,False
+radon,ratelimit,0.0,0.0800519840004199,0.079622,20.19921875,,False,True,0,4,False
+radon,regex,0.0,3.4184774989998914,3.382415,46.55859375,,False,True,0,6,False
+radon,rich-argparse,0.0,0.1923514360005356,0.19098299999999999,23.28515625,,False,True,0,18,False
+radon,rich-click,0.0,1.6327605759997823,1.6176709999999999,24.58984375,,False,True,0,30,False
+radon,rich-rst,0.0,1.5074525330001052,1.493973,34.22265625,,False,True,0,67,False
+radon,rich-toolkit,0.0,0.33556632600084413,0.334984,22.0703125,,False,True,0,59,False
+radon,s3fs,0.0,0.6270626739997169,0.615647,33.05078125,,False,True,0,16,False
+radon,safetensors,0.0,0.2518318980000913,0.250127,22.77734375,,False,True,0,28,False
+radon,scikit-learn,0.0,18.128764919999412,17.873473,38.67578125,,False,True,0,962,False
+radon,scramp,0.0,0.2775361490002979,0.276623,23.6328125,,False,True,0,7,False
+radon,secretstorage,0.0,0.11419253900021431,0.11374599999999999,20.71484375,,False,True,0,16,False
+radon,sendgrid,0.0,0.2212987359998806,0.217003,22.6875,,False,True,0,83,False
+radon,service-identity,0.0,0.19479560000036145,0.191688,21.83203125,,False,True,0,15,False
+radon,setuptools-scm,0.0,0.26650744800008397,0.264006,24.93359375,,False,True,0,42,False
+radon,setuptools,0.0,5.564850869000111,5.503641,48.10546875,,False,True,0,338,False
+radon,shapely,0.0,2.083565281999654,2.080828,31.74609375,,False,True,0,157,False
+radon,six,0.0,0.17688142600036372,0.175435,23.52734375,,False,True,0,4,False
+radon,skops,0.0,0.574526419999529,0.5677409999999999,26.08984375,,False,True,0,64,False
+radon,spacy-legacy,0.0,0.15443366299950867,0.153839,21.51171875,,False,True,0,25,False
+radon,spacy-loggers,0.0,0.129675989000134,0.12836899999999998,21.23046875,,False,True,0,16,False
+radon,stevedore,0.0,0.20248797600015678,0.19036599999999998,21.484375,,False,True,0,38,False
+radon,supabase,0.0,0.11318606300028478,0.11255699999999999,21.1015625,,False,True,0,12,False
+radon,synchronicity,0.0,0.27592363100029615,0.272544,23.6875,,False,True,0,50,False
+radon,temporalio,0.0,5.4176540790003855,5.344189,33.86328125,,False,True,0,419,False
+radon,textual,0.0,7.143313532999855,7.032439999999999,33.2265625,,False,True,0,967,False
+radon,tifffile,0.0,5.055928313999175,5.001945999999999,124.41015625,,False,True,0,16,False
+radon,tldextract,0.0,0.1774046479995377,0.176642,22.328125,,False,True,0,20,False
+radon,toml,0.0,0.16645444599998882,0.165514,24.2578125,,False,True,0,9,False
+radon,trino,0.0,0.25500532900059625,0.252904,24.8671875,,False,True,0,18,False
+radon,trio-websocket,0.0,0.2210552189999362,0.219813,24.67578125,,False,True,0,5,False
+radon,trio,0.0,2.049122303999866,2.038594,29.359375,,False,True,0,162,False
+radon,truststore,0.0,0.1827422079995813,0.18204199999999998,21.73046875,,False,True,0,16,False
+radon,ty,0.0,0.951346939999894,0.9377139999999999,24.30078125,"n>:11: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:14: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:19: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:122: SyntaxWarning: invalid escape sequence '\N'
+<unknown>:163: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:169: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:174: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:179: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:226: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:133: SyntaxWarning: invalid escape sequence '\{'
+<unknown>:134: SyntaxWarning: invalid escape sequence '\{'
+<unknown>:134: SyntaxWarning: invalid escape sequence '\}'
+<unknown>:135: SyntaxWarning: invalid escape sequence '\{'
+<string>:1: SyntaxWarning: invalid escape sequence '\{'
+<string>:1: SyntaxWarning: invalid escape sequence '\{'
+<string>:1: SyntaxWarning: invalid escape sequence '\}'
+<string>:1: SyntaxWarning: invalid escape sequence '\{'
+<unknown>:107: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:113: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:118: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:27: SyntaxWarning: invalid escape sequence '\{'
+<unknown>:27: SyntaxWarning: invalid escape sequence '\{'
+<unknown>:27: SyntaxWarning: invalid escape sequence '\}'
+<string>:1: SyntaxWarning: invalid escape sequence '\{'
+<string>:1: SyntaxWarning: invalid escape sequence '\{'
+<string>:1: SyntaxWarning: invalid escape sequence '\}'
+",False,True,376,1262,False
+radon,typeguard,0.0,0.4099427700002707,0.40241699999999997,25.3984375,,False,True,0,32,False
+radon,typer-slim,0.0,0.07937372900050832,0.07875399999999999,19.9296875,,False,True,0,1,False
+radon,typer,0.0,1.7215676840005472,1.7190349999999999,24.8984375,,False,True,0,638,False
+radon,typing-extensions,0.0,0.5965592699994886,0.593268,56.5625,,False,True,0,3,False
+radon,unidecode,0.0,14.712336221000442,14.602243,24.21484375,,False,True,0,198,False
+radon,universal-pathlib,0.0,1.1482718290008052,1.142526,38.6171875,,False,True,0,73,False
+radon,uvicorn,0.0,0.8136694570002874,0.810681,27.34375,,False,True,0,84,False
+radon,validators,0.0,0.31737085199983994,0.314274,22.14453125,,False,True,0,62,False
+radon,watchtower,0.0,0.10991552599989518,0.10928299999999999,21.5546875,,False,True,0,4,False
+radon,webencodings,0.0,0.2159967260004123,0.213689,21.58203125,,False,True,0,6,False
+radon,xmltodict,0.0,0.14290160699965782,0.139263,22.6875,,False,True,0,4,False
+radon,youtube-transcript-api,0.0,0.18566309200014075,0.16577999999999998,21.59375,,False,True,0,15,False

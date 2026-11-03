@@ -1054,5 +1054,495 @@
    "none"
   ],
   "vulnerable": false
+ },
+ {
+  "file": "attr_self_command__vuln.py",
+  "case": "attr_self_command",
+  "cwe": 78,
+  "tags": [
+   "cli",
+   "attribute"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "attr_self_command__safe.py",
+  "case": "attr_self_command",
+  "cwe": 78,
+  "tags": [
+   "cli",
+   "attribute"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "attr_constructor_field_read__vuln.py",
+  "case": "attr_constructor_field_read",
+  "cwe": 22,
+  "tags": [
+   "web",
+   "attribute"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "attr_constructor_field_read__safe.py",
+  "case": "attr_constructor_field_read",
+  "cwe": 22,
+  "tags": [
+   "web",
+   "attribute"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "attr_setter__vuln.py",
+  "case": "attr_setter",
+  "cwe": 95,
+  "tags": [
+   "cli",
+   "attribute"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "attr_setter__safe.py",
+  "case": "attr_setter",
+  "cwe": 95,
+  "tags": [
+   "cli",
+   "attribute"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "attr_overwritten_constant__vuln.py",
+  "case": "attr_overwritten_constant",
+  "cwe": 78,
+  "tags": [
+   "cli",
+   "attribute",
+   "constant"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "attr_overwritten_constant__safe.py",
+  "case": "attr_overwritten_constant",
+  "cwe": 78,
+  "tags": [
+   "cli",
+   "attribute",
+   "constant"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "attr_self_in_handler__vuln.py",
+  "case": "attr_self_in_handler",
+  "cwe": 22,
+  "tags": [
+   "web",
+   "attribute",
+   "method"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "attr_self_in_handler__safe.py",
+  "case": "attr_self_in_handler",
+  "cwe": 22,
+  "tags": [
+   "web",
+   "attribute",
+   "method"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "attr_nested__vuln.py",
+  "case": "attr_nested",
+  "cwe": 78,
+  "tags": [
+   "cli",
+   "attribute"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "attr_nested__safe.py",
+  "case": "attr_nested",
+  "cwe": 78,
+  "tags": [
+   "cli",
+   "attribute"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "sql_format_web__vuln.py",
+  "case": "sql_format_web",
+  "cwe": 89,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "sql_format_web__safe.py",
+  "case": "sql_format_web",
+  "cwe": 89,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "sql_fstring_cursor__vuln.py",
+  "case": "sql_fstring_cursor",
+  "cwe": 89,
+  "tags": [
+   "cli",
+   "parameterised"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "sql_fstring_cursor__safe.py",
+  "case": "sql_fstring_cursor",
+  "cwe": 89,
+  "tags": [
+   "cli",
+   "parameterised"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "sql_int_cast__vuln.py",
+  "case": "sql_int_cast",
+  "cwe": 89,
+  "tags": [
+   "web",
+   "sanitizer"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "sql_int_cast__safe.py",
+  "case": "sql_int_cast",
+  "cwe": 89,
+  "tags": [
+   "web",
+   "sanitizer"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "sql_order_by_allowlist__vuln.py",
+  "case": "sql_order_by_allowlist",
+  "cwe": 89,
+  "tags": [
+   "web",
+   "allowlist"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "sql_order_by_allowlist__safe.py",
+  "case": "sql_order_by_allowlist",
+  "cwe": 89,
+  "tags": [
+   "web",
+   "allowlist"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "sql_sqlalchemy_text__vuln.py",
+  "case": "sql_sqlalchemy_text",
+  "cwe": 89,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "sql_sqlalchemy_text__safe.py",
+  "case": "sql_sqlalchemy_text",
+  "cwe": 89,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "sql_django_raw__vuln.py",
+  "case": "sql_django_raw",
+  "cwe": 89,
+  "tags": [
+   "web",
+   "method"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "sql_django_raw__safe.py",
+  "case": "sql_django_raw",
+  "cwe": 89,
+  "tags": [
+   "web",
+   "method"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "sql_interproc__vuln.py",
+  "case": "sql_interproc",
+  "cwe": 89,
+  "tags": [
+   "web",
+   "interproc"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "sql_interproc__safe.py",
+  "case": "sql_interproc",
+  "cwe": 89,
+  "tags": [
+   "web",
+   "interproc"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "sql_attribute__vuln.py",
+  "case": "sql_attribute",
+  "cwe": 89,
+  "tags": [
+   "cli",
+   "attribute"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "sql_attribute__safe.py",
+  "case": "sql_attribute",
+  "cwe": 89,
+  "tags": [
+   "cli",
+   "attribute"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssrf_requests_get__vuln.py",
+  "case": "ssrf_requests_get",
+  "cwe": 918,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssrf_requests_get__safe.py",
+  "case": "ssrf_requests_get",
+  "cwe": 918,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssrf_urlopen_concat__vuln.py",
+  "case": "ssrf_urlopen_concat",
+  "cwe": 918,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssrf_urlopen_concat__safe.py",
+  "case": "ssrf_urlopen_concat",
+  "cwe": 918,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssrf_session__vuln.py",
+  "case": "ssrf_session",
+  "cwe": 918,
+  "tags": [
+   "web",
+   "method"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssrf_session__safe.py",
+  "case": "ssrf_session",
+  "cwe": 918,
+  "tags": [
+   "web",
+   "method"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssrf_allowlist_check__vuln.py",
+  "case": "ssrf_allowlist_check",
+  "cwe": 918,
+  "tags": [
+   "web",
+   "allowlist"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssrf_allowlist_check__safe.py",
+  "case": "ssrf_allowlist_check",
+  "cwe": 918,
+  "tags": [
+   "web",
+   "allowlist"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssrf_interproc__vuln.py",
+  "case": "ssrf_interproc",
+  "cwe": 918,
+  "tags": [
+   "web",
+   "interproc"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssrf_interproc__safe.py",
+  "case": "ssrf_interproc",
+  "cwe": 918,
+  "tags": [
+   "web",
+   "interproc"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssrf_attribute__vuln.py",
+  "case": "ssrf_attribute",
+  "cwe": 918,
+  "tags": [
+   "web",
+   "attribute"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssrf_attribute__safe.py",
+  "case": "ssrf_attribute",
+  "cwe": 918,
+  "tags": [
+   "web",
+   "attribute"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssti_render_template_string__vuln.py",
+  "case": "ssti_render_template_string",
+  "cwe": 1336,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssti_render_template_string__safe.py",
+  "case": "ssti_render_template_string",
+  "cwe": 1336,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssti_jinja_template__vuln.py",
+  "case": "ssti_jinja_template",
+  "cwe": 1336,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssti_jinja_template__safe.py",
+  "case": "ssti_jinja_template",
+  "cwe": 1336,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssti_sandbox__vuln.py",
+  "case": "ssti_sandbox",
+  "cwe": 1336,
+  "tags": [
+   "web",
+   "sanitizer"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssti_sandbox__safe.py",
+  "case": "ssti_sandbox",
+  "cwe": 1336,
+  "tags": [
+   "web",
+   "sanitizer"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssti_django_template__vuln.py",
+  "case": "ssti_django_template",
+  "cwe": 1336,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssti_django_template__safe.py",
+  "case": "ssti_django_template",
+  "cwe": 1336,
+  "tags": [
+   "web"
+  ],
+  "vulnerable": false
+ },
+ {
+  "file": "ssti_interproc__vuln.py",
+  "case": "ssti_interproc",
+  "cwe": 1336,
+  "tags": [
+   "web",
+   "interproc"
+  ],
+  "vulnerable": true
+ },
+ {
+  "file": "ssti_interproc__safe.py",
+  "case": "ssti_interproc",
+  "cwe": 1336,
+  "tags": [
+   "web",
+   "interproc"
+  ],
+  "vulnerable": false
  }
 ]

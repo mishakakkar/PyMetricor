@@ -2,6 +2,7 @@
 from .context     import ProjectContext
 from .error       import ErrorContext, ErrorKind
 from .interface   import BasePipelineStage
+from .reasoning.project import ProjectIndex
 from utils.logger import logger
 
 # Python stuff
@@ -113,6 +114,22 @@ class Analyser:
 
             return True
 
+    def _BuildIndex(self, source_files: List[str]) -> ProjectIndex:
+        '''
+        Index the analysed files plus the __init__.py files of their packages, which are
+        not analysed themselves but define what a package re-exports.
+        '''
+        files: Set[str] = {os_path.abspath(f) for f in source_files}
+        for f in list(files):
+            directory: str = os_path.dirname(f)
+            while os_path.isfile(os_path.join(directory, "__init__.py")):
+                init: str = os_path.join(directory, "__init__.py")
+                if init in files:
+                    break
+                files.add(init)
+                directory = os_path.dirname(directory)
+        return ProjectIndex(sorted(files))
+
     # vvv Main Function vvv
     def Run(
         self,
@@ -127,7 +144,7 @@ class Analyser:
             logger.Info("[Pipeline]: No Python files found to process")
             return (ProjectContext([], True), False)
 
-        ctx: ProjectContext = ProjectContext(source_files)
+        ctx: ProjectContext = ProjectContext(source_files, project_index=self._BuildIndex(source_files))
         file_error_count: int = 0
 
         # Loop through all the files and apply the analysis pipeline

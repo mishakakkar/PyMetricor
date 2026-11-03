@@ -1,9 +1,9 @@
-cff-version: 1.2.0
+cff-version: 1.7.0
 message: "If you use PyMetricor, please cite it as below."
 title: "PyMetricor: a deterministic composite quality score for Python"
 type: software
-version: 1.2.0
-date-released: 2026-10-29
+version: 1.7.0
+date-released: 2026-11-03
 license: MIT
 repository-code: "https://github.com/Altered-commits/PyMetricor"
 authors:

@@ -1,0 +1,1462 @@
+[
+ {
+  "case": "pn0001__init_",
+  "cwe": 1336,
+  "repo": "xsuchy/templated-dictionary",
+  "commit": "bcd90f0dafa365575c4b101e6f5d98c4ef4e4b69",
+  "parent": "11ecb712ac9c240ebda6c5c784023f3f22f5bd02",
+  "tree": "bcd90f0dafa3",
+  "vuln": {
+   "path": "templated_dictionary/__init__.py",
+   "start": 11,
+   "end": 26,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "templated_dictionary/__init__.py",
+   "start": 11,
+   "end": 28,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0002__render_string",
+  "cwe": 1336,
+  "repo": "xsuchy/templated-dictionary",
+  "commit": "bcd90f0dafa365575c4b101e6f5d98c4ef4e4b69",
+  "parent": "11ecb712ac9c240ebda6c5c784023f3f22f5bd02",
+  "tree": "bcd90f0dafa3",
+  "vuln": {
+   "path": "templated_dictionary/__init__.py",
+   "start": 79,
+   "end": 88,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "templated_dictionary/__init__.py",
+   "start": 81,
+   "end": 89,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0003_put_on_file",
+  "cwe": 918,
+  "repo": "mindsdb/mindsdb",
+  "commit": "8d13c9c28ebcf3b36509eb679378004d4648d8fe",
+  "parent": "62d2cff43037e6f4c05c07c7d7320631ed48c21d",
+  "tree": "8d13c9c28ebc",
+  "vuln": {
+   "path": "mindsdb/api/http/namespaces/file.py",
+   "start": 52,
+   "end": 55,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mindsdb/api/http/namespaces/file.py",
+   "start": 53,
+   "end": 56,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0004_put",
+  "cwe": 918,
+  "repo": "mindsdb/mindsdb",
+  "commit": "8d13c9c28ebcf3b36509eb679378004d4648d8fe",
+  "parent": "62d2cff43037e6f4c05c07c7d7320631ed48c21d",
+  "tree": "8d13c9c28ebc",
+  "vuln": {
+   "path": "mindsdb/api/http/namespaces/file.py",
+   "start": 33,
+   "end": 158,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mindsdb/api/http/namespaces/file.py",
+   "start": 34,
+   "end": 164,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0005_create",
+  "cwe": 918,
+  "repo": "mindsdb/mindsdb",
+  "commit": "8d13c9c28ebcf3b36509eb679378004d4648d8fe",
+  "parent": "62d2cff43037e6f4c05c07c7d7320631ed48c21d",
+  "tree": "8d13c9c28ebc",
+  "vuln": {
+   "path": "mindsdb/integrations/handlers/llama_index_handler/llama_index_handler.py",
+   "start": 46,
+   "end": 81,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mindsdb/integrations/handlers/llama_index_handler/llama_index_handler.py",
+   "start": 47,
+   "end": 88,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0006_select",
+  "cwe": 918,
+  "repo": "mindsdb/mindsdb",
+  "commit": "8d13c9c28ebcf3b36509eb679378004d4648d8fe",
+  "parent": "62d2cff43037e6f4c05c07c7d7320631ed48c21d",
+  "tree": "8d13c9c28ebc",
+  "vuln": {
+   "path": "mindsdb/integrations/handlers/web_handler/web_handler.py",
+   "start": 19,
+   "end": 61,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mindsdb/integrations/handlers/web_handler/web_handler.py",
+   "start": 21,
+   "end": 74,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0007_authenticate_request",
+  "cwe": 918,
+  "repo": "matrix-org/sydent",
+  "commit": "0f00412017f25619bc36c264b29ea96808bf310a",
+  "parent": "29e7f4fed0c59716ebc8cf745f80069ebee9ef74",
+  "tree": "0f00412017f2",
+  "vuln": {
+   "path": "sydent/hs_federation/verifier.py",
+   "start": 142,
+   "end": 215,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "sydent/hs_federation/verifier.py",
+   "start": 142,
+   "end": 215,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0008_render_POST",
+  "cwe": 918,
+  "repo": "matrix-org/sydent",
+  "commit": "0f00412017f25619bc36c264b29ea96808bf310a",
+  "parent": "29e7f4fed0c59716ebc8cf745f80069ebee9ef74",
+  "tree": "0f00412017f2",
+  "vuln": {
+   "path": "sydent/http/servlets/registerservlet.py",
+   "start": 42,
+   "end": 114,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "sydent/http/servlets/registerservlet.py",
+   "start": 42,
+   "end": 114,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0009__notify",
+  "cwe": 918,
+  "repo": "matrix-org/sydent",
+  "commit": "0f00412017f25619bc36c264b29ea96808bf310a",
+  "parent": "29e7f4fed0c59716ebc8cf745f80069ebee9ef74",
+  "tree": "0f00412017f2",
+  "vuln": {
+   "path": "sydent/threepid/bind.py",
+   "start": 124,
+   "end": 191,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "sydent/threepid/bind.py",
+   "start": 124,
+   "end": 191,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0010_is_valid_hostname",
+  "cwe": 918,
+  "repo": "matrix-org/sydent",
+  "commit": "0f00412017f25619bc36c264b29ea96808bf310a",
+  "parent": "29e7f4fed0c59716ebc8cf745f80069ebee9ef74",
+  "tree": "0f00412017f2",
+  "vuln": {
+   "path": "sydent/util/stringutils.py",
+   "start": 39,
+   "end": 70,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "sydent/util/stringutils.py",
+   "start": 42,
+   "end": 55,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0011__init_",
+  "cwe": 918,
+  "repo": "matrix-org/sydent",
+  "commit": "3d531ed50d2fd41ac387f36d44d3fb2c62dd22d3",
+  "parent": "29e7f4fed0c59716ebc8cf745f80069ebee9ef74",
+  "tree": "3d531ed50d2f",
+  "vuln": {
+   "path": "sydent/http/httpclient.py",
+   "start": 113,
+   "end": 121,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "sydent/http/httpclient.py",
+   "start": 114,
+   "end": 126,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0012__init_",
+  "cwe": 918,
+  "repo": "matrix-org/sydent",
+  "commit": "3d531ed50d2fd41ac387f36d44d3fb2c62dd22d3",
+  "parent": "29e7f4fed0c59716ebc8cf745f80069ebee9ef74",
+  "tree": "3d531ed50d2f",
+  "vuln": {
+   "path": "sydent/sydent.py",
+   "start": 186,
+   "end": 331,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "sydent/sydent.py",
+   "start": 208,
+   "end": 363,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0013_authenticate_request",
+  "cwe": 918,
+  "repo": "matrix-org/sydent",
+  "commit": "8936925f561b0c352c2fa922d5097d7245aad00a",
+  "parent": "9ad5c3d9207836b45d06ac0fa591af95d2604d22",
+  "tree": "8936925f561b",
+  "vuln": {
+   "path": "sydent/hs_federation/verifier.py",
+   "start": 134,
+   "end": 204,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "sydent/hs_federation/verifier.py",
+   "start": 142,
+   "end": 215,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0014__async_render_POST",
+  "cwe": 918,
+  "repo": "matrix-org/sydent",
+  "commit": "8936925f561b0c352c2fa922d5097d7245aad00a",
+  "parent": "9ad5c3d9207836b45d06ac0fa591af95d2604d22",
+  "tree": "8936925f561b",
+  "vuln": {
+   "path": "sydent/http/servlets/threepidunbindservlet.py",
+   "start": 50,
+   "end": 167,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "sydent/http/servlets/threepidunbindservlet.py",
+   "start": 50,
+   "end": 172,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0015_send",
+  "cwe": 918,
+  "repo": "ethyca/fides",
+  "commit": "cd344d016b1441662a61d0759e7913e8228ed1ee",
+  "parent": "3231d19699f9c895c986f6a967a64d882769c506",
+  "tree": "cd344d016b14",
+  "vuln": {
+   "path": "src/fides/api/service/connectors/saas/authenticated_client.py",
+   "start": 189,
+   "end": 224,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "src/fides/api/service/connectors/saas/authenticated_client.py",
+   "start": 191,
+   "end": 232,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0016_extract_ip_or_domain",
+  "cwe": 918,
+  "repo": "GeoNode/geonode",
+  "commit": "79ac6e70419c2e0261548bed91c159b54ff35b8d",
+  "parent": "abd1baf3d709265604010b7b15c8bfcc2a72a252",
+  "tree": "79ac6e70419c",
+  "vuln": {
+   "path": "geonode/utils.py",
+   "start": 1910,
+   "end": 1927,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "geonode/utils.py",
+   "start": 1924,
+   "end": 1944,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0017_remote_cors",
+  "cwe": 918,
+  "repo": "clinical-genomics/scout",
+  "commit": "b0ef15f4737d0c801154c1991b52ff5cab4f5c83",
+  "parent": "51a838dd1df58dbb965cd39f6f146a5243ba207a",
+  "tree": "b0ef15f4737d",
+  "vuln": {
+   "path": "scout/server/blueprints/alignviewers/views.py",
+   "start": 34,
+   "end": 64,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "scout/server/blueprints/alignviewers/views.py",
+   "start": 34,
+   "end": 68,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0018_save_cover_from_url",
+  "cwe": 918,
+  "repo": "janeczku/calibre-web",
+  "commit": "965352c8d96c9eae7a6867ff76b0db137d04b0b8",
+  "parent": "8007e450b3178f517b83b0989744c6df38867932",
+  "tree": "965352c8d96c",
+  "vuln": {
+   "path": "cps/helper.py",
+   "start": 732,
+   "end": 751,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "cps/helper.py",
+   "start": 732,
+   "end": 751,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0019_save_cover_from_url",
+  "cwe": 918,
+  "repo": "janeczku/calibre-web",
+  "commit": "35f6f4c727c887f8f3607fe3233dbc1980d15020",
+  "parent": "3b216bfa07ec7992eff03e55d61732af6df9bb92",
+  "tree": "35f6f4c727c8",
+  "vuln": {
+   "path": "cps/helper.py",
+   "start": 585,
+   "end": 597,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "cps/helper.py",
+   "start": 585,
+   "end": 603,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0020_get",
+  "cwe": 918,
+  "repo": "recurly/recurly-client-python",
+  "commit": "049c74699ce93cf126feff06d632ea63fba36742",
+  "parent": "9db2d1a0268201571a567d73481d0d16c6fbc5e1",
+  "tree": "049c74699ce9",
+  "vuln": {
+   "path": "recurly/resource.py",
+   "start": 333,
+   "end": 343,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "recurly/resource.py",
+   "start": 332,
+   "end": 343,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0021_paged_dropdown",
+  "cwe": 89,
+  "repo": "archesproject/arches",
+  "commit": "7ed53e23a616edf3301d95814d9d64de5e3072a9",
+  "parent": "75ce8f7cb9c08caf608569797a40ca9be585b182",
+  "tree": "7ed53e23a616",
+  "vuln": {
+   "path": "arches/app/views/concept.py",
+   "start": 381,
+   "end": 434,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "arches/app/views/concept.py",
+   "start": 381,
+   "end": 433,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0023_get_prep_value",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "5f0829a27e85d89ad8c433f5c6a7a7d17c9e9292",
+  "parent": "d63e20942f3024f24cb8cd85a49461ba8a9b6736",
+  "tree": "5f0829a27e85",
+  "vuln": {
+   "path": "django/db/models/fields/__init__.py",
+   "start": 1160,
+   "end": 1166,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/fields/__init__.py",
+   "start": 1016,
+   "end": 1020,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0025_explain_query_prefix",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "6723a26e59b0b5429a0c5873941e01a2e1bdbb81",
+  "parent": "93cae5cb2f9a4ef1514cf1a41f714fef08005200",
+  "tree": "6723a26e59b0",
+  "vuln": {
+   "path": "django/db/backends/postgresql/operations.py",
+   "start": 300,
+   "end": 314,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/backends/postgresql/operations.py",
+   "start": 312,
+   "end": 329,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0026_explain",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "6723a26e59b0b5429a0c5873941e01a2e1bdbb81",
+  "parent": "93cae5cb2f9a4ef1514cf1a41f714fef08005200",
+  "tree": "6723a26e59b0",
+  "vuln": {
+   "path": "django/db/models/sql/query.py",
+   "start": 590,
+   "end": 594,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/sql/query.py",
+   "start": 594,
+   "end": 604,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0027_explain_query_prefix",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "29a6c98b4c13af82064f993f0acc6e8fafa4d3f5",
+  "parent": "2c09e68ec911919360d5f8502cefc312f9e03c5d",
+  "tree": "29a6c98b4c13",
+  "vuln": {
+   "path": "django/db/backends/postgresql/operations.py",
+   "start": 269,
+   "end": 281,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/backends/postgresql/operations.py",
+   "start": 281,
+   "end": 298,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0028_explain",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "29a6c98b4c13af82064f993f0acc6e8fafa4d3f5",
+  "parent": "2c09e68ec911919360d5f8502cefc312f9e03c5d",
+  "tree": "29a6c98b4c13",
+  "vuln": {
+   "path": "django/db/models/sql/query.py",
+   "start": 529,
+   "end": 535,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/sql/query.py",
+   "start": 533,
+   "end": 545,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0029_explain_query_prefix",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "9e19accb6e0a00ba77d5a95a91675bf18877c72d",
+  "parent": "2044dac5c6968441be6f534c4139bcf48c5c7e48",
+  "tree": "9e19accb6e0a",
+  "vuln": {
+   "path": "django/db/backends/postgresql/operations.py",
+   "start": 260,
+   "end": 272,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/backends/postgresql/operations.py",
+   "start": 272,
+   "end": 289,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0030_explain",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "9e19accb6e0a00ba77d5a95a91675bf18877c72d",
+  "parent": "2044dac5c6968441be6f534c4139bcf48c5c7e48",
+  "tree": "9e19accb6e0a",
+  "vuln": {
+   "path": "django/db/models/sql/query.py",
+   "start": 559,
+   "end": 565,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/sql/query.py",
+   "start": 563,
+   "end": 575,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0031_add_ordering",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "0bd57a879a0d54920bb9038a732645fb917040e9",
+  "parent": "8dc1cc0b306168eb1c0a0fc5457b6f1156fcbcff",
+  "tree": "0bd57a879a0d",
+  "vuln": {
+   "path": "django/db/models/sql/query.py",
+   "start": 1888,
+   "end": 1932,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/sql/query.py",
+   "start": 1890,
+   "end": 1934,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0032__init_",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "eb31d845323618d688ad429479c6dda973056136",
+  "parent": "6b178a3e930f72069f3cda2e6a09d1b320fc09ec",
+  "tree": "eb31d8453236",
+  "vuln": {
+   "path": "django/contrib/postgres/aggregates/general.py",
+   "start": 57,
+   "end": 58,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/contrib/postgres/aggregates/general.py",
+   "start": 58,
+   "end": 60,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0033__init_",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "001b0634cd309e372edb6d7d95d083d02b8e37bd",
+  "parent": "7fd1ca3ef63e5e834205a8208f4dc17d80f9a417",
+  "tree": "001b0634cd30",
+  "vuln": {
+   "path": "django/contrib/postgres/aggregates/general.py",
+   "start": 48,
+   "end": 50,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/contrib/postgres/aggregates/general.py",
+   "start": 49,
+   "end": 52,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0034_to_html",
+  "cwe": 1336,
+  "repo": "mlflow/mlflow",
+  "commit": "432b8ccf27fd3a76df4ba79bb1bec62118a85625",
+  "parent": "42f57ff7be3a22e072f48b011ed2c5e15efd71b6",
+  "tree": "432b8ccf27fd",
+  "vuln": {
+   "path": "mlflow/recipes/cards/__init__.py",
+   "start": 117,
+   "end": 126,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/recipes/cards/__init__.py",
+   "start": 117,
+   "end": 127,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0035__get_http_response_with_retries",
+  "cwe": 918,
+  "repo": "mlflow/mlflow",
+  "commit": "8174250f83352a04c2d42079f414759060458555",
+  "parent": "65cfc3ce8f53234e21d5da1f01d680bd88cfcd94",
+  "tree": "8174250f8335",
+  "vuln": {
+   "path": "mlflow/utils/request_utils.py",
+   "start": 160,
+   "end": 190,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mlflow/utils/request_utils.py",
+   "start": 160,
+   "end": 197,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0036_send_command",
+  "cwe": 918,
+  "repo": "home-assistant/core",
+  "commit": "e0eb63c58816818530ccda4e9bf0069bba58ed5c",
+  "parent": "e2dd7f20697b40e752d3a3277858fcde0c1b854d",
+  "tree": "e0eb63c58816",
+  "vuln": {
+   "path": "homeassistant/components/hassio/handler.py",
+   "start": 519,
+   "end": 562,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "homeassistant/components/hassio/handler.py",
+   "start": 520,
+   "end": 568,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0037_main",
+  "cwe": 918,
+  "repo": "Kozea/CairoSVG",
+  "commit": "12d31c653c0254fa9d9853f66b04ea46e7397255",
+  "parent": "58be3780c245815ea11e8c05230515ce15c6c992",
+  "tree": "12d31c653c02",
+  "vuln": {
+   "path": "cairosvg/__main__.py",
+   "start": 13,
+   "end": 78,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "cairosvg/__main__.py",
+   "start": 13,
+   "end": 78,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0038__init_",
+  "cwe": 918,
+  "repo": "Kozea/CairoSVG",
+  "commit": "12d31c653c0254fa9d9853f66b04ea46e7397255",
+  "parent": "58be3780c245815ea11e8c05230515ce15c6c992",
+  "tree": "12d31c653c02",
+  "vuln": {
+   "path": "cairosvg/parser.py",
+   "start": 343,
+   "end": 410,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "cairosvg/parser.py",
+   "start": 343,
+   "end": 416,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0039__notify",
+  "cwe": 918,
+  "repo": "matrix-org/sydent",
+  "commit": "8936925f561b0c352c2fa922d5097d7245aad00a",
+  "parent": "9ad5c3d9207836b45d06ac0fa591af95d2604d22",
+  "tree": "8936925f561b",
+  "vuln": {
+   "path": "sydent/threepid/bind.py",
+   "start": 122,
+   "end": 179,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "sydent/threepid/bind.py",
+   "start": 124,
+   "end": 191,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0040_render_POST",
+  "cwe": 918,
+  "repo": "matrix-org/sydent",
+  "commit": "9e573348d81df8191bbe8c266c01999c9d57cd5f",
+  "parent": "809ad96f183fec960e3239084fd72b5b994853c2",
+  "tree": "9e573348d81d",
+  "vuln": {
+   "path": "sydent/http/servlets/registerservlet.py",
+   "start": 42,
+   "end": 68,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "sydent/http/servlets/registerservlet.py",
+   "start": 42,
+   "end": 79,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0041_insert_mode",
+  "cwe": 1336,
+  "repo": "NYUCCL/psiTurk",
+  "commit": "47787e15cecd66f2aa87687bf852ae0194a4335f",
+  "parent": "231d566ea3a76534a507dd68840524952c10d5d9",
+  "tree": "47787e15cecd",
+  "vuln": {
+   "path": "psiturk/experiment.py",
+   "start": 734,
+   "end": 747,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "psiturk/experiment.py",
+   "start": 736,
+   "end": 749,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0042_advertisement",
+  "cwe": 1336,
+  "repo": "NYUCCL/psiTurk",
+  "commit": "47787e15cecd66f2aa87687bf852ae0194a4335f",
+  "parent": "231d566ea3a76534a507dd68840524952c10d5d9",
+  "tree": "47787e15cecd",
+  "vuln": {
+   "path": "psiturk/experiment.py",
+   "start": 287,
+   "end": 391,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "psiturk/experiment.py",
+   "start": 287,
+   "end": 392,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0043_give_consent",
+  "cwe": 1336,
+  "repo": "NYUCCL/psiTurk",
+  "commit": "47787e15cecd66f2aa87687bf852ae0194a4335f",
+  "parent": "231d566ea3a76534a507dd68840524952c10d5d9",
+  "tree": "47787e15cecd",
+  "vuln": {
+   "path": "psiturk/experiment.py",
+   "start": 396,
+   "end": 415,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "psiturk/experiment.py",
+   "start": 397,
+   "end": 417,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0044_validate_ip",
+  "cwe": 918,
+  "repo": "HumanSignal/label-studio",
+  "commit": "55dd6af4716b92f2bb213fe461d1ffbc380c6a64",
+  "parent": "f8b2fb8ff9cd81d7a0c61cf4a8d5c597ed3a915e",
+  "tree": "55dd6af4716b",
+  "vuln": {
+   "path": "label_studio/core/utils/io.py",
+   "start": 199,
+   "end": 217,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "label_studio/core/utils/io.py",
+   "start": 199,
+   "end": 254,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0045_set_app_settings",
+  "cwe": 918,
+  "repo": "man-group/dtale",
+  "commit": "954f6be1a06ff8629ead2c85c6e3f8e2196b3df2",
+  "parent": "063423aa433c5342885415df51b2d988df309720",
+  "tree": "954f6be1a06f",
+  "vuln": {
+   "path": "dtale/global_state.py",
+   "start": 589,
+   "end": 622,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "dtale/global_state.py",
+   "start": 590,
+   "end": 632,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0047__init_",
+  "cwe": 89,
+  "repo": "apache/superset",
+  "commit": "1d403dab9822a8cee6108669c53e53fad881c751",
+  "parent": "2f468900c87c6d384d928815cf85e572215b81c5",
+  "tree": "1d403dab9822",
+  "vuln": {
+   "path": "superset/jinja_context.py",
+   "start": 427,
+   "end": 452,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "superset/jinja_context.py",
+   "start": 444,
+   "end": 469,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0050__init_",
+  "cwe": 89,
+  "repo": "apache/superset",
+  "commit": "34101594e284ab3acce692f41aff7759ccb4bf1d",
+  "parent": "cb6de0a9c9f505ee3f26e79ca9bfa5f3901528a0",
+  "tree": "34101594e284",
+  "vuln": {
+   "path": "superset/jinja_context.py",
+   "start": 437,
+   "end": 462,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "superset/jinja_context.py",
+   "start": 454,
+   "end": 479,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0051_create_postgres_db",
+  "cwe": 89,
+  "repo": "blue-yonder/postgraas_server",
+  "commit": "7cd8d016edc74a78af0d81c948bfafbcc93c937c",
+  "parent": "bd4f1b88e7008a3abd4dbe05c26e7b20bbb99649",
+  "tree": "7cd8d016edc7",
+  "vuln": {
+   "path": "postgraas_server/backends/postgres_cluster/postgres_cluster_driver.py",
+   "start": 30,
+   "end": 53,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "postgraas_server/backends/postgres_cluster/postgres_cluster_driver.py",
+   "start": 31,
+   "end": 60,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0052_check_db_or_user_exists",
+  "cwe": 89,
+  "repo": "blue-yonder/postgraas_server",
+  "commit": "7cd8d016edc74a78af0d81c948bfafbcc93c937c",
+  "parent": "bd4f1b88e7008a3abd4dbe05c26e7b20bbb99649",
+  "tree": "7cd8d016edc7",
+  "vuln": {
+   "path": "postgraas_server/backends/postgres_cluster/postgres_cluster_driver.py",
+   "start": 19,
+   "end": 27,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "postgraas_server/backends/postgres_cluster/postgres_cluster_driver.py",
+   "start": 20,
+   "end": 28,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0053_as_sql",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "4f5b58f5cd3c57fee9972ab074f8dc6895d8f387",
+  "parent": "e34f3c0e9ee5fc9022428fe91640638bafd4cda7",
+  "tree": "4f5b58f5cd3c",
+  "vuln": {
+   "path": "django/contrib/postgres/fields/hstore.py",
+   "start": 87,
+   "end": 89,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/contrib/postgres/fields/hstore.py",
+   "start": 87,
+   "end": 89,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0054_as_sql",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "4f5b58f5cd3c57fee9972ab074f8dc6895d8f387",
+  "parent": "e34f3c0e9ee5fc9022428fe91640638bafd4cda7",
+  "tree": "4f5b58f5cd3c",
+  "vuln": {
+   "path": "django/contrib/postgres/fields/jsonb.py",
+   "start": 102,
+   "end": 117,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/contrib/postgres/fields/jsonb.py",
+   "start": 102,
+   "end": 115,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0055_upload_recipe_asset",
+  "cwe": 1336,
+  "repo": "hay-kot/mealie",
+  "commit": "13850cda1f9cb02a8c788030ba6cfa96bba33571",
+  "parent": "483f789b8ecb2139fecd83af917bd0e9288ec6ab",
+  "tree": "13850cda1f9c",
+  "vuln": {
+   "path": "mealie/routes/recipe/recipe_crud_routes.py",
+   "start": 332,
+   "end": 359,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mealie/routes/recipe/recipe_crud_routes.py",
+   "start": 354,
+   "end": 395,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0056_scrape_image_url",
+  "cwe": 1336,
+  "repo": "hay-kot/mealie",
+  "commit": "13850cda1f9cb02a8c788030ba6cfa96bba33571",
+  "parent": "483f789b8ecb2139fecd83af917bd0e9288ec6ab",
+  "tree": "13850cda1f9c",
+  "vuln": {
+   "path": "mealie/routes/recipe/recipe_crud_routes.py",
+   "start": 314,
+   "end": 320,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mealie/routes/recipe/recipe_crud_routes.py",
+   "start": 324,
+   "end": 342,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0057_scrape_image",
+  "cwe": 1336,
+  "repo": "hay-kot/mealie",
+  "commit": "13850cda1f9cb02a8c788030ba6cfa96bba33571",
+  "parent": "483f789b8ecb2139fecd83af917bd0e9288ec6ab",
+  "tree": "13850cda1f9c",
+  "vuln": {
+   "path": "mealie/services/recipe/recipe_data_service.py",
+   "start": 59,
+   "end": 108,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mealie/services/recipe/recipe_data_service.py",
+   "start": 81,
+   "end": 144,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0058_get_html",
+  "cwe": 1336,
+  "repo": "hay-kot/mealie",
+  "commit": "13850cda1f9cb02a8c788030ba6cfa96bba33571",
+  "parent": "483f789b8ecb2139fecd83af917bd0e9288ec6ab",
+  "tree": "13850cda1f9c",
+  "vuln": {
+   "path": "mealie/services/scraper/scraper_strategies.py",
+   "start": 152,
+   "end": 153,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mealie/services/scraper/scraper_strategies.py",
+   "start": 205,
+   "end": 206,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0059_scrape_url",
+  "cwe": 1336,
+  "repo": "hay-kot/mealie",
+  "commit": "13850cda1f9cb02a8c788030ba6cfa96bba33571",
+  "parent": "483f789b8ecb2139fecd83af917bd0e9288ec6ab",
+  "tree": "13850cda1f9c",
+  "vuln": {
+   "path": "mealie/services/scraper/scraper_strategies.py",
+   "start": 105,
+   "end": 133,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "mealie/services/scraper/scraper_strategies.py",
+   "start": 159,
+   "end": 186,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0060_get_nodes_like",
+  "cwe": 89,
+  "repo": "rtxteam/rtx",
+  "commit": "fa2797e656e3dba18f990a2db1f0f029d41f1921",
+  "parent": "12b9fa79bbe71299dfe3e9211239b381153014df",
+  "tree": "fa2797e656e3",
+  "vuln": {
+   "path": "code/autocomplete/rtxcomplete.py",
+   "start": 29,
+   "end": 135,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "code/autocomplete/rtxcomplete.py",
+   "start": 30,
+   "end": 143,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0061_export_sql",
+  "cwe": 89,
+  "repo": "OpenAdaptAI/OpenAdapt",
+  "commit": "9dc1850918e81648b9885dd8a1be836d5e8d95ef",
+  "parent": "0a0208ee5d405492fc476025874aa2265ee3bce6",
+  "tree": "9dc1850918e8",
+  "vuln": {
+   "path": "openadapt/crud.py",
+   "start": 126,
+   "end": 147,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "openadapt/crud.py",
+   "start": 126,
+   "end": 162,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0062_base_render_template",
+  "cwe": 918,
+  "repo": "man-group/dtale",
+  "commit": "954f6be1a06ff8629ead2c85c6e3f8e2196b3df2",
+  "parent": "063423aa433c5342885415df51b2d988df309720",
+  "tree": "954f6be1a06f",
+  "vuln": {
+   "path": "dtale/views.py",
+   "start": 1255,
+   "end": 1316,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "dtale/views.py",
+   "start": 1268,
+   "end": 1331,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0063_update_settings",
+  "cwe": 918,
+  "repo": "man-group/dtale",
+  "commit": "954f6be1a06ff8629ead2c85c6e3f8e2196b3df2",
+  "parent": "063423aa433c5342885415df51b2d988df309720",
+  "tree": "954f6be1a06f",
+  "vuln": {
+   "path": "dtale/views.py",
+   "start": 333,
+   "end": 366,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "dtale/views.py",
+   "start": 333,
+   "end": 367,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0064_web_upload",
+  "cwe": 918,
+  "repo": "man-group/dtale",
+  "commit": "954f6be1a06ff8629ead2c85c6e3f8e2196b3df2",
+  "parent": "063423aa433c5342885415df51b2d988df309720",
+  "tree": "954f6be1a06f",
+  "vuln": {
+   "path": "dtale/views.py",
+   "start": 3923,
+   "end": 3974,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "dtale/views.py",
+   "start": 3938,
+   "end": 4000,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0065_load_tasks",
+  "cwe": 918,
+  "repo": "heartexlabs/label-studio",
+  "commit": "501142cb815ac964b0c600c491885b67386870c2",
+  "parent": "ad298047312123e2fb781cd6d7b9668ed1b51edc",
+  "tree": "501142cb815a",
+  "vuln": {
+   "path": "label_studio/data_import/uploader.py",
+   "start": 143,
+   "end": 202,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "label_studio/data_import/uploader.py",
+   "start": 143,
+   "end": 206,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0066_validate_ipv4_address",
+  "cwe": 918,
+  "repo": "django/django",
+  "commit": "203d4ab9ebcd72fc4d6eb7398e66ed9e474e118e",
+  "parent": "20c67a0693c4ede2b09af02574823485e82e4c8f",
+  "tree": "203d4ab9ebcd",
+  "vuln": {
+   "path": "django/core/validators.py",
+   "start": 245,
+   "end": 249,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/core/validators.py",
+   "start": 245,
+   "end": 261,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0067_validate_ipv4_address",
+  "cwe": 918,
+  "repo": "django/django",
+  "commit": "9f75e2e562fa0c0482f3dde6fc7399a9070b4a3d",
+  "parent": "dfaba12cda060b8b292ae1d271b44bf810b1c5b9",
+  "tree": "9f75e2e562fa",
+  "vuln": {
+   "path": "django/core/validators.py",
+   "start": 274,
+   "end": 278,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/core/validators.py",
+   "start": 274,
+   "end": 291,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0068_savepoint",
+  "cwe": 89,
+  "repo": "piccolo-orm/piccolo",
+  "commit": "82679eb8cd1449cf31d87c9914a072e70168b6eb",
+  "parent": "e4946d858e1aae1a9a4cf7714957d07983d94cde",
+  "tree": "82679eb8cd14",
+  "vuln": {
+   "path": "piccolo/engine/sqlite.py",
+   "start": 414,
+   "end": 417,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "piccolo/engine/sqlite.py",
+   "start": 416,
+   "end": 420,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0069_rollback_to",
+  "cwe": 89,
+  "repo": "piccolo-orm/piccolo",
+  "commit": "82679eb8cd1449cf31d87c9914a072e70168b6eb",
+  "parent": "e4946d858e1aae1a9a4cf7714957d07983d94cde",
+  "tree": "82679eb8cd14",
+  "vuln": {
+   "path": "piccolo/engine/sqlite.py",
+   "start": 311,
+   "end": 314,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "piccolo/engine/sqlite.py",
+   "start": 311,
+   "end": 315,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0070_release",
+  "cwe": 89,
+  "repo": "piccolo-orm/piccolo",
+  "commit": "82679eb8cd1449cf31d87c9914a072e70168b6eb",
+  "parent": "e4946d858e1aae1a9a4cf7714957d07983d94cde",
+  "tree": "82679eb8cd14",
+  "vuln": {
+   "path": "piccolo/engine/sqlite.py",
+   "start": 316,
+   "end": 319,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "piccolo/engine/sqlite.py",
+   "start": 317,
+   "end": 321,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0071_as_sql",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "0dc9c016fadb71a067e5a42be30164e3f96c0492",
+  "parent": "a2b88d7be6fc9b443794518d2f75fd2f3d9e677a",
+  "tree": "0dc9c016fadb",
+  "vuln": {
+   "path": "django/db/models/functions/datetime.py",
+   "start": 53,
+   "end": 75,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/functions/datetime.py",
+   "start": 53,
+   "end": 77,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0072_as_sql",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "a9010fe5555e6086a9d9ae50069579400ef0685e",
+  "parent": "3acf156be371b968b398062c28fe7a9449745a70",
+  "tree": "a9010fe5555e",
+  "vuln": {
+   "path": "django/db/models/functions/datetime.py",
+   "start": 43,
+   "end": 63,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/functions/datetime.py",
+   "start": 43,
+   "end": 65,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0073_add_annotation",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "93cae5cb2f9a4ef1514cf1a41f714fef08005200",
+  "parent": "62739b6e2630e37faa68a86a59fad135cc788cd7",
+  "tree": "93cae5cb2f9a",
+  "vuln": {
+   "path": "django/db/models/sql/query.py",
+   "start": 1094,
+   "end": 1103,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/sql/query.py",
+   "start": 1106,
+   "end": 1116,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0074_add_extra",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "93cae5cb2f9a4ef1514cf1a41f714fef08005200",
+  "parent": "62739b6e2630e37faa68a86a59fad135cc788cd7",
+  "tree": "93cae5cb2f9a",
+  "vuln": {
+   "path": "django/db/models/sql/query.py",
+   "start": 2256,
+   "end": 2286,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/sql/query.py",
+   "start": 2269,
+   "end": 2300,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0075_add_extra",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "2044dac5c6968441be6f534c4139bcf48c5c7e48",
+  "parent": "bdb92dba0b07e2bac17795f0d515eb9d105addf8",
+  "tree": "2044dac5c696",
+  "vuln": {
+   "path": "django/db/models/sql/query.py",
+   "start": 2075,
+   "end": 2105,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/sql/query.py",
+   "start": 2088,
+   "end": 2119,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0076_add_annotation",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "2044dac5c6968441be6f534c4139bcf48c5c7e48",
+  "parent": "bdb92dba0b07e2bac17795f0d515eb9d105addf8",
+  "tree": "2044dac5c696",
+  "vuln": {
+   "path": "django/db/models/sql/query.py",
+   "start": 1037,
+   "end": 1045,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/sql/query.py",
+   "start": 1049,
+   "end": 1058,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0077_add_annotation",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "2c09e68ec911919360d5f8502cefc312f9e03c5d",
+  "parent": "8352b98e460f1b5349cd8a9a4ce35a573664c7c3",
+  "tree": "2c09e68ec911",
+  "vuln": {
+   "path": "django/db/models/sql/query.py",
+   "start": 997,
+   "end": 1002,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/sql/query.py",
+   "start": 1009,
+   "end": 1015,
+   "match": 1.0
+  }
+ },
+ {
+  "case": "pn0078_add_extra",
+  "cwe": 89,
+  "repo": "django/django",
+  "commit": "2c09e68ec911919360d5f8502cefc312f9e03c5d",
+  "parent": "8352b98e460f1b5349cd8a9a4ce35a573664c7c3",
+  "tree": "2c09e68ec911",
+  "vuln": {
+   "path": "django/db/models/sql/query.py",
+   "start": 1860,
+   "end": 1891,
+   "match": 1.0
+  },
+  "safe": {
+   "path": "django/db/models/sql/query.py",
+   "start": 1873,
+   "end": 1905,
+   "match": 1.0
+  }
+ }
+]

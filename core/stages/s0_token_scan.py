@@ -34,8 +34,12 @@ class S0TokenScan(BasePipelineStage):
         - Quadratic penalty for excessive vertical gaps (e.g: > 2 blank lines)
         - Adaptive mode detection
         - Variance penalty for inconsistent rhythm (noise around the mode)
-    - STRING_FORMATTING_CONSISTENCY
-        - f-string usage count via Shannon Entropy
+    - LINE_DENSITY
+        - Mean excess of tokens per line over 'max_tokens_per_line' (string literals and layout tokens excluded)
+        - Dense lines were the strongest readability predictor in Buse & Weimer (2010)
+    - FORMATTING_CONSISTENCY
+        - Within-file mix of spaced and unspaced binary operators, share of commas without a following
+          space, and mix of single and double quotes
     '''
 
     __slots__ = (
@@ -68,12 +72,23 @@ class S0TokenScan(BasePipelineStage):
         self._k_indent_stability: float = self._readability_tuning.sensitivity.indent_stability
         self._k_comment_density: float  = self._readability_tuning.sensitivity.comment_density
         self._k_blank_rhythm: float     = self._readability_tuning.sensitivity.blank_rhythm
+        self._k_line_density: float     = self._readability_tuning.sensitivity.line_density
+        self._k_formatting: float       = self._readability_tuning.sensitivity.formatting_consistency
+        self._max_tokens_per_line: int  = self._readability_tuning.thresholds.max_tokens_per_line
 
         # vvv Internals vvv
         self._ignore_token_types: Set[int] = {
             tokenize.ENCODING,
             tokenize.ENDMARKER,
             tokenize.NL,
+        }
+        # Tokens that do not add to how much a reader must take in on one line
+        self._layout_token_types: Set[int] = {
+            tokenize.ENCODING, tokenize.ENDMARKER, tokenize.NL, tokenize.NEWLINE,
+            tokenize.INDENT, tokenize.DEDENT, tokenize.COMMENT, tokenize.STRING,
+        }
+        self._spaced_operators: Set[str] = {
+            "=", "+", "-", "*", "/", "//", "%", "==", "!=", "<", ">", "<=", ">=", "+=", "-=", "*=",
         }
 
     # vvv Internal Functions vvv
@@ -250,9 +265,11 @@ class S0TokenScan(BasePipelineStage):
 
         # vvv Token Scans vvv
         token_count: int = 0
+        tokens: List[tokenize.TokenInfo] = []
         stream: StringIO = StringIO(source)
         try:
             for t in tokenize.generate_tokens(stream.readline):
+                tokens.append(t)
                 if t.type in self._ignore_token_types:
                     continue
                 token_count += 1
@@ -451,4 +468,95 @@ class S0TokenScan(BasePipelineStage):
                     fix = f"Keep vertical gaps to {self._max_blank_lines} blank lines maximum.",
                 ))
 
+        # LINE_DENSITY
+        self._ScoreLineDensity(ctx, tokens)
+
+        # FORMATTING_CONSISTENCY
+        self._ScoreFormattingConsistency(ctx, tokens)
+
         return True
+
+    def _ScoreLineDensity(self, ctx: FileContext, tokens: List[tokenize.TokenInfo]) -> None:
+        per_line: Counter[int] = Counter(
+            t.start[0] for t in tokens if t.type not in self._layout_token_types
+        )
+        excess: List[Tuple[int, int]] = [
+            (n - self._max_tokens_per_line, line) for line, n in per_line.items() if n > self._max_tokens_per_line
+        ]
+        mean_excess: float = sum(e for e, _ in excess) / len(per_line) if per_line else 0.0
+        penalty: float     = mean_excess * self._k_line_density
+
+        ctx.AddReadabilitySignal(
+            ReadabilityMetric.LINE_DENSITY,
+            SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
+        )
+
+        if excess:
+            worst: List[Tuple[int, int]] = sorted(excess, key=lambda x: -x[0])[:3]
+            ctx.SetMetricExplanation("LINE_DENSITY", MetricExplanation(
+                summary   = (
+                    f"{len(excess)} line(s) hold more than {self._max_tokens_per_line} tokens. "
+                    f"The densest has {worst[0][0] + self._max_tokens_per_line}."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{e + self._max_tokens_per_line} tokens",
+                        severity = "high" if e > self._max_tokens_per_line else "medium",
+                    )
+                    for e, line in worst
+                ],
+                fix = "Split dense lines: name intermediate results and put one step per line.",
+            ))
+
+    def _ScoreFormattingConsistency(self, ctx: FileContext, tokens: List[tokenize.TokenInfo]) -> None:
+        # Binary operators written with spaces on both sides vs with none
+        spaced: int = 0
+        tight: int  = 0
+        for a, b, c in zip(tokens, tokens[1:], tokens[2:]):
+            if b.type != tokenize.OP or b.string not in self._spaced_operators:
+                continue
+            if a.type in (tokenize.NAME, tokenize.NUMBER) or a.string in (")", "]"):
+                gaps: Tuple[bool, bool] = (a.end == b.start, b.end == c.start)
+                if gaps == (False, False):
+                    spaced += 1
+                elif gaps == (True, True):
+                    tight += 1
+        operator_mix: float = min(spaced, tight) / (spaced + tight) if spaced + tight else 0.0
+
+        # Commas followed directly by the next item
+        commas: List[bool] = [
+            a.end == b.start
+            for a, b in zip(tokens, tokens[1:])
+            if a.string == "," and b.type not in (tokenize.NL, tokenize.NEWLINE) and b.string not in (")", "]", "}")
+        ]
+        comma_tight: float = sum(commas) / len(commas) if commas else 0.0
+
+        # Single vs double quotes (docstrings excluded)
+        quotes: Counter[str] = Counter(
+            "double" if t.string.lstrip("rbfuRBFU").startswith('"') else "single"
+            for t in tokens
+            if t.type == tokenize.STRING and not t.string.startswith(('"""', "'''"))
+        )
+        quote_mix: float = 1.0 - max(quotes.values()) / sum(quotes.values()) if quotes else 0.0
+
+        penalty: float = (operator_mix + comma_tight + quote_mix) * self._k_formatting
+        ctx.AddReadabilitySignal(
+            ReadabilityMetric.FORMATTING_CONSISTENCY,
+            SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
+        )
+
+        if penalty > 0.0:
+            parts: List[str] = []
+            if operator_mix:
+                parts.append(f"{min(spaced, tight)} of {spaced + tight} operators break the file's spacing habit")
+            if comma_tight:
+                parts.append(f"{sum(commas)} of {len(commas)} commas have no following space")
+            if quote_mix:
+                parts.append(f"quotes mixed ({quotes['single']} single, {quotes['double']} double)")
+            ctx.SetMetricExplanation("FORMATTING_CONSISTENCY", MetricExplanation(
+                summary   = "; ".join(parts) + ".",
+                offenders = [],  # File-wide ratios
+                fix       = "Pick one spacing and quote style for the file; a formatter such as Black does this.",
+            ))

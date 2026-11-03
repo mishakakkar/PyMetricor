@@ -1,5 +1,65 @@
 # Changelog
 
+## 1.7.0 (2026-11-03)
+
+Taint is tracked through object attributes, and SQL injection, server-side request forgery and template injection are detected.
+
+### Added
+- Field-sensitive values: attribute assignments (`self.x = ...`, `obj.x = ...`, two levels deep) are tracked on the variable's abstract value. Constructors return the object with the attributes `__init__` assigned; method summaries take the receiver's attributes and return them (setters). Guards, validators and blacklist checks apply to attributes (`if not is_safe(self.path): abort()`).
+- `EXECUTE_QUERY` (CWE-89): `execute`/`executemany`/`executescript`/`raw`/`extra` on any receiver that is not a project class, `sqlalchemy.text`, `RawSQL`, `pandas.read_sql(_query)`. Queries `sql_external_query` (high) and `sql_dynamic_query` (low). SQL quoting helpers (`quote_name`, `escape_string` ...) are validators; `psycopg(2).sql.Identifier`/`Literal` are sanitisers.
+- `SEND_REQUEST` (CWE-918): `requests`, `httpx`, `urllib`, `aiohttp`, `urllib3`, `http.client`, `socket.create_connection`, and `get`/`post`/... on client sessions (`http_client` carrier). Queries `ssrf_external_url` (high) and `ssrf_dynamic_url` (low). Response data is external. URL allowlist checks (`url_has_allowed_host_and_scheme` and similar) are guards.
+- `RENDER_TEMPLATE` (CWE-1336): templates compiled from source text (Jinja, Flask `render_template_string`, Django, Mako, Tornado; `from_string` except on a sandboxed environment). Queries `template_external_source` (critical) and `template_dynamic_source` (low).
+- `sink_args` in function and method specs: only the named arguments are recorded for the capability.
+- New security metric `injection_and_request_forgery` (SQL injection and SSRF findings), sensitivity 0.5 like the other security metrics. Security weights are now code execution 0.40, cryptography 0.20, file access 0.20, injection and request forgery 0.20. Template injection counts as code execution.
+
+### Fixed
+- `request.args.get(...)` (and other source attributes) on a `request` imported from a framework lost its taint, because the attribute was typed as a module namespace.
+
+## 1.6.0 (not released separately)
+
+Faster security analysis on large, call-heavy projects; every score and finding is unchanged.
+
+### Changed
+- Control-flow joins keep bindings that both branches share instead of rebuilding them, and reuse one value for unbound names.
+- Call resolution for function summaries is memoised per call node within a file, and the receiver is evaluated only when the resolution binds it.
+- Validator name matching is memoised.
+
+## 1.5.0 (not released separately)
+
+Security analysis recognises validation code and covers more sinks.
+
+### Added
+- Validators (`validators` in `schema.yml`): a project helper named as a check (`validate_*`, `sanitize_*`, `raise_if_*` and similar) validates its Name arguments when called as a statement, and its result when used as a value.
+- `assert` statements refine like the `if` that guards the code after them.
+- Blacklist checks (`";" not in cmd`, `if ".." in p: raise`) for shell and path metacharacters; `os.path.commonpath([base, p]) == base` on a normalised path; `re.fullmatch`, anchored `re.match`/`re.search` and `str.isalnum()`-style checks as guards. `not` and `or` in tests are handled (`if a in p or b in p: raise`).
+- Sinks: `subprocess.check_output`, `check_call`, `getoutput`, `getstatusoutput`, `os.exec*`, `os.spawn*`, `os.posix_spawn*`, `asyncio.create_subprocess_*`, `pty.spawn`; `shutil.copy2`/`copytree`, `os.rename`/`replace`/`symlink`, `io.open`, `codecs.open`, `FileResponse` (aiohttp, Starlette, FastAPI, Django).
+- `methods` in `schema.yml`: sinks on objects of a carrier type, used for pathlib paths (`p.read_text()`, `p.write_bytes()`, `p.unlink()` ...) and tar archives (`extractall`, `extract`).
+- `DESERIALIZE` capability (pickle, marshal, shelve, dill, jsonpickle, `pandas.read_pickle`, `yaml.load` without a safe loader, `yaml.unsafe_load`) and `EXTRACT_ARCHIVE` (tar extraction without a member filter, `shutil.unpack_archive`), with their queries. They feed `arbitrary_code_execution` and `unsafe_file_access`.
+- `safe_args` on function specs: an argument value that makes the call safe (`Loader=SafeLoader`, `filter="data"`).
+
+### Changed (affects scores)
+- A variable holding a sanitised value no longer makes `+` dynamic.
+- `/` propagates like `+` (pathlib paths); before, its result was unknown.
+
+## 1.4.0 (not released separately)
+
+Security analysis follows calls across functions and files, and maintainability gains a module coupling metric.
+
+### Added
+- Function summaries (`core/reasoning/summaries.py`, `core/reasoning/project.py`): calls to project functions, in the same file or another file of the run, are analysed per abstract calling context; flows from arguments to sinks are reported at the call site and return values carry the callee's effect. Summaries are shared across the files of a run.
+- `module_coupling` maintainability metric (weight 0.15; the other six maintainability weights are scaled by 0.85 and rounded): fan-out above 4, fan-in above 12 and load-time import cycles (`core/modules.py`). Thresholds are the 75th (fan-out) and 95th (fan-in) percentiles on the calibration half of the PyPI corpus; sensitivities make the 99th percentile score 50.
+
+### Changed (affects scores)
+- The result of a call that propagates its arguments is no longer CONSTANT once any argument is DYNAMIC, as for `+`: `open(os.path.join(BASE, name))` is a dynamic path. Before, the constant `BASE` masked it.
+- Projects are analysed with an index of their modules, including `__init__.py` files (which are still not scored).
+
+## 1.3.0 (not released separately)
+
+Readability recalibrated with four new metrics, tuned on the CodeQual development split.
+
+### Added
+- `COGNITIVE_COMPLEXITY` and `LINE_DENSITY` (weight .30 each), `IDENTIFIER_QUALITY` and `FORMATTING_CONSISTENCY` (.05 each); the nine earlier readability metrics share the remaining .30.
+
 ## 1.2.0
 
 Path-traversal modelling, and size and complexity thresholds calibrated on code. Thresholds were chosen on a 100-package sample of one half of the top-950 PyPI corpus (seed 2026) and checked on the other half: metrics that give more than 90% of held-out files a perfect score fell from 12 to 8. On PySASTBench, file-level F1 rose from .69 to .79.

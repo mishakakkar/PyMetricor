@@ -7,7 +7,7 @@ from config         import Config, ConfigNamespace
 # Python stuff
 from astroid        import nodes # type: ignore
 from typing         import List, Set, Tuple, override
-from math           import exp
+from math           import exp, log2
 from collections    import Counter
 
 # vvv Visitors vvv
@@ -686,3 +686,77 @@ class ClassComplexity(BaseVisitor):
         self._current_base_count      = 0
         self._class_penalties         = []
         self._class_details           = []
+class ModuleCoupling(BaseVisitor):
+    '''
+    Import coupling of the file's module within the analysed project (core/modules.py):
+    fan-out above max_fan_out, fan-in above max_fan_in, and membership of a load-time
+    import cycle. A file analysed on its own has no project imports and scores 100.
+    '''
+    __slots__ = (
+        "_max_fan_out",
+        "_max_fan_in",
+        "_k_fan_out",
+        "_k_fan_in",
+        "_k_cycle",
+    )
+
+    def __init__(self) -> None:
+        # Global Config
+        _tuning: ConfigNamespace = Config().metrics.tuning.maintainability
+
+        # vvv Settings vvv
+        self._max_fan_out: int = _tuning.thresholds.max_fan_out
+        self._max_fan_in:  int = _tuning.thresholds.max_fan_in
+        self._k_fan_out: float = _tuning.sensitivity.fan_out
+        self._k_fan_in:  float = _tuning.sensitivity.fan_in
+        self._k_cycle:   float = _tuning.sensitivity.import_cycle
+
+    @override
+    def Visit(self, _: nodes.NodeNG, __: int) -> None:  # type: ignore
+        pass
+
+    @override
+    def Leave(self, _: nodes.NodeNG, __: int) -> None:  # type: ignore
+        pass
+
+    @override
+    def Finalize(self, ctx: FileContext) -> None:
+        deps = ctx.module_graph.For(ctx.file_path) if ctx.module_graph else None
+        if deps is None:
+            ctx.AddMaintainabilitySignal(MaintainabilityMetric.MODULE_COUPLING, SignalContext(100.0, 1.0))
+            return
+
+        excess_out: int = max(0, deps.fan_out - self._max_fan_out)
+        excess_in:  int = max(0, deps.fan_in  - self._max_fan_in)
+        cycle_size: int = len(deps.cycle) + 1 if deps.cycle else 0
+        penalty: float  = (
+            self._k_fan_out * excess_out
+            + self._k_fan_in * excess_in
+            + (self._k_cycle * log2(min(cycle_size, 16)) if cycle_size else 0.0)
+        )
+        ctx.AddMaintainabilitySignal(
+            MaintainabilityMetric.MODULE_COUPLING,
+            SignalContext(100.0 * exp(-penalty), 1.0)
+        )
+
+        if penalty > 0.0:
+            problems: List[str] = []
+            if excess_out: problems.append(f"imports {deps.fan_out} project modules (max {self._max_fan_out})")
+            if excess_in:  problems.append(f"is imported by {deps.fan_in} project modules (max {self._max_fan_in})")
+            if cycle_size: problems.append(f"is in an import cycle of {cycle_size} modules")
+            offenders: List[OffenderContext] = [
+                OffenderContext(
+                    filepath = ctx.file_path,
+                    line     = 1,
+                    detail   = f"cycle: {deps.module} -> " + " -> ".join(deps.cycle[:4]) + (" ..." if len(deps.cycle) > 4 else ""),
+                    severity = "high" if cycle_size > 2 else "medium",
+                )
+            ] if cycle_size else []
+            ctx.SetMetricExplanation("MODULE_COUPLING", MetricExplanation(
+                summary   = f"Module {deps.module} " + "; ".join(problems) + ".",
+                offenders = offenders,
+                fix       = (
+                    "Move shared code into a lower-level module both sides can import, invert the dependency, "
+                    "or defer the import into the function that needs it. Split modules that import too much."
+                ),
+            ))

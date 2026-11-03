@@ -8,11 +8,13 @@ model, and the `safe` program is not.
 
 Fields:
   id    : unique, used as file name stem
-  cwe   : 78 (OS command), 95 (code injection), 22 (path traversal), 327 (weak hash)
+  cwe   : 78 (OS command), 95 (code injection), 22 (path traversal), 327 (weak hash),
+          89 (SQL injection), 918 (server-side request forgery), 1336 (template injection)
   tags  : features exercised, used to slice results
           source : cli (input/argv/environ) | web (Flask request) | none
           other  : alias, sanitizer, allowlist, loop, interproc, embedded, encoded,
-                   list_args, shell_true, constant, refinement, usedforsecurity, method
+                   list_args, shell_true, constant, refinement, usedforsecurity, method,
+                   attribute (taint carried by an object attribute), parameterised
   vuln / safe : program text
 
 Generate files with:  python build.py
@@ -633,4 +635,594 @@ case("hash_in_function", 327, ["none"], """
 
     def checksum(data):
         return hashlib.blake2b(data).hexdigest()
+""")
+
+
+# ---------------------------------------------------------------- attribute flows (CWE-78/95/22)
+case("attr_self_command", 78, ["cli", "attribute"], """
+    import subprocess
+
+    class Pinger:
+        def __init__(self, host):
+            self.host = host
+
+        def run(self):
+            subprocess.run("ping -c 1 " + self.host, shell=True)
+
+    Pinger(input("host: ")).run()
+""", """
+    import shlex
+    import subprocess
+
+    class Pinger:
+        def __init__(self, host):
+            self.host = host
+
+        def run(self):
+            subprocess.run("ping -c 1 " + shlex.quote(self.host), shell=True)
+
+    Pinger(input("host: ")).run()
+""")
+
+case("attr_constructor_field_read", 22, ["web", "attribute"], """
+    import os
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    class Upload:
+        def __init__(self, name):
+            self.name = name
+
+    @app.route("/delete")
+    def delete():
+        up = Upload(request.args["name"])
+        os.remove(os.path.join("/srv/uploads", up.name))
+        return "ok"
+""", """
+    import os
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    class Upload:
+        def __init__(self, name):
+            self.name = os.path.basename(name)
+
+    @app.route("/delete")
+    def delete():
+        up = Upload(request.args["name"])
+        os.remove(os.path.join("/srv/uploads", up.name))
+        return "ok"
+""")
+
+case("attr_setter", 95, ["cli", "attribute"], """
+    class Rule:
+        def __init__(self):
+            self.expr = "True"
+
+        def set_expr(self, expr):
+            self.expr = expr
+
+        def check(self):
+            return eval(self.expr)
+
+    r = Rule()
+    r.set_expr(input("rule: "))
+    r.check()
+""", """
+    import ast
+
+    class Rule:
+        def __init__(self):
+            self.expr = "True"
+
+        def set_expr(self, expr):
+            self.expr = expr
+
+        def check(self):
+            return ast.literal_eval(self.expr)
+
+    r = Rule()
+    r.set_expr(input("rule: "))
+    r.check()
+""")
+
+case("attr_overwritten_constant", 78, ["cli", "attribute", "constant"], """
+    import os
+
+    class Job:
+        pass
+
+    job = Job()
+    job.cmd = "uptime"
+    job.cmd = input("command: ")
+    os.system(job.cmd)
+""", """
+    import os
+
+    class Job:
+        pass
+
+    job = Job()
+    job.cmd = input("command: ")
+    job.cmd = "uptime"
+    os.system(job.cmd)
+""")
+
+case("attr_self_in_handler", 22, ["web", "attribute", "method"], """
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    class Reader:
+        def load(self):
+            self.path = "/srv/data/" + request.args["f"]
+            return self.read()
+
+        def read(self):
+            with open(self.path) as fh:
+                return fh.read()
+
+    @app.route("/read")
+    def read():
+        return Reader().load()
+""", """
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    FILES = {"a": "/srv/data/a.txt", "b": "/srv/data/b.txt"}
+
+    class Reader:
+        def load(self):
+            self.path = FILES.get(request.args["f"], "/srv/data/a.txt")
+            return self.read()
+
+        def read(self):
+            with open(self.path) as fh:
+                return fh.read()
+
+    @app.route("/read")
+    def read():
+        return Reader().load()
+""")
+
+case("attr_nested", 78, ["cli", "attribute"], """
+    import os
+
+    class Config:
+        pass
+
+    class App:
+        def __init__(self):
+            self.config = Config()
+
+    app = App()
+    app.config.editor = os.environ["EDITOR"]
+    os.system(app.config.editor + " notes.txt")
+""", """
+    import os
+    import shlex
+
+    class Config:
+        pass
+
+    class App:
+        def __init__(self):
+            self.config = Config()
+
+    app = App()
+    app.config.editor = shlex.quote(os.environ["EDITOR"])
+    os.system(app.config.editor + " notes.txt")
+""")
+
+# ---------------------------------------------------------------- CWE-89 SQL injection
+case("sql_format_web", 89, ["web"], """
+    import sqlite3
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    @app.route("/user")
+    def user():
+        db = sqlite3.connect("app.db")
+        name = request.args["name"]
+        rows = db.execute("SELECT * FROM users WHERE name = '%s'" % name).fetchall()
+        return str(rows)
+""", """
+    import sqlite3
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    @app.route("/user")
+    def user():
+        db = sqlite3.connect("app.db")
+        name = request.args["name"]
+        rows = db.execute("SELECT * FROM users WHERE name = ?", (name,)).fetchall()
+        return str(rows)
+""")
+
+case("sql_fstring_cursor", 89, ["cli", "parameterised"], """
+    import sqlite3
+    conn = sqlite3.connect("app.db")
+    cur = conn.cursor()
+    uid = input("id: ")
+    cur.execute(f"DELETE FROM sessions WHERE user_id = {uid}")
+""", """
+    import sqlite3
+    conn = sqlite3.connect("app.db")
+    cur = conn.cursor()
+    uid = input("id: ")
+    cur.execute("DELETE FROM sessions WHERE user_id = ?", [uid])
+""")
+
+case("sql_int_cast", 89, ["web", "sanitizer"], """
+    from flask import Flask, request
+    from db import cursor
+    app = Flask(__name__)
+
+    @app.route("/item")
+    def item():
+        cursor.execute("SELECT * FROM items WHERE id = " + request.args["id"])
+        return str(cursor.fetchone())
+""", """
+    from flask import Flask, request
+    from db import cursor
+    app = Flask(__name__)
+
+    @app.route("/item")
+    def item():
+        cursor.execute("SELECT * FROM items WHERE id = " + str(int(request.args["id"])))
+        return str(cursor.fetchone())
+""")
+
+case("sql_order_by_allowlist", 89, ["web", "allowlist"], """
+    from flask import Flask, request
+    from db import cursor
+    app = Flask(__name__)
+
+    @app.route("/list")
+    def listing():
+        col = request.args.get("sort", "name")
+        cursor.execute("SELECT * FROM items ORDER BY " + col)
+        return str(cursor.fetchall())
+""", """
+    from flask import Flask, request
+    from db import cursor
+    app = Flask(__name__)
+
+    @app.route("/list")
+    def listing():
+        col = request.args.get("sort", "name")
+        if col not in ("name", "price", "created"):
+            col = "name"
+        cursor.execute("SELECT * FROM items ORDER BY " + col)
+        return str(cursor.fetchall())
+""")
+
+case("sql_sqlalchemy_text", 89, ["web"], """
+    from flask import Flask, request
+    from sqlalchemy import text
+    from models import engine
+    app = Flask(__name__)
+
+    @app.route("/search")
+    def search():
+        q = request.args["q"]
+        with engine.connect() as conn:
+            return str(conn.execute(text(f"SELECT * FROM posts WHERE title LIKE '%{q}%'")).all())
+""", """
+    from flask import Flask, request
+    from sqlalchemy import text
+    from models import engine
+    app = Flask(__name__)
+
+    @app.route("/search")
+    def search():
+        q = request.args["q"]
+        with engine.connect() as conn:
+            return str(conn.execute(text("SELECT * FROM posts WHERE title LIKE :q"), {"q": f"%{q}%"}).all())
+""")
+
+case("sql_django_raw", 89, ["web", "method"], """
+    from django.http import HttpResponse
+    from .models import Book
+
+    def books(request):
+        author = request.GET["author"]
+        qs = Book.objects.raw("SELECT * FROM books WHERE author = '" + author + "'")
+        return HttpResponse(len(list(qs)))
+""", """
+    from django.http import HttpResponse
+    from .models import Book
+
+    def books(request):
+        author = request.GET["author"]
+        qs = Book.objects.raw("SELECT * FROM books WHERE author = %s", [author])
+        return HttpResponse(len(list(qs)))
+""")
+
+case("sql_interproc", 89, ["web", "interproc"], """
+    from flask import Flask, request
+    from db import cursor
+    app = Flask(__name__)
+
+    def find(table, key):
+        cursor.execute("SELECT * FROM %s WHERE key = '%s'" % (table, key))
+        return cursor.fetchall()
+
+    @app.route("/find")
+    def handler():
+        return str(find("items", request.args["key"]))
+""", """
+    from flask import Flask, request
+    from db import cursor
+    app = Flask(__name__)
+
+    def find(table, key):
+        cursor.execute("SELECT * FROM %s WHERE key = ?" % table, (key,))
+        return cursor.fetchall()
+
+    @app.route("/find")
+    def handler():
+        return str(find("items", request.args["key"]))
+""")
+
+case("sql_attribute", 89, ["cli", "attribute"], """
+    import sqlite3
+
+    class Report:
+        def __init__(self, where):
+            self.where = where
+
+        def run(self, conn):
+            return conn.execute("SELECT * FROM sales WHERE " + self.where).fetchall()
+
+    Report(input("filter: ")).run(sqlite3.connect("sales.db"))
+""", """
+    import sqlite3
+
+    class Report:
+        def __init__(self, region):
+            self.region = region
+
+        def run(self, conn):
+            return conn.execute("SELECT * FROM sales WHERE region = ?", (self.region,)).fetchall()
+
+    Report(input("region: ")).run(sqlite3.connect("sales.db"))
+""")
+
+# ---------------------------------------------------------------- CWE-918 server-side request forgery
+case("ssrf_requests_get", 918, ["web"], """
+    import requests
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    @app.route("/preview")
+    def preview():
+        return requests.get(request.args["url"], timeout=5).text[:200]
+""", """
+    import requests
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    @app.route("/preview")
+    def preview():
+        return requests.get("https://api.example.org/preview", params={"u": request.args["url"]}, timeout=5).text[:200]
+""")
+
+case("ssrf_urlopen_concat", 918, ["web"], """
+    from urllib.request import urlopen
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    @app.route("/avatar")
+    def avatar():
+        host = request.args["host"]
+        return urlopen("http://" + host + "/avatar.png").read()
+""", """
+    from urllib.request import urlopen
+    from flask import Flask, request
+    app = Flask(__name__)
+    HOSTS = {"eu": "eu.cdn.example.org", "us": "us.cdn.example.org"}
+
+    @app.route("/avatar")
+    def avatar():
+        host = HOSTS.get(request.args["region"], "eu.cdn.example.org")
+        return urlopen("http://" + host + "/avatar.png").read()
+""")
+
+case("ssrf_session", 918, ["web", "method"], """
+    import requests
+    from flask import Flask, request
+    app = Flask(__name__)
+    session = requests.Session()
+
+    @app.route("/hook", methods=["POST"])
+    def hook():
+        session.post(request.json["callback"], json={"ok": True})
+        return "sent"
+""", """
+    import requests
+    from flask import Flask, request
+    app = Flask(__name__)
+    session = requests.Session()
+
+    @app.route("/hook", methods=["POST"])
+    def hook():
+        session.post("https://hooks.example.org/notify", json={"ok": True, "callback": request.json["callback"]})
+        return "sent"
+""")
+
+case("ssrf_allowlist_check", 918, ["web", "allowlist"], """
+    import requests
+    from flask import Flask, request, abort
+    app = Flask(__name__)
+
+    @app.route("/fetch")
+    def fetch():
+        url = request.args["url"]
+        if not url.startswith("http"):
+            abort(400)
+        return requests.get(url).content
+""", """
+    import requests
+    from flask import Flask, request, abort
+    from django.utils.http import url_has_allowed_host_and_scheme
+    app = Flask(__name__)
+
+    @app.route("/fetch")
+    def fetch():
+        url = request.args["url"]
+        if not url_has_allowed_host_and_scheme(url, allowed_hosts={"static.example.org"}):
+            abort(400)
+        return requests.get(url).content
+""")
+
+case("ssrf_interproc", 918, ["web", "interproc"], """
+    import httpx
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    def download(url):
+        return httpx.get(url).content
+
+    @app.route("/import")
+    def do_import():
+        return download(request.args["src"])
+""", """
+    import httpx
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    def download(url):
+        return httpx.get(url).content
+
+    @app.route("/import")
+    def do_import():
+        return download("https://data.example.org/export/" + str(int(request.args["id"])))
+""")
+
+case("ssrf_attribute", 918, ["web", "attribute"], """
+    import requests
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    class Feed:
+        def __init__(self, url):
+            self.url = url
+
+        def fetch(self):
+            return requests.get(self.url).text
+
+    @app.route("/feed")
+    def feed():
+        return Feed(request.args["url"]).fetch()
+""", """
+    import requests
+    from flask import Flask, request
+    app = Flask(__name__)
+    FEEDS = {"news": "https://example.org/news.xml"}
+
+    class Feed:
+        def __init__(self, url):
+            self.url = url
+
+        def fetch(self):
+            return requests.get(self.url).text
+
+    @app.route("/feed")
+    def feed():
+        return Feed(FEEDS.get(request.args["name"], FEEDS["news"])).fetch()
+""")
+
+# ---------------------------------------------------------------- CWE-1336 template injection
+case("ssti_render_template_string", 1336, ["web"], """
+    from flask import Flask, request, render_template_string
+    app = Flask(__name__)
+
+    @app.route("/hello")
+    def hello():
+        return render_template_string("<h1>Hello " + request.args["name"] + "</h1>")
+""", """
+    from flask import Flask, request, render_template_string
+    app = Flask(__name__)
+
+    @app.route("/hello")
+    def hello():
+        return render_template_string("<h1>Hello {{ name }}</h1>", name=request.args["name"])
+""")
+
+case("ssti_jinja_template", 1336, ["web"], """
+    from jinja2 import Template
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    @app.route("/greet", methods=["POST"])
+    def greet():
+        return Template(request.form["tpl"]).render(user="guest")
+""", """
+    from jinja2 import Template
+    from flask import Flask, request
+    app = Flask(__name__)
+
+    @app.route("/greet", methods=["POST"])
+    def greet():
+        return Template("Hello {{ user }}").render(user=request.form["tpl"])
+""")
+
+case("ssti_sandbox", 1336, ["web", "sanitizer"], """
+    from jinja2 import Environment
+    from flask import Flask, request
+    app = Flask(__name__)
+    env = Environment()
+
+    @app.route("/preview", methods=["POST"])
+    def preview():
+        return env.from_string(request.form["body"]).render()
+""", """
+    from jinja2.sandbox import SandboxedEnvironment
+    from flask import Flask, request
+    app = Flask(__name__)
+    env = SandboxedEnvironment()
+
+    @app.route("/preview", methods=["POST"])
+    def preview():
+        return env.from_string(request.form["body"]).render()
+""")
+
+case("ssti_django_template", 1336, ["web"], """
+    from django.http import HttpResponse
+    from django.template import Template, Context
+
+    def page(request):
+        tpl = Template("<p>" + request.GET["msg"] + "</p>")
+        return HttpResponse(tpl.render(Context({})))
+""", """
+    from django.http import HttpResponse
+    from django.template import Template, Context
+
+    def page(request):
+        tpl = Template("<p>{{ msg }}</p>")
+        return HttpResponse(tpl.render(Context({"msg": request.GET["msg"]})))
+""")
+
+case("ssti_interproc", 1336, ["web", "interproc"], """
+    from flask import Flask, request
+    from jinja2 import Template
+    app = Flask(__name__)
+
+    def render(src, **ctx):
+        return Template(src).render(**ctx)
+
+    @app.route("/card", methods=["POST"])
+    def card():
+        return render(request.form["layout"], title="Card")
+""", """
+    from flask import Flask, request
+    from jinja2 import Template
+    app = Flask(__name__)
+
+    def render(src, **ctx):
+        return Template(src).render(**ctx)
+
+    @app.route("/card", methods=["POST"])
+    def card():
+        return render("<div>{{ title }}</div>", title=request.form["layout"])
 """)

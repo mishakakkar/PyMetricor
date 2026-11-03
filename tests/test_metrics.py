@@ -52,6 +52,11 @@ BAD: dict[str, str] = {
                                           "    if a:\n            d = 4\n    for i in a:\n       e = 5\n",
     "IDENTIFIER_STYLE":                   "def BadName():\n    pass\nclass bad_class:\n    pass\nSomeVar = 1\nanotherVar = 2\n",
     "IDENTIFIER_LENGTH":                  "def f(a, b):\n    c = a + b\n    d = c * 2\n    return d\n",
+    "COGNITIVE_COMPLEXITY":               "def f(x, y):\n" + "".join("    " * (i + 1) + f"if x > {i} and y:\n" for i in range(6))
+                                          + "    " * 7 + "return x\n" + "    return y\n",
+    "LINE_DENSITY":                       _Lines("v{i} = (a+b)*(c-d)/(e+f)-(g*h)+[i,j,k][0]\n", 6),
+    "IDENTIFIER_QUALITY":                 "def qzx(vvk, bmp2):\n    xqt = vvk + bmp2\n    zzr = xqt * 2\n    return zzr\n",
+    "FORMATTING_CONSISTENCY":             "a = 1\nb=2\nc = a+b\nd = [a,b, c]\ne = 'x'\nf = \"y\"\ng = a*b\n",
     "COMMENT_DENSITY":                    "def compute(a, b, c, d):\n" + _Lines("    v{i} = a + b + c + d + {i}\n", 25) + "    return v1\n",
     "NESTING_DEPTH":                      "def f(x):\n" + "".join("    " * (i + 1) + f"if x > {i}:\n" for i in range(10)) + "    " * 11 + "return x\n",
     "BLANK_LINE_RHYTHM":                  _Lines("v{i} = {i}\n" + "\n" * 6, 6),
@@ -74,6 +79,8 @@ BAD: dict[str, str] = {
     "BROKEN_CRYPTOGRAPHY":                "import hashlib\nh = hashlib.md5(b'x')\ng = hashlib.sha1(b'y')\n",
     "ARBITRARY_CODE_EXECUTION":           "import os\nexec(input())\nos.system(input())\n",
     "UNSAFE_FILE_ACCESS":                 "open(input())\nopen(input(), 'w')\n",
+    "INJECTION_AND_REQUEST_FORGERY":      "import requests\ndef f(cur):\n    cur.execute('SELECT ' + input())\n"
+                                          "    requests.get(input())\n",
 }
 
 ALL_METRICS: set[str] = {
@@ -81,8 +88,11 @@ ALL_METRICS: set[str] = {
     for m in enum if m.name != "COUNT"
 }
 
+# Metrics that need a whole project; their tests are in test_project.py
+PROJECT_METRICS: set[str] = {"MODULE_COUPLING"}
+
 def test_every_metric_has_a_test():
-    assert set(BAD) == ALL_METRICS
+    assert set(BAD) | PROJECT_METRICS == ALL_METRICS
 
 @pytest.mark.parametrize("metric", sorted(BAD))
 def test_violation_lowers_metric(metric: str):
@@ -139,3 +149,21 @@ def test_conventional_short_names_are_allowed():
            "    squares = [x * x for x in sizes]\n    key = lambda v: -v\n    try:\n        pass\n"
            "    except ValueError as e:\n        raise\n    return result, squares, key\n")
     assert Metrics(src)["IDENTIFIER_LENGTH"] == 100.0
+
+
+def test_cognitive_complexity_counts_nesting():
+    """A nested branch costs more than the same branches in sequence (Campbell 2018)."""
+    flat = "def f(x):\n" + "".join(f"    if x == {i}:\n        return {i}\n" for i in range(8)) + "    return x\n"
+    nested = "def f(x):\n" + "".join("    " * (i + 1) + f"if x > {i}:\n" for i in range(8)) + "    " * 9 + "return x\n    return 0\n"
+    assert Metrics(nested)["COGNITIVE_COMPLEXITY"] < Metrics(flat)["COGNITIVE_COMPLEXITY"]
+
+
+def test_string_literals_do_not_make_a_line_dense():
+    src = "message = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen'\n"
+    assert Metrics(src)["LINE_DENSITY"] == 100.0
+
+
+def test_words_and_code_abbreviations_are_readable_names():
+    src = ("def parse_config(path, max_depth):\n    config_items = []\n    for i in range(max_depth):\n"
+           "        config_items.append(path)\n    return config_items\n\nclass HttpClient:\n    pass\n")
+    assert Metrics(src)["IDENTIFIER_QUALITY"] == 100.0

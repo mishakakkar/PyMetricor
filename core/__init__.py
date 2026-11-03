@@ -1,4 +1,4 @@
-__version__ = "1.2.0"
+__version__ = "1.7.0"
 
 # My stuff
 from .analyser             import Analyser

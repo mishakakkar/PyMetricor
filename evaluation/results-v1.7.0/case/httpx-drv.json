@@ -1,0 +1,3644 @@
+{
+  "tool": "pymetricor",
+  "final_score": 86.75,
+  "aborted": false,
+  "file_count": 21,
+  "files_with_errors": 0,
+  "section_weights": {
+    "Readability": 0.3,
+    "Efficiency": 0.25,
+    "Maintainability": 0.25,
+    "Security": 0.2
+  },
+  "section_avg_mass_weighted": {
+    "Readability": 85.19,
+    "Efficiency": 80.01,
+    "Maintainability": 85.46,
+    "Security": 99.12
+  },
+  "section_avg_unweighted": {
+    "Readability": 86.35,
+    "Efficiency": 81.25,
+    "Maintainability": 87.4,
+    "Security": 99.18
+  },
+  "elapsed_seconds": 3.44,
+  "config_sha256": "342c5b18a8308d9d91984797a79fa8aa031f2479a3e61188c68f7dc16225419b",
+  "schema_sha256": "33f4727396562623b57d25a51954c6024a45704a5d8d42b2a969c0fd98957a55",
+  "python": "3.13.17",
+  "files": [
+    {
+      "path": "_client.py",
+      "mass": 8.8397,
+      "score": 67.57,
+      "sections": {
+        "Readability": 81.03,
+        "Efficiency": 58.57,
+        "Maintainability": 34.49,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 88.02,
+        "COMMENT_DENSITY": 86.55,
+        "NESTING_DEPTH": 0.55,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 96.46,
+        "COGNITIVE_COMPLEXITY": 63.76,
+        "LINE_DENSITY": 98.74,
+        "IDENTIFIER_QUALITY": 84.52,
+        "FORMATTING_CONSISTENCY": 42.52,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 12.25,
+        "DEAD_CODE": 49.66,
+        "INHERITANCE_DEPTH": 54.88,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 0.0,
+        "EXCEPTION_HYGIENE": 4.98,
+        "FUNCTION_LENGTH": 53.26,
+        "CLASS_COMPLEXITY": 7.81,
+        "MODULE_COUPLING": 78.66,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "26 line(s) hold more than 15 tokens. The densest has 21.",
+          "offenders": [
+            {
+              "line": 250,
+              "detail": "21 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 199,
+              "detail": "20 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 266,
+              "detail": "20 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "304 of 747 operators break the file's spacing habit; quotes mixed (2 single, 95 double).",
+          "offenders": []
+        },
+        "NESTING_DEPTH": {
+          "summary": "avg depth 5.1, max allowed is 4.156 violation(s).",
+          "offenders": [
+            {
+              "line": 948,
+              "detail": "depth 6",
+              "severity": "medium"
+            },
+            {
+              "line": 949,
+              "detail": "depth 6",
+              "severity": "medium"
+            },
+            {
+              "line": 949,
+              "detail": "depth 6",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "32 identifier(s) don't match the configured naming style. 627 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 62,
+              "detail": "'_is_https_redirect'  (FunctionDef)",
+              "severity": "high"
+            },
+            {
+              "line": 77,
+              "detail": "'_port_or_default'  (FunctionDef)",
+              "severity": "high"
+            },
+            {
+              "line": 83,
+              "detail": "'_same_origin'  (FunctionDef)",
+              "severity": "high"
+            }
+          ]
+        },
+        "IDENTIFIER_LENGTH": {
+          "summary": "2 of 111 distinct name(s) are shorter than 2 characters.",
+          "offenders": [
+            {
+              "line": 58,
+              "detail": "'T'",
+              "severity": "medium"
+            },
+            {
+              "line": 59,
+              "detail": "'U'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "16 function(s)/class(es) are missing docstrings out of 54 checked.",
+          "offenders": [
+            {
+              "line": 125,
+              "detail": "'ClientState'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 188,
+              "detail": "'BaseClient'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 189,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "11 function(s) exceed cognitive complexity 5. Worst is '_send_handling_redirects' at 14.",
+          "offenders": [
+            {
+              "line": 964,
+              "detail": "'_send_handling_redirects': 14",
+              "severity": "medium"
+            },
+            {
+              "line": 1679,
+              "detail": "'_send_handling_redirects': 14",
+              "severity": "medium"
+            },
+            {
+              "line": 239,
+              "detail": "'_get_proxy_map': 9",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "9 of 107 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 58,
+              "detail": "'T'",
+              "severity": "medium"
+            },
+            {
+              "line": 59,
+              "detail": "'U'",
+              "severity": "medium"
+            },
+            {
+              "line": 179,
+              "detail": "'aclose'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "REDUNDANT_CODE": {
+          "summary": "7 redundant code instance(s) found: 0 micro-redundancies, 7 duplicate block(s).",
+          "offenders": [
+            {
+              "line": 168,
+              "detail": "duplicate block '__init__'",
+              "severity": "high"
+            },
+            {
+              "line": 1390,
+              "detail": "duplicate block 'expr'",
+              "severity": "high"
+            },
+            {
+              "line": 1426,
+              "detail": "duplicate block 'expr'",
+              "severity": "high"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "2 dead code instance(s): 2 unused symbol.",
+          "offenders": [
+            {
+              "line": 678,
+              "detail": "'h2'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 1392,
+              "detail": "'h2'  (unused symbol)",
+              "severity": "low"
+            }
+          ]
+        },
+        "PARAMETER_BLOAT": {
+          "summary": "23 function(s) exceed the 4-parameter limit.",
+          "offenders": [
+            {
+              "line": 771,
+              "detail": "'request'  (13 params)",
+              "severity": "high"
+            },
+            {
+              "line": 827,
+              "detail": "'stream'  (13 params)",
+              "severity": "high"
+            },
+            {
+              "line": 1485,
+              "detail": "'request'  (13 params)",
+              "severity": "high"
+            }
+          ]
+        },
+        "FUNCTION_LENGTH": {
+          "summary": "4 function(s) exceed 50 lines.",
+          "offenders": [
+            {
+              "line": 639,
+              "detail": "'__init__'  (77 lines)",
+              "severity": "medium"
+            },
+            {
+              "line": 1353,
+              "detail": "'__init__'  (77 lines)",
+              "severity": "medium"
+            },
+            {
+              "line": 1485,
+              "detail": "'request'  (55 lines)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "INHERITANCE_DEPTH": {
+          "summary": "1 class(es) exceed inheritance depth 2.",
+          "offenders": [
+            {
+              "line": 125,
+              "detail": "'ClientState'  (depth 3)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "EXCEPTION_HYGIENE": {
+          "summary": "6 exception hygiene violation(s): 6 catches BaseException.",
+          "offenders": [
+            {
+              "line": 926,
+              "detail": "catches BaseException",
+              "severity": "medium"
+            },
+            {
+              "line": 958,
+              "detail": "catches BaseException",
+              "severity": "medium"
+            },
+            {
+              "line": 997,
+              "detail": "catches BaseException",
+              "severity": "medium"
+            }
+          ]
+        },
+        "CLASS_COMPLEXITY": {
+          "summary": "3 class(es) exceed complexity thresholds (methods >6, attributes >5, bases >3).",
+          "offenders": [
+            {
+              "line": 188,
+              "detail": "'BaseClient'  (17 methods, 13 attributes)",
+              "severity": "high"
+            },
+            {
+              "line": 594,
+              "detail": "'Client'  (11 methods)",
+              "severity": "medium"
+            },
+            {
+              "line": 1307,
+              "detail": "'AsyncClient'  (11 methods)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "MODULE_COUPLING": {
+          "summary": "Module httpx._client imports 12 project modules (max 4).",
+          "offenders": []
+        }
+      }
+    },
+    {
+      "path": "_main.py",
+      "mass": 7.6672,
+      "score": 75.56,
+      "sections": {
+        "Readability": 73.95,
+        "Efficiency": 61.55,
+        "Maintainability": 71.97,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 91.28,
+        "COMMENT_DENSITY": 40.89,
+        "NESTING_DEPTH": 27.25,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 49.66,
+        "LINE_DENSITY": 93.53,
+        "IDENTIFIER_QUALITY": 80.79,
+        "FORMATTING_CONSISTENCY": 41.18,
+        "CYCLOMATIC_COMPLEXITY": 65.85,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 17.38,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 27.25,
+        "EXCEPTION_HYGIENE": 60.65,
+        "FUNCTION_LENGTH": 18.82,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "COMMENT_DENSITY": {
+          "summary": "11 function(s)/class(es) are missing docstrings out of 13 checked.",
+          "offenders": [
+            {
+              "line": 26,
+              "detail": "'print_help'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 103,
+              "detail": "'get_lexer_for_response'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 116,
+              "detail": "'format_request_headers'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "LINE_DENSITY": {
+          "summary": "28 line(s) hold more than 15 tokens. The densest has 23.",
+          "offenders": [
+            {
+              "line": 124,
+              "detail": "23 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 142,
+              "detail": "23 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 202,
+              "detail": "23 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "71 of 169 operators break the file's spacing habit; quotes mixed (4 single, 166 double).",
+          "offenders": []
+        },
+        "NESTING_DEPTH": {
+          "summary": "avg depth 5.2, max allowed is 4.78 violation(s).",
+          "offenders": [
+            {
+              "line": 201,
+              "detail": "depth 6",
+              "severity": "medium"
+            },
+            {
+              "line": 201,
+              "detail": "depth 6",
+              "severity": "medium"
+            },
+            {
+              "line": 201,
+              "detail": "depth 6",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "5 identifier(s) don't match the configured naming style. 137 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 106,
+              "detail": "'_'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 106,
+              "detail": "'_'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 189,
+              "detail": "'_PCTRTT'  (variable)",
+              "severity": "high"
+            }
+          ]
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "4 function(s) exceed cognitive complexity 5. Worst is 'format_certificate' at 19.",
+          "offenders": [
+            {
+              "line": 194,
+              "detail": "'format_certificate': 19",
+              "severity": "high"
+            },
+            {
+              "line": 212,
+              "detail": "'trace': 14",
+              "severity": "medium"
+            },
+            {
+              "line": 313,
+              "detail": "'main': 10",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "8 of 75 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 189,
+              "detail": "'_PCTRTT'",
+              "severity": "medium"
+            },
+            {
+              "line": 190,
+              "detail": "'_PCTRTTT'",
+              "severity": "medium"
+            },
+            {
+              "line": 191,
+              "detail": "'_PeerCertRetDictType'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "CYCLOMATIC_COMPLEXITY": {
+          "summary": "Average cyclomatic complexity is 3.9 (threshold: 3.0). 41 decision point(s) across 14 function(s).",
+          "offenders": [
+            {
+              "line": 62,
+              "detail": "'_is_https_redirect'  (contributes to avg 3.9)",
+              "severity": "medium"
+            },
+            {
+              "line": 77,
+              "detail": "'_port_or_default'  (contributes to avg 3.9)",
+              "severity": "medium"
+            },
+            {
+              "line": 83,
+              "detail": "'_same_origin'  (contributes to avg 3.9)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "5 dead code instance(s): 5 unused symbol.",
+          "offenders": [
+            {
+              "line": 274,
+              "detail": "'ctx'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 275,
+              "detail": "'param'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 288,
+              "detail": "'ctx'  (unused symbol)",
+              "severity": "low"
+            }
+          ]
+        },
+        "PARAMETER_BLOAT": {
+          "summary": "1 function(s) exceed the 4-parameter limit.",
+          "offenders": [
+            {
+              "line": 313,
+              "detail": "'main'  (17 params)",
+              "severity": "high"
+            }
+          ]
+        },
+        "FUNCTION_LENGTH": {
+          "summary": "2 function(s) exceed 50 lines.",
+          "offenders": [
+            {
+              "line": 313,
+              "detail": "'main'  (193 lines)",
+              "severity": "high"
+            },
+            {
+              "line": 26,
+              "detail": "'print_help'  (74 lines)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "EXCEPTION_HYGIENE": {
+          "summary": "1 exception hygiene violation(s): 1 swallowed exception.",
+          "offenders": [
+            {
+              "line": 111,
+              "detail": "swallowed exception",
+              "severity": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_urlparse.py",
+      "mass": 7.608,
+      "score": 77.23,
+      "sections": {
+        "Readability": 62.99,
+        "Efficiency": 67.68,
+        "Maintainability": 85.63,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 92.0,
+        "COMMENT_DENSITY": 60.32,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 64.46,
+        "STRING_FORMATTING_CONSISTENCY": 58.76,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 11.08,
+        "LINE_DENSITY": 88.62,
+        "IDENTIFIER_QUALITY": 77.38,
+        "FORMATTING_CONSISTENCY": 68.69,
+        "CYCLOMATIC_COMPLEXITY": 19.2,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 100.0,
+        "INHERITANCE_DEPTH": 16.53,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 44.04,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "COMMENT_DENSITY": {
+          "summary": "5 function(s)/class(es) are missing docstrings out of 10 checked.",
+          "offenders": [
+            {
+              "line": 158,
+              "detail": "'ParseResult'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 186,
+              "detail": "'copy_with'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 213,
+              "detail": "'urlparse'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "LINE_DENSITY": {
+          "summary": "29 line(s) hold more than 15 tokens. The densest has 30.",
+          "offenders": [
+            {
+              "line": 44,
+              "detail": "30 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 50,
+              "detail": "30 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 59,
+              "detail": "25 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "19 of 105 operators break the file's spacing habit; quotes mixed (1 single, 145 double).",
+          "offenders": []
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "4 identifier(s) don't match the configured naming style. 120 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 154,
+              "detail": "'IPv4_STYLE_HOSTNAME'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 155,
+              "detail": "'IPv6_STYLE_HOSTNAME'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 242,
+              "detail": "'_'  (variable)",
+              "severity": "high"
+            }
+          ]
+        },
+        "ANNOTATION_CONSISTENCY": {
+          "summary": "15 annotated vs 48 unannotated assignments (63 total). File is inconsistently mixed, majority is unannotated.",
+          "offenders": []
+        },
+        "STRING_FORMATTING_CONSISTENCY": {
+          "summary": "Multiple string formatting styles in use: f-strings (dominant) mixed with .format().",
+          "offenders": []
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "4 function(s) exceed cognitive complexity 5. Worst is 'urlparse' at 49.",
+          "offenders": [
+            {
+              "line": 213,
+              "detail": "'urlparse': 49",
+              "severity": "high"
+            },
+            {
+              "line": 447,
+              "detail": "'normalize_path': 12",
+              "severity": "medium"
+            },
+            {
+              "line": 422,
+              "detail": "'validate_path': 10",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "10 of 78 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 35,
+              "detail": "'SUB_DELIMS'",
+              "severity": "medium"
+            },
+            {
+              "line": 89,
+              "detail": "'USERINFO_SAFE'",
+              "severity": "medium"
+            },
+            {
+              "line": 154,
+              "detail": "'IPv4_STYLE_HOSTNAME'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "CYCLOMATIC_COMPLEXITY": {
+          "summary": "Average cyclomatic complexity is 6.7 (threshold: 3.0). 68 decision point(s) across 12 function(s).",
+          "offenders": [
+            {
+              "line": 62,
+              "detail": "'_is_https_redirect'  (contributes to avg 6.7)",
+              "severity": "medium"
+            },
+            {
+              "line": 77,
+              "detail": "'_port_or_default'  (contributes to avg 6.7)",
+              "severity": "medium"
+            },
+            {
+              "line": 83,
+              "detail": "'_same_origin'  (contributes to avg 6.7)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FUNCTION_LENGTH": {
+          "summary": "1 function(s) exceed 50 lines.",
+          "offenders": [
+            {
+              "line": 213,
+              "detail": "'urlparse'  (132 lines)",
+              "severity": "high"
+            }
+          ]
+        },
+        "INHERITANCE_DEPTH": {
+          "summary": "1 class(es) exceed inheritance depth 2.",
+          "offenders": [
+            {
+              "line": 158,
+              "detail": "'ParseResult'  (depth 5)",
+              "severity": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_models.py",
+      "mass": 8.5859,
+      "score": 78.28,
+      "sections": {
+        "Readability": 77.16,
+        "Efficiency": 76.69,
+        "Maintainability": 63.86,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 96.98,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 86.3,
+        "COMMENT_DENSITY": 89.12,
+        "NESTING_DEPTH": 0.25,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 77.43,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 98.68,
+        "COGNITIVE_COMPLEXITY": 52.2,
+        "LINE_DENSITY": 94.23,
+        "IDENTIFIER_QUALITY": 81.98,
+        "FORMATTING_CONSISTENCY": 75.69,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 22.31,
+        "DEAD_CODE": 100.0,
+        "INHERITANCE_DEPTH": 0.07,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 91.39,
+        "CLASS_COMPLEXITY": 1.36,
+        "MODULE_COUPLING": 87.55,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_LENGTH_DISTRIBUTION": {
+          "summary": "2 line(s) exceed the 100-char limit. Longest is 118 chars.",
+          "offenders": [
+            {
+              "line": 812,
+              "detail": "118 chars",
+              "severity": "medium"
+            },
+            {
+              "line": 817,
+              "detail": "118 chars",
+              "severity": "medium"
+            }
+          ]
+        },
+        "LINE_DENSITY": {
+          "summary": "52 line(s) hold more than 15 tokens. The densest has 27.",
+          "offenders": [
+            {
+              "line": 203,
+              "detail": "27 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 1117,
+              "detail": "26 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 649,
+              "detail": "24 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "39 of 280 operators break the file's spacing habit.",
+          "offenders": []
+        },
+        "NESTING_DEPTH": {
+          "summary": "avg depth 5.3, max allowed is 4.201 violation(s).",
+          "offenders": [
+            {
+              "line": 1159,
+              "detail": "depth 7",
+              "severity": "high"
+            },
+            {
+              "line": 1159,
+              "detail": "depth 7",
+              "severity": "high"
+            },
+            {
+              "line": 1159,
+              "detail": "depth 7",
+              "severity": "high"
+            }
+          ]
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "28 identifier(s) don't match the configured naming style. 475 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 56,
+              "detail": "'_is_known_encoding'  (FunctionDef)",
+              "severity": "high"
+            },
+            {
+              "line": 67,
+              "detail": "'_normalize_header_key'  (FunctionDef)",
+              "severity": "high"
+            },
+            {
+              "line": 74,
+              "detail": "'_normalize_header_value'  (FunctionDef)",
+              "severity": "high"
+            }
+          ]
+        },
+        "IDENTIFIER_LENGTH": {
+          "summary": "1 of 150 distinct name(s) are shorter than 2 characters.",
+          "offenders": [
+            {
+              "line": 135,
+              "detail": "'v'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "7 function(s)/class(es) are missing docstrings out of 36 checked.",
+          "offenders": [
+            {
+              "line": 144,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 382,
+              "detail": "'Request'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 383,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "ANNOTATION_CONSISTENCY": {
+          "summary": "8 annotated vs 74 unannotated assignments (82 total). File is inconsistently mixed, majority is unannotated.",
+          "offenders": []
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "17 function(s) exceed cognitive complexity 5. Worst is 'get' at 18.",
+          "offenders": [
+            {
+              "line": 1143,
+              "detail": "'get': 18",
+              "severity": "high"
+            },
+            {
+              "line": 884,
+              "detail": "'iter_bytes': 15",
+              "severity": "medium"
+            },
+            {
+              "line": 982,
+              "detail": "'aiter_bytes': 15",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "15 of 151 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 85,
+              "detail": "'_parse_content_type_charset'",
+              "severity": "medium"
+            },
+            {
+              "line": 482,
+              "detail": "'aread'",
+              "severity": "medium"
+            },
+            {
+              "line": 688,
+              "detail": "'charset_encoding'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "REDUNDANT_CODE": {
+          "summary": "5 redundant code instance(s) found: 0 micro-redundancies, 5 duplicate block(s).",
+          "offenders": [
+            {
+              "line": 159,
+              "detail": "duplicate block 'expr'",
+              "severity": "high"
+            },
+            {
+              "line": 222,
+              "detail": "duplicate block 'expr'",
+              "severity": "high"
+            },
+            {
+              "line": 225,
+              "detail": "duplicate block 'expr'",
+              "severity": "high"
+            }
+          ]
+        },
+        "FUNCTION_LENGTH": {
+          "summary": "2 function(s) exceed 50 lines.",
+          "offenders": [
+            {
+              "line": 383,
+              "detail": "'__init__'  (56 lines)",
+              "severity": "medium"
+            },
+            {
+              "line": 516,
+              "detail": "'__init__'  (53 lines)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "INHERITANCE_DEPTH": {
+          "summary": "2 class(es) exceed inheritance depth 2.",
+          "offenders": [
+            {
+              "line": 139,
+              "detail": "'Headers'  (depth 8)",
+              "severity": "high"
+            },
+            {
+              "line": 1079,
+              "detail": "'Cookies'  (depth 8)",
+              "severity": "high"
+            }
+          ]
+        },
+        "CLASS_COMPLEXITY": {
+          "summary": "4 class(es) exceed complexity thresholds (methods >6, attributes >5, bases >3).",
+          "offenders": [
+            {
+              "line": 515,
+              "detail": "'Response'  (36 methods, 17 attributes)",
+              "severity": "high"
+            },
+            {
+              "line": 139,
+              "detail": "'Headers'  (11 methods)",
+              "severity": "medium"
+            },
+            {
+              "line": 382,
+              "detail": "'Request'  (6 attributes)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "MODULE_COUPLING": {
+          "summary": "Module httpx._models imports 8 project modules (max 4); is imported by 13 project modules (max 12).",
+          "offenders": []
+        }
+      }
+    },
+    {
+      "path": "_urls.py",
+      "mass": 7.6001,
+      "score": 80.21,
+      "sections": {
+        "Readability": 74.51,
+        "Efficiency": 80.5,
+        "Maintainability": 70.92,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 97.0,
+        "COMMENT_DENSITY": 90.47,
+        "NESTING_DEPTH": 36.79,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 73.36,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 96.88,
+        "COGNITIVE_COMPLEXITY": 44.93,
+        "LINE_DENSITY": 86.7,
+        "IDENTIFIER_QUALITY": 89.48,
+        "FORMATTING_CONSISTENCY": 75.81,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 34.99,
+        "INHERITANCE_DEPTH": 4.98,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 15.99,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "36 line(s) hold more than 15 tokens. The densest has 25.",
+          "offenders": [
+            {
+              "line": 484,
+              "detail": "25 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 496,
+              "detail": "25 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 372,
+              "detail": "24 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "9 of 65 operators break the file's spacing habit.",
+          "offenders": []
+        },
+        "NESTING_DEPTH": {
+          "summary": "avg depth 5.0, max allowed is 4.67 violation(s).",
+          "offenders": [
+            {
+              "line": 96,
+              "detail": "depth 5",
+              "severity": "medium"
+            },
+            {
+              "line": 96,
+              "detail": "depth 5",
+              "severity": "medium"
+            },
+            {
+              "line": 96,
+              "detail": "depth 5",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "2 identifier(s) don't match the configured naming style. 164 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 378,
+              "detail": "'_uri_reference'  (instance_attr)",
+              "severity": "high"
+            },
+            {
+              "line": 409,
+              "detail": "'RawURL'  (variable)",
+              "severity": "high"
+            }
+          ]
+        },
+        "IDENTIFIER_LENGTH": {
+          "summary": "1 of 63 distinct name(s) are shorter than 2 characters.",
+          "offenders": [
+            {
+              "line": 547,
+              "detail": "'q'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "3 function(s)/class(es) are missing docstrings out of 22 checked.",
+          "offenders": [
+            {
+              "line": 77,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 403,
+              "detail": "'raw'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 425,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "ANNOTATION_CONSISTENCY": {
+          "summary": "3 annotated vs 20 unannotated assignments (23 total). File is inconsistently mixed, majority is unannotated.",
+          "offenders": []
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "3 function(s) exceed cognitive complexity 5. Worst is '__init__' at 21.",
+          "offenders": [
+            {
+              "line": 77,
+              "detail": "'__init__': 21",
+              "severity": "high"
+            },
+            {
+              "line": 425,
+              "detail": "'__init__': 17",
+              "severity": "high"
+            },
+            {
+              "line": 377,
+              "detail": "'__repr__': 8",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "3 of 54 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 142,
+              "detail": "'userinfo'",
+              "severity": "medium"
+            },
+            {
+              "line": 233,
+              "detail": "'netloc'",
+              "severity": "medium"
+            },
+            {
+              "line": 547,
+              "detail": "'q'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "3 dead code instance(s): 3 unused symbol.",
+          "offenders": [
+            {
+              "line": 631,
+              "detail": "'params'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 637,
+              "detail": "'key'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 637,
+              "detail": "'value'  (unused symbol)",
+              "severity": "low"
+            }
+          ]
+        },
+        "INHERITANCE_DEPTH": {
+          "summary": "1 class(es) exceed inheritance depth 2.",
+          "offenders": [
+            {
+              "line": 420,
+              "detail": "'QueryParams'  (depth 7)",
+              "severity": "high"
+            }
+          ]
+        },
+        "CLASS_COMPLEXITY": {
+          "summary": "2 class(es) exceed complexity thresholds (methods >6, attributes >5, bases >3).",
+          "offenders": [
+            {
+              "line": 15,
+              "detail": "'URL'  (23 methods)",
+              "severity": "high"
+            },
+            {
+              "line": 420,
+              "detail": "'QueryParams'  (11 methods)",
+              "severity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_transports/asgi.py",
+      "mass": 6.5106,
+      "score": 81.73,
+      "sections": {
+        "Readability": 77.8,
+        "Efficiency": 67.59,
+        "Maintainability": 85.97,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 74.77,
+        "COMMENT_DENSITY": 82.28,
+        "NESTING_DEPTH": 67.03,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 44.93,
+        "LINE_DENSITY": 94.14,
+        "IDENTIFIER_QUALITY": 82.4,
+        "FORMATTING_CONSISTENCY": 90.01,
+        "CYCLOMATIC_COMPLEXITY": 75.48,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 24.66,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 80.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 36.79,
+        "FUNCTION_LENGTH": 68.39,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "5 line(s) hold more than 15 tokens. The densest has 25.",
+          "offenders": [
+            {
+              "line": 111,
+              "detail": "25 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 23,
+              "detail": "23 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 148,
+              "detail": "20 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "2 of 38 operators break the file's spacing habit.",
+          "offenders": []
+        },
+        "NESTING_DEPTH": {
+          "summary": "avg depth 5.0, max allowed is 4.19 violation(s).",
+          "offenders": [
+            {
+              "line": 163,
+              "detail": "depth 5",
+              "severity": "medium"
+            },
+            {
+              "line": 163,
+              "detail": "depth 5",
+              "severity": "medium"
+            },
+            {
+              "line": 163,
+              "detail": "depth 5",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "5 identifier(s) don't match the configured naming style. 43 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 14,
+              "detail": "'Event'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 17,
+              "detail": "'_Message'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 18,
+              "detail": "'_Receive'  (variable)",
+              "severity": "high"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "6 function(s)/class(es) are missing docstrings out of 8 checked.",
+          "offenders": [
+            {
+              "line": 29,
+              "detail": "'is_running_trio'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 55,
+              "detail": "'ASGIResponseStream'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 87,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "2 function(s) exceed cognitive complexity 5. Worst is 'handle_async_request' at 21.",
+          "offenders": [
+            {
+              "line": 99,
+              "detail": "'handle_async_request': 21",
+              "severity": "high"
+            },
+            {
+              "line": 148,
+              "detail": "'send': 7",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "3 of 31 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 22,
+              "detail": "'_ASGIApp'",
+              "severity": "medium"
+            },
+            {
+              "line": 55,
+              "detail": "'ASGIResponseStream'",
+              "severity": "medium"
+            },
+            {
+              "line": 63,
+              "detail": "'ASGITransport'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "CYCLOMATIC_COMPLEXITY": {
+          "summary": "Average cyclomatic complexity is 3.6 (threshold: 3.0). 21 decision point(s) across 8 function(s).",
+          "offenders": [
+            {
+              "line": 62,
+              "detail": "'_is_https_redirect'  (contributes to avg 3.6)",
+              "severity": "medium"
+            },
+            {
+              "line": 77,
+              "detail": "'_port_or_default'  (contributes to avg 3.6)",
+              "severity": "medium"
+            },
+            {
+              "line": 83,
+              "detail": "'_same_origin'  (contributes to avg 3.6)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "4 dead code instance(s): 4 unused symbol.",
+          "offenders": [
+            {
+              "line": 144,
+              "detail": "'request_complete'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 154,
+              "detail": "'status_code'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 155,
+              "detail": "'response_headers'  (unused symbol)",
+              "severity": "low"
+            }
+          ]
+        },
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": {
+          "summary": "1/5 method(s) use a non-standard receiver name.",
+          "offenders": [
+            {
+              "line": 148,
+              "detail": "'send'  (got 'message', expected 'self')",
+              "severity": "low"
+            }
+          ]
+        },
+        "FUNCTION_LENGTH": {
+          "summary": "1 function(s) exceed 50 lines.",
+          "offenders": [
+            {
+              "line": 99,
+              "detail": "'handle_async_request'  (88 lines)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "EXCEPTION_HYGIENE": {
+          "summary": "2 exception hygiene violation(s): 1 swallowed exception, 1 catches Exception.",
+          "offenders": [
+            {
+              "line": 38,
+              "detail": "swallowed exception",
+              "severity": "high"
+            },
+            {
+              "line": 171,
+              "detail": "catches Exception",
+              "severity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_auth.py",
+      "mass": 7.2615,
+      "score": 83.73,
+      "sections": {
+        "Readability": 88.27,
+        "Efficiency": 71.36,
+        "Maintainability": 91.48,
+        "Security": 82.71
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 79.94,
+        "COMMENT_DENSITY": 85.96,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 70.43,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 96.88,
+        "COGNITIVE_COMPLEXITY": 86.07,
+        "LINE_DENSITY": 89.4,
+        "IDENTIFIER_QUALITY": 80.07,
+        "FORMATTING_CONSISTENCY": 75.45,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 54.88,
+        "DEAD_CODE": 49.66,
+        "INHERITANCE_DEPTH": 4.98,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 94.74,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 13.53,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "24 line(s) hold more than 15 tokens. The densest has 21.",
+          "offenders": [
+            {
+              "line": 38,
+              "detail": "21 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 119,
+              "detail": "21 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 122,
+              "detail": "21 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "11 of 88 operators break the file's spacing habit; quotes mixed (1 single, 62 double).",
+          "offenders": []
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "12 identifier(s) don't match the configured naming style. 134 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 136,
+              "detail": "'_auth_header'  (instance_attr)",
+              "severity": "high"
+            },
+            {
+              "line": 139,
+              "detail": "'_build_auth_header'  (FunctionDef)",
+              "severity": "high"
+            },
+            {
+              "line": 169,
+              "detail": "'_build_auth_header'  (FunctionDef)",
+              "severity": "high"
+            }
+          ]
+        },
+        "IDENTIFIER_LENGTH": {
+          "summary": "1 of 63 distinct name(s) are shorter than 2 characters.",
+          "offenders": [
+            {
+              "line": 304,
+              "detail": "'s'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "7 function(s)/class(es) are missing docstrings out of 16 checked.",
+          "offenders": [
+            {
+              "line": 157,
+              "detail": "'auth_flow'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 175,
+              "detail": "'DigestAuth'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 193,
+              "detail": "'auth_flow'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "ANNOTATION_CONSISTENCY": {
+          "summary": "7 annotated vs 37 unannotated assignments (44 total). File is inconsistently mixed, majority is unannotated.",
+          "offenders": []
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "3 function(s) exceed cognitive complexity 5. Worst is 'auth_flow' at 8.",
+          "offenders": [
+            {
+              "line": 193,
+              "detail": "'auth_flow': 8",
+              "severity": "medium"
+            },
+            {
+              "line": 62,
+              "detail": "'sync_auth_flow': 6",
+              "severity": "medium"
+            },
+            {
+              "line": 87,
+              "detail": "'async_auth_flow': 6",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "7 of 63 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 140,
+              "detail": "'userpass'",
+              "severity": "medium"
+            },
+            {
+              "line": 145,
+              "detail": "'NetRCAuth'",
+              "severity": "medium"
+            },
+            {
+              "line": 247,
+              "detail": "'qop'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "REDUNDANT_CODE": {
+          "summary": "2 redundant code instance(s) found: 0 micro-redundancies, 2 duplicate block(s).",
+          "offenders": [
+            {
+              "line": 159,
+              "detail": "duplicate block 'expr'",
+              "severity": "high"
+            },
+            {
+              "line": 169,
+              "detail": "duplicate block '_build_auth_header'",
+              "severity": "high"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "2 dead code instance(s): 2 unused symbol.",
+          "offenders": [
+            {
+              "line": 225,
+              "detail": "'response'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 343,
+              "detail": "'_DigestAuthChallenge'  (unused symbol)",
+              "severity": "low"
+            }
+          ]
+        },
+        "BROKEN_CRYPTOGRAPHY": {
+          "summary": "4 finding(s): 4 medium.",
+          "offenders": [
+            {
+              "line": 195,
+              "detail": "'DigestAuth._build_auth_header\u2192DigestAuth._get_client_nonce\u2192hashlib.sha1' - A broken hash function (MD5/SHA-1) is used. It is unsuitable for passwords, signatures or integrity checks.",
+              "severity": "medium"
+            },
+            {
+              "line": 217,
+              "detail": "'DigestAuth._build_auth_header\u2192DigestAuth._get_client_nonce\u2192hashlib.sha1' - A broken hash function (MD5/SHA-1) is used. It is unsuitable for passwords, signatures or integrity checks.",
+              "severity": "medium"
+            },
+            {
+              "line": 271,
+              "detail": "'DigestAuth._get_client_nonce\u2192hashlib.sha1' - A broken hash function (MD5/SHA-1) is used. It is unsuitable for passwords, signatures or integrity checks.",
+              "severity": "medium"
+            }
+          ]
+        },
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": {
+          "summary": "1/19 method(s) use a non-standard receiver name.",
+          "offenders": [
+            {
+              "line": 260,
+              "detail": "'digest'  (got 'data', expected 'self')",
+              "severity": "low"
+            }
+          ]
+        },
+        "INHERITANCE_DEPTH": {
+          "summary": "1 class(es) exceed inheritance depth 2.",
+          "offenders": [
+            {
+              "line": 343,
+              "detail": "'_DigestAuthChallenge'  (depth 7)",
+              "severity": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_transports/default.py",
+      "mass": 7.3479,
+      "score": 88.07,
+      "sections": {
+        "Readability": 82.93,
+        "Efficiency": 84.9,
+        "Maintainability": 87.87,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 94.01,
+        "COMMENT_DENSITY": 81.74,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 79.5,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 91.12,
+        "COGNITIVE_COMPLEXITY": 67.03,
+        "LINE_DENSITY": 97.7,
+        "IDENTIFIER_QUALITY": 56.05,
+        "FORMATTING_CONSISTENCY": 51.76,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 49.66,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 60.65,
+        "FUNCTION_LENGTH": 55.99,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 91.39,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "9 line(s) hold more than 15 tokens. The densest has 21.",
+          "offenders": [
+            {
+              "line": 152,
+              "detail": "21 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 296,
+              "detail": "21 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 74,
+              "detail": "20 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "54 of 164 operators break the file's spacing habit.",
+          "offenders": []
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "2 identifier(s) don't match the configured naming style. 81 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 74,
+              "detail": "'_load_httpcore_exceptions'  (FunctionDef)",
+              "severity": "high"
+            },
+            {
+              "line": 99,
+              "detail": "'HTTPCORE_EXC_MAP'  (variable)",
+              "severity": "high"
+            }
+          ]
+        },
+        "IDENTIFIER_LENGTH": {
+          "summary": "2 of 43 distinct name(s) are shorter than 2 characters.",
+          "offenders": [
+            {
+              "line": 60,
+              "detail": "'T'",
+              "severity": "medium"
+            },
+            {
+              "line": 61,
+              "detail": "'A'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "10 function(s)/class(es) are missing docstrings out of 11 checked.",
+          "offenders": [
+            {
+              "line": 74,
+              "detail": "'_load_httpcore_exceptions'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 95,
+              "detail": "'map_httpcore_exceptions'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 121,
+              "detail": "'ResponseStream'  (class)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "ANNOTATION_CONSISTENCY": {
+          "summary": "1 annotated vs 11 unannotated assignments (12 total). File is inconsistently mixed, majority is unannotated.",
+          "offenders": []
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "3 function(s) exceed cognitive complexity 5. Worst is 'map_httpcore_exceptions' at 13.",
+          "offenders": [
+            {
+              "line": 95,
+              "detail": "'map_httpcore_exceptions': 13",
+              "severity": "medium"
+            },
+            {
+              "line": 136,
+              "detail": "'__init__': 7",
+              "severity": "medium"
+            },
+            {
+              "line": 280,
+              "detail": "'__init__': 7",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "11 of 38 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 60,
+              "detail": "'T'",
+              "severity": "medium"
+            },
+            {
+              "line": 61,
+              "detail": "'A'",
+              "severity": "medium"
+            },
+            {
+              "line": 71,
+              "detail": "'HTTPCORE_EXC_MAP'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "2 dead code instance(s): 2 unused symbol.",
+          "offenders": [
+            {
+              "line": 189,
+              "detail": "'socksio'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 333,
+              "detail": "'socksio'  (unused symbol)",
+              "severity": "low"
+            }
+          ]
+        },
+        "FUNCTION_LENGTH": {
+          "summary": "2 function(s) exceed 50 lines.",
+          "offenders": [
+            {
+              "line": 136,
+              "detail": "'__init__'  (79 lines)",
+              "severity": "medium"
+            },
+            {
+              "line": 280,
+              "detail": "'__init__'  (79 lines)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "EXCEPTION_HYGIENE": {
+          "summary": "1 exception hygiene violation(s): 1 catches Exception.",
+          "offenders": [
+            {
+              "line": 102,
+              "detail": "catches Exception",
+              "severity": "medium"
+            }
+          ]
+        },
+        "MODULE_COUPLING": {
+          "summary": "Module httpx._transports.default imports 7 project modules (max 4).",
+          "offenders": []
+        }
+      }
+    },
+    {
+      "path": "_decoders.py",
+      "mass": 7.3297,
+      "score": 89.9,
+      "sections": {
+        "Readability": 93.13,
+        "Efficiency": 67.83,
+        "Maintainability": 100.0,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 100.0,
+        "COMMENT_DENSITY": 90.99,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 86.07,
+        "LINE_DENSITY": 98.64,
+        "IDENTIFIER_QUALITY": 65.43,
+        "FORMATTING_CONSISTENCY": 96.97,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 22.31,
+        "DEAD_CODE": 70.47,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "6 line(s) hold more than 15 tokens. The densest has 22.",
+          "offenders": [
+            {
+              "line": 361,
+              "detail": "22 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 208,
+              "detail": "17 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 233,
+              "detail": "16 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "1 of 65 operators break the file's spacing habit.",
+          "offenders": []
+        },
+        "COMMENT_DENSITY": {
+          "summary": "7 function(s)/class(es) are missing docstrings out of 18 checked.",
+          "offenders": [
+            {
+              "line": 36,
+              "detail": "'ContentDecoder'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 118,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 145,
+              "detail": "'flush'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "4 function(s) exceed cognitive complexity 5. Worst is 'decode' at 8.",
+          "offenders": [
+            {
+              "line": 237,
+              "detail": "'decode': 8",
+              "severity": "medium"
+            },
+            {
+              "line": 276,
+              "detail": "'decode': 8",
+              "severity": "medium"
+            },
+            {
+              "line": 333,
+              "detail": "'decode': 7",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "7 of 33 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 26,
+              "detail": "'brotli'",
+              "severity": "medium"
+            },
+            {
+              "line": 33,
+              "detail": "'zstandard'",
+              "severity": "medium"
+            },
+            {
+              "line": 108,
+              "detail": "'BrotliDecoder'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "REDUNDANT_CODE": {
+          "summary": "5 redundant code instance(s) found: 0 micro-redundancies, 5 duplicate block(s).",
+          "offenders": [
+            {
+              "line": 101,
+              "detail": "duplicate block 'flush'",
+              "severity": "high"
+            },
+            {
+              "line": 276,
+              "detail": "duplicate block 'decode'",
+              "severity": "high"
+            },
+            {
+              "line": 281,
+              "detail": "duplicate block 'expr'",
+              "severity": "high"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "1 dead code instance(s): 1 unused symbol.",
+          "offenders": [
+            {
+              "line": 37,
+              "detail": "'data'  (unused symbol)",
+              "severity": "low"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_types.py",
+      "mass": 6.1113,
+      "score": 90.25,
+      "sections": {
+        "Readability": 91.73,
+        "Efficiency": 70.91,
+        "Maintainability": 100.0,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 18.27,
+        "COMMENT_DENSITY": 85.83,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 100.0,
+        "LINE_DENSITY": 86.88,
+        "IDENTIFIER_QUALITY": 75.15,
+        "FORMATTING_CONSISTENCY": 100.0,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 3.02,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "8 line(s) hold more than 15 tokens. The densest has 24.",
+          "offenders": [
+            {
+              "line": 52,
+              "detail": "24 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 56,
+              "detail": "23 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 60,
+              "detail": "22 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "17 identifier(s) don't match the configured naming style. 25 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 31,
+              "detail": "'PrimitiveData'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 33,
+              "detail": "'URLTypes'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 35,
+              "detail": "'QueryParamTypes'  (variable)",
+              "severity": "high"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "2 function(s)/class(es) are missing docstrings out of 3 checked.",
+          "offenders": [
+            {
+              "line": 92,
+              "detail": "'SyncByteStream'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 106,
+              "detail": "'AsyncByteStream'  (class)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "3 of 21 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 54,
+              "detail": "'TimeoutTypes'",
+              "severity": "medium"
+            },
+            {
+              "line": 60,
+              "detail": "'CertTypes'",
+              "severity": "medium"
+            },
+            {
+              "line": 113,
+              "detail": "'aclose'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "10 dead code instance(s): 8 unused import, 2 unreachable code.",
+          "offenders": [
+            {
+              "line": 25,
+              "detail": "'Auth'  (unused import)",
+              "severity": "medium"
+            },
+            {
+              "line": 26,
+              "detail": "'Proxy'  (unused import)",
+              "severity": "medium"
+            },
+            {
+              "line": 26,
+              "detail": "'Timeout'  (unused import)",
+              "severity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_config.py",
+      "mass": 6.9571,
+      "score": 90.29,
+      "sections": {
+        "Readability": 79.72,
+        "Efficiency": 85.51,
+        "Maintainability": 100.0,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 100.0,
+        "COMMENT_DENSITY": 84.36,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 49.66,
+        "LINE_DENSITY": 95.12,
+        "IDENTIFIER_QUALITY": 61.58,
+        "FORMATTING_CONSISTENCY": 78.12,
+        "CYCLOMATIC_COMPLEXITY": 63.76,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 100.0,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "7 line(s) hold more than 15 tokens. The densest has 24.",
+          "offenders": [
+            {
+              "line": 151,
+              "detail": "24 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 232,
+              "detail": "24 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 155,
+              "detail": "21 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "10 of 81 operators break the file's spacing habit.",
+          "offenders": []
+        },
+        "COMMENT_DENSITY": {
+          "summary": "5 function(s)/class(es) are missing docstrings out of 8 checked.",
+          "offenders": [
+            {
+              "line": 16,
+              "detail": "'UnsetType'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 23,
+              "detail": "'create_ssl_context'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 86,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "2 function(s) exceed cognitive complexity 5. Worst is '__init__' at 19.",
+          "offenders": [
+            {
+              "line": 86,
+              "detail": "'__init__': 19",
+              "severity": "high"
+            },
+            {
+              "line": 23,
+              "detail": "'create_ssl_context': 16",
+              "severity": "high"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "8 of 33 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 23,
+              "detail": "'create_ssl_context'",
+              "severity": "medium"
+            },
+            {
+              "line": 25,
+              "detail": "'cert'",
+              "severity": "medium"
+            },
+            {
+              "line": 72,
+              "detail": "'Timeout'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "CYCLOMATIC_COMPLEXITY": {
+          "summary": "Average cyclomatic complexity is 4.0 (threshold: 3.0). 33 decision point(s) across 11 function(s).",
+          "offenders": [
+            {
+              "line": 62,
+              "detail": "'_is_https_redirect'  (contributes to avg 4.0)",
+              "severity": "medium"
+            },
+            {
+              "line": 77,
+              "detail": "'_port_or_default'  (contributes to avg 4.0)",
+              "severity": "medium"
+            },
+            {
+              "line": 83,
+              "detail": "'_same_origin'  (contributes to avg 4.0)",
+              "severity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_utils.py",
+      "mass": 6.8025,
+      "score": 90.39,
+      "sections": {
+        "Readability": 82.29,
+        "Efficiency": 91.04,
+        "Maintainability": 91.78,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 100.0,
+        "COMMENT_DENSITY": 87.86,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 79.5,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 54.88,
+        "LINE_DENSITY": 94.66,
+        "IDENTIFIER_QUALITY": 77.88,
+        "FORMATTING_CONSISTENCY": 92.6,
+        "CYCLOMATIC_COMPLEXITY": 97.04,
+        "REDUNDANT_CODE": 74.08,
+        "DEAD_CODE": 100.0,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 36.79,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "11 line(s) hold more than 15 tokens. The densest has 22.",
+          "offenders": [
+            {
+              "line": 47,
+              "detail": "22 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 92,
+              "detail": "22 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 87,
+              "detail": "18 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "quotes mixed (1 single, 25 double).",
+          "offenders": []
+        },
+        "COMMENT_DENSITY": {
+          "summary": "2 function(s)/class(es) are missing docstrings out of 8 checked.",
+          "offenders": [
+            {
+              "line": 162,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 192,
+              "detail": "'matches'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "ANNOTATION_CONSISTENCY": {
+          "summary": "1 annotated vs 11 unannotated assignments (12 total). File is inconsistently mixed, majority is unannotated.",
+          "offenders": []
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "3 function(s) exceed cognitive complexity 5. Worst is 'get_environment_proxies' at 17.",
+          "offenders": [
+            {
+              "line": 30,
+              "detail": "'get_environment_proxies': 17",
+              "severity": "high"
+            },
+            {
+              "line": 162,
+              "detail": "'__init__': 9",
+              "severity": "medium"
+            },
+            {
+              "line": 192,
+              "detail": "'matches': 6",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "4 of 32 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 42,
+              "detail": "'hostname'",
+              "severity": "medium"
+            },
+            {
+              "line": 95,
+              "detail": "'peek_filelike_length'",
+              "severity": "medium"
+            },
+            {
+              "line": 229,
+              "detail": "'is_ipv4_hostname'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "CYCLOMATIC_COMPLEXITY": {
+          "summary": "Average cyclomatic complexity is 3.1 (threshold: 3.0). 31 decision point(s) across 15 function(s).",
+          "offenders": [
+            {
+              "line": 62,
+              "detail": "'_is_https_redirect'  (contributes to avg 3.1)",
+              "severity": "medium"
+            },
+            {
+              "line": 77,
+              "detail": "'_port_or_default'  (contributes to avg 3.1)",
+              "severity": "medium"
+            },
+            {
+              "line": 83,
+              "detail": "'_same_origin'  (contributes to avg 3.1)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "REDUNDANT_CODE": {
+          "summary": "1 redundant code instance(s) found: 0 micro-redundancies, 1 duplicate block(s).",
+          "offenders": [
+            {
+              "line": 71,
+              "detail": "duplicate block 'expr'",
+              "severity": "high"
+            }
+          ]
+        },
+        "EXCEPTION_HYGIENE": {
+          "summary": "2 exception hygiene violation(s): 2 catches Exception.",
+          "offenders": [
+            {
+              "line": 232,
+              "detail": "catches Exception",
+              "severity": "medium"
+            },
+            {
+              "line": 240,
+              "detail": "catches Exception",
+              "severity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_transports/base.py",
+      "mass": 5.3348,
+      "score": 91.31,
+      "sections": {
+        "Readability": 94.53,
+        "Efficiency": 71.82,
+        "Maintainability": 100.0,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 100.0,
+        "COMMENT_DENSITY": 83.1,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 79.03,
+        "COGNITIVE_COMPLEXITY": 100.0,
+        "LINE_DENSITY": 100.0,
+        "IDENTIFIER_QUALITY": 51.34,
+        "FORMATTING_CONSISTENCY": 69.51,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 6.08,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "FORMATTING_CONSISTENCY": {
+          "summary": "2 of 11 operators break the file's spacing habit.",
+          "offenders": []
+        },
+        "IDENTIFIER_LENGTH": {
+          "summary": "2 of 17 distinct name(s) are shorter than 2 characters.",
+          "offenders": [
+            {
+              "line": 8,
+              "detail": "'T'",
+              "severity": "medium"
+            },
+            {
+              "line": 9,
+              "detail": "'A'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "2 function(s)/class(es) are missing docstrings out of 4 checked.",
+          "offenders": [
+            {
+              "line": 14,
+              "detail": "'BaseTransport'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 65,
+              "detail": "'AsyncBaseTransport'  (class)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "4 of 12 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 8,
+              "detail": "'T'",
+              "severity": "medium"
+            },
+            {
+              "line": 9,
+              "detail": "'A'",
+              "severity": "medium"
+            },
+            {
+              "line": 22,
+              "detail": "'traceback'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "8 dead code instance(s): 8 unused symbol.",
+          "offenders": [
+            {
+              "line": 20,
+              "detail": "'exc_type'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 21,
+              "detail": "'exc_value'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 22,
+              "detail": "'traceback'  (unused symbol)",
+              "severity": "low"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_content.py",
+      "mass": 6.9682,
+      "score": 91.94,
+      "sections": {
+        "Readability": 88.35,
+        "Efficiency": 83.37,
+        "Maintainability": 98.38,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 100.0,
+        "COMMENT_DENSITY": 83.27,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 74.08,
+        "LINE_DENSITY": 96.2,
+        "IDENTIFIER_QUALITY": 83.82,
+        "FORMATTING_CONSISTENCY": 76.59,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 74.08,
+        "DEAD_CODE": 70.47,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 90.48,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "11 line(s) hold more than 15 tokens. The densest has 20.",
+          "offenders": [
+            {
+              "line": 160,
+              "detail": "20 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 168,
+              "detail": "20 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 176,
+              "detail": "20 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "8 of 60 operators break the file's spacing habit.",
+          "offenders": []
+        },
+        "COMMENT_DENSITY": {
+          "summary": "5 function(s)/class(es) are missing docstrings out of 9 checked.",
+          "offenders": [
+            {
+              "line": 31,
+              "detail": "'ByteStream'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 42,
+              "detail": "'IteratorByteStream'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 67,
+              "detail": "'AsyncIteratorByteStream'  (class)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "4 function(s) exceed cognitive complexity 5. Worst is 'encode_content' at 11.",
+          "offenders": [
+            {
+              "line": 107,
+              "detail": "'encode_content': 11",
+              "severity": "medium"
+            },
+            {
+              "line": 50,
+              "detail": "'__iter__': 8",
+              "severity": "medium"
+            },
+            {
+              "line": 75,
+              "detail": "'__aiter__': 8",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "3 of 34 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 136,
+              "detail": "'encode_urlencoded_data'",
+              "severity": "medium"
+            },
+            {
+              "line": 152,
+              "detail": "'encode_multipart_data'",
+              "severity": "medium"
+            },
+            {
+              "line": 155,
+              "detail": "'multipart'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "REDUNDANT_CODE": {
+          "summary": "1 redundant code instance(s) found: 0 micro-redundancies, 1 duplicate block(s).",
+          "offenders": [
+            {
+              "line": 231,
+              "detail": "duplicate block 'expr'",
+              "severity": "high"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "1 dead code instance(s): 1 unreachable code.",
+          "offenders": [
+            {
+              "line": 104,
+              "detail": "'<stmt>'  (unreachable code)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "PARAMETER_BLOAT": {
+          "summary": "1 function(s) exceed the 4-parameter limit.",
+          "offenders": [
+            {
+              "line": 186,
+              "detail": "'encode_request'  (5 params)",
+              "severity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_transports/wsgi.py",
+      "mass": 6.3101,
+      "score": 92.32,
+      "sections": {
+        "Readability": 92.65,
+        "Efficiency": 80.5,
+        "Maintainability": 97.58,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 84.96,
+        "COMMENT_DENSITY": 83.02,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 93.75,
+        "COGNITIVE_COMPLEXITY": 90.48,
+        "LINE_DENSITY": 96.09,
+        "IDENTIFIER_QUALITY": 73.86,
+        "FORMATTING_CONSISTENCY": 88.58,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 34.99,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 83.33,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 92.31,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "4 line(s) hold more than 15 tokens. The densest has 22.",
+          "offenders": [
+            {
+              "line": 95,
+              "detail": "22 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 22,
+              "detail": "20 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 31,
+              "detail": "17 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "2 of 33 operators break the file's spacing habit.",
+          "offenders": []
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "3 identifier(s) don't match the configured naming style. 46 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 16,
+              "detail": "'_T'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 22,
+              "detail": "'_skip_leading_empty_chunks'  (FunctionDef)",
+              "severity": "high"
+            },
+            {
+              "line": 132,
+              "detail": "'_'  (variable)",
+              "severity": "high"
+            }
+          ]
+        },
+        "IDENTIFIER_LENGTH": {
+          "summary": "1 of 31 distinct name(s) are shorter than 2 characters.",
+          "offenders": [
+            {
+              "line": 16,
+              "detail": "'_T'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "3 function(s)/class(es) are missing docstrings out of 5 checked.",
+          "offenders": [
+            {
+              "line": 30,
+              "detail": "'WSGIByteStream'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 77,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 91,
+              "detail": "'handle_request'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "1 function(s) exceed cognitive complexity 5. Worst is 'handle_request' at 7.",
+          "offenders": [
+            {
+              "line": 91,
+              "detail": "'handle_request': 7",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "5 of 33 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 30,
+              "detail": "'WSGIByteStream'",
+              "severity": "medium"
+            },
+            {
+              "line": 44,
+              "detail": "'WSGITransport'",
+              "severity": "medium"
+            },
+            {
+              "line": 83,
+              "detail": "'wsgi_errors'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "DEAD_CODE": {
+          "summary": "3 dead code instance(s): 3 unused symbol.",
+          "offenders": [
+            {
+              "line": 129,
+              "detail": "'seen_status'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 130,
+              "detail": "'seen_response_headers'  (unused symbol)",
+              "severity": "low"
+            },
+            {
+              "line": 131,
+              "detail": "'seen_exc_info'  (unused symbol)",
+              "severity": "low"
+            }
+          ]
+        },
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": {
+          "summary": "1/6 method(s) use a non-standard receiver name.",
+          "offenders": [
+            {
+              "line": 123,
+              "detail": "'start_response'  (got 'status', expected 'self')",
+              "severity": "low"
+            }
+          ]
+        },
+        "FUNCTION_LENGTH": {
+          "summary": "1 function(s) exceed 50 lines.",
+          "offenders": [
+            {
+              "line": 91,
+              "detail": "'handle_request'  (58 lines)",
+              "severity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_api.py",
+      "mass": 7.146,
+      "score": 93.55,
+      "sections": {
+        "Readability": 95.92,
+        "Efficiency": 100.0,
+        "Maintainability": 79.1,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 100.0,
+        "COMMENT_DENSITY": 87.13,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 100.0,
+        "LINE_DENSITY": 100.0,
+        "IDENTIFIER_QUALITY": 92.6,
+        "FORMATTING_CONSISTENCY": 37.32,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 100.0,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 0.05,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 73.34,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 97.04,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "FORMATTING_CONSISTENCY": {
+          "summary": "102 of 207 operators break the file's spacing habit.",
+          "offenders": []
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "1 of 26 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 52,
+              "detail": "'timeout'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "PARAMETER_BLOAT": {
+          "summary": "9 function(s) exceed the 4-parameter limit.",
+          "offenders": [
+            {
+              "line": 39,
+              "detail": "'request'  (15 params)",
+              "severity": "high"
+            },
+            {
+              "line": 123,
+              "detail": "'stream'  (15 params)",
+              "severity": "high"
+            },
+            {
+              "line": 282,
+              "detail": "'post'  (14 params)",
+              "severity": "high"
+            }
+          ]
+        },
+        "FUNCTION_LENGTH": {
+          "summary": "1 function(s) exceed 50 lines.",
+          "offenders": [
+            {
+              "line": 39,
+              "detail": "'request'  (81 lines)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "MODULE_COUPLING": {
+          "summary": "Module httpx._api imports 5 project modules (max 4).",
+          "offenders": []
+        }
+      }
+    },
+    {
+      "path": "_exceptions.py",
+      "mass": 6.4523,
+      "score": 93.81,
+      "sections": {
+        "Readability": 97.72,
+        "Efficiency": 86.46,
+        "Maintainability": 91.5,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 100.0,
+        "COMMENT_DENSITY": 99.38,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 100.0,
+        "LINE_DENSITY": 96.95,
+        "IDENTIFIER_QUALITY": 73.16,
+        "FORMATTING_CONSISTENCY": 100.0,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 54.88,
+        "DEAD_CODE": 100.0,
+        "INHERITANCE_DEPTH": 0.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "2 line(s) hold more than 15 tokens. The densest has 22.",
+          "offenders": [
+            {
+              "line": 112,
+              "detail": "22 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 265,
+              "detail": "22 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "5 of 32 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 132,
+              "detail": "'TimeoutException'",
+              "severity": "medium"
+            },
+            {
+              "line": 140,
+              "detail": "'ConnectTimeout'",
+              "severity": "medium"
+            },
+            {
+              "line": 146,
+              "detail": "'ReadTimeout'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "REDUNDANT_CODE": {
+          "summary": "2 redundant code instance(s) found: 0 micro-redundancies, 2 duplicate block(s).",
+          "offenders": [
+            {
+              "line": 280,
+              "detail": "duplicate block 'CookieConflict'",
+              "severity": "high"
+            },
+            {
+              "line": 297,
+              "detail": "duplicate block 'StreamError'",
+              "severity": "high"
+            }
+          ]
+        },
+        "INHERITANCE_DEPTH": {
+          "summary": "28 class(es) exceed inheritance depth 2.",
+          "offenders": [
+            {
+              "line": 140,
+              "detail": "'ConnectTimeout'  (depth 7)",
+              "severity": "high"
+            },
+            {
+              "line": 146,
+              "detail": "'ReadTimeout'  (depth 7)",
+              "severity": "high"
+            },
+            {
+              "line": 152,
+              "detail": "'WriteTimeout'  (depth 7)",
+              "severity": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_multipart.py",
+      "mass": 7.1684,
+      "score": 93.86,
+      "sections": {
+        "Readability": 83.78,
+        "Efficiency": 100.0,
+        "Maintainability": 94.88,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 89.07,
+        "COMMENT_DENSITY": 84.9,
+        "NESTING_DEPTH": 81.87,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 72.03,
+        "STRING_FORMATTING_CONSISTENCY": 20.98,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 74.08,
+        "LINE_DENSITY": 94.73,
+        "IDENTIFIER_QUALITY": 80.07,
+        "FORMATTING_CONSISTENCY": 76.28,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 100.0,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 60.65,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "10 line(s) hold more than 15 tokens. The densest has 25.",
+          "offenders": [
+            {
+              "line": 26,
+              "detail": "25 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 75,
+              "detail": "24 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 80,
+              "detail": "22 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "FORMATTING_CONSISTENCY": {
+          "summary": "6 of 66 operators break the file's spacing habit; quotes mixed (2 single, 43 double).",
+          "offenders": []
+        },
+        "NESTING_DEPTH": {
+          "summary": "avg depth 5.0, max allowed is 4.11 violation(s).",
+          "offenders": [
+            {
+              "line": 249,
+              "detail": "depth 5",
+              "severity": "medium"
+            },
+            {
+              "line": 249,
+              "detail": "depth 5",
+              "severity": "medium"
+            },
+            {
+              "line": 249,
+              "detail": "depth 5",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "5 identifier(s) don't match the configured naming style. 108 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 24,
+              "detail": "'_HTML5_FORM_ENCODING_REPLACEMENTS'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 28,
+              "detail": "'_HTML5_FORM_ENCODING_RE'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 33,
+              "detail": "'_format_form_param'  (FunctionDef)",
+              "severity": "high"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "8 function(s)/class(es) are missing docstrings out of 13 checked.",
+          "offenders": [
+            {
+              "line": 56,
+              "detail": "'get_multipart_boundary_from_content_type'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 75,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            },
+            {
+              "line": 122,
+              "detail": "'__init__'  (function)",
+              "severity": "medium"
+            }
+          ]
+        },
+        "ANNOTATION_CONSISTENCY": {
+          "summary": "3 annotated vs 18 unannotated assignments (21 total). File is inconsistently mixed, majority is unannotated.",
+          "offenders": []
+        },
+        "STRING_FORMATTING_CONSISTENCY": {
+          "summary": "Multiple string formatting styles in use: f-strings (dominant) mixed with .format(), %-formatting.",
+          "offenders": []
+        },
+        "COGNITIVE_COMPLEXITY": {
+          "summary": "3 function(s) exceed cognitive complexity 5. Worst is '__init__' at 11.",
+          "offenders": [
+            {
+              "line": 122,
+              "detail": "'__init__': 11",
+              "severity": "medium"
+            },
+            {
+              "line": 244,
+              "detail": "'_iter_fields': 9",
+              "severity": "medium"
+            },
+            {
+              "line": 56,
+              "detail": "'get_multipart_boundary_from_content_type': 8",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "5 of 45 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 38,
+              "detail": "'replacer'",
+              "severity": "medium"
+            },
+            {
+              "line": 45,
+              "detail": "'filename'",
+              "severity": "medium"
+            },
+            {
+              "line": 56,
+              "detail": "'get_multipart_boundary_from_content_type'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "EXCEPTION_HYGIENE": {
+          "summary": "1 exception hygiene violation(s): 1 swallowed exception.",
+          "offenders": [
+            {
+              "line": 211,
+              "detail": "swallowed exception",
+              "severity": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_status_codes.py",
+      "mass": 6.374,
+      "score": 96.97,
+      "sections": {
+        "Readability": 98.26,
+        "Efficiency": 100.0,
+        "Maintainability": 89.96,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 97.26,
+        "COMMENT_DENSITY": 88.94,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 100.0,
+        "LINE_DENSITY": 98.99,
+        "IDENTIFIER_QUALITY": 82.76,
+        "FORMATTING_CONSISTENCY": 100.0,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 100.0,
+        "INHERITANCE_DEPTH": 16.53,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 88.89,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 92.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "2 line(s) hold more than 15 tokens. The densest has 17.",
+          "offenders": [
+            {
+              "line": 28,
+              "detail": "17 tokens",
+              "severity": "medium"
+            },
+            {
+              "line": 162,
+              "detail": "17 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "1 identifier(s) don't match the configured naming style. 90 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 8,
+              "detail": "'codes'  (ClassDef)",
+              "severity": "high"
+            }
+          ]
+        },
+        "IDENTIFIER_QUALITY": {
+          "summary": "7 of 74 distinct name(s) are not words or common abbreviations.",
+          "offenders": [
+            {
+              "line": 103,
+              "detail": "'IM_USED'",
+              "severity": "medium"
+            },
+            {
+              "line": 124,
+              "detail": "'REQUEST_TIMEOUT'",
+              "severity": "medium"
+            },
+            {
+              "line": 130,
+              "detail": "'REQUEST_URI_TOO_LONG'",
+              "severity": "medium"
+            }
+          ]
+        },
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": {
+          "summary": "1/9 method(s) use a non-standard receiver name.",
+          "offenders": [
+            {
+              "line": 28,
+              "detail": "'__new__'  (got 'cls', expected 'self')",
+              "severity": "low"
+            }
+          ]
+        },
+        "INHERITANCE_DEPTH": {
+          "summary": "1 class(es) exceed inheritance depth 2.",
+          "offenders": [
+            {
+              "line": 8,
+              "detail": "'codes'  (depth 5)",
+              "severity": "high"
+            }
+          ]
+        },
+        "CLASS_COMPLEXITY": {
+          "summary": "1 class(es) exceed complexity thresholds (methods >6, attributes >5, bases >3).",
+          "offenders": [
+            {
+              "line": 8,
+              "detail": "'codes'  (7 methods)",
+              "severity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "_transports/mock.py",
+      "mass": 5.0364,
+      "score": 98.99,
+      "sections": {
+        "Readability": 96.65,
+        "Efficiency": 100.0,
+        "Maintainability": 100.0,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 69.97,
+        "COMMENT_DENSITY": 80.33,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 100.0,
+        "LINE_DENSITY": 94.78,
+        "IDENTIFIER_QUALITY": 100.0,
+        "FORMATTING_CONSISTENCY": 100.0,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 100.0,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {
+        "LINE_DENSITY": {
+          "summary": "1 line(s) hold more than 15 tokens. The densest has 21.",
+          "offenders": [
+            {
+              "line": 9,
+              "detail": "21 tokens",
+              "severity": "medium"
+            }
+          ]
+        },
+        "IDENTIFIER_STYLE": {
+          "summary": "2 identifier(s) don't match the configured naming style. 14 total identifiers checked.",
+          "offenders": [
+            {
+              "line": 8,
+              "detail": "'SyncHandler'  (variable)",
+              "severity": "high"
+            },
+            {
+              "line": 9,
+              "detail": "'AsyncHandler'  (variable)",
+              "severity": "high"
+            }
+          ]
+        },
+        "COMMENT_DENSITY": {
+          "summary": "2 function(s)/class(es) are missing docstrings out of 3 checked.",
+          "offenders": [
+            {
+              "line": 15,
+              "detail": "'MockTransport'  (class)",
+              "severity": "medium"
+            },
+            {
+              "line": 29,
+              "detail": "'handle_async_request'  (function)",
+              "severity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "__version__.py",
+      "mass": 2.521,
+      "score": 100.0,
+      "sections": {
+        "Readability": 100.0,
+        "Efficiency": 100.0,
+        "Maintainability": 100.0,
+        "Security": 100.0
+      },
+      "metrics": {
+        "LINE_LENGTH_DISTRIBUTION": 100.0,
+        "INDENTATION_STABILITY": 100.0,
+        "IDENTIFIER_STYLE": 100.0,
+        "COMMENT_DENSITY": 100.0,
+        "NESTING_DEPTH": 100.0,
+        "BLANK_LINE_RHYTHM": 100.0,
+        "ANNOTATION_CONSISTENCY": 100.0,
+        "STRING_FORMATTING_CONSISTENCY": 100.0,
+        "IDENTIFIER_LENGTH": 100.0,
+        "COGNITIVE_COMPLEXITY": 100.0,
+        "LINE_DENSITY": 100.0,
+        "IDENTIFIER_QUALITY": 100.0,
+        "FORMATTING_CONSISTENCY": 100.0,
+        "CYCLOMATIC_COMPLEXITY": 100.0,
+        "REDUNDANT_CODE": 100.0,
+        "DEAD_CODE": 100.0,
+        "INHERITANCE_DEPTH": 100.0,
+        "METHOD_RECEIVER_NAMING_CONSISTENCY": 100.0,
+        "PARAMETER_BLOAT": 100.0,
+        "EXCEPTION_HYGIENE": 100.0,
+        "FUNCTION_LENGTH": 100.0,
+        "CLASS_COMPLEXITY": 100.0,
+        "MODULE_COUPLING": 100.0,
+        "BROKEN_CRYPTOGRAPHY": 100.0,
+        "ARBITRARY_CODE_EXECUTION": 100.0,
+        "UNSAFE_FILE_ACCESS": 100.0,
+        "INJECTION_AND_REQUEST_FORGERY": 100.0
+      },
+      "errors": [],
+      "explanations": {}
+    }
+  ]
+}

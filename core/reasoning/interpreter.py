@@ -20,21 +20,38 @@ Design:
   are monotone over a finite lattice; MAX_LOOP_ITERS is a safety bound.
   Import aliases (import x as y, from m import f) are resolved before schema lookup.
   String recursion bounded by string_analyzer.MAX_DEPTH (default 5).
+  Calls to functions defined in the project are followed through memoised
+  function summaries (summaries.py); other calls use the schema.
+  Field-sensitive: an assignment to an attribute of a variable (self.cmd = x,
+  obj.path = p, self.repo.url = u) is tracked on that variable's value, and
+  carried into and out of method summaries (the object a constructor builds,
+  the receiver after a setter).
 '''
 
 # My stuff
 from .loader          import SchemaBundle
-from .state           import AbstractValue, CapabilityRecord, Environment, make_constant, make_external, make_unknown
-from .transfer        import TransferExpr, TransferCallExpr, ApplyRefinement, ExtractCallName, ResolveCallName, TryConcatStrings, COMPAREOP_TO_SCHEMA
+from .state           import (AbstractValue, CapabilityRecord, Environment, make_constant, make_external, make_unknown,
+                             MAX_FIELD_DEPTH)
+from .summaries       import Summary, SummaryEngine
+from .transfer        import (TransferExpr, TransferCallExpr, ApplyRefinement, ApplyValidator, ExtractCallName, IsSafeCall,
+                             LookupCall, MatchingValidator, ResolveCallName, TryConcatStrings, COMPAREOP_TO_SCHEMA)
 from .string_analyzer import AnalyzeStringLiteral, StringAnalysisResult
 
 # Python stuff
 from astroid import nodes  # type: ignore
-from typing  import Callable, List, Optional
+from dataclasses import replace
+from typing  import Callable, Dict, List, Optional, Tuple
 import fnmatch
 
 # vvv Constants vvv
 MAX_LOOP_ITERS: int = 10
+
+# A check that a value does not contain one of these (`";" not in cmd`, `if ".." in p: raise`)
+# is a blacklist validation of that value
+METACHARACTERS: str = ";|&$`'\"\\/<>(){}*?!\n"
+
+# Capabilities whose arguments are another language (SQL, URLs, templates)
+NON_PYTHON_SINKS: frozenset = frozenset({"EXECUTE_QUERY", "SEND_REQUEST", "RENDER_TEMPLATE"})
 
 # vvv Main Stuff vvv
 class Interpreter:
@@ -44,25 +61,80 @@ class Interpreter:
     Returned list includes synthetic records from recursive string analysis.
     '''
 
-    __slots__ = ("_schema", "_capabilities", "_string_analyses", "_recording")
+    __slots__ = ("_schema", "_capabilities", "_string_analyses", "_recording", "_engine", "_returns", "_exit_env")
 
-    def __init__(self, schema: SchemaBundle) -> None:
+    def __init__(self, schema: SchemaBundle, engine: Optional[SummaryEngine] = None) -> None:
         self._schema:          SchemaBundle                         = schema
         self._capabilities:    List[CapabilityRecord]               = []
         self._string_analyses: List[Optional[StringAnalysisResult]] = []
         self._recording:       bool                                 = True
+        # Shared across the files of a project run so summaries are computed once
+        self._engine:          SummaryEngine                        = engine or SummaryEngine(schema)
+        # Values returned by the function being summarised (None outside a summary)
+        self._returns:         Optional[List[AbstractValue]]        = None
+        # State at the end of the body run by RunBody (for the receiver's fields)
+        self._exit_env:        Optional[Environment]                = None
 
-    def Analyze(self, module: nodes.Module) -> List[CapabilityRecord]:
+    def Analyze(self, module: nodes.Module, file: Optional[str] = None) -> List[CapabilityRecord]:
         '''Analyze an astroid Module node. Returns all detected capability records.'''
         self._capabilities    = []
         self._string_analyses = []
         self._recording       = True
         env: Environment      = Environment()
 
+        self._engine.BeginFile(module, file)
         self._SeedGlobals(env)
         self._ExecBody(module.body, env)
 
         return list(self._capabilities)
+
+    # vvv Function Summaries (used by SummaryEngine) vvv
+    def Spawn(self) -> "Interpreter":
+        '''A fresh interpreter sharing this one's schema and summary engine.'''
+        return Interpreter(self._schema, self._engine)
+
+    def RunBody(
+        self,
+        func: nodes.FunctionDef | nodes.AsyncFunctionDef,
+        env:  Environment,
+    ) -> Tuple[List[CapabilityRecord], AbstractValue]:
+        '''Run a function body from a seeded environment; return its capability records and return value.'''
+        self._capabilities    = []
+        self._string_analyses = []
+        self._recording       = True
+        self._returns         = []
+        self._exit_env        = self._ExecBody(func.body, env)
+
+        returned: AbstractValue = make_constant("NoneType", func.lineno or 0)
+        if self._returns:
+            returned = self._returns[0]
+            for val in self._returns[1:]:
+                returned = returned.join(val)
+        return list(self._capabilities), returned
+
+    def ExitEnvironment(self) -> Optional[Environment]:
+        '''The state at the end of the last RunBody (None before one).'''
+        return self._exit_env
+
+    def ModuleEnvironment(self, module: nodes.Module) -> Environment:
+        '''Globals and import aliases of a module, without running the rest of its body.'''
+        env: Environment = Environment()
+        self._SeedGlobals(env)
+        was_recording: bool = self._recording
+        self._recording     = False
+        stack: List[nodes.NodeNG] = list(module.body)
+        while stack:
+            stmt: nodes.NodeNG = stack.pop(0)
+            if isinstance(stmt, (nodes.Import, nodes.ImportFrom)):
+                env = self._ExecStmt(stmt, env)
+            elif isinstance(stmt, (nodes.Try, nodes.If)):
+                # try: import x / except ImportError: ... and if TYPE_CHECKING: import y
+                stack.extend(stmt.body)
+                stack.extend(getattr(stmt, "orelse", []))
+                for handler in getattr(stmt, "handlers", []):
+                    stack.extend(handler.body)
+        self._recording = was_recording
+        return env
 
     def GetStringAnalyses(self) -> List[Optional[StringAnalysisResult]]:
         '''Return string analysis results parallel to the capabilities list.'''
@@ -97,6 +169,14 @@ class Interpreter:
         # expr;  (standalone call)
         elif isinstance(node, nodes.Expr):
             self._EvalAndDetect(node.value, env)
+            # validate_path(p) as a statement raises unless p is valid, so p is validated after it
+            if isinstance(node.value, nodes.Call):
+                env = self._ApplyValidatorStatement(node.value, env)
+
+        # assert check(p) / assert ";" not in p: the code after it runs only if the check held
+        elif isinstance(node, nodes.Assert):
+            self._EvalAndDetect(node.test, env)
+            env = self._ApplyTestRefinements(node.test, env.copy(), negate=False)
 
         # if / else
         elif isinstance(node, nodes.If):
@@ -134,7 +214,11 @@ class Interpreter:
         # return
         elif isinstance(node, nodes.Return):
             if node.value:
-                self._EvalAndDetect(node.value, env)
+                returned: AbstractValue = self._EvalAndDetect(node.value, env)
+                # `return None` exits are left out of a summary: joining their CONSTANT would mask the real value
+                is_none: bool = isinstance(node.value, nodes.Const) and node.value.value is None
+                if self._returns is not None and not is_none:
+                    self._returns.append(returned)
 
         # import / from import
         elif isinstance(node, nodes.Import):
@@ -180,15 +264,52 @@ class Interpreter:
                 self._EvalAndDetect(node.func.expr, env)
 
             # Evaluate arguments first (also detects nested call capabilities)
-            arg_vals: List[AbstractValue] = [self._EvalAndDetect(a, env) for a in node.args]
+            positional: List[AbstractValue]     = [self._EvalAndDetect(a, env) for a in node.args]
+            keywords:   Dict[str, AbstractValue] = {}
+            arg_vals:   List[AbstractValue]     = list(positional)
             for kw in node.keywords:
                 if kw.value:
-                    arg_vals.append(self._EvalAndDetect(kw.value, env))
+                    kw_val: AbstractValue = self._EvalAndDetect(kw.value, env)
+                    arg_vals.append(kw_val)
+                    if kw.arg:
+                        keywords[kw.arg] = kw_val
 
             func_name: str = ResolveCallName(node.func, env)
             spec            = self._schema.functions.lookup(func_name)
 
-            if spec.produces_capability and self._recording:
+            # obj.m(...) not known by name: a method sink when obj has the method's receiver type
+            # (p.read_text() with p a pathlib path, tar.extractall() with tar from tarfile.open)
+            if (spec.name == "*" and isinstance(node.func, nodes.Attribute)
+                    and self._schema.functions.HasMethod(node.func.attrname)):
+                receiver: AbstractValue = TransferExpr(node.func.expr, env, self._schema, self._CallValue)
+                method_spec = LookupCall(node, env, self._schema, receiver)
+                # A method modelled for any receiver (x.execute(sql)) that resolves to a
+                # project method (Job.execute) is that method, followed through its summary
+                if method_spec.name != "*" and not ("*" in (method_spec.receiver_types or [])
+                                                    and self._engine.ResolveCached(node)[0] is not None):
+                    spec = method_spec
+                    arg_vals.insert(0, receiver)
+
+            # A call the schema does not model may be a project function: follow it through its summary
+            if spec.name == "*":
+                summary: Optional[Summary] = self._Summarize(node, env, positional, keywords)
+                if summary is not None:
+                    if self._recording:
+                        for flow in summary.flows:
+                            self._capabilities.append(flow)
+                            self._string_analyses.append(None)
+                    # obj.set_path(p) / self._configure(): the receiver's attributes after the call
+                    if summary.receiver_fields and isinstance(node.func, nodes.Attribute):
+                        path = _AccessPath(node.func.expr)
+                        if path is not None:
+                            _SetPath(env, path, _GetPath(env, path).with_fields(dict(summary.receiver_fields)))
+                    return ApplyValidator(node, env, self._schema, summary.returns)
+
+            if spec.produces_capability and self._recording and not IsSafeCall(node, spec):
+                if spec.sink_positions is not None:
+                    # only the query / URL / template argument
+                    arg_vals = [positional[i] for i in spec.sink_positions if i < len(positional)]
+                    arg_vals += [keywords[k] for k in (spec.sink_keywords or []) if k in keywords]
                 record: CapabilityRecord = CapabilityRecord(
                     capability_used = spec.produces_capability,
                     call_name       = func_name,
@@ -197,21 +318,67 @@ class Interpreter:
                 )
                 self._capabilities.append(record)
 
-                string_analysis: Optional[StringAnalysisResult] = self._AnalyzeStringArgs(node.args, func_name)
+                # SQL, URLs and templates are not Python: no embedded-code analysis for their sinks
+                string_analysis: Optional[StringAnalysisResult] = (
+                    None if spec.produces_capability in NON_PYTHON_SINKS
+                    else self._AnalyzeStringArgs(node.args, func_name))
                 self._string_analyses.append(string_analysis)
 
                 if string_analysis is not None:
                     self._InjectStringCapabilities(string_analysis, line, func_name)
 
-            return TransferCallExpr(node, env, self._schema)
+            return TransferCallExpr(node, env, self._schema, self._CallValue)
 
         # Non-call: evaluate via transfer function, recurse into sub-expressions
-        result: AbstractValue = TransferExpr(node, env, self._schema)
+        result: AbstractValue = TransferExpr(node, env, self._schema, self._CallValue)
         for child in node.get_children():
             if not isinstance(node, nodes.Call):
                 self._EvalAndDetect(child, env)
 
+        # A generator's summary returns what it yields
+        if isinstance(node, (nodes.Yield, nodes.YieldFrom)) and node.value is not None and self._returns is not None:
+            self._returns.append(TransferExpr(node.value, env, self._schema, self._CallValue))
+
         return result
+
+    def _Summarize(
+        self,
+        node:       nodes.Call,
+        env:        Environment,
+        positional: List[AbstractValue],
+        keywords:   Dict[str, AbstractValue],
+    ) -> Optional[Summary]:
+        callee = self._Resolve(node, env)
+        if callee is None:
+            return None
+        return self._engine.Apply(callee, node, positional, keywords, self)
+
+    def _Resolve(self, node: nodes.Call, env: Environment):
+        '''
+        The project function a call reaches, or None. Resolution needs no values, so the
+        receiver is evaluated only once the call resolves: evaluating it (and the
+        arguments, in _CallValue) for every unresolved call re-evaluated a method chain
+        such as s.replace(..).replace(..) at every link, exponential in its length.
+        '''
+        callee, uses_receiver = self._engine.ResolveCached(node)
+        if callee is not None and uses_receiver:
+            callee = replace(callee, receiver=TransferExpr(node.func.expr, env, self._schema, self._CallValue))
+        return callee
+
+    def _CallValue(self, node: nodes.Call, env: Environment) -> Optional[AbstractValue]:
+        '''Call hook for the transfer functions: the summary's return value for a project call.'''
+        if self._schema.functions.lookup(ResolveCallName(node.func, env)).name != "*":
+            return None
+        callee = self._Resolve(node, env)
+        if callee is None:
+            return None
+        positional: List[AbstractValue]      = [TransferExpr(a, env, self._schema, self._CallValue) for a in node.args]
+        keywords:   Dict[str, AbstractValue] = {
+            kw.arg: TransferExpr(kw.value, env, self._schema, self._CallValue)
+            for kw in node.keywords if kw.arg and kw.value
+        }
+        summary: Optional[Summary] = self._engine.Apply(callee, node, positional, keywords, self)
+        return summary.returns if summary is not None else None
 
     def _AnalyzeStringArgs(self, args: List[nodes.NodeNG], func_name: str) -> Optional[StringAnalysisResult]:
         '''Check if any argument is a string literal or concatenation that parses as Python.'''
@@ -311,22 +478,85 @@ class Interpreter:
                 lat = self._schema.lattice
                 if guard.receiver:
                     recv = call.func.expr if isinstance(call.func, nodes.Attribute) else None
-                    targets = [recv] if isinstance(recv, nodes.Name) else []
+                    targets = [recv] if recv is not None else []
                 else:
-                    targets = [arg for arg in call.args if isinstance(arg, nodes.Name)]
+                    targets = list(call.args)
+                    if guard.anchored and not _IsAnchoredPattern(call.args[0] if call.args else None):
+                        targets = []
                 for arg in targets:
-                    if guard.requires and not all(r in env.get(arg.name).property_set for r in guard.requires):
+                    path = _AccessPath(arg)
+                    if path is None:
                         continue
-                    cur: AbstractValue = env.get(arg.name)
+                    cur: AbstractValue = _GetPath(env, path)
+                    if guard.requires and not all(r in cur.property_set for r in guard.requires):
+                        continue
                     props              = cur.property_set
                     for prop in guard.effect.remove: props = lat.remove(props, prop)
                     for prop in guard.effect.add:    props = lat.add(props, prop)
-                    env.set(arg.name, AbstractValue(type_set=cur.type_set, property_set=props,
-                                                    origin_set=cur.origin_set, source_line=cur.source_line))
+                    _SetPath(env, path, replace(cur, property_set=props))
                 break
         return env
 
+    def _ApplyValidatorStatement(self, call: nodes.Call, env: Environment) -> Environment:
+        '''validate_x(p, ...) used as a statement: its Name arguments are validated after the call.'''
+        validator = MatchingValidator(call, env, self._schema)
+        if validator is None:
+            return env
+        lat = self._schema.lattice
+        for arg in [*call.args, *(kw.value for kw in call.keywords)]:
+            path = _AccessPath(arg)
+            if path is not None:
+                cur: AbstractValue = _GetPath(env, path)
+                props              = cur.property_set
+                for prop in validator.effect.remove: props = lat.remove(props, prop)
+                for prop in validator.effect.add:    props = lat.add(props, prop)
+                _SetPath(env, path, replace(cur, property_set=props))
+        return env
+
+    def _Sanitize(self, target: nodes.NodeNG, env: Environment, requires: Tuple[str, ...] = ()) -> Environment:
+        '''Apply the path/command validation effect (as for a guard) to a variable or attribute.'''
+        path = _AccessPath(target)
+        if path is None:
+            return env
+        cur: AbstractValue = _GetPath(env, path)
+        if requires and not all(r in cur.property_set for r in requires):
+            return env
+        lat   = self._schema.lattice
+        props = lat.add(lat.remove(cur.property_set, "EXTERNAL_ORIGIN", "DYNAMIC"), "SANITIZED")
+        _SetPath(env, path, replace(cur, property_set=props))
+        return env
+
     def _ApplyTestRefinements(self, test: nodes.NodeNG, env: Environment, negate: bool) -> Environment:
+        # `not X`: X holds exactly when `not X` fails
+        if isinstance(test, nodes.UnaryOp) and test.op == "not" and not isinstance(test.operand, nodes.Call):
+            return self._ApplyTestRefinements(test.operand, env, negate=not negate)
+
+        # `if a or b: raise` -- after it (the negated branch) neither a nor b holds
+        if isinstance(test, nodes.BoolOp) and test.op == "or" and negate:
+            for val in test.values:
+                env = self._ApplyTestRefinements(val, env, negate=True)
+            return env
+
+        if isinstance(test, nodes.Compare) and len(test.ops) == 1:
+            op_str, right = test.ops[0]
+            # ";" not in cmd  (or the negated branch of  ";" in cmd)
+            if (((op_str == "not in" and not negate) or (op_str == "in" and negate))
+                    and isinstance(test.left, nodes.Const) and isinstance(test.left.value, str)
+                    and _AccessPath(right) is not None
+                    and (".." in test.left.value or any(ch in METACHARACTERS for ch in test.left.value))):
+                env = self._Sanitize(right, env)
+            # os.path.commonpath([base, p]) == base  (or the negated branch of  !=): p is inside base,
+            # if p was normalised first (commonpath does not resolve '..'). commonprefix is a string
+            # prefix and does not count.
+            if (((op_str == "==" and not negate) or (op_str == "!=" and negate))
+                    and isinstance(test.left, nodes.Call)
+                    and ResolveCallName(test.left.func, env).endswith("commonpath")
+                    and test.left.args and isinstance(test.left.args[0], (nodes.List, nodes.Tuple))):
+                base = _AccessPath(right)
+                for elt in test.left.args[0].elts:
+                    if _AccessPath(elt) is not None and _AccessPath(elt) != base:
+                        env = self._Sanitize(elt, env, requires=("NORMALIZED",))
+
         # astroid Compare: .left and .ops is list of (op_string, comparator_node)
         if isinstance(test, nodes.Compare) and not negate:
             for op_str, comparator in test.ops:
@@ -466,15 +696,25 @@ class Interpreter:
             env.aliases.pop(target.name, None)  # Rebinding shadows an import alias
 
         elif isinstance(target, (nodes.Tuple, nodes.List)):
-            spread: AbstractValue = val.with_props("DYNAMIC")
+            spread: AbstractValue = val.without_fields().with_props("DYNAMIC")
             for elt in target.elts:
                 env = self._ExecAssign(elt, spread, env) # type: ignore
+
+        # self.cmd = x, obj.path = p, self.repo.url = u: a strong update of that attribute
+        elif isinstance(target, nodes.AssignAttr):
+            path = _AccessPath(target)
+            if path is not None:
+                _SetPath(env, path, val)
 
         return env
 
     def _ReadTarget(self, target: nodes.NodeNG, env: Environment) -> AbstractValue:
         if isinstance(target, nodes.AssignName):
             return env.get(target.name)
+        if isinstance(target, nodes.AssignAttr):
+            path = _AccessPath(target)
+            if path is not None:
+                return _GetPath(env, path)
         return make_unknown()
 
     def _SeedGlobals(self, env: Environment) -> None:
@@ -482,3 +722,37 @@ class Interpreter:
         env.set("os",  make_constant("module"))
         for name, type_name in self._schema.sources.globals.items():
             env.set(name, make_external(type_name))
+# vvv Access Paths vvv
+def _AccessPath(node: Optional[nodes.NodeNG]) -> Optional[Tuple[str, ...]]:
+    '''x -> ("x",), self.cmd -> ("self", "cmd"), self.repo.url -> ("self", "repo", "url"); None otherwise.'''
+    attrs: List[str] = []
+    while isinstance(node, (nodes.Attribute, nodes.AssignAttr)):
+        attrs.append(node.attrname)
+        node = node.expr
+    if not isinstance(node, (nodes.Name, nodes.AssignName)) or len(attrs) > MAX_FIELD_DEPTH:
+        return None
+    return (node.name, *reversed(attrs))
+
+def _GetPath(env: Environment, path: Tuple[str, ...]) -> AbstractValue:
+    val: AbstractValue = env.get(path[0])
+    for attr in path[1:]:
+        tracked: Optional[AbstractValue] = val.field(attr)
+        val = tracked if tracked is not None else val.attribute_fallback()
+    return val
+
+def _SetPath(env: Environment, path: Tuple[str, ...], value: AbstractValue) -> None:
+    if len(path) == 1:
+        env.set(path[0], value)
+        return
+    env.set(path[0], _WithPath(env.get(path[0]), path[1:], value))
+
+def _WithPath(obj: AbstractValue, attrs: Tuple[str, ...], value: AbstractValue) -> AbstractValue:
+    if len(attrs) == 1:
+        return obj.with_field(attrs[0], value)
+    child: Optional[AbstractValue] = obj.field(attrs[0])
+    return obj.with_field(attrs[0], _WithPath(child if child is not None else obj.attribute_fallback(), attrs[1:], value))
+
+def _IsAnchoredPattern(node: Optional[nodes.NodeNG]) -> bool:
+    '''A regex literal that must match to the end (re.match(r"^[a-z]+$", v) is an allowlist check).'''
+    return (isinstance(node, nodes.Const) and isinstance(node.value, str)
+            and (node.value.endswith("$") or node.value.endswith("\\Z")))

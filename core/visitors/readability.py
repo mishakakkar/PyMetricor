@@ -11,6 +11,11 @@ from astroid        import nodes # type: ignore
 from typing         import Any, Dict, List, Optional, Set, Tuple, Type, Pattern, override
 from collections    import Counter
 from math           import exp
+from pathlib        import Path
+from keyword        import kwlist
+import builtins
+import gzip
+import re
 
 # vvv Base Helpers vvv
 def _ResolveScope(node: nodes.NodeNG, name: str) -> nodes.NodeNG:
@@ -644,3 +649,231 @@ class ConsistencyVisitor(BaseVisitor):
         self._annotation_counter = Counter()
         self._format_counter     = Counter()
         self._seen_assignments   = {}
+class CognitiveComplexityVisitor(BaseVisitor):
+    '''
+    COGNITIVE_COMPLEXITY: cognitive complexity (Campbell 2018) of the worst function in the file,
+    with module-level code treated as one more function. Branches and loops cost 1 plus their
+    nesting level, 'elif'/'else' and boolean operator sequences cost 1, nested functions and
+    lambdas add a nesting level. Recursion is not counted.
+    '''
+    __slots__ = (
+        "_max_complexity",
+        "_k_cognitive_sensitivity",
+        "_functions",
+    )
+
+    def __init__(self) -> None:
+        # Global Config
+        self._readability_tuning: ConfigNamespace = Config().metrics.tuning.readability
+
+        # vvv Settings vvv
+        self._max_complexity: int            = self._readability_tuning.thresholds.max_cognitive_complexity
+        self._k_cognitive_sensitivity: float = self._readability_tuning.sensitivity.cognitive_complexity
+
+        # vvv Internals vvv
+        self._functions: List[Tuple[int, str, int]] = []  # (complexity, name, line)
+
+    # vvv Main Functions vvv
+    @override
+    def Visit(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
+        if isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
+            self._functions.append((self._Statements(node.body, 0), node.name, node.lineno or 0))
+        elif isinstance(node, nodes.Module):
+            top_level: List[nodes.NodeNG] = [
+                s for s in node.body
+                if not isinstance(s, (nodes.FunctionDef, nodes.AsyncFunctionDef, nodes.ClassDef))
+            ]
+            self._functions.append((self._Statements(top_level, 0), "<module>", 1))
+
+    @override
+    def Leave(self, _: nodes.NodeNG, __: int) -> None: # type: ignore
+        pass
+
+    @override
+    def Finalize(self, ctx: FileContext) -> None:
+        worst: int     = max((c for c, _, _ in self._functions), default=0)
+        penalty: float = max(0, worst - self._max_complexity) * self._k_cognitive_sensitivity
+
+        ctx.AddReadabilitySignal(
+            ReadabilityMetric.COGNITIVE_COMPLEXITY,
+            SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
+        )
+
+        over: List[Tuple[int, str, int]] = sorted(
+            (f for f in self._functions if f[0] > self._max_complexity), key=lambda f: -f[0]
+        )
+        if over:
+            ctx.SetMetricExplanation("COGNITIVE_COMPLEXITY", MetricExplanation(
+                summary   = (
+                    f"{len(over)} function(s) exceed cognitive complexity {self._max_complexity}. "
+                    f"Worst is {over[0][1]!r} at {over[0][0]}."
+                ),
+                offenders = [
+                    OffenderContext(
+                        filepath = ctx.file_path,
+                        line     = line,
+                        detail   = f"{name!r}: {complexity}",
+                        severity = "high" if complexity > 3 * self._max_complexity else "medium",
+                    )
+                    for complexity, name, line in over[:3]
+                ],
+                fix = "Flatten nested branches with early returns, and move inner blocks into named helpers.",
+            ))
+
+        # Reset for future use
+        self._functions = []
+
+    # vvv Internal Functions vvv
+    def _Statements(self, body: List[nodes.NodeNG], nest: int) -> int:
+        return sum(self._Statement(s, nest) for s in body)
+
+    def _Expression(self, expr: Optional[nodes.NodeNG], nest: int) -> int:
+        if expr is None:
+            return 0
+        total: int = 0
+        pending: List[nodes.NodeNG] = [expr]
+        while pending:
+            n: nodes.NodeNG = pending.pop()
+            if isinstance(n, nodes.BoolOp):
+                total += 1
+            elif isinstance(n, nodes.IfExp):
+                total += 1 + nest
+            elif isinstance(n, nodes.Lambda):
+                total += self._Expression(n.body, nest + 1)
+            pending.extend(n.get_children())
+        return total
+
+    def _IfChain(self, node: nodes.If, nest: int, is_elif: bool) -> int:
+        total: int = (1 if is_elif else 1 + nest) + self._Expression(node.test, nest) + self._Statements(node.body, nest + 1)
+        if len(node.orelse) == 1 and isinstance(node.orelse[0], nodes.If):
+            total += self._IfChain(node.orelse[0], nest, True)
+        elif node.orelse:
+            total += 1 + self._Statements(node.orelse, nest + 1)
+        return total
+
+    def _Statement(self, s: nodes.NodeNG, nest: int) -> int:
+        if isinstance(s, nodes.If):
+            return self._IfChain(s, nest, False)
+        if isinstance(s, (nodes.For, nodes.AsyncFor, nodes.While)):
+            head: Optional[nodes.NodeNG] = s.test if isinstance(s, nodes.While) else s.iter
+            total: int = 1 + nest + self._Expression(head, nest) + self._Statements(s.body, nest + 1)
+            return total + (1 + self._Statements(s.orelse, nest + 1) if s.orelse else 0)
+        if isinstance(s, (nodes.Try, nodes.TryStar)):
+            total = self._Statements(s.body, nest) + self._Statements(s.orelse, nest) + self._Statements(s.finalbody, nest)
+            return total + sum(1 + nest + self._Statements(h.body, nest + 1) for h in s.handlers)
+        if isinstance(s, (nodes.FunctionDef, nodes.AsyncFunctionDef)):
+            return self._Statements(s.body, nest + 1)
+        if isinstance(s, nodes.ClassDef):
+            return 0
+        if isinstance(s, (nodes.With, nodes.AsyncWith)):
+            return self._Statements(s.body, nest)
+        if isinstance(s, nodes.Match):
+            return 1 + nest + sum(self._Statements(c.body, nest + 1) for c in s.cases)
+        return sum(self._Expression(c, nest) for c in s.get_children() if not c.is_statement)
+
+class IdentifierQualityVisitor(BaseVisitor):
+    '''
+    IDENTIFIER_QUALITY: share of distinct names (variables, parameters, functions, classes) that are
+    not made of English words or abbreviations conventional in code. Names are split at underscores
+    and case changes ('maxDepth' -> max, depth). Single-letter loop and comprehension targets are
+    allowed; builtins and dunder names are skipped. The word list is SCOWL (see core/data).
+    '''
+    __slots__ = (
+        "_k_quality_sensitivity",
+        "_names",
+        "_loop_names",
+        "_unknown",
+    )
+
+    _WORDS: Optional[Set[str]] = None
+    _SKIP: Set[str]            = set(dir(builtins)) | set(kwlist) | {"self", "cls", "_"}
+
+    def __init__(self) -> None:
+        # Global Config
+        self._readability_tuning: ConfigNamespace = Config().metrics.tuning.readability
+
+        # vvv Settings vvv
+        self._k_quality_sensitivity: float = self._readability_tuning.sensitivity.identifier_quality
+
+        # vvv Internals vvv
+        self._names: Dict[str, int]  = {}  # name -> first line
+        self._loop_names: Set[str]   = set()
+
+        if IdentifierQualityVisitor._WORDS is None:
+            IdentifierQualityVisitor._WORDS = _LoadKnownWords()
+
+    # vvv Main Functions vvv
+    @override
+    def Visit(self, node: nodes.NodeNG, _: int) -> None: # type: ignore
+        name: Optional[str] = None
+        if isinstance(node, nodes.AssignName):
+            parent: Optional[nodes.NodeNG] = node.parent
+            if isinstance(parent, nodes.ExceptHandler):
+                return
+            if isinstance(parent, nodes.Arguments) and isinstance(parent.parent, nodes.Lambda):
+                return
+            while isinstance(parent, (nodes.Tuple, nodes.List, nodes.Starred)):
+                parent = parent.parent
+            if isinstance(parent, (nodes.For, nodes.AsyncFor, nodes.Comprehension)):
+                self._loop_names.add(node.name)
+            name = node.name
+        elif isinstance(node, (nodes.FunctionDef, nodes.AsyncFunctionDef, nodes.ClassDef)):
+            name = node.name
+
+        if not name or name in self._SKIP or name.startswith("__"):
+            return
+        self._names.setdefault(name, node.lineno or 0)
+
+    @override
+    def Leave(self, _: nodes.NodeNG, __: int) -> None: # type: ignore
+        pass
+
+    @override
+    def Finalize(self, ctx: FileContext) -> None:
+        unknown: List[Tuple[str, int]] = [(n, line) for n, line in self._names.items() if not self._IsReadable(n)]
+        penalty: float = len(unknown) / len(self._names) * self._k_quality_sensitivity if self._names else 0.0
+
+        ctx.AddReadabilitySignal(
+            ReadabilityMetric.IDENTIFIER_QUALITY,
+            SignalContext(max(0.0, 100.0 * exp(-penalty)), 1.0)
+        )
+
+        if unknown:
+            ctx.SetMetricExplanation("IDENTIFIER_QUALITY", MetricExplanation(
+                summary   = (
+                    f"{len(unknown)} of {len(self._names)} distinct name(s) are not words or common abbreviations."
+                ),
+                offenders = [
+                    OffenderContext(filepath=ctx.file_path, line=line, detail=repr(name), severity="medium")
+                    for name, line in sorted(unknown, key=lambda x: x[1])[:3]
+                ],
+                fix = "Spell names out ('count' rather than 'cnt2'), or add project terms to code_abbreviations.txt.",
+            ))
+
+        # Reset for future use
+        self._names      = {}
+        self._loop_names = set()
+
+    # vvv Internal Function vvv
+    def _IsReadable(self, name: str) -> bool:
+        if len(name) == 1:
+            return name in self._loop_names
+        words: Set[str] = self._WORDS or set()
+        # A one-letter part of a longer name ('x_pos', 'getX') is a coordinate or index, not a cryptic word
+        return all(w in words or len(w) == 1 for w in _SplitIdentifier(name))
+
+def _SplitIdentifier(name: str) -> List[str]:
+    '''snake_case and camelCase parts, lower-cased; digits dropped.'''
+    parts: List[str] = []
+    for chunk in re.split(r"_+", name):
+        parts += re.findall(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+", chunk)
+    return [p.lower() for p in parts if p and not p.isdigit()]
+
+def _LoadKnownWords() -> Set[str]:
+    data: Path = Path(__file__).resolve().parent.parent / "data"
+    with gzip.open(data / "english_words.txt.gz", "rt", encoding="utf-8") as f:
+        words: Set[str] = {w.strip() for w in f if w.strip()}
+    for line in (data / "code_abbreviations.txt").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            words.add(line.strip())
+    return words

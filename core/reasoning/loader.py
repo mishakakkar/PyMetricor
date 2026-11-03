@@ -10,6 +10,8 @@ Produces:
     .refinements  — dict[name → RefinementDef]
     .queries      — list[QueryDef]
     .sources      — SourcesDef (external attributes / globals)
+    .guards       — list[GuardDef]
+    .validators   — list[ValidatorDef]
 '''
 
 # Python stuff
@@ -39,10 +41,25 @@ class ReturnSpec:
     dynamic_if_unknown: bool
 
 @dataclass
+class SafeArgDef:
+    '''A call passing this argument with one of these values is safe: yaml.load(f, Loader=SafeLoader).'''
+    keyword:  str
+    position: Optional[int]      # also accepted positionally at this index
+    values:   List[str]          # fnmatch patterns over the argument's name (last component); "*" = any value
+
+@dataclass
 class FunctionSpec:
     name:                str
     returns:             ReturnSpec
     produces_capability: Optional[str]
+    safe_args:           List[SafeArgDef] = None    # type: ignore
+    receiver_types:      List[str]        = None    # type: ignore  # methods only: receiver must have one of these types ("*": any receiver)
+    excluded_receivers:  List[str]        = None    # type: ignore  # methods with "*": receiver types for which the method is safe
+    # The arguments the capability is about (cursor.execute's query, requests.get's URL):
+    # when given, only these are recorded, so a parameterised query's tainted parameters
+    # do not make it a finding. Positions count the call's own arguments (not the receiver).
+    sink_positions:      List[int]        = None    # type: ignore
+    sink_keywords:       List[str]        = None    # type: ignore
 
 @dataclass
 class OperatorDef:
@@ -82,6 +99,13 @@ class GuardDef:
     effect:   RefinementEffect   # applied to Name arguments when the guard is known to hold
     receiver: bool = False       # refine the method receiver (p in p.startswith(base)) instead
     requires: List[str] = None   # receiver must carry these properties (e.g. NORMALIZED)
+    anchored: bool = False       # first argument must be a regex literal anchored at the end ($ or \\Z)
+
+@dataclass
+class ValidatorDef:
+    '''A call that checks or cleans its arguments: refines them when called as a statement, and its result.'''
+    patterns: List[str]          # fnmatch patterns over the call's last name component, leading underscores stripped
+    effect:   RefinementEffect
 
 @dataclass
 class ControlDef:
@@ -119,10 +143,28 @@ class FunctionTable:
     '''
     Lookup table for function specs.
     Resolution order: exact qualified name → base name → wildcard "*".
+    Method specs (obj.read_text()) are looked up separately by method name and
+    apply only when the receiver has one of the spec's types.
     '''
-    def __init__(self, specs: Dict[str, FunctionSpec]) -> None:
+    def __init__(self, specs: Dict[str, FunctionSpec], methods: Optional[Dict[str, FunctionSpec]] = None) -> None:
         self._specs:   Dict[str, FunctionSpec] = specs
         self._default: Optional[FunctionSpec]  = specs.get("*")
+        self._methods: Dict[str, FunctionSpec] = methods or {}
+
+    def HasMethod(self, method_name: str) -> bool:
+        return method_name in self._methods
+
+    def method(self, method_name: str, receiver_types: FrozenSet[str]) -> Optional[FunctionSpec]:
+        spec: Optional[FunctionSpec] = self._methods.get(method_name)
+        if spec is None:
+            return None
+        wanted: FrozenSet[str] = frozenset(spec.receiver_types or [])
+        if "*" in wanted:
+            # imported names are typed "module" too (from db import cursor), so they count
+            if receiver_types & frozenset(spec.excluded_receivers or []):
+                return None
+            return spec
+        return spec if receiver_types & wanted else None
 
     def lookup(self, qualified_name: str) -> FunctionSpec:
         if qualified_name in self._specs:
@@ -151,6 +193,13 @@ def _MakeDefaultSpec() -> FunctionSpec:
     )
 
 @dataclass
+class CarrierDef:
+    '''A type that marks one kind of object (a pathlib path) and is not inherited by values derived from it.'''
+    name:         str
+    preserved_by: FrozenSet[str]   # methods on the object that return the same kind of object
+    attributes:   FrozenSet[str]   # attributes that are the same kind of object (p.parent)
+
+@dataclass
 class SchemaBundle:
     '''Everything the engine needs, built once from the YAML.'''
     version:      int
@@ -163,6 +212,8 @@ class SchemaBundle:
     sources:      SourcesDef
     guards:       List[GuardDef]
     control:      ControlDef
+    validators:   List[ValidatorDef] = None  # type: ignore
+    carriers:     Dict[str, CarrierDef] = None  # type: ignore
 
 # vvv Parser vvv
 def LoadSchema(path: str | Path) -> SchemaBundle:
@@ -193,21 +244,12 @@ def LoadSchema(path: str | Path) -> SchemaBundle:
             consumes = spec.get("consumes", []), # type: ignore
         )
 
-    # Functions
-    func_specs: Dict[str, FunctionSpec] = {}
-    for name, spec in (raw.get("functions") or {}).items(): # type: ignore
-        ret_raw: Dict[str, Any] = spec.get("returns", {}) # type: ignore
-        func_specs[name] = FunctionSpec(
-            name    = name, # type: ignore
-            returns = ReturnSpec(
-                type               = ret_raw.get("type"),                       # type: ignore
-                adds               = ret_raw.get("adds", []),                   # type: ignore
-                removes            = ret_raw.get("removes", []),                # type: ignore
-                propagate_args     = ret_raw.get("propagate_args", False),      # type: ignore
-                dynamic_if_unknown = ret_raw.get("dynamic_if_unknown", False),  # type: ignore
-            ),
-            produces_capability = spec.get("produces_capability"), # type: ignore
-        )
+    # Functions and methods
+    func_specs:   Dict[str, FunctionSpec] = {name: _FunctionSpec(name, spec) for name, spec in (raw.get("functions") or {}).items()} # type: ignore
+    method_specs: Dict[str, FunctionSpec] = {name: _FunctionSpec(name, spec) for name, spec in (raw.get("methods") or {}).items()}   # type: ignore
+    for spec in method_specs.values():
+        if not spec.receiver_types:
+            raise ValueError(f"Method '{spec.name}' needs receiver_types")
 
     # Operators
     op_defs: Dict[str, OperatorDef] = {}
@@ -264,6 +306,22 @@ def LoadSchema(path: str | Path) -> SchemaBundle:
             patterns = list(spec.get("calls", [])), # type: ignore
             receiver = bool(spec.get("receiver", False)), # type: ignore
             requires = list(spec.get("requires", [])),    # type: ignore
+            anchored = bool(spec.get("anchored", False)), # type: ignore
+            effect   = RefinementEffect(remove=eff_raw.get("remove", []), add=eff_raw.get("add", []), narrow_type=False), # type: ignore
+        ))
+
+    # Carrier types
+    carriers: Dict[str, CarrierDef] = {
+        name: CarrierDef(name, frozenset(spec.get("preserved_by") or []), frozenset(spec.get("attributes") or []))
+        for name, spec in (raw.get("types") or {}).items() if (spec or {}).get("carrier")  # type: ignore
+    }
+
+    # Validators
+    validator_list: List[ValidatorDef] = []
+    for spec in (raw.get("validators") or {}).values(): # type: ignore
+        eff_raw = spec.get("effect", {}) # type: ignore
+        validator_list.append(ValidatorDef(
+            patterns = list(spec.get("calls", [])), # type: ignore
             effect   = RefinementEffect(remove=eff_raw.get("remove", []), add=eff_raw.get("add", []), narrow_type=False), # type: ignore
         ))
 
@@ -275,11 +333,35 @@ def LoadSchema(path: str | Path) -> SchemaBundle:
         version      = version,
         lattice      = PropertyLattice(prop_defs),
         capabilities = cap_defs,
-        functions    = FunctionTable(func_specs),
+        functions    = FunctionTable(func_specs, method_specs),
         operators    = op_defs,
         refinements  = ref_defs,
         queries      = query_list,
         sources      = sources,
         guards       = guard_list,
         control      = control,
+        validators   = validator_list,
+        carriers     = carriers,
+    )
+def _FunctionSpec(name: str, spec: Dict[str, Any]) -> FunctionSpec:
+    ret_raw: Dict[str, Any] = spec.get("returns", {})
+    safe: List[SafeArgDef]  = [
+        SafeArgDef(keyword=kw, position=d.get("position"), values=list(d.get("values", ["*"])))
+        for kw, d in (spec.get("safe_args") or {}).items()
+    ]
+    return FunctionSpec(
+        name    = name,
+        returns = ReturnSpec(
+            type               = ret_raw.get("type"),
+            adds               = ret_raw.get("adds", []),
+            removes            = ret_raw.get("removes", []),
+            propagate_args     = ret_raw.get("propagate_args", False),
+            dynamic_if_unknown = ret_raw.get("dynamic_if_unknown", False),
+        ),
+        produces_capability = spec.get("produces_capability"),
+        safe_args           = safe,
+        receiver_types      = list(spec.get("receiver_types", [])),
+        excluded_receivers  = list(spec.get("excluded_receivers", [])),
+        sink_positions      = list((spec.get("sink_args") or {}).get("positions", [])) if spec.get("sink_args") else None,
+        sink_keywords       = list((spec.get("sink_args") or {}).get("keywords", [])) if spec.get("sink_args") else None,
     )

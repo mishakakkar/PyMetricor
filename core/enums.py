@@ -19,6 +19,10 @@ class ReadabilityMetric(IntEnum):
     ANNOTATION_CONSISTENCY        = auto()
     STRING_FORMATTING_CONSISTENCY = auto()
     IDENTIFIER_LENGTH             = auto()
+    COGNITIVE_COMPLEXITY          = auto()
+    LINE_DENSITY                  = auto()
+    IDENTIFIER_QUALITY            = auto()
+    FORMATTING_CONSISTENCY        = auto()
     COUNT = auto()
 
 class EfficiencyMetric(IntEnum):
@@ -31,6 +35,7 @@ class SecurityMetric(IntEnum):
     BROKEN_CRYPTOGRAPHY      = 0
     ARBITRARY_CODE_EXECUTION = auto()
     UNSAFE_FILE_ACCESS       = auto()
+    INJECTION_AND_REQUEST_FORGERY = auto()   # SQL injection (CWE-89) and SSRF (CWE-918)
     COUNT = auto()
 
 class MaintainabilityMetric(IntEnum):
@@ -40,4 +45,5 @@ class MaintainabilityMetric(IntEnum):
     EXCEPTION_HYGIENE                  = auto()
     FUNCTION_LENGTH                    = auto()
     CLASS_COMPLEXITY                   = auto()
+    MODULE_COUPLING                    = auto()
     COUNT = auto()

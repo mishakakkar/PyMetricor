@@ -25,18 +25,21 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
         "sections": {"readability": 0.30, "efficiency": 0.25, "maintainability": 0.25, "security": 0.20},
         "file_composite": {"loc": 0.2, "tokens": 0.4, "ast_nodes": 0.4},
         "readability": {
-            "line_length_distribution": 0.12, "indentation_stability": 0.12,
-            "identifier_style": 0.10, "comment_density": 0.15, "nesting_depth": 0.10,
-            "blank_line_rhythm": 0.10, "annotation_consistency": 0.09,
-            "string_formatting_consistency": 0.10, "identifier_length": 0.12,
+            "line_length_distribution": 0.036, "indentation_stability": 0.036,
+            "identifier_style": 0.03, "comment_density": 0.045, "nesting_depth": 0.03,
+            "blank_line_rhythm": 0.03, "annotation_consistency": 0.027,
+            "string_formatting_consistency": 0.03, "identifier_length": 0.036,
+            "cognitive_complexity": 0.30, "line_density": 0.30,
+            "identifier_quality": 0.05, "formatting_consistency": 0.05,
         },
         "efficiency": {"cyclomatic_complexity": 0.4, "redundant_code": 0.3, "dead_code": 0.3},
         "maintainability": {
-            "inheritance_depth": 0.10, "method_receiver_naming_consistency": 0.10,
-            "parameter_bloat": 0.20, "exception_hygiene": 0.15,
-            "function_length": 0.15, "class_complexity": 0.30,
+            "inheritance_depth": 0.085, "method_receiver_naming_consistency": 0.085,
+            "parameter_bloat": 0.17, "exception_hygiene": 0.13,
+            "function_length": 0.13, "class_complexity": 0.25, "module_coupling": 0.15,
         },
-        "security": {"broken_cryptography": 0.25, "arbitrary_code_execution": 0.50, "unsafe_file_access": 0.25},
+        "security": {"broken_cryptography": 0.20, "arbitrary_code_execution": 0.40, "unsafe_file_access": 0.20,
+                     "injection_and_request_forgery": 0.20},
     },
     "tuning": {
         "readability": {
@@ -44,11 +47,14 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
                 "preferred_line_length": 100, "ideal_comment_ratio": 0.06, "comment_ratio_tolerance": 0.135,
                 "max_blank_lines": 2, "blank_lines_tolerance": 4, "max_feasible_nesting": 4,
                 "min_function_size": 10, "min_identifier_length": 2,
+                "max_cognitive_complexity": 5, "max_tokens_per_line": 15,
             },
             "sensitivity": {
                 "line_length": 0.05, "indent_stability": 1.0, "comment_density": 2.2,
                 "blank_rhythm": 0.15, "nesting_depth": 0.4, "identifier_style": 2.5,
                 "identifier_length": 2.0, "docstring_quality": 0.5, "annotation_consistency": 0.8, "string_format_consistency": 1.8,
+                "cognitive_complexity": 0.05, "line_density": 0.25, "identifier_quality": 2.0,
+                "formatting_consistency": 2.0,
             },
             "identifier_style": {
                 "function_def": "SNAKE_CASE", "async_function_def": "SNAKE_CASE", "class_def": "PASCAL_CASE",
@@ -64,15 +70,17 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
             "thresholds": {
                 "max_parameter_bloat": 4, "max_function_length": 50, "max_inheritance_depth": 2,
                 "max_exception_violations": 0, "max_class_methods": 6, "max_class_attributes": 5,
-                "max_class_bases": 3,
+                "max_class_bases": 3, "max_fan_out": 4, "max_fan_in": 12,
             },
             "sensitivity": {
                 "parameter_bloat": 0.4, "method_receiver_naming": 2.0, "function_length": 0.5,
                 "inheritance_depth": 1.2, "exception_violations": 0.5, "class_complexity": 0.5,
+                "fan_out": 0.03, "fan_in": 0.013, "import_cycle": 0.2,
             },
         },
         "security": {
-            "sensitivity": {"broken_cryptography": 0.5, "arbitrary_code_execution": 0.5, "unsafe_file_access": 0.5},
+            "sensitivity": {"broken_cryptography": 0.5, "arbitrary_code_execution": 0.5, "unsafe_file_access": 0.5,
+                            "injection_and_request_forgery": 0.5},
         },
     },
 }

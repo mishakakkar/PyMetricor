@@ -1,0 +1,16 @@
+{
+ "bandit": {
+  "exit": 0,
+  "seconds": 18.42,
+  "cmd": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/repro-work/venvs/bandit/bin/bandit -r /mnt/attach/project-files/pymetricor-seceval/microbench/bench -f json -o /mnt/attach/project-files/pymetricor-v17/results/microbench/bandit.raw.json --exit-zero -q",
+  "file_errors": 0,
+  "findings": 128
+ },
+ "semgrep": {
+  "exit": 0,
+  "seconds": 19.63,
+  "cmd": "/tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/tools/semgrep/bin/semgrep scan --config /tmp/claude-0/-home-claude/9ad13d27-9a01-51c6-9a84-0ffe8617858b/scratchpad/tools/semgrep-python-rules --json --output=/mnt/attach/project-files/pymetricor-v17/results/microbench/semgrep.raw.json --metrics=off --disable-version-check /mnt/attach/project-files/pymetricor-seceval/microbench/bench",
+  "file_errors": 0,
+  "findings": 182
+ }
+}

@@ -6,6 +6,8 @@ from config                     import Config, ConfigNamespace
 
 from core.reasoning.loader      import LoadSchema, SchemaBundle
 from core.reasoning.interpreter import Interpreter
+from core.reasoning.project     import ProjectIndex
+from core.reasoning.summaries   import SummaryEngine
 from core.reasoning.queries     import EvaluateAll, Finding, SEVERITY_RANK
 
 # Python stuff
@@ -19,9 +21,12 @@ from typing   import Dict, List, Optional, override
 _SCHEMA_BUNDLE: SchemaBundle = LoadSchema(Path(__file__).parent.parent.parent / "schema.yml")
 
 # Capabilities that map to each SecurityMetric
-_RCE_CAPABILITIES:    frozenset[str] = frozenset({"INVOKE_DYNAMIC", "SPAWN_PROCESS", "PERFORM_REFLECTION"})
+# Template injection runs template code, so it counts as code execution
+_RCE_CAPABILITIES:    frozenset[str] = frozenset({"INVOKE_DYNAMIC", "SPAWN_PROCESS", "PERFORM_REFLECTION", "DESERIALIZE",
+                                                  "RENDER_TEMPLATE"})
 _CRYPTO_CAPABILITIES: frozenset[str] = frozenset({"PERFORM_CRYPTO"})
-_FILE_CAPABILITIES:   frozenset[str] = frozenset({"MODIFY_FILESYSTEM"})
+_FILE_CAPABILITIES:   frozenset[str] = frozenset({"MODIFY_FILESYSTEM", "EXTRACT_ARCHIVE"})
+_INJECTION_CAPABILITIES: frozenset[str] = frozenset({"EXECUTE_QUERY", "SEND_REQUEST"})
 
 _SEVERITY_WEIGHT: Dict[str, float] = {
     "info":     0.0,
@@ -47,6 +52,8 @@ _FIX_ADVICE: Dict[str, str] = {
               "For password hashing use bcrypt, scrypt, or argon2 - never a raw digest.",
     "file":   "Resolve user-supplied paths against a fixed base directory and reject anything that escapes it "
               "(e.g. Path(base, name).resolve().is_relative_to(base)), or map user input to an allowlist of files.",
+    "inject": "Pass user input to SQL as query parameters (cursor.execute(sql, params)), never by formatting it into "
+              "the statement; check request URLs and hosts against an allowlist before fetching them.",
 }
 
 # vvv Main Visitor vvv
@@ -55,7 +62,10 @@ class SecurityRiskVisitor(BaseVisitor):
         "_k_crypto",
         "_k_rce",
         "_k_file",
+        "_k_inject",
         "_module",
+        "_engine",
+        "_engine_index",
     )
 
     def __init__(self) -> None:
@@ -65,9 +75,13 @@ class SecurityRiskVisitor(BaseVisitor):
         self._k_crypto: float = _tuning.sensitivity.broken_cryptography
         self._k_rce:    float = _tuning.sensitivity.arbitrary_code_execution
         self._k_file:   float = _tuning.sensitivity.unsafe_file_access
+        self._k_inject: float = _tuning.sensitivity.injection_and_request_forgery
 
         # vvv Internals vvv
         self._module: Optional[nodes.Module] = None
+        # One summary engine per project run, so each function summary is computed once
+        self._engine:       Optional[SummaryEngine] = None
+        self._engine_index: Optional[ProjectIndex]  = None
 
     # vvv Main Functions vvv
     @override
@@ -87,18 +101,24 @@ class SecurityRiskVisitor(BaseVisitor):
             ctx.AddSecuritySignal(SecurityMetric.ARBITRARY_CODE_EXECUTION, SignalContext(0.0, 1.0))
             ctx.AddSecuritySignal(SecurityMetric.BROKEN_CRYPTOGRAPHY,      SignalContext(0.0, 1.0))
             ctx.AddSecuritySignal(SecurityMetric.UNSAFE_FILE_ACCESS,       SignalContext(0.0, 1.0))
+            ctx.AddSecuritySignal(SecurityMetric.INJECTION_AND_REQUEST_FORGERY, SignalContext(0.0, 1.0))
             self._module = None
             return
 
+        if self._engine is None or ctx.project_index is not self._engine_index:
+            self._engine       = SummaryEngine(_SCHEMA_BUNDLE, ctx.project_index)
+            self._engine_index = ctx.project_index
+
         # Run reasoning engine on the already-parsed astroid module
         findings: List[Finding] = EvaluateAll(
-            Interpreter(_SCHEMA_BUNDLE).Analyze(self._module),
+            Interpreter(_SCHEMA_BUNDLE, self._engine).Analyze(self._module, ctx.file_path),
             _SCHEMA_BUNDLE,
         )
 
         rce_findings:    List[Finding] = [f for f in findings if f.capability in _RCE_CAPABILITIES]
         crypto_findings: List[Finding] = [f for f in findings if f.capability in _CRYPTO_CAPABILITIES]
         file_findings:   List[Finding] = [f for f in findings if f.capability in _FILE_CAPABILITIES]
+        inject_findings: List[Finding] = [f for f in findings if f.capability in _INJECTION_CAPABILITIES]
 
         # Compute scores and emit signals
         ctx.AddSecuritySignal(
@@ -113,11 +133,16 @@ class SecurityRiskVisitor(BaseVisitor):
             SecurityMetric.UNSAFE_FILE_ACCESS,
             SignalContext(self._ComputeScore(file_findings,   self._k_file),   1.0),
         )
+        ctx.AddSecuritySignal(
+            SecurityMetric.INJECTION_AND_REQUEST_FORGERY,
+            SignalContext(self._ComputeScore(inject_findings, self._k_inject), 1.0),
+        )
 
         # Emit explanations
         self._EmitExplanation(ctx, "ARBITRARY_CODE_EXECUTION", rce_findings,    "rce")
         self._EmitExplanation(ctx, "BROKEN_CRYPTOGRAPHY",      crypto_findings, "crypto")
         self._EmitExplanation(ctx, "UNSAFE_FILE_ACCESS",       file_findings,   "file")
+        self._EmitExplanation(ctx, "INJECTION_AND_REQUEST_FORGERY", inject_findings, "inject")
 
         # Reset
         self._module = None
