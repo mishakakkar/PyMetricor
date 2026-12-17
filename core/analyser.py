@@ -2,7 +2,7 @@
 from .context     import ProjectContext
 from .error       import ErrorContext, ErrorKind
 from .interface   import BasePipelineStage
-from .reasoning.project import ProjectIndex
+from pysecurengine.project import ProjectIndex
 from utils.logger import logger
 
 # Python stuff

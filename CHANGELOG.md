@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.1 (2026-12-17)
+
+The security engine is now a separate package, [PySecurEngine](https://github.com/mishakakkar/PySecurEngine) 1.7.0. Every score and finding is unchanged.
+
+### Changed
+- `core/reasoning/` and `schema.yml` moved to PySecurEngine (`pysecurengine/` and `pysecurengine/schema.yml`), which `requirements.txt` installs from GitHub at tag v1.7.0. The engine's tests (`tests/test_engine.py`) moved with it.
+- `evaluation/paperA/` moved to PySecurEngine's `evaluation/`, with the ablations, run times and soundness probes added there.
+- New: `PYMETRICOR_SCHEMA` selects a policy schema other than the one PySecurEngine ships.
+- README clone URL points to github.com/mishakakkar/PyMetricor.
+
 ## 1.7.0 (2026-11-03)
 
 Taint is tracked through object attributes, and SQL injection, server-side request forgery and template injection are detected.

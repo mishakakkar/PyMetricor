@@ -23,7 +23,8 @@ pip install -r requirements.txt
 Dependencies (pinned in `requirements.txt` so scores are reproducible):
 - `xxhash` - Duplicate code detection
 - `astroid` - AST parsing and inference
-- `PyYAML` - PyMetricor configuration and Schema for Reasoning Engine
+- `PyYAML` - PyMetricor configuration
+- `pysecurengine` - the security engine and its policy schema (installed from GitHub)
 
 ## Configuration
 
@@ -102,88 +103,15 @@ tuning:
 
 Supported styles: `SNAKE_CASE`, `PASCAL_CASE`, `CAMEL_CASE`, `SCREAMING_SNAKE_CASE`, `KEBAB_CASE`, `UPPER_FLAT_CASE`, `FLATCASE`, `TRAIN_CASE`, `COBOL_CASE`.
 
-### `schema.yml` - Reasoning Engine Knowledge Base
+### Security engine and `schema.yml`
 
-This file is the entire domain knowledge of the security's reasoning engine.
-No security logic is hardcoded in Python - adding or changing an entry here immediately changes engine behaviour with no code changes required.
+The four security metrics come from [PySecurEngine](https://github.com/mishakakkar/PySecurEngine),
+a schema-driven interprocedural taint analyser that is installed with PyMetricor
+(`requirements.txt` pins release v1.7.0). Its policy (sources, sinks, sanitisers, guards,
+validators and severity rules) is the file `schema.yml` that ships with PySecurEngine; see its
+README for the format. To score with your own policy, set `PYMETRICOR_SCHEMA=/path/to/schema.yml`.
 
-**Properties** - the abstract traits a value can carry through the program:
-
-| Property | Meaning |
-|---|---|
-| `CONSTANT` | Value is a known literal, not influenced by runtime input |
-| `DYNAMIC` | Value is constructed at runtime and cannot be statically verified |
-| `EXTERNAL_ORIGIN` | Value originates from user input, environment, or network |
-| `TEXTUAL` | Value is string-like |
-| `BYTES_LIKE` | Value is bytes or bytearray |
-| `CODE_LIKE` | Value could be interpreted as executable code |
-| `REFLECTIVE` | Value is used for attribute/module lookup |
-| `FINITE_DOMAIN` | Refinement of DYNAMIC - value comes from a known finite set |
-
-**Capabilities** - what a function *can do*, not whether it is dangerous. The engine records capability use; queries decide whether it is a problem:
-
-| Capability | Triggered by |
-|---|---|
-| `INVOKE_DYNAMIC` | `exec`, `eval`, `compile` |
-| `MODIFY_FILESYSTEM` | `open`, `os.remove`, `shutil.*`, `flask.send_file`, `FileResponse`, pathlib methods (`p.read_text()`, `p.unlink()` ...) |
-| `SPAWN_PROCESS` | `os.system`, `subprocess.run`/`Popen`/`call`/`check_output`/`getoutput`, `os.exec*`, `os.spawn*`, `asyncio.create_subprocess_*` |
-| `DESERIALIZE` | `pickle.load(s)`, `yaml.load` without a safe loader, `marshal`, `shelve`, `dill`, `jsonpickle` |
-| `EXTRACT_ARCHIVE` | `tar.extractall()` / `tar.extract()` and `shutil.unpack_archive` without a member filter |
-| `PERFORM_CRYPTO` | `hashlib.md5`, `hashlib.sha1` |
-| `PERFORM_REFLECTION` | `getattr`, `__import__` (no schema entries yet) |
-| `EXECUTE_QUERY` | `cursor.execute`/`executemany`/`executescript`, `Model.objects.raw`, `qs.extra`, `sqlalchemy.text`, `RawSQL`, `pandas.read_sql` (statement argument only) |
-| `SEND_REQUEST` | `requests.*`, `httpx.*`, `urllib.request.urlopen`/`Request`, `aiohttp.request`, `http.client.HTTP(S)Connection`, client-session methods (URL argument only) |
-| `RENDER_TEMPLATE` | `jinja2.Template`, `env.from_string` (not on a sandboxed environment), `flask.render_template_string`, Django, Mako and Tornado `Template` (template source only) |
-
-Capabilities feed four security metrics: `arbitrary_code_execution` (INVOKE_DYNAMIC, SPAWN_PROCESS, PERFORM_REFLECTION, DESERIALIZE, RENDER_TEMPLATE), `broken_cryptography` (PERFORM_CRYPTO), `unsafe_file_access` (MODIFY_FILESYSTEM, EXTRACT_ARCHIVE) and `injection_and_request_forgery` (EXECUTE_QUERY, SEND_REQUEST). A spec's `sink_args` names the arguments a capability is about, so `cursor.execute(sql, params)` with tainted `params` is a parameterised query, not a finding.
-
-**Attributes** - an assignment to an attribute of a variable (`self.cmd = x`, `obj.path = p`, `self.repo.url = u`) is tracked on that variable's value, up to two attributes deep. A constructor call returns the object with the attributes its `__init__` assigned, a method call passes the receiver's tracked attributes into the method's summary, and a setter's assignments are kept on the receiver after the call.
-
-**Methods** - `methods` in `schema.yml` lists sinks called on an object (`p.read_text()`), which apply only when the object has one of the spec's `receiver_types`. Pathlib paths and tar archives are carrier types: `Path(...)` and `tarfile.open(...)` set them, and only `/`, the methods listed in `preserved_by` (`p.resolve()`, `p.joinpath(x)`) and `p.parent` keep them, so `str(p).replace(...)` is not a path operation. A spec's `safe_args` lists arguments that make the call safe, such as `yaml.load(f, Loader=SafeLoader)` or `tar.extractall(d, filter="data")`.
-
-**Sources** - where untrusted data enters without a call: attribute names such as `argv`, `environ` and `form`, and globals such as `request`, are listed under `sources` in `schema.yml`.
-
-**Sanitisers** - `shlex.quote`, `shlex.join`, `os.path.basename`, `int` and `float` are function specs that remove `EXTERNAL_ORIGIN` (and `DYNAMIC` where the result is safe to splice) and add `SANITIZED`. A variable holding a sanitised value does not make a concatenation dynamic (`"ls " + shlex.quote(x)` stays safe).
-
-**Validators and checks** - a value is also treated as validated after:
-- a call to a project validation helper used as a statement, such as `validate_path_is_safe(p)` or `_raise_if_restricted_key(k)`, or the result of one, such as `p = sanitize_path(p)` (`validators` in `schema.yml`: names starting with `validate`, `sanitize`, `raise_if_` and similar);
-- a guard in an `if` that leaves the function when it fails, or in an `assert`: the guards in `schema.yml` (`is_safe_path(p)`, `p.startswith(base)` on a normalised path, `re.fullmatch(...)`, `re.match` with a pattern anchored by `$`, `name.isalnum()`), `os.path.commonpath([base, p]) == base` on a normalised `p`, and a check that the value does not contain a shell or path metacharacter or `..` (`assert ";" not in cmd`, `if ".." in p: raise`). `os.path.commonprefix` is a string prefix and does not count.
-
-**Import aliases** - `import subprocess as sp` and `from os import system` are resolved to their qualified names before schema lookup.
-
-**Function summaries** - a call that the schema does not model, but that resolves to a function of the analysed project, is followed into that function. The engine analyses the callee once per abstract calling context (the properties of each argument) and records which arguments reach which sinks and what the function returns. A tainted argument that reaches `subprocess.run(..., shell=True)` two calls down is reported at the call site, as `run_command→subprocess.Popen`, with the severity a direct call would get; a callee that sanitises or replaces its argument passes that on. Calls are resolved without type inference: functions, classes and imports visible from the call (including relative imports and package re-exports), methods through `self`, `cls` and `super()`, methods of objects built from a project class in the same scope or assigned to `self.x` in the class. Calls on other values stay unresolved. Recursion, chains deeper than 4 calls and more than 400 new summaries per file fall back to the unknown-call rule.
-
-**Functions** - how each function transforms abstract values.
-Each entry defines what properties the return value carries and whether calling it produces a capability:
-```yaml
-functions:
-  input:
-    returns:
-      type: str
-      adds: [EXTERNAL_ORIGIN, DYNAMIC, TEXTUAL]   # return value is tainted
-
-  os.system:
-    produces_capability: SPAWN_PROCESS             # calling this is recorded
-```
-
-**Queries** - what counts as a finding. Each query specifies a capability and the property conditions that must hold on the arguments for a finding to fire:
-```yaml
-queries:
-  spawn_external_command:
-    when:
-      capability: SPAWN_PROCESS
-      argument_has: [EXTERNAL_ORIGIN]   # tainted input reached the command
-    severity: critical
-
-  dynamic_execution_constant:
-    when:
-      capability: INVOKE_DYNAMIC
-      argument_has: [CONSTANT]
-      argument_lacks: [DYNAMIC, EXTERNAL_ORIGIN]  # literal string, probably safe
-    severity: low
-```
-
-Severity levels: `info` → `low` → `medium` → `high` → `critical`.
+Capabilities feed four security metrics: `arbitrary_code_execution` (INVOKE_DYNAMIC, SPAWN_PROCESS, PERFORM_REFLECTION, DESERIALIZE, RENDER_TEMPLATE), `broken_cryptography` (PERFORM_CRYPTO), `unsafe_file_access` (MODIFY_FILESYSTEM, EXTRACT_ARCHIVE) and `injection_and_request_forgery` (EXECUTE_QUERY, SEND_REQUEST). Each metric scores `100 * exp(-weight * k)`, where `weight` sums the severity weights of the findings (low 0.01, medium 1, high 2, critical 4) and `k` is the metric's sensitivity in `pymetricor.yml`.
 
 ## Usage
 
@@ -237,8 +165,8 @@ pip install -r requirements-dev.txt
 python -m pytest tests/
 ```
 
-Every metric has a clean-vs-violation test (`tests/test_metrics.py` fails if a new metric has none), and the reasoning engine, config resolution, score aggregation and pipeline robustness each have their own test module.
+The security engine's own tests are in PySecurEngine. Every metric has a clean-vs-violation test (`tests/test_metrics.py` fails if a new metric has none), and config resolution, score aggregation and pipeline robustness each have their own test module.
 
 ## Evaluation
 
-The scripts and results behind the paper (security benchmarks, readability against human ratings, defect prediction, and speed on the top PyPI packages) are in [`evaluation/`](evaluation/README.md). Results for the version the paper evaluates (1.7.0) are in `evaluation/results-v1.7.0/`.
+The scripts and results behind the paper (security benchmarks, readability against human ratings, defect prediction, and speed on the top PyPI packages) are in [`evaluation/`](evaluation/README.md). Results for the version the paper evaluates (1.7.0) are in `evaluation/results-v1.7.0/`. The security engine's evaluation (synthetic benchmarks, PyVul with repository context, malicious packages) moved to [PySecurEngine's `evaluation/`](https://github.com/mishakakkar/PySecurEngine/tree/main/evaluation).

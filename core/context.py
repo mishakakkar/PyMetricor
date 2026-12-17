@@ -5,7 +5,7 @@ from utils.logger import logger
 from utils.math   import FLOAT_EPSILON
 from config       import Config, ConfigNamespace
 from .modules     import ModuleGraph
-from .reasoning.project import ProjectIndex
+from pysecurengine.project import ProjectIndex
 
 # Python stuff
 from dataclasses  import dataclass

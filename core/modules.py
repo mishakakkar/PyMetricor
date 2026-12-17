@@ -1,7 +1,7 @@
 '''
 Module dependency graph of the analysed project.
 
-Nodes are the project's modules (see core/reasoning/project.py for naming); an edge
+Nodes are the project's modules (see pysecurengine/project.py in PySecurEngine for naming); an edge
 a -> b means module a imports module b. Imports of anything outside the project
 (stdlib, third-party) are not edges.
 
@@ -22,7 +22,7 @@ per run, before the per-file pipeline starts.
 '''
 
 # My stuff
-from core.reasoning.project import ProjectIndex
+from pysecurengine.project import ProjectIndex
 
 # Python stuff
 import ast

@@ -8,7 +8,7 @@ from typing  import Dict, List
 from core                   import Analyser, S0TokenScan, S1ASTScan
 from core.context           import FileContext
 from core.modules           import ModuleGraph
-from core.reasoning.project import ProjectIndex
+from pysecurengine.project import ProjectIndex
 
 def _Write(root: Path, files: Dict[str, str]) -> None:
     for name, src in files.items():

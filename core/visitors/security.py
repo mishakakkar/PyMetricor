@@ -4,21 +4,24 @@ from core.enums                 import SecurityMetric
 from core.interface             import BaseVisitor
 from config                     import Config, ConfigNamespace
 
-from core.reasoning.loader      import LoadSchema, SchemaBundle
-from core.reasoning.interpreter import Interpreter
-from core.reasoning.project     import ProjectIndex
-from core.reasoning.summaries   import SummaryEngine
-from core.reasoning.queries     import EvaluateAll, Finding, SEVERITY_RANK
+from pysecurengine              import DEFAULT_SCHEMA
+from pysecurengine.loader       import LoadSchema, SchemaBundle
+from pysecurengine.interpreter  import Interpreter
+from pysecurengine.project      import ProjectIndex
+from pysecurengine.summaries    import SummaryEngine
+from pysecurengine.queries      import EvaluateAll, Finding, SEVERITY_RANK
 
 # Python stuff
 from astroid  import nodes # type: ignore
+import os
 from math     import exp
 from pathlib  import Path
 from typing   import Dict, List, Optional, override
 
-# Schema is loaded once at import time, not per-file, not per-visitor instance
-# security.py -> visitors/ -> core/ -> root/ (where schema.yml is located)
-_SCHEMA_BUNDLE: SchemaBundle = LoadSchema(Path(__file__).parent.parent.parent / "schema.yml")
+# Schema is loaded once at import time, not per-file, not per-visitor instance.
+# The security engine and its policy schema come from PySecurEngine
+# (https://github.com/mishakakkar/PySecurEngine); PYMETRICOR_SCHEMA selects another schema file.
+_SCHEMA_BUNDLE: SchemaBundle = LoadSchema(Path(os.environ.get("PYMETRICOR_SCHEMA", DEFAULT_SCHEMA)))
 
 # Capabilities that map to each SecurityMetric
 # Template injection runs template code, so it counts as code execution

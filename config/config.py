@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional, Type, TypeVar, Union
 
 T = TypeVar("T", bound="Config")
 
-# Tool root (where main.py, pymetricor.yml and schema.yml live).
+# Tool root (where main.py and pymetricor.yml live; schema.yml ships with PySecurEngine).
 # Config is resolved relative to this, never the current working directory,
 # so results do not depend on where the tool is launched from.
 TOOL_ROOT: Path           = Path(__file__).resolve().parent.parent
